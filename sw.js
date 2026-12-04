@@ -1,7 +1,7 @@
 /* Yongin DSIS kiosk shell. Same-origin GET only. Not registered from file://. */
-const CACHE = 'yongin-dsis-v28-20261204-1324';
-// own cache: every sync renames CACHE, and the cutouts must survive that. Rename this one when a cutout changes
-const HD_CACHE = 'yongin-dsis-hd-v27';
+const CACHE = 'yongin-dsis-v29-20261204-1343';
+// own cache: every sync renames CACHE, and the cutouts/lookbooks must survive that.
+const HD_CACHE = 'yongin-dsis-hd-v29';
 const SHELL = ['./index.html', './manifest.json', './products.json'];
 
 self.addEventListener('install', event => {
@@ -23,7 +23,7 @@ self.addEventListener('fetch', event => {
   try { url = new URL(request.url); } catch { return; }
   if (url.origin !== self.location.origin) return;
   if (url.pathname.endsWith('/sw.js') || url.pathname.endsWith('/api/refresh')) return; // network only
-  event.respondWith(url.pathname.includes('/assets/hd/') ? cacheFirst(request) : networkFirst(request));
+  event.respondWith(url.pathname.includes('/assets/hd/') || url.pathname.includes('/assets/lookbook/') ? cacheFirst(request) : networkFirst(request));
 });
 
 async function cacheFirst(request) {
