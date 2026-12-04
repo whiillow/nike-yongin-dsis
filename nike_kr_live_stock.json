@@ -1,18 +1,18 @@
 {
-  "fetchedAt": "2026-12-04T10:10:39.680Z",
+  "fetchedAt": "2026-12-04T23:31:39.611Z",
   "weather": {
-    "temp": 4,
-    "tMin": -2,
+    "temp": 3,
+    "tMin": 2,
     "tMax": 9,
-    "rainProb": 0,
-    "wind": 9,
-    "cond": "맑음",
-    "code": 0
+    "rainProb": 100,
+    "wind": 13,
+    "cond": "구름",
+    "code": 3
   },
   "context": {
-    "badge": "용인 맑음 4°C · 한파 방한 · 평일 데일리·등교·헬스",
-    "detail": "2026-12-04 19:10 용인(맑음 4°C, 최저 -2°/최고 9°, 강수 0%) · 평일 · 연말·겨울 한파 시즌 기준으로 용인·기흥·분당 상권 수요(한파 방한 · 평일 데일리·등교·헬스)에 맞춰 TOP 5 정렬 및 공홈 실시간 재고를 동기화했습니다.",
-    "stamp": "2026-12-04 19:10"
+    "badge": "용인 구름 3°C · 한파 방한 · 우천 방풍",
+    "detail": "2026-12-05 08:31 용인(구름 3°C, 최저 2°/최고 9°, 강수 100%) · 주말 · 연말·겨울 한파 시즌 기준으로 용인·기흥·분당 상권 수요(한파 방한 · 우천 방풍)에 맞춰 TOP 5 정렬 및 공홈 실시간 재고를 동기화했습니다.",
+    "stamp": "2026-12-05 08:31"
   },
   "items": {
     "DR8882-100": {
@@ -92,8 +92,8 @@
         {
           "label": "265",
           "upc": "197593766984",
-          "avail": false,
-          "level": "OOS"
+          "avail": true,
+          "level": "LOW"
         },
         {
           "label": "270",
@@ -104,8 +104,8 @@
         {
           "label": "275",
           "upc": "197593761712",
-          "avail": false,
-          "level": "OOS"
+          "avail": true,
+          "level": "LOW"
         },
         {
           "label": "280",
@@ -490,8 +490,8 @@
         {
           "label": "L",
           "upc": "199778198535",
-          "avail": false,
-          "level": "OOS"
+          "avail": true,
+          "level": "LOW"
         },
         {
           "label": "XL",
@@ -502,8 +502,8 @@
         {
           "label": "XXL",
           "upc": "199778195077",
-          "avail": true,
-          "level": "LOW"
+          "avail": false,
+          "level": "OOS"
         }
       ]
     },
@@ -516,8 +516,8 @@
         {
           "label": "S",
           "upc": "197597292502",
-          "avail": false,
-          "level": "OOS"
+          "avail": true,
+          "level": "LOW"
         },
         {
           "label": "M",
