@@ -1,18 +1,18 @@
 {
-  "fetchedAt": "2026-12-04T02:56:42.296Z",
+  "fetchedAt": "2026-12-04T03:21:42.578Z",
   "weather": {
     "temp": 8,
     "tMin": -2,
     "tMax": 9,
     "rainProb": 0,
-    "wind": 10,
+    "wind": 11,
     "cond": "맑음",
     "code": 0
   },
   "context": {
     "badge": "용인 맑음 8°C · 한파 방한 · 평일 데일리·등교·헬스",
-    "detail": "2026-12-04 11:56 용인(맑음 8°C, 최저 -2°/최고 9°, 강수 0%) · 평일 · 연말·겨울 한파 시즌 기준으로 용인·기흥·분당 상권 수요(한파 방한 · 평일 데일리·등교·헬스)에 맞춰 TOP 5 정렬 및 공홈 실시간 재고를 동기화했습니다.",
-    "stamp": "2026-12-04 11:56"
+    "detail": "2026-12-04 12:21 용인(맑음 8°C, 최저 -2°/최고 9°, 강수 0%) · 평일 · 연말·겨울 한파 시즌 기준으로 용인·기흥·분당 상권 수요(한파 방한 · 평일 데일리·등교·헬스)에 맞춰 TOP 5 정렬 및 공홈 실시간 재고를 동기화했습니다.",
+    "stamp": "2026-12-04 12:21"
   },
   "items": {
     "DR8882-100": {
@@ -742,6 +742,770 @@
         {
           "label": "ONE SIZE",
           "upc": "198485554634",
+          "avail": true,
+          "level": "HIGH"
+        }
+      ]
+    }
+  },
+  "recommended": {
+    "FQ7262-103": {
+      "title": "나이키 페가수스 플러스",
+      "price": 219000,
+      "fullPrice": 219000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-페가수스-플러스-남성-로드-러닝화-DXTuhZ4J/FQ7262-103",
+      "sizes": [
+        {
+          "label": "240",
+          "upc": "198487989908",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "245",
+          "upc": "198487996081",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "250",
+          "upc": "198487988130",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "255",
+          "upc": "198487994391",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "260",
+          "upc": "198487994971",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "265",
+          "upc": "198488000022",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "270",
+          "upc": "198487995565",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "275",
+          "upc": "198487994001",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "280",
+          "upc": "198488000329",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "285",
+          "upc": "198487995466",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "290",
+          "upc": "198488000831",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "295",
+          "upc": "198487989779",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "300",
+          "upc": "198487999822",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "305",
+          "upc": "198487992175",
+          "avail": false,
+          "level": "OOS"
+        }
+      ]
+    },
+    "IO4244-500": {
+      "title": "나이키 덩크 로우 스웨이드",
+      "price": 149000,
+      "fullPrice": 149000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-덩크-로우-스웨이드-여성-신발-hKQhY2Sx/IO4244-500",
+      "sizes": [
+        {
+          "label": "220",
+          "upc": "198966171107",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "225",
+          "upc": "198966170421",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "230",
+          "upc": "198966170506",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "235",
+          "upc": "198966167643",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "240",
+          "upc": "198966170650",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "245",
+          "upc": "198966163010",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "250",
+          "upc": "198966169098",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "255",
+          "upc": "198966161108",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "260",
+          "upc": "198966156470",
+          "avail": false,
+          "level": "OOS"
+        }
+      ]
+    },
+    "IX3952-200": {
+      "title": "나이키 문 슈 OG",
+      "price": 139000,
+      "fullPrice": 139000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-문-슈-og-남성-신발-Do4fIquM/IX3952-200",
+      "sizes": [
+        {
+          "label": "240",
+          "upc": "198964847684",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "245",
+          "upc": "198964881589",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "250",
+          "upc": "198964994494",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "255",
+          "upc": "198964998591",
+          "avail": true,
+          "level": "MEDIUM"
+        },
+        {
+          "label": "260",
+          "upc": "198964889455",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "265",
+          "upc": "198964841958",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "270",
+          "upc": "198964836862",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "275",
+          "upc": "198964845680",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "280",
+          "upc": "198964848940",
+          "avail": true,
+          "level": "MEDIUM"
+        },
+        {
+          "label": "285",
+          "upc": "198964996443",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "290",
+          "upc": "198965001573",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "295",
+          "upc": "198964895173",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "300",
+          "upc": "198964842177",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "305",
+          "upc": "198964838354",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "310",
+          "upc": "198965002266",
+          "avail": false,
+          "level": "OOS"
+        }
+      ]
+    },
+    "CW2288-001": {
+      "title": "나이키 에어 포스 1 '07",
+      "price": 149000,
+      "fullPrice": 149000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-에어-포스-1-07-남성-신발-qdjlTENZ/CW2288-001",
+      "sizes": [
+        {
+          "label": "240",
+          "upc": "194500874626",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "245",
+          "upc": "194500874633",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "250",
+          "upc": "194500874640",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "255",
+          "upc": "194500874657",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "260",
+          "upc": "194500874664",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "265",
+          "upc": "194500874671",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "270",
+          "upc": "194500874688",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "275",
+          "upc": "194500874695",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "280",
+          "upc": "194500874701",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "285",
+          "upc": "194500874718",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "290",
+          "upc": "194500874725",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "295",
+          "upc": "194500874732",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "300",
+          "upc": "194500874749",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "305",
+          "upc": "194500874756",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "310",
+          "upc": "194500874763",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "320",
+          "upc": "194500874770",
+          "avail": false,
+          "level": "OOS"
+        }
+      ]
+    },
+    "FN0228-001": {
+      "title": "나이키 저니 런",
+      "price": 107100,
+      "fullPrice": 119000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-저니-런-남성-로드-러닝화-8HXfWyyi/FN0228-001",
+      "sizes": [
+        {
+          "label": "240",
+          "upc": "197593745927",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "245",
+          "upc": "197593686152",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "250",
+          "upc": "197593742469",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "255",
+          "upc": "197593696113",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "260",
+          "upc": "197593739469",
+          "avail": true,
+          "level": "MEDIUM"
+        },
+        {
+          "label": "265",
+          "upc": "197593721488",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "270",
+          "upc": "197593726278",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "275",
+          "upc": "197593697479",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "280",
+          "upc": "197593679086",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "285",
+          "upc": "197593718921",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "290",
+          "upc": "197593723598",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "295",
+          "upc": "197593680044",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "300",
+          "upc": "197593674111",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "305",
+          "upc": "197593674593",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "310",
+          "upc": "197593705686",
+          "avail": false,
+          "level": "OOS"
+        }
+      ]
+    },
+    "FN3732-010": {
+      "title": "나이키 클럽",
+      "price": 79000,
+      "fullPrice": 79000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-클럽-남성-오픈-헴-플리스-팬츠-jPgVGiHv/FN3732-010",
+      "sizes": [
+        {
+          "label": "XS",
+          "upc": "197863212074",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "S",
+          "upc": "197863238296",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "M",
+          "upc": "197863245799",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "L",
+          "upc": "197863203003",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "XL",
+          "upc": "197863311654",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "XXL",
+          "upc": "197863312507",
+          "avail": true,
+          "level": "HIGH"
+        }
+      ]
+    },
+    "FZ0635-010": {
+      "title": "나이키 클럽",
+      "price": 169100,
+      "fullPrice": 199000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-클럽-남성-경량-퀼팅-써마-핏-충전재-재킷-1njRUtHI/FZ0635-010",
+      "sizes": [
+        {
+          "label": "S",
+          "upc": "197596130133",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "M",
+          "upc": "197598755570",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "L",
+          "upc": "197596378825",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "XL",
+          "upc": "197598545799",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "XXL",
+          "upc": "197596320428",
+          "avail": false,
+          "level": "OOS"
+        }
+      ]
+    },
+    "IX1935-063": {
+      "title": "나이키 솔로 플리스",
+      "price": 105000,
+      "fullPrice": 105000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-솔로-플리스-남성-루즈-번지-팬츠-j3yIRPmZ/IX1935-063",
+      "sizes": [
+        {
+          "label": "XS",
+          "upc": "198965281272",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "S",
+          "upc": "198965135674",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "M",
+          "upc": "198965028716",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "L",
+          "upc": "198965304506",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "XL",
+          "upc": "198965256591",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "XXL",
+          "upc": "198965319616",
+          "avail": true,
+          "level": "HIGH"
+        }
+      ]
+    },
+    "IR2245-010": {
+      "title": "ACG 라바 플로우",
+      "price": 263200,
+      "fullPrice": 329000,
+      "pdpUrl": "https://www.nike.com/kr/t/acg-라바-플로우-남성-써마-핏-adv-후드-재킷-cUQ0EGYG/IR2245-010",
+      "sizes": [
+        {
+          "label": "S",
+          "upc": "198959948747",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "M",
+          "upc": "198959916432",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "L",
+          "upc": "198959947986",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "XL",
+          "upc": "198959706323",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "XXL",
+          "upc": "198959899780",
+          "avail": true,
+          "level": "MEDIUM"
+        }
+      ]
+    },
+    "IZ4051-015": {
+      "title": "나이키 스포츠웨어",
+      "price": 209000,
+      "fullPrice": 209000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-스포츠웨어-여성-재킷-olQWd9Pt/IZ4051-015",
+      "sizes": [
+        {
+          "label": "XS",
+          "upc": "199777613855",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "S",
+          "upc": "199777615491",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "M",
+          "upc": "199777613107",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "L",
+          "upc": "199777612735",
+          "avail": true,
+          "level": "MEDIUM"
+        },
+        {
+          "label": "XL",
+          "upc": "199777617136",
+          "avail": true,
+          "level": "LOW"
+        }
+      ]
+    },
+    "SX7664-100": {
+      "title": "나이키 에브리데이 쿠션",
+      "price": 25000,
+      "fullPrice": 25000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-에브리데이-쿠션-트레이닝-크루-삭스3켤레-RIyDIww9/SX7664-100",
+      "sizes": [
+        {
+          "label": "S (210-240)",
+          "upc": "888407233869",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "M (240-270)",
+          "upc": "888407233876",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "L (270-300)",
+          "upc": "888407233883",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "XL (300-330)",
+          "upc": "888407233890",
+          "avail": false,
+          "level": "OOS"
+        }
+      ]
+    },
+    "SX7664-010": {
+      "title": "나이키 에브리데이 쿠션",
+      "price": 21200,
+      "fullPrice": 25000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-에브리데이-쿠션-트레이닝-크루-삭스3켤레-RIyDIww9/SX7664-010",
+      "sizes": [
+        {
+          "label": "S (210-240)",
+          "upc": "888407233593",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "M (240-270)",
+          "upc": "888407233609",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "L (270-300)",
+          "upc": "888407233616",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "XL (300-330)",
+          "upc": "888407233623",
+          "avail": false,
+          "level": "OOS"
+        }
+      ]
+    },
+    "DD0559-010": {
+      "title": "나이키 엘리멘탈",
+      "price": 38500,
+      "fullPrice": 55000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-엘리멘탈-백팩21l-j31l97yB/DD0559-010",
+      "sizes": [
+        {
+          "label": "ONE SIZE",
+          "upc": "194958681180",
+          "avail": true,
+          "level": "HIGH"
+        }
+      ]
+    },
+    "DH7709-010": {
+      "title": "나이키 브라질리아 9.5",
+      "price": 50100,
+      "fullPrice": 59000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-브라질리아-9-5-트레이닝-백팩미디엄-24l-oWf9qa61/DH7709-010",
+      "sizes": [
+        {
+          "label": "ONE SIZE",
+          "upc": "195244773336",
+          "avail": true,
+          "level": "HIGH"
+        }
+      ]
+    },
+    "DR6091-010": {
+      "title": "나이키 브라질리아 JDI",
+      "price": 39000,
+      "fullPrice": 39000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-브라질리아-jdi-키즈-미니-백팩11l-zt2nCHIP/DR6091-010",
+      "sizes": [
+        {
+          "label": "ONE SIZE",
+          "upc": "196154135863",
           "avail": true,
           "level": "HIGH"
         }
