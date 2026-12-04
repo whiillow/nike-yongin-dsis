@@ -1,0 +1,751 @@
+{
+  "fetchedAt": "2026-12-03T23:30:46.541Z",
+  "weather": {
+    "temp": -1,
+    "tMin": -1,
+    "tMax": 9,
+    "rainProb": 0,
+    "wind": 10,
+    "cond": "맑음",
+    "code": 0
+  },
+  "context": {
+    "badge": "용인 맑음 -1°C · 한파 방한 · 평일 데일리·등교·헬스",
+    "detail": "2026-12-04 08:30 용인(맑음 -1°C, 최저 -1°/최고 9°, 강수 0%) · 평일 · 연말·겨울 한파 시즌 기준으로 용인·기흥·분당 상권 수요(한파 방한 · 평일 데일리·등교·헬스)에 맞춰 TOP 5 정렬 및 공홈 실시간 재고를 동기화했습니다.",
+    "stamp": "2026-12-04 08:30"
+  },
+  "items": {
+    "DR8882-100": {
+      "title": "나이키 버로우 SE",
+      "price": 79000,
+      "fullPrice": 79000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-버로우-se-여성-슬리퍼-H9vZoFik/DR8882-100",
+      "sizes": [
+        {
+          "label": "220",
+          "upc": "196151990397",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "230",
+          "upc": "196151990403",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "240",
+          "upc": "196151990410",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "250",
+          "upc": "196151990427",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "260",
+          "upc": "196151990434",
+          "avail": true,
+          "level": "HIGH"
+        }
+      ]
+    },
+    "CW2288-111": {
+      "title": "나이키 에어 포스 1 '07",
+      "price": 149000,
+      "fullPrice": 149000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-에어-포스-1-07-남성-신발-qdjlTENZ/CW2288-111",
+      "sizes": [
+        {
+          "label": "240",
+          "upc": "194500874886",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "245",
+          "upc": "194500874893",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "250",
+          "upc": "194500874909",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "255",
+          "upc": "194500874916",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "260",
+          "upc": "194500874923",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "265",
+          "upc": "194500874930",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "270",
+          "upc": "194500874947",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "275",
+          "upc": "194500874954",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "280",
+          "upc": "194500874961",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "285",
+          "upc": "194500874978",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "290",
+          "upc": "194500874985",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "295",
+          "upc": "194500874992",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "300",
+          "upc": "194500875005",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "305",
+          "upc": "194500875012",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "310",
+          "upc": "194500875029",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "320",
+          "upc": "194500875036",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "330",
+          "upc": "194500875043",
+          "avail": false,
+          "level": "OOS"
+        }
+      ]
+    },
+    "CJ9179-200": {
+      "title": "나이키 에어 포스 1 '07 WB",
+      "price": 169000,
+      "fullPrice": 169000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-에어-포스-1-07-wb-남성-신발-8GsD4QyI/CJ9179-200",
+      "sizes": [
+        {
+          "label": "230",
+          "upc": "193152246812",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "235",
+          "upc": "193152246829",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "240",
+          "upc": "193152246843",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "245",
+          "upc": "193152246867",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "250",
+          "upc": "193152246874",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "255",
+          "upc": "193152246881",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "260",
+          "upc": "193152246898",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "265",
+          "upc": "193152246904",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "270",
+          "upc": "193152246911",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "275",
+          "upc": "193152246928",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "280",
+          "upc": "193152246935",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "285",
+          "upc": "193152246942",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "290",
+          "upc": "193152246959",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "295",
+          "upc": "193152246966",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "300",
+          "upc": "193152246973",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "305",
+          "upc": "193152246980",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "310",
+          "upc": "193152246997",
+          "avail": false,
+          "level": "OOS"
+        }
+      ]
+    },
+    "FD2722-002": {
+      "title": "나이키 페가수스 41",
+      "price": 127200,
+      "fullPrice": 159000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-페가수스-41-남성-로드-러닝화-KJOKMFFd/FD2722-002",
+      "sizes": [
+        {
+          "label": "240",
+          "upc": "197593759627",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "245",
+          "upc": "197593760555",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "250",
+          "upc": "197593759306",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "255",
+          "upc": "197593763402",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "260",
+          "upc": "197593755506",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "265",
+          "upc": "197593766984",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "270",
+          "upc": "197593758231",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "275",
+          "upc": "197593761712",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "280",
+          "upc": "197593758200",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "285",
+          "upc": "197593763051",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "290",
+          "upc": "197593762955",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "295",
+          "upc": "197593765482",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "300",
+          "upc": "197593763389",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "305",
+          "upc": "197593766489",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "310",
+          "upc": "197593766946",
+          "avail": false,
+          "level": "OOS"
+        }
+      ]
+    },
+    "HM6803-005": {
+      "title": "나이키 보메로 18",
+      "price": 160600,
+      "fullPrice": 189000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-보메로-18-남성-로드-러닝화-sUlilE2b/HM6803-005",
+      "sizes": [
+        {
+          "label": "240",
+          "upc": "197863392240",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "245",
+          "upc": "197863393292",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "250",
+          "upc": "197863392301",
+          "avail": true,
+          "level": "MEDIUM"
+        },
+        {
+          "label": "255",
+          "upc": "197863392684",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "260",
+          "upc": "197863392714",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "265",
+          "upc": "197863392165",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "270",
+          "upc": "197863392929",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "275",
+          "upc": "197863393315",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "280",
+          "upc": "197863393513",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "285",
+          "upc": "197863394077",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "290",
+          "upc": "197863392585",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "295",
+          "upc": "197863393469",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "300",
+          "upc": "197863393865",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "305",
+          "upc": "197863393476",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "310",
+          "upc": "197863393902",
+          "avail": false,
+          "level": "OOS"
+        }
+      ]
+    },
+    "JA0742-010": {
+      "title": "나이키 윈드러너",
+      "price": 140100,
+      "fullPrice": 219000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-윈드러너-남성-경량-다운-마이크로채널-재킷-IQNwbAas/JA0742-010",
+      "sizes": [
+        {
+          "label": "S",
+          "upc": "199778196012",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "M",
+          "upc": "199778196661",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "L",
+          "upc": "199778198535",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "XL",
+          "upc": "199778201471",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "XXL",
+          "upc": "199778195077",
+          "avail": true,
+          "level": "LOW"
+        }
+      ]
+    },
+    "FV8654-010": {
+      "title": "ACG 캐널 글레이셔",
+      "price": 167200,
+      "fullPrice": 209000,
+      "pdpUrl": "https://www.nike.com/kr/t/acg-캔웰-글레이셔-남성-써마-핏-adv-윈드프루프-재킷-R4wglt1w/FV8654-010",
+      "sizes": [
+        {
+          "label": "S",
+          "upc": "197597292502",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "M",
+          "upc": "197597299341",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "L",
+          "upc": "197597270135",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "XL",
+          "upc": "197597301365",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "XXL",
+          "upc": "197597297934",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "3XL",
+          "upc": "197599564140",
+          "avail": false,
+          "level": "OOS"
+        }
+      ]
+    },
+    "IF5888-100": {
+      "title": "나이키 스포츠웨어 윈드푸퍼",
+      "price": 118400,
+      "fullPrice": 185000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-스포츠웨어-윈드푸퍼-여성-써마-핏-다운-베스트-e4TsGULg/IF5888-100",
+      "sizes": [
+        {
+          "label": "XS",
+          "upc": "198959210080",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "S",
+          "upc": "198959208513",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "M",
+          "upc": "198959140134",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "L",
+          "upc": "198959137141",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "XL",
+          "upc": "198959174542",
+          "avail": true,
+          "level": "HIGH"
+        }
+      ]
+    },
+    "HV4099-010": {
+      "title": "조던 스포츠",
+      "price": 38200,
+      "fullPrice": 45000,
+      "pdpUrl": "https://www.nike.com/kr/t/조던-스포츠-남성-드라이-핏-반팔-베이스-레이어-탑-EHpV7ChQ/HV4099-010",
+      "sizes": [
+        {
+          "label": "S",
+          "upc": "198485043688",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "M",
+          "upc": "198485051966",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "L",
+          "upc": "198485037878",
+          "avail": true,
+          "level": "MEDIUM"
+        },
+        {
+          "label": "XL",
+          "upc": "198485028678",
+          "avail": true,
+          "level": "HIGH"
+        },
+        {
+          "label": "XXL",
+          "upc": "198485028173",
+          "avail": true,
+          "level": "MEDIUM"
+        },
+        {
+          "label": "3XL",
+          "upc": "198485034631",
+          "avail": false,
+          "level": "OOS"
+        }
+      ]
+    },
+    "FB7933-010": {
+      "title": "나이키 프로",
+      "price": 27300,
+      "fullPrice": 39000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-프로-남성-드라이-핏-타이트-반팔-피트니스-탑-VPDpDzNa/FB7933-010",
+      "sizes": [
+        {
+          "label": "S",
+          "upc": "196608740575",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "M",
+          "upc": "196608740582",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "L",
+          "upc": "196608740599",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "XL",
+          "upc": "196608740605",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "XXL",
+          "upc": "196608740612",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "3XL",
+          "upc": "196609780082",
+          "avail": false,
+          "level": "OOS"
+        }
+      ]
+    },
+    "IB4394-010": {
+      "title": "나이키 브라질리아",
+      "price": 46700,
+      "fullPrice": 55000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-브라질리아-트레이닝-더플백스몰-40l-ie1SAM5f/IB4394-010",
+      "sizes": [
+        {
+          "label": "ONE SIZE",
+          "upc": "198728892738",
+          "avail": true,
+          "level": "HIGH"
+        }
+      ]
+    },
+    "IB4376-627": {
+      "title": "나이키 헤리티지 2.0",
+      "price": 26200,
+      "fullPrice": 35000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-헤리티지-2-웨이스트-팩1l-bez3ZzvP/IB4376-627",
+      "sizes": [
+        {
+          "label": "ONE SIZE",
+          "upc": "198728886805",
+          "avail": true,
+          "level": "LOW"
+        }
+      ]
+    },
+    "FD7544-010": {
+      "title": "나이키 스포츠웨어 RPM",
+      "price": 129000,
+      "fullPrice": 129000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-스포츠웨어-rpm-백팩26l-6o329SHZ/FD7544-010",
+      "sizes": [
+        {
+          "label": "ONE SIZE",
+          "upc": "196968860326",
+          "avail": true,
+          "level": "HIGH"
+        }
+      ]
+    },
+    "II5121-082": {
+      "title": "나이키",
+      "price": 39000,
+      "fullPrice": 39000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-슬림-러닝-웨이스트-팩-4-3p8oFBgs/II5121-082",
+      "sizes": [
+        {
+          "label": "ONE SIZE",
+          "upc": "198485554634",
+          "avail": true,
+          "level": "HIGH"
+        }
+      ]
+    },
+    "HF0787-013": {
+      "title": "나이키 아카데미",
+      "price": 25000,
+      "fullPrice": 25000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-아카데미-드라이-핏-축구-넥-워머-aCyVzSfo/HF0787-013",
+      "sizes": [
+        {
+          "label": "ONE SIZE",
+          "upc": "198965399069",
+          "avail": false,
+          "level": "OOS"
+        }
+      ]
+    }
+  }
+}

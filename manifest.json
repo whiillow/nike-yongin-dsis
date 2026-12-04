@@ -1,0 +1,14 @@
+{
+  "name": "나이키 용인점 DSIS 주문",
+  "short_name": "용인 DSIS",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    { "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23111'/%3E%3Ctext x='256' y='300' font-family='sans-serif' font-size='120' font-weight='900' text-anchor='middle' fill='%23fff'%3EDSIS%3C/text%3E%3Crect x='136' y='340' width='240' height='24' fill='%23FA5400'/%3E%3C/svg%3E", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
