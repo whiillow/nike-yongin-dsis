@@ -1,8 +1,8 @@
 {
-  "fetchedAt": "2026-12-03T23:30:46.541Z",
+  "fetchedAt": "2026-12-04T02:56:42.296Z",
   "weather": {
-    "temp": -1,
-    "tMin": -1,
+    "temp": 8,
+    "tMin": -2,
     "tMax": 9,
     "rainProb": 0,
     "wind": 10,
@@ -10,9 +10,9 @@
     "code": 0
   },
   "context": {
-    "badge": "용인 맑음 -1°C · 한파 방한 · 평일 데일리·등교·헬스",
-    "detail": "2026-12-04 08:30 용인(맑음 -1°C, 최저 -1°/최고 9°, 강수 0%) · 평일 · 연말·겨울 한파 시즌 기준으로 용인·기흥·분당 상권 수요(한파 방한 · 평일 데일리·등교·헬스)에 맞춰 TOP 5 정렬 및 공홈 실시간 재고를 동기화했습니다.",
-    "stamp": "2026-12-04 08:30"
+    "badge": "용인 맑음 8°C · 한파 방한 · 평일 데일리·등교·헬스",
+    "detail": "2026-12-04 11:56 용인(맑음 8°C, 최저 -2°/최고 9°, 강수 0%) · 평일 · 연말·겨울 한파 시즌 기준으로 용인·기흥·분당 상권 수요(한파 방한 · 평일 데일리·등교·헬스)에 맞춰 TOP 5 정렬 및 공홈 실시간 재고를 동기화했습니다.",
+    "stamp": "2026-12-04 11:56"
   },
   "items": {
     "DR8882-100": {
@@ -50,6 +50,104 @@
           "upc": "196151990434",
           "avail": true,
           "level": "HIGH"
+        }
+      ]
+    },
+    "FD2722-002": {
+      "title": "나이키 페가수스 41",
+      "price": 127200,
+      "fullPrice": 159000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-페가수스-41-남성-로드-러닝화-KJOKMFFd/FD2722-002",
+      "sizes": [
+        {
+          "label": "240",
+          "upc": "197593759627",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "245",
+          "upc": "197593760555",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "250",
+          "upc": "197593759306",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "255",
+          "upc": "197593763402",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "260",
+          "upc": "197593755506",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "265",
+          "upc": "197593766984",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "270",
+          "upc": "197593758231",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "275",
+          "upc": "197593761712",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "280",
+          "upc": "197593758200",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "285",
+          "upc": "197593763051",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "290",
+          "upc": "197593762955",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "295",
+          "upc": "197593765482",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "300",
+          "upc": "197593763389",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "305",
+          "upc": "197593766489",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "310",
+          "upc": "197593766946",
+          "avail": false,
+          "level": "OOS"
         }
       ]
     },
@@ -273,104 +371,6 @@
         }
       ]
     },
-    "FD2722-002": {
-      "title": "나이키 페가수스 41",
-      "price": 127200,
-      "fullPrice": 159000,
-      "pdpUrl": "https://www.nike.com/kr/t/나이키-페가수스-41-남성-로드-러닝화-KJOKMFFd/FD2722-002",
-      "sizes": [
-        {
-          "label": "240",
-          "upc": "197593759627",
-          "avail": false,
-          "level": "OOS"
-        },
-        {
-          "label": "245",
-          "upc": "197593760555",
-          "avail": false,
-          "level": "OOS"
-        },
-        {
-          "label": "250",
-          "upc": "197593759306",
-          "avail": false,
-          "level": "OOS"
-        },
-        {
-          "label": "255",
-          "upc": "197593763402",
-          "avail": false,
-          "level": "OOS"
-        },
-        {
-          "label": "260",
-          "upc": "197593755506",
-          "avail": false,
-          "level": "OOS"
-        },
-        {
-          "label": "265",
-          "upc": "197593766984",
-          "avail": true,
-          "level": "LOW"
-        },
-        {
-          "label": "270",
-          "upc": "197593758231",
-          "avail": false,
-          "level": "OOS"
-        },
-        {
-          "label": "275",
-          "upc": "197593761712",
-          "avail": false,
-          "level": "OOS"
-        },
-        {
-          "label": "280",
-          "upc": "197593758200",
-          "avail": false,
-          "level": "OOS"
-        },
-        {
-          "label": "285",
-          "upc": "197593763051",
-          "avail": false,
-          "level": "OOS"
-        },
-        {
-          "label": "290",
-          "upc": "197593762955",
-          "avail": true,
-          "level": "LOW"
-        },
-        {
-          "label": "295",
-          "upc": "197593765482",
-          "avail": false,
-          "level": "OOS"
-        },
-        {
-          "label": "300",
-          "upc": "197593763389",
-          "avail": false,
-          "level": "OOS"
-        },
-        {
-          "label": "305",
-          "upc": "197593766489",
-          "avail": false,
-          "level": "OOS"
-        },
-        {
-          "label": "310",
-          "upc": "197593766946",
-          "avail": false,
-          "level": "OOS"
-        }
-      ]
-    },
     "HM6803-005": {
       "title": "나이키 보메로 18",
       "price": 160600,
@@ -490,8 +490,8 @@
         {
           "label": "L",
           "upc": "199778198535",
-          "avail": true,
-          "level": "LOW"
+          "avail": false,
+          "level": "OOS"
         },
         {
           "label": "XL",
@@ -719,6 +719,20 @@
         }
       ]
     },
+    "DC4244-010": {
+      "title": "나이키 헤리티지",
+      "price": 45000,
+      "fullPrice": 45000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-헤리티지-백팩25l-hcHBS0E5/DC4244-010",
+      "sizes": [
+        {
+          "label": "ONE SIZE",
+          "upc": "194958500108",
+          "avail": true,
+          "level": "LOW"
+        }
+      ]
+    },
     "II5121-082": {
       "title": "나이키",
       "price": 39000,
@@ -730,20 +744,6 @@
           "upc": "198485554634",
           "avail": true,
           "level": "HIGH"
-        }
-      ]
-    },
-    "HF0787-013": {
-      "title": "나이키 아카데미",
-      "price": 25000,
-      "fullPrice": 25000,
-      "pdpUrl": "https://www.nike.com/kr/t/나이키-아카데미-드라이-핏-축구-넥-워머-aCyVzSfo/HF0787-013",
-      "sizes": [
-        {
-          "label": "ONE SIZE",
-          "upc": "198965399069",
-          "avail": false,
-          "level": "OOS"
         }
       ]
     }
