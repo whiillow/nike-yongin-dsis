@@ -1,5 +1,7 @@
 /* Yongin DSIS kiosk shell. Same-origin GET only. Not registered from file://. */
-const CACHE = 'yongin-dsis-v24-20261204-1231';
+const CACHE = 'yongin-dsis-v25-20261204-1245';
+// own cache: every sync renames CACHE, and the cutouts must survive that. Rename this one when a cutout changes
+const HD_CACHE = 'yongin-dsis-hd-v25';
 const SHELL = ['./index.html', './manifest.json', './products.json'];
 
 self.addEventListener('install', event => {
@@ -9,7 +11,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key))))
+      .then(keys => Promise.all(keys.filter(key => key !== CACHE && key !== HD_CACHE).map(key => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
@@ -21,8 +23,17 @@ self.addEventListener('fetch', event => {
   try { url = new URL(request.url); } catch { return; }
   if (url.origin !== self.location.origin) return;
   if (url.pathname.endsWith('/sw.js') || url.pathname.endsWith('/api/refresh')) return; // network only
-  event.respondWith(networkFirst(request));
+  event.respondWith(url.pathname.includes('/assets/hd/') ? cacheFirst(request) : networkFirst(request));
 });
+
+async function cacheFirst(request) {
+  const cache = await caches.open(HD_CACHE);
+  const cached = await cache.match(request);
+  if (cached) return cached;
+  const fresh = await fetch(request);
+  if (fresh.ok) cache.put(request, fresh.clone());
+  return fresh;
+}
 
 async function networkFirst(request) {
   const cache = await caches.open(CACHE);
