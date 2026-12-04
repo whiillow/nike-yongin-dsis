@@ -1,5 +1,5 @@
 /* Yongin DSIS kiosk shell. Same-origin GET only. Not registered from file://. */
-const CACHE = 'yongin-dsis-v27-20261204-1314';
+const CACHE = 'yongin-dsis-v28-20261204-1324';
 // own cache: every sync renames CACHE, and the cutouts must survive that. Rename this one when a cutout changes
 const HD_CACHE = 'yongin-dsis-hd-v27';
 const SHELL = ['./index.html', './manifest.json', './products.json'];
