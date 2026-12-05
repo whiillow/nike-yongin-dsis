@@ -1,7 +1,7 @@
 /* Yongin DSIS kiosk shell. Same-origin GET only. Not registered from file://. */
-const CACHE = 'yongin-dsis-v49-shell';
+const CACHE = 'yongin-dsis-v53-shell';
 // own cache: every sync renames CACHE, and the cutouts/lookbooks must survive that.
-const HD_CACHE = 'yongin-dsis-hd-v48';
+const HD_CACHE = 'yongin-dsis-hd-v53';
 const SHELL = ['./index.html', './manifest.json', './products.json'];
 
 self.addEventListener('install', event => {
@@ -22,7 +22,7 @@ self.addEventListener('fetch', event => {
   let url;
   try { url = new URL(request.url); } catch { return; }
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.endsWith('/sw.js') || url.pathname.endsWith('/api/refresh') || url.pathname.endsWith('/nike_kr_live_stock.json')) return; // network only
+  if (url.pathname.endsWith('/sw.js') || url.pathname.endsWith('/api/refresh') || url.pathname.endsWith('/nike_kr_live_stock.json') || url.pathname.endsWith('/nike_kr_bigsize_catalog.json')) return; // network only
   event.respondWith(url.pathname.includes('/assets/hd/') || url.pathname.includes('/assets/lookbook/') ? cacheFirst(request) : networkFirst(request));
 });
 
