@@ -767,19 +767,19 @@
         }
       ]
     },
-    "DC4244-010": {
-      "title": "나이키 헤리티지",
+    "FN4173-010": {
+      "title": "나이키 유틸리티 엘리트",
       "active": true,
       "status": "ACTIVE",
-      "price": 45000,
-      "fullPrice": 45000,
-      "pdpUrl": "https://www.nike.com/kr/t/나이키-헤리티지-백팩25l-hcHBS0E5/DC4244-010",
+      "price": 145000,
+      "fullPrice": 145000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-유틸리티-엘리트-백팩37l-XApR3uTm/FN4173-010",
       "sizes": [
         {
           "label": "ONE SIZE",
-          "upc": "194958500108",
-          "avail": false,
-          "level": "OOS"
+          "upc": "197596944921",
+          "avail": true,
+          "level": "HIGH"
         }
       ]
     }
@@ -4203,23 +4203,22 @@
         ]
       },
       {
-        "sku": "DC4244-010",
-        "name": "나이키 헤리티지",
-        "ko": "나이키 헤리티지",
-        "price": 45000,
+        "rank": "05",
+        "name": "NIKE UTILITY ELITE BACKPACK",
+        "sku": "FN4173-010",
+        "price": 145000,
         "originalPrice": null,
-        "badge": "예비 추천",
-        "tag": "데일리 수납",
-        "nikeUrl": "https://www.nike.com/kr/t/나이키-헤리티지-백팩25l-hcHBS0E5/DC4244-010",
+        "badge": "데일리 베스트",
+        "tag": "37L 대용량 · 방풍",
+        "nikeUrl": "https://www.nike.com/kr/t/나이키-유틸리티-엘리트-백팩37l-XApR3uTm/FN4173-010",
+        "stockUpdated": "2026-12-07 10:22",
         "sizes": [
           {
             "label": "ONE SIZE",
-            "upc": "194958500108",
-            "avail": false
+            "upc": "197596944921",
+            "avail": true
           }
-        ],
-        "rank": "05",
-        "stockUpdated": "2026-12-07 10:22"
+        ]
       }
     ],
     "recommended": {
