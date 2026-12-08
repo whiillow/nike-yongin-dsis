@@ -2,7 +2,7 @@
 const CACHE = 'yongin-dsis-v57-shell';
 // own cache: every sync renames CACHE, and the cutouts/lookbooks must survive that.
 const HD_CACHE = 'yongin-dsis-hd-v55';
-const SHELL = ['./index.html', './manifest.json', './products.json'];
+const SHELL = ['./index.html', './manifest.json']; // products.json never existed: addAll failed, so the worker never installed
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -52,5 +52,5 @@ async function networkFirst(request) {
 
 function isShell(url) {
   const name = url.pathname.split('/').pop();
-  return name === '' || name === 'index.html' || name === 'manifest.json' || name === 'products.json';
+  return name === '' || name === 'index.html' || name === 'manifest.json';
 }
