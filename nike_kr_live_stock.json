@@ -1,18 +1,18 @@
 {
-  "fetchedAt": "2026-12-07T01:22:21.461Z",
+  "fetchedAt": "2026-12-08T00:14:16.820Z",
   "weather": {
-    "temp": 11,
-    "tMin": 8,
-    "tMax": 12,
+    "temp": 7,
+    "tMin": 6,
+    "tMax": 8,
     "rainProb": 100,
-    "wind": 20,
-    "cond": "구름",
-    "code": 1
+    "wind": 12,
+    "cond": "비",
+    "code": 61
   },
   "context": {
-    "badge": "용인 구름 11°C · 우천 방풍 · 평일 데일리·등교·헬스",
-    "detail": "2026-12-07 10:22 용인(구름 11°C, 최저 8°/최고 12°, 강수 100%) · 평일 · 연말·겨울 한파 시즌 기준으로 용인·기흥·분당 상권 수요(우천 방풍 · 평일 데일리·등교·헬스)에 맞춰 TOP 5 정렬 및 공홈 실시간 재고를 동기화했습니다.",
-    "stamp": "2026-12-07 10:22"
+    "badge": "용인 비 7°C · 우천 방풍 · 평일 데일리·등교·헬스",
+    "detail": "2026-12-08 09:13 용인(비 7°C, 최저 6°/최고 8°, 강수 100%) · 평일 · 연말·겨울 한파 시즌 기준으로 용인·기흥·분당 상권 수요(우천 방풍 · 평일 데일리·등교·헬스)에 맞춰 TOP 5 정렬 및 공홈 실시간 재고를 동기화했습니다.",
+    "stamp": "2026-12-08 09:13"
   },
   "items": {
     "DR8882-100": {
@@ -55,101 +55,101 @@
         }
       ]
     },
-    "HM6803-005": {
-      "title": "나이키 보메로 18",
+    "FD2722-002": {
+      "title": "나이키 페가수스 41",
       "active": true,
       "status": "ACTIVE",
-      "price": 160600,
-      "fullPrice": 189000,
-      "pdpUrl": "https://www.nike.com/kr/t/나이키-보메로-18-남성-로드-러닝화-sUlilE2b/HM6803-005",
+      "price": 127200,
+      "fullPrice": 159000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-페가수스-41-남성-로드-러닝화-KJOKMFFd/FD2722-002",
       "sizes": [
         {
           "label": "240",
-          "upc": "197863392240",
+          "upc": "197593759627",
           "avail": false,
           "level": "OOS"
         },
         {
           "label": "245",
-          "upc": "197863393292",
+          "upc": "197593760555",
           "avail": false,
           "level": "OOS"
         },
         {
           "label": "250",
-          "upc": "197863392301",
-          "avail": true,
-          "level": "MEDIUM"
-        },
-        {
-          "label": "255",
-          "upc": "197863392684",
-          "avail": true,
-          "level": "HIGH"
-        },
-        {
-          "label": "260",
-          "upc": "197863392714",
-          "avail": true,
-          "level": "HIGH"
-        },
-        {
-          "label": "265",
-          "upc": "197863392165",
-          "avail": true,
-          "level": "HIGH"
-        },
-        {
-          "label": "270",
-          "upc": "197863392929",
-          "avail": true,
-          "level": "HIGH"
-        },
-        {
-          "label": "275",
-          "upc": "197863393315",
-          "avail": true,
-          "level": "HIGH"
-        },
-        {
-          "label": "280",
-          "upc": "197863393513",
-          "avail": true,
-          "level": "LOW"
-        },
-        {
-          "label": "285",
-          "upc": "197863394077",
-          "avail": true,
-          "level": "LOW"
-        },
-        {
-          "label": "290",
-          "upc": "197863392585",
+          "upc": "197593759306",
           "avail": false,
           "level": "OOS"
         },
         {
+          "label": "255",
+          "upc": "197593763402",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "260",
+          "upc": "197593755506",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "265",
+          "upc": "197593766984",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "270",
+          "upc": "197593758231",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "275",
+          "upc": "197593761712",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "280",
+          "upc": "197593758200",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "285",
+          "upc": "197593763051",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "290",
+          "upc": "197593762955",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
           "label": "295",
-          "upc": "197863393469",
+          "upc": "197593765482",
           "avail": false,
           "level": "OOS"
         },
         {
           "label": "300",
-          "upc": "197863393865",
+          "upc": "197593763389",
           "avail": false,
           "level": "OOS"
         },
         {
           "label": "305",
-          "upc": "197863393476",
+          "upc": "197593766489",
           "avail": false,
           "level": "OOS"
         },
         {
           "label": "310",
-          "upc": "197863393902",
+          "upc": "197593766946",
           "avail": false,
           "level": "OOS"
         }
@@ -379,101 +379,101 @@
         }
       ]
     },
-    "FD2722-002": {
-      "title": "나이키 페가수스 41",
+    "HM6803-005": {
+      "title": "나이키 보메로 18",
       "active": true,
       "status": "ACTIVE",
-      "price": 127200,
-      "fullPrice": 159000,
-      "pdpUrl": "https://www.nike.com/kr/t/나이키-페가수스-41-남성-로드-러닝화-KJOKMFFd/FD2722-002",
+      "price": 160600,
+      "fullPrice": 189000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-보메로-18-남성-로드-러닝화-sUlilE2b/HM6803-005",
       "sizes": [
         {
           "label": "240",
-          "upc": "197593759627",
+          "upc": "197863392240",
           "avail": false,
           "level": "OOS"
         },
         {
           "label": "245",
-          "upc": "197593760555",
+          "upc": "197863393292",
           "avail": false,
           "level": "OOS"
         },
         {
           "label": "250",
-          "upc": "197593759306",
-          "avail": false,
-          "level": "OOS"
+          "upc": "197863392301",
+          "avail": true,
+          "level": "MEDIUM"
         },
         {
           "label": "255",
-          "upc": "197593763402",
-          "avail": false,
-          "level": "OOS"
+          "upc": "197863392684",
+          "avail": true,
+          "level": "HIGH"
         },
         {
           "label": "260",
-          "upc": "197593755506",
-          "avail": false,
-          "level": "OOS"
+          "upc": "197863392714",
+          "avail": true,
+          "level": "HIGH"
         },
         {
           "label": "265",
-          "upc": "197593766984",
+          "upc": "197863392165",
           "avail": true,
-          "level": "LOW"
+          "level": "HIGH"
         },
         {
           "label": "270",
-          "upc": "197593758231",
-          "avail": false,
-          "level": "OOS"
+          "upc": "197863392929",
+          "avail": true,
+          "level": "HIGH"
         },
         {
           "label": "275",
-          "upc": "197593761712",
-          "avail": false,
-          "level": "OOS"
+          "upc": "197863393315",
+          "avail": true,
+          "level": "HIGH"
         },
         {
           "label": "280",
-          "upc": "197593758200",
-          "avail": false,
-          "level": "OOS"
-        },
-        {
-          "label": "285",
-          "upc": "197593763051",
-          "avail": false,
-          "level": "OOS"
-        },
-        {
-          "label": "290",
-          "upc": "197593762955",
+          "upc": "197863393513",
           "avail": true,
           "level": "LOW"
         },
         {
+          "label": "285",
+          "upc": "197863394077",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "290",
+          "upc": "197863392585",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
           "label": "295",
-          "upc": "197593765482",
+          "upc": "197863393469",
           "avail": false,
           "level": "OOS"
         },
         {
           "label": "300",
-          "upc": "197593763389",
+          "upc": "197863393865",
           "avail": false,
           "level": "OOS"
         },
         {
           "label": "305",
-          "upc": "197593766489",
+          "upc": "197863393476",
           "avail": false,
           "level": "OOS"
         },
         {
           "label": "310",
-          "upc": "197593766946",
+          "upc": "197863393902",
           "avail": false,
           "level": "OOS"
         }
@@ -531,46 +531,6 @@
         }
       ]
     },
-    "IF5888-100": {
-      "title": "나이키 스포츠웨어 윈드푸퍼",
-      "active": true,
-      "status": "ACTIVE",
-      "price": 118400,
-      "fullPrice": 185000,
-      "pdpUrl": "https://www.nike.com/kr/t/나이키-스포츠웨어-윈드푸퍼-여성-써마-핏-다운-베스트-e4TsGULg/IF5888-100",
-      "sizes": [
-        {
-          "label": "XS",
-          "upc": "198959210080",
-          "avail": false,
-          "level": "OOS"
-        },
-        {
-          "label": "S",
-          "upc": "198959208513",
-          "avail": false,
-          "level": "OOS"
-        },
-        {
-          "label": "M",
-          "upc": "198959140134",
-          "avail": false,
-          "level": "OOS"
-        },
-        {
-          "label": "L",
-          "upc": "198959137141",
-          "avail": true,
-          "level": "LOW"
-        },
-        {
-          "label": "XL",
-          "upc": "198959174542",
-          "avail": true,
-          "level": "HIGH"
-        }
-      ]
-    },
     "FN3860-010": {
       "title": "나이키 클럽",
       "active": true,
@@ -608,6 +568,46 @@
           "upc": "197863252629",
           "avail": true,
           "level": "MEDIUM"
+        }
+      ]
+    },
+    "IF5888-100": {
+      "title": "나이키 스포츠웨어 윈드푸퍼",
+      "active": true,
+      "status": "ACTIVE",
+      "price": 118400,
+      "fullPrice": 185000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-스포츠웨어-윈드푸퍼-여성-써마-핏-다운-베스트-e4TsGULg/IF5888-100",
+      "sizes": [
+        {
+          "label": "XS",
+          "upc": "198959210080",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "S",
+          "upc": "198959208513",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "M",
+          "upc": "198959140134",
+          "avail": false,
+          "level": "OOS"
+        },
+        {
+          "label": "L",
+          "upc": "198959137141",
+          "avail": true,
+          "level": "LOW"
+        },
+        {
+          "label": "XL",
+          "upc": "198959174542",
+          "avail": true,
+          "level": "HIGH"
         }
       ]
     },
@@ -686,8 +686,8 @@
         {
           "label": "XL",
           "upc": "196608740605",
-          "avail": false,
-          "level": "OOS"
+          "avail": true,
+          "level": "LOW"
         },
         {
           "label": "XXL",
@@ -700,6 +700,22 @@
           "upc": "196609780082",
           "avail": false,
           "level": "OOS"
+        }
+      ]
+    },
+    "IB4394-010": {
+      "title": "나이키 브라질리아",
+      "active": true,
+      "status": "ACTIVE",
+      "price": 46700,
+      "fullPrice": 55000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-브라질리아-트레이닝-더플백스몰-40l-ie1SAM5f/IB4394-010",
+      "sizes": [
+        {
+          "label": "ONE SIZE",
+          "upc": "198728892738",
+          "avail": true,
+          "level": "HIGH"
         }
       ]
     },
@@ -719,17 +735,17 @@
         }
       ]
     },
-    "IB4394-010": {
-      "title": "나이키 브라질리아",
+    "FD7544-010": {
+      "title": "나이키 스포츠웨어 RPM",
       "active": true,
       "status": "ACTIVE",
-      "price": 46700,
-      "fullPrice": 55000,
-      "pdpUrl": "https://www.nike.com/kr/t/나이키-브라질리아-트레이닝-더플백스몰-40l-ie1SAM5f/IB4394-010",
+      "price": 129000,
+      "fullPrice": 129000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-스포츠웨어-rpm-백팩26l-6o329SHZ/FD7544-010",
       "sizes": [
         {
           "label": "ONE SIZE",
-          "upc": "198728892738",
+          "upc": "196968860326",
           "avail": true,
           "level": "HIGH"
         }
@@ -751,35 +767,19 @@
         }
       ]
     },
-    "FD7544-010": {
-      "title": "나이키 스포츠웨어 RPM",
+    "FN4173-010": {
+      "title": "나이키 유틸리티 엘리트",
       "active": true,
       "status": "ACTIVE",
-      "price": 129000,
-      "fullPrice": 129000,
-      "pdpUrl": "https://www.nike.com/kr/t/나이키-스포츠웨어-rpm-백팩26l-6o329SHZ/FD7544-010",
+      "price": 145000,
+      "fullPrice": 145000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-유틸리티-엘리트-백팩37l-XApR3uTm/FN4173-010",
       "sizes": [
         {
           "label": "ONE SIZE",
-          "upc": "196968860326",
+          "upc": "197596944921",
           "avail": true,
           "level": "HIGH"
-        }
-      ]
-    },
-    "DC4244-010": {
-      "title": "나이키 헤리티지",
-      "active": true,
-      "status": "ACTIVE",
-      "price": 45000,
-      "fullPrice": 45000,
-      "pdpUrl": "https://www.nike.com/kr/t/나이키-헤리티지-백팩25l-hcHBS0E5/DC4244-010",
-      "sizes": [
-        {
-          "label": "ONE SIZE",
-          "upc": "194958500108",
-          "avail": false,
-          "level": "OOS"
         }
       ]
     }
@@ -1392,8 +1392,8 @@
         {
           "label": "M",
           "upc": "198959916432",
-          "avail": false,
-          "level": "OOS"
+          "avail": true,
+          "level": "LOW"
         },
         {
           "label": "L",
@@ -1478,8 +1478,8 @@
         {
           "label": "L (270-300)",
           "upc": "888407233883",
-          "avail": true,
-          "level": "LOW"
+          "avail": false,
+          "level": "OOS"
         },
         {
           "label": "XL (300-330)",
@@ -1980,7 +1980,7 @@
         {
           "label": "S (220-235)",
           "upc": "659658426016",
-          "avail": true
+          "avail": false
         },
         {
           "label": "M (235-250)",
@@ -2016,12 +2016,12 @@
         {
           "label": "220",
           "upc": "194957057764",
-          "avail": false
+          "avail": true
         },
         {
           "label": "225",
           "upc": "194957057771",
-          "avail": false
+          "avail": true
         },
         {
           "label": "230",
@@ -2056,7 +2056,7 @@
         {
           "label": "260",
           "upc": "194957057849",
-          "avail": false
+          "avail": true
         }
       ]
     },
@@ -2611,12 +2611,12 @@
         {
           "label": "L",
           "upc": "199778198535",
-          "avail": false
+          "avail": true
         },
         {
           "label": "XL",
           "upc": "199778201471",
-          "avail": false
+          "avail": true
         },
         {
           "label": "XXL",
@@ -2676,6 +2676,19 @@
         }
       ]
     },
+    "DC4244-010": {
+      "active": true,
+      "price": 45000,
+      "fullPrice": 45000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-헤리티지-백팩25l-hcHBS0E5/DC4244-010",
+      "sizes": [
+        {
+          "label": "ONE SIZE",
+          "upc": "194958500108",
+          "avail": false
+        }
+      ]
+    },
     "II5121-529": {
       "active": true,
       "price": 29200,
@@ -2728,7 +2741,7 @@
         {
           "label": "250",
           "upc": "198959930186",
-          "avail": true
+          "avail": false
         },
         {
           "label": "255",
@@ -3495,11 +3508,11 @@
     "store": {
       "name_en": "YONGIN · ORDER IN STORE",
       "name_ko": "나이키 용인점",
-      "updated": "2026-12-07",
+      "updated": "2026-12-08",
       "notice": "공홈 가격 및 재고는 실시간 변동될 수 있으며, 닷컴 선발매·SNKRS 품목은 DSIS 주문이 제한됩니다.",
-      "contextBadge": "용인 구름 11°C · 우천 방풍 · 평일 데일리·등교·헬스",
-      "contextDetail": "2026-12-07 10:22 용인(구름 11°C, 최저 8°/최고 12°, 강수 100%) · 평일 · 연말·겨울 한파 시즌 기준으로 용인·기흥·분당 상권 수요(우천 방풍 · 평일 데일리·등교·헬스)에 맞춰 TOP 5 정렬 및 공홈 실시간 재고를 동기화했습니다.",
-      "contextUpdated": "2026-12-07 10:22"
+      "contextBadge": "용인 비 7°C · 우천 방풍 · 평일 데일리·등교·헬스",
+      "contextDetail": "2026-12-08 09:13 용인(비 7°C, 최저 6°/최고 8°, 강수 100%) · 평일 · 연말·겨울 한파 시즌 기준으로 용인·기흥·분당 상권 수요(우천 방풍 · 평일 데일리·등교·헬스)에 맞춰 TOP 5 정렬 및 공홈 실시간 재고를 동기화했습니다.",
+      "contextUpdated": "2026-12-08 09:13"
     },
     "footwear": [
       {
@@ -3511,7 +3524,7 @@
         "badge": "겨울 인기",
         "tag": "슬립온 방한",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-버로우-se-여성-슬리퍼-H9vZoFik/DR8882-100",
-        "stockUpdated": "2026-12-07 10:22",
+        "stockUpdated": "2026-12-08 09:13",
         "sizes": [
           {
             "label": "220",
@@ -3549,7 +3562,7 @@
         "badge": "20% 할인",
         "tag": "데일리 러닝",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-페가수스-41-남성-로드-러닝화-KJOKMFFd/FD2722-002",
-        "stockUpdated": "2026-12-07 10:22",
+        "stockUpdated": "2026-12-08 09:13",
         "sizes": [
           {
             "label": "240",
@@ -3584,7 +3597,7 @@
           {
             "label": "270",
             "upc": "197593758231",
-            "avail": false
+            "avail": true
           },
           {
             "label": "275",
@@ -3637,7 +3650,7 @@
         "badge": "FW 시즌",
         "tag": "된장 포스",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-에어-포스-1-07-wb-남성-신발-8GsD4QyI/CJ9179-200",
-        "stockUpdated": "2026-12-07 10:22",
+        "stockUpdated": "2026-12-08 09:13",
         "sizes": [
           {
             "label": "230",
@@ -3735,7 +3748,7 @@
         "badge": "BEST",
         "tag": "클래식 데일리",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-에어-포스-1-07-남성-신발-qdjlTENZ/CW2288-111",
-        "stockUpdated": "2026-12-07 10:22",
+        "stockUpdated": "2026-12-08 09:13",
         "sizes": [
           {
             "label": "240",
@@ -3833,7 +3846,7 @@
         "badge": "15% 할인",
         "tag": "맥스 쿠션 · 90점",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-보메로-18-남성-로드-러닝화-sUlilE2b/HM6803-005",
-        "stockUpdated": "2026-12-07 10:22",
+        "stockUpdated": "2026-12-08 09:13",
         "sizes": [
           {
             "label": "240",
@@ -3962,7 +3975,7 @@
             "avail": false
           }
         ],
-        "stockUpdated": "2026-12-07 10:22"
+        "stockUpdated": "2026-12-08 09:13"
       },
       {
         "sku": "FN3860-010",
@@ -4002,7 +4015,7 @@
           }
         ],
         "rank": "02",
-        "stockUpdated": "2026-12-07 10:22"
+        "stockUpdated": "2026-12-08 09:13"
       },
       {
         "rank": "03",
@@ -4013,7 +4026,7 @@
         "badge": "36% 할인",
         "tag": "우먼스 베스트",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-스포츠웨어-윈드푸퍼-여성-써마-핏-다운-베스트-e4TsGULg/IF5888-100",
-        "stockUpdated": "2026-12-07 10:22",
+        "stockUpdated": "2026-12-08 09:13",
         "sizes": [
           {
             "label": "XS",
@@ -4051,7 +4064,7 @@
         "badge": "15% 할인",
         "tag": "조던 컴프레션",
         "nikeUrl": "https://www.nike.com/kr/t/조던-스포츠-남성-드라이-핏-반팔-베이스-레이어-탑-EHpV7ChQ/HV4099-010",
-        "stockUpdated": "2026-12-07 10:22",
+        "stockUpdated": "2026-12-08 09:13",
         "sizes": [
           {
             "label": "S",
@@ -4094,7 +4107,7 @@
         "badge": "30% 할인",
         "tag": "프로 반팔",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-프로-남성-드라이-핏-타이트-반팔-피트니스-탑-VPDpDzNa/FB7933-010",
-        "stockUpdated": "2026-12-07 10:22",
+        "stockUpdated": "2026-12-08 09:13",
         "sizes": [
           {
             "label": "S",
@@ -4114,7 +4127,7 @@
           {
             "label": "XL",
             "upc": "196608740605",
-            "avail": false
+            "avail": true
           },
           {
             "label": "XXL",
@@ -4139,7 +4152,7 @@
         "badge": "15% 할인",
         "tag": "더플백 S",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-브라질리아-트레이닝-더플백스몰-40l-ie1SAM5f/IB4394-010",
-        "stockUpdated": "2026-12-07 10:22",
+        "stockUpdated": "2026-12-08 09:13",
         "sizes": [
           {
             "label": "ONE SIZE",
@@ -4157,7 +4170,7 @@
         "badge": "25% 할인",
         "tag": "헤리티지 힙색",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-헤리티지-2-웨이스트-팩1l-bez3ZzvP/IB4376-627",
-        "stockUpdated": "2026-12-07 10:22",
+        "stockUpdated": "2026-12-08 09:13",
         "sizes": [
           {
             "label": "ONE SIZE",
@@ -4175,7 +4188,7 @@
         "badge": "스테디셀러",
         "tag": "백팩 2.0",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-스포츠웨어-rpm-백팩26l-6o329SHZ/FD7544-010",
-        "stockUpdated": "2026-12-07 10:22",
+        "stockUpdated": "2026-12-08 09:13",
         "sizes": [
           {
             "label": "ONE SIZE",
@@ -4193,7 +4206,7 @@
         "badge": "러닝 벨트",
         "tag": "슬림 웨이스트팩",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-슬림-러닝-웨이스트-팩-4-3p8oFBgs/II5121-082",
-        "stockUpdated": "2026-12-07 10:22",
+        "stockUpdated": "2026-12-08 09:13",
         "sizes": [
           {
             "label": "ONE SIZE",
@@ -4203,23 +4216,22 @@
         ]
       },
       {
-        "sku": "DC4244-010",
-        "name": "나이키 헤리티지",
-        "ko": "나이키 헤리티지",
-        "price": 45000,
+        "rank": "05",
+        "name": "NIKE UTILITY ELITE BACKPACK",
+        "sku": "FN4173-010",
+        "price": 145000,
         "originalPrice": null,
-        "badge": "예비 추천",
-        "tag": "데일리 수납",
-        "nikeUrl": "https://www.nike.com/kr/t/나이키-헤리티지-백팩25l-hcHBS0E5/DC4244-010",
+        "badge": "데일리 베스트",
+        "tag": "37L 대용량 · 방풍",
+        "nikeUrl": "https://www.nike.com/kr/t/나이키-유틸리티-엘리트-백팩37l-XApR3uTm/FN4173-010",
+        "stockUpdated": "2026-12-08 09:13",
         "sizes": [
           {
             "label": "ONE SIZE",
-            "upc": "194958500108",
-            "avail": false
+            "upc": "197596944921",
+            "avail": true
           }
-        ],
-        "rank": "05",
-        "stockUpdated": "2026-12-07 10:22"
+        ]
       }
     ],
     "recommended": {
@@ -4301,7 +4313,7 @@
               "avail": false
             }
           ],
-          "stockUpdated": "2026-12-07 10:22"
+          "stockUpdated": "2026-12-08 09:13"
         },
         {
           "sku": "IO4244-500",
@@ -4368,7 +4380,7 @@
               "avail": false
             }
           ],
-          "stockUpdated": "2026-12-07 10:22"
+          "stockUpdated": "2026-12-08 09:13"
         },
         {
           "sku": "IX3952-200",
@@ -4465,7 +4477,7 @@
               "avail": false
             }
           ],
-          "stockUpdated": "2026-12-07 10:22"
+          "stockUpdated": "2026-12-08 09:13"
         },
         {
           "sku": "CW2288-001",
@@ -4568,7 +4580,7 @@
               "avail": false
             }
           ],
-          "stockUpdated": "2026-12-07 10:22"
+          "stockUpdated": "2026-12-08 09:13"
         },
         {
           "sku": "FN0228-001",
@@ -4665,7 +4677,7 @@
               "avail": false
             }
           ],
-          "stockUpdated": "2026-12-07 10:22"
+          "stockUpdated": "2026-12-08 09:13"
         }
       ],
       "apparel": [
@@ -4720,7 +4732,7 @@
               "avail": true
             }
           ],
-          "stockUpdated": "2026-12-07 10:22"
+          "stockUpdated": "2026-12-08 09:13"
         },
         {
           "sku": "FZ0635-010",
@@ -4768,7 +4780,7 @@
               "avail": false
             }
           ],
-          "stockUpdated": "2026-12-07 10:22"
+          "stockUpdated": "2026-12-08 09:13"
         },
         {
           "sku": "IX1935-063",
@@ -4820,7 +4832,7 @@
               "avail": true
             }
           ],
-          "stockUpdated": "2026-12-07 10:22"
+          "stockUpdated": "2026-12-08 09:13"
         },
         {
           "sku": "IR2245-010",
@@ -4851,7 +4863,7 @@
             {
               "label": "M",
               "upc": "198959916432",
-              "avail": false
+              "avail": true
             },
             {
               "label": "L",
@@ -4869,7 +4881,7 @@
               "avail": true
             }
           ],
-          "stockUpdated": "2026-12-07 10:22"
+          "stockUpdated": "2026-12-08 09:13"
         },
         {
           "sku": "IZ4051-015",
@@ -4918,7 +4930,7 @@
               "avail": true
             }
           ],
-          "stockUpdated": "2026-12-07 10:22"
+          "stockUpdated": "2026-12-08 09:13"
         }
       ],
       "equipment": [
@@ -4956,7 +4968,7 @@
             {
               "label": "L (270-300)",
               "upc": "888407233883",
-              "avail": true
+              "avail": false
             },
             {
               "label": "XL (300-330)",
@@ -4964,7 +4976,7 @@
               "avail": false
             }
           ],
-          "stockUpdated": "2026-12-07 10:22"
+          "stockUpdated": "2026-12-08 09:13"
         },
         {
           "sku": "SX7664-010",
@@ -5007,7 +5019,7 @@
               "avail": false
             }
           ],
-          "stockUpdated": "2026-12-07 10:22"
+          "stockUpdated": "2026-12-08 09:13"
         },
         {
           "sku": "DD0559-010",
@@ -5034,7 +5046,7 @@
               "avail": true
             }
           ],
-          "stockUpdated": "2026-12-07 10:22"
+          "stockUpdated": "2026-12-08 09:13"
         },
         {
           "sku": "DN2555-010",
@@ -5053,7 +5065,7 @@
               "avail": true
             }
           ],
-          "stockUpdated": "2026-12-07 10:22"
+          "stockUpdated": "2026-12-08 09:13"
         },
         {
           "sku": "IV4315-010",
@@ -5072,7 +5084,7 @@
               "avail": true
             }
           ],
-          "stockUpdated": "2026-12-07 10:22"
+          "stockUpdated": "2026-12-08 09:13"
         }
       ]
     }
