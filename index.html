@@ -1184,6 +1184,9 @@ function render(){
   const b295=$('#big295Btn');if(b295){b295.hidden=cat!=='footwear';b295.setAttribute('aria-pressed',cat==='footwear'&&big295Mode);}
   const ctx=$('.ctx-pill'),{contextBadge='',contextDetail=''}=data.store;
   ctx.hidden=!contextBadge;ctx.textContent=trCtx(contextBadge.split(' · ').slice(0,2).join(' · '));ctx.title=contextDetail;
+  // stock is synced from the Mac, not live: show when, so staff know how fresh it is
+  const st=/\d{4}-(\d\d)-(\d\d) (\d\d:\d\d)/.exec(data.store.stockAt||''),stL={KR:'재고 기준',EN:'Stock as of',中文:'库存更新',日本語:'在庫更新',RU:'Наличие на'}[T().code]||'Stock';
+  $('.bar .hint').textContent=T().barHint+(st?` · ${stL} ${+st[1]}/${+st[2]} ${st[3]}`:'');
   if(list.length){
     fill($('#cards'),list.map((x,i)=>{
       const bs=cat==='footwear'&&big295Mode?bigSizesOf(x):[];
@@ -1358,7 +1361,7 @@ async function liveTop5(allowLocalApi=false){
     if(r.ok){
       const j=await r.json();
       if(j.fullData&&j.fullData.store&&CATS.every(c=>Array.isArray(j.fullData[c])&&j.fullData[c].length)){
-        const next=clone(j.fullData);
+        const next=clone(j.fullData);next.store.stockAt=j.context?.stamp||next.store.contextUpdated;
         if(!next.recommended)next.recommended=clone(data.recommended);
         if(j.extra)next._extra=j.extra;
         return next;
@@ -1366,7 +1369,7 @@ async function liveTop5(allowLocalApi=false){
       const allLive={...(j.items||{}),...(j.recommended||{})};
       const next=clone(data);
       if(j.extra)next._extra=j.extra;
-      if(j.context){next.store.contextBadge=j.context.badge;next.store.contextDetail=j.context.detail;next.store.contextUpdated=j.context.stamp}
+      if(j.context){next.store.contextBadge=j.context.badge;next.store.contextDetail=j.context.detail;next.store.contextUpdated=j.context.stamp;next.store.stockAt=j.context.stamp}
       const upd=p=>{const l=allLive[p.sku];if(!l)return;if(l.price)p.price=l.price;p.originalPrice=l.fullPrice>l.price?l.fullPrice:null;if(l.sizes?.length)p.sizes=l.sizes.map(s=>({label:s.label,upc:s.upc,avail:!!s.avail}));if(l.pdpUrl)p.nikeUrl=l.pdpUrl;if(j.context?.stamp)p.stockUpdated=j.context.stamp};
       CATS.forEach(c=>{next[c].forEach(upd);next.recommended[c].forEach(upd);next[c].forEach((p,i)=>{const rsv=soldOut(p)&&RESERVES[c].find(x=>!soldOut(x)&&!next[c].some(y=>y.sku===x.sku));if(rsv)next[c][i]={...clone(rsv),rank:p.rank}})});
       return next;
