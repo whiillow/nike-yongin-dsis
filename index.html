@@ -1449,7 +1449,7 @@ $('#aBrand').prepend($('.lockup svg').cloneNode(true));
 // touchend, not just click: swipes and long presses wake it too, and preventDefault keeps the tap from reaching the button underneath
 ['click','touchend','keydown'].forEach(t=>$('#attract').addEventListener(t,e=>{e.preventDefault();$('#attract').close()}));
 $('#bc').addEventListener('close',()=>{if(bcItem){bcItem=null;render()}});
-$('#attract').addEventListener('close',()=>{clearTimeout(slideT);select(show[slide].i,show[slide].c,show[slide].m)});
+$('#attract').addEventListener('close',()=>{clearTimeout(slideT);const s=show[slide],t=allItems().find(x=>x.p.sku===s.p.sku)||s;select(t.i,t.c,t.m)}); // by SKU: a sync under the idle screen can reorder the shelf
 ['pointerdown','touchstart','keydown','wheel','input','click','close'].forEach(t=>document.addEventListener(t,arm,{capture:true,passive:true}));
 arm();
 
@@ -1582,13 +1582,16 @@ async function loadBigCatalog(){
   }catch{}
 }
 async function silentSync(){
-  if(location.protocol==='file:'||$('dialog[open]'))return;
+  // the idle screen is open most of the day, so it must not block the sync; any other open sheet still does
+  if(location.protocol==='file:'||$('dialog[open]:not(#attract)'))return;
   if(Date.now()-lastAutoSync<60000)return;
   lastAutoSync=Date.now();
   loadBigCatalog();
   try{
     const live=await liveTop5();
-    if(!live||$('dialog[open]'))return;
+    if(!live||$('dialog[open]:not(#attract)'))return;
+    const key=JSON.stringify(live);if(key===silentSync.last)return; // same file as last time: no re-render while a customer is browsing
+    silentSync.last=key;
     const sel=cur().sku;
     adopt(live);
     const i=getShelfList().findIndex(p=>p.sku===sel);if(i>=0)idx=i;
@@ -1598,6 +1601,7 @@ async function silentSync(){
 if(location.protocol!=='file:'){
   setTimeout(silentSync,150);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')silentSync()});
+  setInterval(()=>{if(document.visibilityState==='visible')silentSync()},10*60000); // screen left on all day: check the stock file every 10 min
 }
 </script>
 </body>
