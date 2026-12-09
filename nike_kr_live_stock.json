@@ -1,18 +1,18 @@
 {
-  "fetchedAt": "2026-12-08T00:14:16.820Z",
+  "fetchedAt": "2026-12-09T00:12:35.140Z",
   "weather": {
-    "temp": 7,
-    "tMin": 6,
-    "tMax": 8,
+    "temp": 4,
+    "tMin": 4,
+    "tMax": 7,
     "rainProb": 100,
-    "wind": 12,
+    "wind": 13,
     "cond": "비",
-    "code": 61
+    "code": 51
   },
   "context": {
-    "badge": "용인 비 7°C · 우천 방풍 · 평일 데일리·등교·헬스",
-    "detail": "2026-12-08 09:13 용인(비 7°C, 최저 6°/최고 8°, 강수 100%) · 평일 · 연말·겨울 한파 시즌 기준으로 용인·기흥·분당 상권 수요(우천 방풍 · 평일 데일리·등교·헬스)에 맞춰 TOP 5 정렬 및 공홈 실시간 재고를 동기화했습니다.",
-    "stamp": "2026-12-08 09:13"
+    "badge": "용인 비 4°C · 우천 방풍 · 평일 데일리·등교·헬스",
+    "detail": "2026-12-09 09:12 용인(비 4°C, 최저 4°/최고 7°, 강수 100%) · 평일 · 연말·겨울 한파 시즌 기준으로 용인·기흥·분당 상권 수요(우천 방풍 · 평일 데일리·등교·헬스)에 맞춰 TOP 5 정렬 및 공홈 실시간 재고를 동기화했습니다.",
+    "stamp": "2026-12-09 09:12"
   },
   "items": {
     "DR8882-100": {
@@ -96,8 +96,8 @@
         {
           "label": "265",
           "upc": "197593766984",
-          "avail": true,
-          "level": "LOW"
+          "avail": false,
+          "level": "OOS"
         },
         {
           "label": "270",
@@ -555,7 +555,7 @@
           "label": "L",
           "upc": "197863312873",
           "avail": true,
-          "level": "HIGH"
+          "level": "MEDIUM"
         },
         {
           "label": "XL",
@@ -1120,8 +1120,8 @@
         {
           "label": "300",
           "upc": "194500874749",
-          "avail": true,
-          "level": "LOW"
+          "avail": false,
+          "level": "OOS"
         },
         {
           "label": "305",
@@ -1254,8 +1254,8 @@
         {
           "label": "XS",
           "upc": "197863212074",
-          "avail": true,
-          "level": "LOW"
+          "avail": false,
+          "level": "OOS"
         },
         {
           "label": "S",
@@ -1393,7 +1393,7 @@
           "label": "M",
           "upc": "198959916432",
           "avail": true,
-          "level": "LOW"
+          "level": "HIGH"
         },
         {
           "label": "L",
@@ -1405,13 +1405,13 @@
           "label": "XL",
           "upc": "198959706323",
           "avail": true,
-          "level": "LOW"
+          "level": "HIGH"
         },
         {
           "label": "XXL",
           "upc": "198959899780",
           "avail": true,
-          "level": "MEDIUM"
+          "level": "HIGH"
         }
       ]
     },
@@ -1754,7 +1754,7 @@
         {
           "label": "185",
           "upc": "198485495012",
-          "avail": false
+          "avail": true
         },
         {
           "label": "190",
@@ -2109,7 +2109,7 @@
         {
           "label": "260",
           "upc": "198959710986",
-          "avail": true
+          "avail": false
         }
       ]
     },
@@ -2407,7 +2407,7 @@
         {
           "label": "285",
           "upc": "198959505834",
-          "avail": true
+          "avail": false
         },
         {
           "label": "290",
@@ -2611,17 +2611,17 @@
         {
           "label": "L",
           "upc": "199778198535",
-          "avail": true
+          "avail": false
         },
         {
           "label": "XL",
           "upc": "199778201471",
-          "avail": true
+          "avail": false
         },
         {
           "label": "XXL",
           "upc": "199778195077",
-          "avail": false
+          "avail": true
         }
       ]
     },
@@ -3508,11 +3508,11 @@
     "store": {
       "name_en": "YONGIN · ORDER IN STORE",
       "name_ko": "나이키 용인점",
-      "updated": "2026-12-08",
+      "updated": "2026-12-09",
       "notice": "공홈 가격 및 재고는 실시간 변동될 수 있으며, 닷컴 선발매·SNKRS 품목은 DSIS 주문이 제한됩니다.",
-      "contextBadge": "용인 비 7°C · 우천 방풍 · 평일 데일리·등교·헬스",
-      "contextDetail": "2026-12-08 09:13 용인(비 7°C, 최저 6°/최고 8°, 강수 100%) · 평일 · 연말·겨울 한파 시즌 기준으로 용인·기흥·분당 상권 수요(우천 방풍 · 평일 데일리·등교·헬스)에 맞춰 TOP 5 정렬 및 공홈 실시간 재고를 동기화했습니다.",
-      "contextUpdated": "2026-12-08 09:13"
+      "contextBadge": "용인 비 4°C · 우천 방풍 · 평일 데일리·등교·헬스",
+      "contextDetail": "2026-12-09 09:12 용인(비 4°C, 최저 4°/최고 7°, 강수 100%) · 평일 · 연말·겨울 한파 시즌 기준으로 용인·기흥·분당 상권 수요(우천 방풍 · 평일 데일리·등교·헬스)에 맞춰 TOP 5 정렬 및 공홈 실시간 재고를 동기화했습니다.",
+      "contextUpdated": "2026-12-09 09:12"
     },
     "footwear": [
       {
@@ -3524,7 +3524,7 @@
         "badge": "겨울 인기",
         "tag": "슬립온 방한",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-버로우-se-여성-슬리퍼-H9vZoFik/DR8882-100",
-        "stockUpdated": "2026-12-08 09:13",
+        "stockUpdated": "2026-12-09 09:12",
         "sizes": [
           {
             "label": "220",
@@ -3562,7 +3562,7 @@
         "badge": "20% 할인",
         "tag": "데일리 러닝",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-페가수스-41-남성-로드-러닝화-KJOKMFFd/FD2722-002",
-        "stockUpdated": "2026-12-08 09:13",
+        "stockUpdated": "2026-12-09 09:12",
         "sizes": [
           {
             "label": "240",
@@ -3592,7 +3592,7 @@
           {
             "label": "265",
             "upc": "197593766984",
-            "avail": true
+            "avail": false
           },
           {
             "label": "270",
@@ -3650,7 +3650,7 @@
         "badge": "FW 시즌",
         "tag": "된장 포스",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-에어-포스-1-07-wb-남성-신발-8GsD4QyI/CJ9179-200",
-        "stockUpdated": "2026-12-08 09:13",
+        "stockUpdated": "2026-12-09 09:12",
         "sizes": [
           {
             "label": "230",
@@ -3748,7 +3748,7 @@
         "badge": "BEST",
         "tag": "클래식 데일리",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-에어-포스-1-07-남성-신발-qdjlTENZ/CW2288-111",
-        "stockUpdated": "2026-12-08 09:13",
+        "stockUpdated": "2026-12-09 09:12",
         "sizes": [
           {
             "label": "240",
@@ -3846,7 +3846,7 @@
         "badge": "15% 할인",
         "tag": "맥스 쿠션 · 90점",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-보메로-18-남성-로드-러닝화-sUlilE2b/HM6803-005",
-        "stockUpdated": "2026-12-08 09:13",
+        "stockUpdated": "2026-12-09 09:12",
         "sizes": [
           {
             "label": "240",
@@ -3975,7 +3975,7 @@
             "avail": false
           }
         ],
-        "stockUpdated": "2026-12-08 09:13"
+        "stockUpdated": "2026-12-09 09:12"
       },
       {
         "sku": "FN3860-010",
@@ -4015,7 +4015,7 @@
           }
         ],
         "rank": "02",
-        "stockUpdated": "2026-12-08 09:13"
+        "stockUpdated": "2026-12-09 09:12"
       },
       {
         "rank": "03",
@@ -4026,7 +4026,7 @@
         "badge": "36% 할인",
         "tag": "우먼스 베스트",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-스포츠웨어-윈드푸퍼-여성-써마-핏-다운-베스트-e4TsGULg/IF5888-100",
-        "stockUpdated": "2026-12-08 09:13",
+        "stockUpdated": "2026-12-09 09:12",
         "sizes": [
           {
             "label": "XS",
@@ -4064,7 +4064,7 @@
         "badge": "15% 할인",
         "tag": "조던 컴프레션",
         "nikeUrl": "https://www.nike.com/kr/t/조던-스포츠-남성-드라이-핏-반팔-베이스-레이어-탑-EHpV7ChQ/HV4099-010",
-        "stockUpdated": "2026-12-08 09:13",
+        "stockUpdated": "2026-12-09 09:12",
         "sizes": [
           {
             "label": "S",
@@ -4107,7 +4107,7 @@
         "badge": "30% 할인",
         "tag": "프로 반팔",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-프로-남성-드라이-핏-타이트-반팔-피트니스-탑-VPDpDzNa/FB7933-010",
-        "stockUpdated": "2026-12-08 09:13",
+        "stockUpdated": "2026-12-09 09:12",
         "sizes": [
           {
             "label": "S",
@@ -4152,7 +4152,7 @@
         "badge": "15% 할인",
         "tag": "더플백 S",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-브라질리아-트레이닝-더플백스몰-40l-ie1SAM5f/IB4394-010",
-        "stockUpdated": "2026-12-08 09:13",
+        "stockUpdated": "2026-12-09 09:12",
         "sizes": [
           {
             "label": "ONE SIZE",
@@ -4170,7 +4170,7 @@
         "badge": "25% 할인",
         "tag": "헤리티지 힙색",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-헤리티지-2-웨이스트-팩1l-bez3ZzvP/IB4376-627",
-        "stockUpdated": "2026-12-08 09:13",
+        "stockUpdated": "2026-12-09 09:12",
         "sizes": [
           {
             "label": "ONE SIZE",
@@ -4188,7 +4188,7 @@
         "badge": "스테디셀러",
         "tag": "백팩 2.0",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-스포츠웨어-rpm-백팩26l-6o329SHZ/FD7544-010",
-        "stockUpdated": "2026-12-08 09:13",
+        "stockUpdated": "2026-12-09 09:12",
         "sizes": [
           {
             "label": "ONE SIZE",
@@ -4206,7 +4206,7 @@
         "badge": "러닝 벨트",
         "tag": "슬림 웨이스트팩",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-슬림-러닝-웨이스트-팩-4-3p8oFBgs/II5121-082",
-        "stockUpdated": "2026-12-08 09:13",
+        "stockUpdated": "2026-12-09 09:12",
         "sizes": [
           {
             "label": "ONE SIZE",
@@ -4224,7 +4224,7 @@
         "badge": "데일리 베스트",
         "tag": "37L 대용량 · 방풍",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-유틸리티-엘리트-백팩37l-XApR3uTm/FN4173-010",
-        "stockUpdated": "2026-12-08 09:13",
+        "stockUpdated": "2026-12-09 09:12",
         "sizes": [
           {
             "label": "ONE SIZE",
@@ -4313,7 +4313,7 @@
               "avail": false
             }
           ],
-          "stockUpdated": "2026-12-08 09:13"
+          "stockUpdated": "2026-12-09 09:12"
         },
         {
           "sku": "IO4244-500",
@@ -4380,7 +4380,7 @@
               "avail": false
             }
           ],
-          "stockUpdated": "2026-12-08 09:13"
+          "stockUpdated": "2026-12-09 09:12"
         },
         {
           "sku": "IX3952-200",
@@ -4477,7 +4477,7 @@
               "avail": false
             }
           ],
-          "stockUpdated": "2026-12-08 09:13"
+          "stockUpdated": "2026-12-09 09:12"
         },
         {
           "sku": "CW2288-001",
@@ -4562,7 +4562,7 @@
             {
               "label": "300",
               "upc": "194500874749",
-              "avail": true
+              "avail": false
             },
             {
               "label": "305",
@@ -4580,7 +4580,7 @@
               "avail": false
             }
           ],
-          "stockUpdated": "2026-12-08 09:13"
+          "stockUpdated": "2026-12-09 09:12"
         },
         {
           "sku": "FN0228-001",
@@ -4677,7 +4677,7 @@
               "avail": false
             }
           ],
-          "stockUpdated": "2026-12-08 09:13"
+          "stockUpdated": "2026-12-09 09:12"
         }
       ],
       "apparel": [
@@ -4704,7 +4704,7 @@
             {
               "label": "XS",
               "upc": "197863212074",
-              "avail": true
+              "avail": false
             },
             {
               "label": "S",
@@ -4732,7 +4732,7 @@
               "avail": true
             }
           ],
-          "stockUpdated": "2026-12-08 09:13"
+          "stockUpdated": "2026-12-09 09:12"
         },
         {
           "sku": "FZ0635-010",
@@ -4780,7 +4780,7 @@
               "avail": false
             }
           ],
-          "stockUpdated": "2026-12-08 09:13"
+          "stockUpdated": "2026-12-09 09:12"
         },
         {
           "sku": "IX1935-063",
@@ -4832,7 +4832,7 @@
               "avail": true
             }
           ],
-          "stockUpdated": "2026-12-08 09:13"
+          "stockUpdated": "2026-12-09 09:12"
         },
         {
           "sku": "IR2245-010",
@@ -4881,7 +4881,7 @@
               "avail": true
             }
           ],
-          "stockUpdated": "2026-12-08 09:13"
+          "stockUpdated": "2026-12-09 09:12"
         },
         {
           "sku": "IZ4051-015",
@@ -4930,7 +4930,7 @@
               "avail": true
             }
           ],
-          "stockUpdated": "2026-12-08 09:13"
+          "stockUpdated": "2026-12-09 09:12"
         }
       ],
       "equipment": [
@@ -4976,7 +4976,7 @@
               "avail": false
             }
           ],
-          "stockUpdated": "2026-12-08 09:13"
+          "stockUpdated": "2026-12-09 09:12"
         },
         {
           "sku": "SX7664-010",
@@ -5019,7 +5019,7 @@
               "avail": false
             }
           ],
-          "stockUpdated": "2026-12-08 09:13"
+          "stockUpdated": "2026-12-09 09:12"
         },
         {
           "sku": "DD0559-010",
@@ -5046,7 +5046,7 @@
               "avail": true
             }
           ],
-          "stockUpdated": "2026-12-08 09:13"
+          "stockUpdated": "2026-12-09 09:12"
         },
         {
           "sku": "DN2555-010",
@@ -5065,7 +5065,7 @@
               "avail": true
             }
           ],
-          "stockUpdated": "2026-12-08 09:13"
+          "stockUpdated": "2026-12-09 09:12"
         },
         {
           "sku": "IV4315-010",
@@ -5084,7 +5084,7 @@
               "avail": true
             }
           ],
-          "stockUpdated": "2026-12-08 09:13"
+          "stockUpdated": "2026-12-09 09:12"
         }
       ]
     }
