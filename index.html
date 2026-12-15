@@ -1324,12 +1324,48 @@ function matchBigSz(bigList,mode){
   if(mode==='305+')return bigList.some(l=>parseInt(l,10)>=305);
   return bigList.includes(mode);
 }
+/* search: ignore spaces/hyphens, match each word separately, Korean <-> English aliases */
+const SEARCH_ALIAS=[
+  ['고어텍스','고어','gore-tex','gtx'],
+  ['비브람','vibram'],
+  ['코르두라','cordura'],
+  ['acg','에이씨지'],
+  ['에어포스','에포','air force','af1'],
+  ['에어맥스','air max'],
+  ['페가수스','pegasus'],
+  ['보메로','vomero'],
+  ['덩크','dunk'],
+  ['조던','jordan'],
+  ['르브론','lebron'],
+  ['코비','kobe'],
+  ['메트콘','metcon'],
+  ['테크플리스','tech fleece'],
+  ['윈드러너','windrunner'],
+  ['드라이핏','dri-fit'],
+  ['써마핏','therma-fit'],
+  ['러닝','런닝','running'],
+  ['블랙','black','검정'],
+  ['화이트','white','흰색'],
+];
+const sNorm=s=>String(s||'').toLowerCase().normalize('NFC').replace(/[\s\-_.'’‘`®™·()\[\]]/g,'');
+const SEARCH_GROUPS=SEARCH_ALIAS.map(g=>g.map(sNorm));
+const searchVariants=tok=>{const out=new Set([tok]);SEARCH_GROUPS.forEach(g=>g.forEach(k=>{if(tok.includes(k))g.forEach(a=>out.add(tok.split(k).join(a)))}));return[...out]};
+function searchTokens(q){
+  const raw=String(q||'').toLowerCase().split(/\s+/).filter(Boolean),out=[];
+  for(let i=0;i<raw.length;i++){
+    const pair=i+1<raw.length?sNorm(raw[i]+raw[i+1]):'';
+    if(pair&&SEARCH_GROUPS.some(g=>g.includes(pair))){out.push(pair);i++;continue}
+    const n=sNorm(raw[i]);if(n)out.push(n);
+  }
+  return out.map(searchVariants);
+}
+const textMatch=(hay,toks)=>{if(!toks.length)return true;const h=sNorm(hay);return toks.every(vs=>vs.some(v=>h.includes(v)))};
 function search(){
-  const q=$('#sq').value.trim(),v=q.toLowerCase();
+  const q=$('#sq').value.trim(),v=q.toLowerCase(),toks=searchTokens(q);
   const meta=$('#smeta');
   if(sFilter==='af1'){
     const gMap={men:'남성',women:'여성',kids:'키즈'};
-    const af1Matches=AF1_CATALOG.items.filter(a=>!v||`${a.name} ${a.sub} ${a.nick} ${a.tag} ${a.sku} ${a.kw||''} ${gMap[a.g]||''}`.toLowerCase().includes(v));
+    const af1Matches=AF1_CATALOG.items.filter(a=>textMatch(`${a.name} ${a.sub} ${a.nick} ${a.tag} ${a.sku} ${a.kw||''} ${gMap[a.g]||''}`,toks));
     if(meta){
       meta.hidden=false;
       const stampTxt=AF1_CATALOG.stamp?` · ${AF1_CATALOG.stamp} 기준`:'';
@@ -1342,14 +1378,14 @@ function search(){
   const numMatch=q.match(/^(295|300|305|310|315|320)$/);
   const isBigQuery=(sFilter!=='all'&&sFilter!=='af1')||!!numMatch||/빅사이즈|295\+/.test(v);
   const mode=sFilter!=='all'?sFilter:(numMatch?numMatch[1]:'295+');
-  const txtQ=(numMatch||/^(빅사이즈|295\+)$/.test(v))?'':v;
+  const txtQ=(numMatch||/^(빅사이즈|295\+)$/.test(v))?'':v,txtToks=searchTokens(txtQ);
   if(!isBigQuery){
     const gMap={men:'남성',women:'여성',kids:'키즈'};
-    const hits=allItems().filter(({p,c})=>`${ko(p)} ${p.name} ${p.subtitle||''} ${p.sku} ${p.tag||''} ${p.badge||''} ${c}`.toLowerCase().includes(v));
+    const hits=allItems().filter(({p,c})=>textMatch(`${ko(p)} ${p.name} ${p.subtitle||''} ${p.sku} ${p.tag||''} ${p.badge||''} ${c}`,toks));
     const seen=new Set(hits.map(h=>h.p.sku));
-    const af1Hits=v?AF1_CATALOG.items.filter(a=>!seen.has(a.sku)&&`${a.name} ${a.sub} ${a.nick} ${a.tag} ${a.sku} ${a.kw||''} ${gMap[a.g]||''}`.toLowerCase().includes(v)):[];
+    const af1Hits=toks.length?AF1_CATALOG.items.filter(a=>!seen.has(a.sku)&&textMatch(`${a.name} ${a.sub} ${a.nick} ${a.tag} ${a.sku} ${a.kw||''} ${gMap[a.g]||''}`,toks)):[];
     af1Hits.forEach(a=>seen.add(a.sku));
-    const catHits=v?BIGSIZE_CATALOG.items.filter(b=>!seen.has(b.sku)&&`${b.name} ${b.sub} ${b.sku}`.toLowerCase().includes(v)).slice(0,20):[];
+    const catHits=toks.length?BIGSIZE_CATALOG.items.filter(b=>!seen.has(b.sku)&&textMatch(`${b.name} ${b.sub} ${b.sku}`,toks)).slice(0,20):[];
     if(meta){
       const extraCnt=af1Hits.length+catHits.length;
       meta.hidden=!extraCnt;
@@ -1367,13 +1403,13 @@ function search(){
     if(c!=='footwear')return;
     const bs=bigSizesOf(p);
     if(!matchBigSz(bs,mode))return;
-    if(txtQ&&!`${ko(p)} ${p.name} ${p.subtitle||''} ${p.sku}`.toLowerCase().includes(txtQ))return;
+    if(!textMatch(`${ko(p)} ${p.name} ${p.subtitle||''} ${p.sku}`,txtToks))return;
     seen.add(p.sku);totalCnt++;
     cardsHtml.push(card(p,`data-hit="${c}:${i}:${m}"`,c,SHELF[m],`${bs.slice(0,2).join('·')} 가능`));
   });
   const catMatches=BIGSIZE_CATALOG.items.filter(b=>{
     if(seen.has(b.sku)||!matchBigSz(b.big,mode))return false;
-    return !txtQ||`${b.name} ${b.sub} ${b.sku}`.toLowerCase().includes(txtQ);
+    return textMatch(`${b.name} ${b.sub} ${b.sku}`,txtToks);
   });
   totalCnt+=catMatches.length;
   catMatches.slice(0,60).forEach(b=>cardsHtml.push(card(bigItemToProd(b),`data-cathit="${esc(b.sku)}"`,'footwear','공홈 295+',`${b.big.slice(0,2).join('·')} 가능`)));

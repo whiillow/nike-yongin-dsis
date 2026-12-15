@@ -1,5 +1,5 @@
 /* Yongin DSIS kiosk shell. Same-origin GET only. Not registered from file://. */
-const CACHE = 'yongin-dsis-v60-shell';
+const CACHE = 'yongin-dsis-v61-shell';
 // own cache: every sync renames CACHE, and the cutouts/lookbooks must survive that.
 const HD_CACHE = 'yongin-dsis-hd-v58';
 const SHELL = ['./index.html', './manifest.json']; // products.json never existed: addAll failed, so the worker never installed
