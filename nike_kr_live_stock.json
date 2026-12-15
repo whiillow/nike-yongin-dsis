@@ -1,25 +1,25 @@
 {
-  "fetchedAt": "2026-12-12T11:04:28.352Z",
+  "fetchedAt": "2026-12-15T00:44:22.556Z",
   "weather": {
-    "temp": 1,
-    "tMin": -5,
-    "tMax": 5,
-    "rainProb": 0,
-    "wind": 7,
+    "temp": 3,
+    "tMin": 2,
+    "tMax": 7,
+    "rainProb": 4,
+    "wind": 12,
     "cond": "구름",
-    "code": 3
+    "code": 2
   },
   "context": {
-    "badge": "용인 구름 1°C · 한파 방한 · 주말 패밀리·나들이",
-    "detail": "2026-12-12 20:04 용인(구름 1°C, 최저 -5°/최고 5°, 강수 0%) · 주말 · 연말·겨울 한파 시즌 기준으로 용인·기흥·분당 상권 수요(한파 방한 · 주말 패밀리·나들이)에 맞춰 TOP 5 정렬 및 공홈 실시간 재고를 동기화했습니다.",
-    "stamp": "2026-12-12 20:04"
+    "badge": "용인 구름 3°C · 한파 방한 · 평일 데일리·등교·헬스",
+    "detail": "2026-12-15 09:43 용인(구름 3°C, 최저 2°/최고 7°, 강수 4%) · 평일 · 연말·겨울 한파 시즌 기준으로 용인·기흥·분당 상권 수요(한파 방한 · 평일 데일리·등교·헬스)에 맞춰 TOP 5 정렬 및 공홈 실시간 재고를 동기화했습니다.",
+    "stamp": "2026-12-15 09:43"
   },
   "items": {
     "DR8882-100": {
       "title": "나이키 버로우 SE",
       "active": true,
       "status": "ACTIVE",
-      "price": 79000,
+      "price": 67100,
       "fullPrice": 79000,
       "pdpUrl": "https://www.nike.com/kr/t/나이키-버로우-se-여성-슬리퍼-H9vZoFik/DR8882-100",
       "sizes": [
@@ -59,7 +59,7 @@
       "title": "나이키 에어 포스 1 '07 WB",
       "active": true,
       "status": "ACTIVE",
-      "price": 169000,
+      "price": 135200,
       "fullPrice": 169000,
       "pdpUrl": "https://www.nike.com/kr/t/나이키-에어-포스-1-07-wb-남성-신발-8GsD4QyI/CJ9179-200",
       "sizes": [
@@ -303,7 +303,7 @@
           "label": "250",
           "upc": "197863392301",
           "avail": true,
-          "level": "MEDIUM"
+          "level": "HIGH"
         },
         {
           "label": "255",
@@ -383,7 +383,7 @@
       "title": "나이키 테크 ",
       "active": true,
       "status": "ACTIVE",
-      "price": 179000,
+      "price": 161100,
       "fullPrice": 179000,
       "pdpUrl": "https://www.nike.com/kr/t/나이키-테크-남성-플리스-풀집-윈드러너-재킷-nrBwMeXJ/IZ8072-010",
       "sizes": [
@@ -435,7 +435,7 @@
       "title": "나이키 클럽",
       "active": true,
       "status": "ACTIVE",
-      "price": 79000,
+      "price": 71100,
       "fullPrice": 79000,
       "pdpUrl": "https://www.nike.com/kr/t/나이키-클럽-남성-풀오버-플리스-후디-60rqzRQQ/FN3860-010",
       "sizes": [
@@ -461,7 +461,7 @@
           "label": "XL",
           "upc": "197863311999",
           "avail": true,
-          "level": "HIGH"
+          "level": "MEDIUM"
         },
         {
           "label": "XXL",
@@ -475,7 +475,7 @@
       "title": "나이키 스포츠웨어 윈드푸퍼",
       "active": true,
       "status": "ACTIVE",
-      "price": 118400,
+      "price": 148000,
       "fullPrice": 185000,
       "pdpUrl": "https://www.nike.com/kr/t/나이키-스포츠웨어-윈드푸퍼-여성-써마-핏-다운-베스트-e4TsGULg/IF5888-100",
       "sizes": [
@@ -639,7 +639,7 @@
       "title": "나이키 스포츠웨어 RPM",
       "active": true,
       "status": "ACTIVE",
-      "price": 129000,
+      "price": 116100,
       "fullPrice": 129000,
       "pdpUrl": "https://www.nike.com/kr/t/나이키-스포츠웨어-rpm-백팩26l-6o329SHZ/FD7544-010",
       "sizes": [
@@ -655,7 +655,7 @@
       "title": "나이키",
       "active": true,
       "status": "ACTIVE",
-      "price": 39000,
+      "price": 35100,
       "fullPrice": 39000,
       "pdpUrl": "https://www.nike.com/kr/t/나이키-슬림-러닝-웨이스트-팩-4-3p8oFBgs/II5121-082",
       "sizes": [
@@ -671,7 +671,7 @@
       "title": "나이키 유틸리티 엘리트",
       "active": true,
       "status": "ACTIVE",
-      "price": 145000,
+      "price": 130500,
       "fullPrice": 145000,
       "pdpUrl": "https://www.nike.com/kr/t/나이키-유틸리티-엘리트-백팩37l-XApR3uTm/FN4173-010",
       "sizes": [
@@ -766,8 +766,8 @@
         {
           "label": "300",
           "upc": "194500874749",
-          "avail": false,
-          "level": "OOS"
+          "avail": true,
+          "level": "LOW"
         },
         {
           "label": "305",
@@ -802,8 +802,8 @@
         {
           "label": "240",
           "upc": "198729681843",
-          "avail": false,
-          "level": "OOS"
+          "avail": true,
+          "level": "LOW"
         },
         {
           "label": "245",
@@ -947,7 +947,7 @@
       "title": "나이키 문 슈 OG",
       "active": true,
       "status": "ACTIVE",
-      "price": 139000,
+      "price": 125100,
       "fullPrice": 139000,
       "pdpUrl": "https://www.nike.com/kr/t/나이키-문-슈-og-남성-신발-Do4fIquM/IX3952-200",
       "sizes": [
@@ -1126,8 +1126,8 @@
         {
           "label": "300",
           "upc": "194500874749",
-          "avail": false,
-          "level": "OOS"
+          "avail": true,
+          "level": "LOW"
         },
         {
           "label": "305",
@@ -1153,7 +1153,7 @@
       "title": "나이키 저니 런",
       "active": true,
       "status": "ACTIVE",
-      "price": 107100,
+      "price": 101100,
       "fullPrice": 119000,
       "pdpUrl": "https://www.nike.com/kr/t/나이키-저니-런-남성-로드-러닝화-8HXfWyyi/FN0228-001",
       "sizes": [
@@ -1339,7 +1339,7 @@
       "title": "나이키 솔로 플리스",
       "active": true,
       "status": "ACTIVE",
-      "price": 105000,
+      "price": 89200,
       "fullPrice": 105000,
       "pdpUrl": "https://www.nike.com/kr/t/나이키-솔로-플리스-남성-루즈-번지-팬츠-j3yIRPmZ/IX1935-063",
       "sizes": [
@@ -1392,8 +1392,8 @@
         {
           "label": "S",
           "upc": "198959948747",
-          "avail": false,
-          "level": "OOS"
+          "avail": true,
+          "level": "LOW"
         },
         {
           "label": "M",
@@ -1417,7 +1417,7 @@
           "label": "XXL",
           "upc": "198959899780",
           "avail": true,
-          "level": "LOW"
+          "level": "HIGH"
         }
       ]
     },
@@ -1549,7 +1549,7 @@
       "title": "나이키 엘리멘탈 프리미엄",
       "active": true,
       "status": "ACTIVE",
-      "price": 69000,
+      "price": 62100,
       "fullPrice": 69000,
       "pdpUrl": "https://www.nike.com/kr/t/나이키-엘리멘탈-프리미엄-백팩21l-RPkqYZd3/DN2555-010",
       "sizes": [
@@ -1565,7 +1565,7 @@
       "title": "나이키 JDI 백팩 2.0",
       "active": true,
       "status": "ACTIVE",
-      "price": 39000,
+      "price": 35100,
       "fullPrice": 39000,
       "pdpUrl": "https://www.nike.com/kr/t/나이키-jdi-백팩-2-키즈-미니-백팩11l-YDF9kI0m/IV4315-010",
       "sizes": [
@@ -1933,7 +1933,7 @@
     },
     "IZ7619-010": {
       "active": true,
-      "price": 188100,
+      "price": 167200,
       "fullPrice": 209000,
       "pdpUrl": "https://www.nike.com/kr/t/acg-주니어-리버서블-재킷-l8kGsTlH/IZ7619-010",
       "sizes": [
@@ -1997,7 +1997,7 @@
     },
     "IZ7440-480": {
       "active": true,
-      "price": 21200,
+      "price": 18700,
       "fullPrice": 25000,
       "pdpUrl": "https://www.nike.com/kr/t/나이키-키즈-멀티스포츠-크루-삭스3켤레-M6tOQQiz/IZ7440-480",
       "sizes": [
@@ -2052,7 +2052,7 @@
         {
           "label": "250",
           "upc": "194957057825",
-          "avail": true
+          "avail": false
         },
         {
           "label": "255",
@@ -2121,7 +2121,7 @@
     },
     "IO4862-300": {
       "active": true,
-      "price": 152100,
+      "price": 118300,
       "fullPrice": 169000,
       "pdpUrl": "https://www.nike.com/kr/t/나이키-에어맥스-모토-2k-se-여성-신발-mtsGBRE0/IO4862-300",
       "sizes": [
@@ -2191,7 +2191,7 @@
         {
           "label": "M",
           "upc": "198959901322",
-          "avail": true
+          "avail": false
         },
         {
           "label": "L",
@@ -2278,7 +2278,7 @@
     },
     "CJ9179-001": {
       "active": true,
-      "price": 169000,
+      "price": 152100,
       "fullPrice": 169000,
       "pdpUrl": "https://www.nike.com/kr/t/나이키-에어-포스-1-07-wb-남성-신발-8GsD4QyI/CJ9179-001",
       "sizes": [
@@ -2361,7 +2361,7 @@
     },
     "HM6803-019": {
       "active": true,
-      "price": 170100,
+      "price": 160600,
       "fullPrice": 189000,
       "pdpUrl": "https://www.nike.com/kr/t/나이키-보메로-18-남성-로드-러닝화-sUlilE2b/HM6803-019",
       "sizes": [
@@ -2501,7 +2501,7 @@
         {
           "label": "290",
           "upc": "198959373990",
-          "avail": true
+          "avail": false
         },
         {
           "label": "295",
@@ -2527,7 +2527,7 @@
     },
     "HM6803-116": {
       "active": true,
-      "price": 189000,
+      "price": 160600,
       "fullPrice": 189000,
       "pdpUrl": "https://www.nike.com/kr/t/나이키-보메로-18-남성-로드-러닝화-sUlilE2b/HM6803-116",
       "sizes": [
@@ -2600,7 +2600,7 @@
     },
     "JA0742-010": {
       "active": true,
-      "price": 140100,
+      "price": 175200,
       "fullPrice": 219000,
       "pdpUrl": "https://www.nike.com/kr/t/나이키-윈드러너-남성-경량-다운-마이크로채널-재킷-IQNwbAas/JA0742-010",
       "sizes": [
@@ -2627,7 +2627,7 @@
         {
           "label": "XXL",
           "upc": "199778195077",
-          "avail": false
+          "avail": true
         }
       ]
     },
@@ -2671,7 +2671,7 @@
     },
     "IB4376-320": {
       "active": true,
-      "price": 26200,
+      "price": 24500,
       "fullPrice": 35000,
       "pdpUrl": "https://www.nike.com/kr/t/나이키-헤리티지-2-웨이스트-팩1l-bez3ZzvP/IB4376-320",
       "sizes": [
@@ -2697,7 +2697,7 @@
     },
     "II5121-529": {
       "active": true,
-      "price": 29200,
+      "price": 31200,
       "fullPrice": 39000,
       "pdpUrl": "https://www.nike.com/kr/t/나이키-슬림-러닝-웨이스트-팩-4-3p8oFBgs/II5121-529",
       "sizes": [
@@ -3108,7 +3108,7 @@
     },
     "FN0228-113": {
       "active": true,
-      "price": 119000,
+      "price": 107100,
       "fullPrice": 119000,
       "pdpUrl": "https://www.nike.com/kr/t/나이키-저니-런-남성-로드-러닝화-8HXfWyyi/FN0228-113",
       "sizes": [
@@ -3171,7 +3171,7 @@
     },
     "FN0228-115": {
       "active": true,
-      "price": 119000,
+      "price": 107100,
       "fullPrice": 119000,
       "pdpUrl": "https://www.nike.com/kr/t/나이키-저니-런-남성-로드-러닝화-8HXfWyyi/FN0228-115",
       "sizes": [
@@ -3282,7 +3282,7 @@
     },
     "IX1935-001": {
       "active": true,
-      "price": 105000,
+      "price": 89200,
       "fullPrice": 105000,
       "pdpUrl": "https://www.nike.com/kr/t/나이키-솔로-플리스-남성-루즈-번지-팬츠-j3yIRPmZ/IX1935-001",
       "sizes": [
@@ -3320,7 +3320,7 @@
     },
     "IR2245-236": {
       "active": true,
-      "price": 263200,
+      "price": 230300,
       "fullPrice": 329000,
       "pdpUrl": "https://www.nike.com/kr/t/acg-라바-플로우-남성-써마-핏-adv-후드-재킷-cUQ0EGYG/IR2245-236",
       "sizes": [
@@ -3337,7 +3337,7 @@
         {
           "label": "L",
           "upc": "198965835437",
-          "avail": true
+          "avail": false
         },
         {
           "label": "XL",
@@ -3347,7 +3347,7 @@
         {
           "label": "XXL",
           "upc": "198965838353",
-          "avail": true
+          "avail": false
         }
       ]
     },
@@ -3370,7 +3370,7 @@
         {
           "label": "L",
           "upc": "198959974784",
-          "avail": false
+          "avail": true
         },
         {
           "label": "XL",
@@ -3398,12 +3398,12 @@
         {
           "label": "M (240-270)",
           "upc": "888407233876",
-          "avail": true
+          "avail": false
         },
         {
           "label": "L (270-300)",
           "upc": "888407233883",
-          "avail": true
+          "avail": false
         },
         {
           "label": "XL (300-330)",
@@ -3414,7 +3414,7 @@
     },
     "SX7664-915": {
       "active": true,
-      "price": 25000,
+      "price": 22500,
       "fullPrice": 25000,
       "pdpUrl": "https://www.nike.com/kr/t/나이키-에브리데이-쿠션-트레이닝-크루-삭스3켤레-RIyDIww9/SX7664-915",
       "sizes": [
@@ -3444,7 +3444,7 @@
         {
           "label": "M (240-270)",
           "upc": "194955549131",
-          "avail": true
+          "avail": false
         },
         {
           "label": "L (270-300)",
@@ -3455,7 +3455,7 @@
     },
     "FQ7262-002": {
       "active": true,
-      "price": 219000,
+      "price": 197100,
       "fullPrice": 219000,
       "pdpUrl": "https://www.nike.com/kr/t/나이키-페가수스-플러스-남성-로드-러닝화-DXTuhZ4J/FQ7262-002",
       "sizes": [
@@ -3542,23 +3542,23 @@
     "store": {
       "name_en": "YONGIN · ORDER IN STORE",
       "name_ko": "나이키 용인점",
-      "updated": "2026-12-12",
+      "updated": "2026-12-15",
       "notice": "공홈 가격 및 재고는 실시간 변동될 수 있으며, 닷컴 선발매·SNKRS 품목은 DSIS 주문이 제한됩니다.",
-      "contextBadge": "용인 구름 1°C · 한파 방한 · 주말 패밀리·나들이",
-      "contextDetail": "2026-12-12 20:04 용인(구름 1°C, 최저 -5°/최고 5°, 강수 0%) · 주말 · 연말·겨울 한파 시즌 기준으로 용인·기흥·분당 상권 수요(한파 방한 · 주말 패밀리·나들이)에 맞춰 TOP 5 정렬 및 공홈 실시간 재고를 동기화했습니다.",
-      "contextUpdated": "2026-12-12 20:04"
+      "contextBadge": "용인 구름 3°C · 한파 방한 · 평일 데일리·등교·헬스",
+      "contextDetail": "2026-12-15 09:43 용인(구름 3°C, 최저 2°/최고 7°, 강수 4%) · 평일 · 연말·겨울 한파 시즌 기준으로 용인·기흥·분당 상권 수요(한파 방한 · 평일 데일리·등교·헬스)에 맞춰 TOP 5 정렬 및 공홈 실시간 재고를 동기화했습니다.",
+      "contextUpdated": "2026-12-15 09:43"
     },
     "footwear": [
       {
         "rank": "01",
         "name": "W NIKE BURROW SE",
         "sku": "DR8882-100",
-        "price": 79000,
-        "originalPrice": null,
-        "badge": "겨울 인기",
+        "price": 67100,
+        "originalPrice": 79000,
+        "badge": "15% 할인",
         "tag": "슬립온 방한",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-버로우-se-여성-슬리퍼-H9vZoFik/DR8882-100",
-        "stockUpdated": "2026-12-12 20:04",
+        "stockUpdated": "2026-12-15 09:43",
         "sizes": [
           {
             "label": "220",
@@ -3589,102 +3589,14 @@
       },
       {
         "rank": "02",
-        "name": "NIKE VOMERO 18",
-        "sku": "HM6803-005",
-        "price": 160600,
-        "originalPrice": 189000,
-        "badge": "15% 할인",
-        "tag": "맥스 쿠션 · 90점",
-        "nikeUrl": "https://www.nike.com/kr/t/나이키-보메로-18-남성-로드-러닝화-sUlilE2b/HM6803-005",
-        "stockUpdated": "2026-12-12 20:04",
-        "sizes": [
-          {
-            "label": "240",
-            "upc": "197863392240",
-            "avail": false
-          },
-          {
-            "label": "245",
-            "upc": "197863393292",
-            "avail": false
-          },
-          {
-            "label": "250",
-            "upc": "197863392301",
-            "avail": true
-          },
-          {
-            "label": "255",
-            "upc": "197863392684",
-            "avail": true
-          },
-          {
-            "label": "260",
-            "upc": "197863392714",
-            "avail": true
-          },
-          {
-            "label": "265",
-            "upc": "197863392165",
-            "avail": true
-          },
-          {
-            "label": "270",
-            "upc": "197863392929",
-            "avail": true
-          },
-          {
-            "label": "275",
-            "upc": "197863393315",
-            "avail": true
-          },
-          {
-            "label": "280",
-            "upc": "197863393513",
-            "avail": true
-          },
-          {
-            "label": "285",
-            "upc": "197863394077",
-            "avail": true
-          },
-          {
-            "label": "290",
-            "upc": "197863392585",
-            "avail": false
-          },
-          {
-            "label": "295",
-            "upc": "197863393469",
-            "avail": false
-          },
-          {
-            "label": "300",
-            "upc": "197863393865",
-            "avail": false
-          },
-          {
-            "label": "305",
-            "upc": "197863393476",
-            "avail": false
-          },
-          {
-            "label": "310",
-            "upc": "197863393902",
-            "avail": false
-          }
-        ]
-      },
-      {
-        "rank": "03",
         "name": "AIR FORCE 1 '07 WB",
         "sku": "CJ9179-200",
-        "price": 169000,
-        "originalPrice": null,
-        "badge": "FW 시즌",
+        "price": 135200,
+        "originalPrice": 169000,
+        "badge": "20% 할인",
         "tag": "된장 포스",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-에어-포스-1-07-wb-남성-신발-8GsD4QyI/CJ9179-200",
-        "stockUpdated": "2026-12-12 20:04",
+        "stockUpdated": "2026-12-15 09:43",
         "sizes": [
           {
             "label": "230",
@@ -3774,7 +3686,7 @@
         ]
       },
       {
-        "rank": "04",
+        "rank": "03",
         "name": "AIR FORCE 1 '07",
         "sku": "CW2288-111",
         "price": 149000,
@@ -3782,7 +3694,7 @@
         "badge": "BEST",
         "tag": "클래식 데일리",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-에어-포스-1-07-남성-신발-qdjlTENZ/CW2288-111",
-        "stockUpdated": "2026-12-12 20:04",
+        "stockUpdated": "2026-12-15 09:43",
         "sizes": [
           {
             "label": "240",
@@ -3872,6 +3784,94 @@
         ]
       },
       {
+        "rank": "04",
+        "name": "NIKE VOMERO 18",
+        "sku": "HM6803-005",
+        "price": 160600,
+        "originalPrice": 189000,
+        "badge": "15% 할인",
+        "tag": "맥스 쿠션 · 90점",
+        "nikeUrl": "https://www.nike.com/kr/t/나이키-보메로-18-남성-로드-러닝화-sUlilE2b/HM6803-005",
+        "stockUpdated": "2026-12-15 09:43",
+        "sizes": [
+          {
+            "label": "240",
+            "upc": "197863392240",
+            "avail": false
+          },
+          {
+            "label": "245",
+            "upc": "197863393292",
+            "avail": false
+          },
+          {
+            "label": "250",
+            "upc": "197863392301",
+            "avail": true
+          },
+          {
+            "label": "255",
+            "upc": "197863392684",
+            "avail": true
+          },
+          {
+            "label": "260",
+            "upc": "197863392714",
+            "avail": true
+          },
+          {
+            "label": "265",
+            "upc": "197863392165",
+            "avail": true
+          },
+          {
+            "label": "270",
+            "upc": "197863392929",
+            "avail": true
+          },
+          {
+            "label": "275",
+            "upc": "197863393315",
+            "avail": true
+          },
+          {
+            "label": "280",
+            "upc": "197863393513",
+            "avail": true
+          },
+          {
+            "label": "285",
+            "upc": "197863394077",
+            "avail": true
+          },
+          {
+            "label": "290",
+            "upc": "197863392585",
+            "avail": false
+          },
+          {
+            "label": "295",
+            "upc": "197863393469",
+            "avail": false
+          },
+          {
+            "label": "300",
+            "upc": "197863393865",
+            "avail": false
+          },
+          {
+            "label": "305",
+            "upc": "197863393476",
+            "avail": false
+          },
+          {
+            "label": "310",
+            "upc": "197863393902",
+            "avail": false
+          }
+        ]
+      },
+      {
         "sku": "CW2288-001",
         "name": "나이키 에어 포스 1 '07",
         "ko": "나이키 에어 포스 1 '07",
@@ -3944,7 +3944,7 @@
           {
             "label": "300",
             "upc": "194500874749",
-            "avail": false
+            "avail": true
           },
           {
             "label": "305",
@@ -3963,47 +3963,49 @@
           }
         ],
         "rank": "05",
-        "stockUpdated": "2026-12-12 20:04"
+        "stockUpdated": "2026-12-15 09:43"
       }
     ],
     "apparel": [
       {
-        "rank": "01",
-        "name": "AS W NK TF DWN WPFR WRM VEST (화이트)",
-        "sku": "IF5888-100",
-        "price": 118400,
-        "originalPrice": 185000,
-        "badge": "36% 할인",
-        "tag": "우먼스 베스트",
-        "nikeUrl": "https://www.nike.com/kr/t/나이키-스포츠웨어-윈드푸퍼-여성-써마-핏-다운-베스트-e4TsGULg/IF5888-100",
-        "stockUpdated": "2026-12-12 20:04",
+        "sku": "FN3860-010",
+        "name": "나이키 클럽",
+        "ko": "클럽 플리스 후디",
+        "subtitle": "남성 풀오버 플리스 후디",
+        "price": 71100,
+        "originalPrice": 79000,
+        "badge": "10% 할인",
+        "tag": "데일리 플리스",
+        "nikeUrl": "https://www.nike.com/kr/t/나이키-클럽-남성-풀오버-플리스-후디-60rqzRQQ/FN3860-010",
         "sizes": [
           {
-            "label": "XS",
-            "upc": "198959210080",
-            "avail": false
-          },
-          {
             "label": "S",
-            "upc": "198959208513",
-            "avail": false
+            "upc": "197863281636",
+            "avail": true
           },
           {
             "label": "M",
-            "upc": "198959140134",
-            "avail": false
+            "upc": "197863305356",
+            "avail": true
           },
           {
             "label": "L",
-            "upc": "198959137141",
+            "upc": "197863312873",
             "avail": true
           },
           {
             "label": "XL",
-            "upc": "198959174542",
+            "upc": "197863311999",
+            "avail": true
+          },
+          {
+            "label": "XXL",
+            "upc": "197863252629",
             "avail": true
           }
-        ]
+        ],
+        "rank": "01",
+        "stockUpdated": "2026-12-15 09:43"
       },
       {
         "rank": "02",
@@ -4011,9 +4013,9 @@
         "name": "나이키 테크",
         "ko": "테크 플리스 윈드러너 재킷",
         "subtitle": "남성 플리스 풀집 윈드러너 재킷",
-        "price": 179000,
-        "originalPrice": null,
-        "badge": "겨울 베스트",
+        "price": 161100,
+        "originalPrice": 179000,
+        "badge": "10% 할인",
         "tag": "테크 플리스 · 방풍",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-테크-남성-플리스-풀집-윈드러너-재킷-nrBwMeXJ/IZ8072-010",
         "sizes": [
@@ -4053,47 +4055,45 @@
             "avail": false
           }
         ],
-        "stockUpdated": "2026-12-12 20:04"
+        "stockUpdated": "2026-12-15 09:43"
       },
       {
-        "sku": "FN3860-010",
-        "name": "나이키 클럽",
-        "ko": "클럽 플리스 후디",
-        "subtitle": "남성 풀오버 플리스 후디",
-        "price": 79000,
-        "originalPrice": null,
-        "badge": "예비 추천",
-        "tag": "데일리 플리스",
-        "nikeUrl": "https://www.nike.com/kr/t/나이키-클럽-남성-풀오버-플리스-후디-60rqzRQQ/FN3860-010",
+        "rank": "03",
+        "name": "AS W NK TF DWN WPFR WRM VEST (화이트)",
+        "sku": "IF5888-100",
+        "price": 148000,
+        "originalPrice": 185000,
+        "badge": "20% 할인",
+        "tag": "우먼스 베스트",
+        "nikeUrl": "https://www.nike.com/kr/t/나이키-스포츠웨어-윈드푸퍼-여성-써마-핏-다운-베스트-e4TsGULg/IF5888-100",
+        "stockUpdated": "2026-12-15 09:43",
         "sizes": [
           {
+            "label": "XS",
+            "upc": "198959210080",
+            "avail": false
+          },
+          {
             "label": "S",
-            "upc": "197863281636",
-            "avail": true
+            "upc": "198959208513",
+            "avail": false
           },
           {
             "label": "M",
-            "upc": "197863305356",
-            "avail": true
+            "upc": "198959140134",
+            "avail": false
           },
           {
             "label": "L",
-            "upc": "197863312873",
+            "upc": "198959137141",
             "avail": true
           },
           {
             "label": "XL",
-            "upc": "197863311999",
-            "avail": true
-          },
-          {
-            "label": "XXL",
-            "upc": "197863252629",
+            "upc": "198959174542",
             "avail": true
           }
-        ],
-        "rank": "03",
-        "stockUpdated": "2026-12-12 20:04"
+        ]
       },
       {
         "rank": "04",
@@ -4104,7 +4104,7 @@
         "badge": "15% 할인",
         "tag": "조던 컴프레션",
         "nikeUrl": "https://www.nike.com/kr/t/조던-스포츠-남성-드라이-핏-반팔-베이스-레이어-탑-EHpV7ChQ/HV4099-010",
-        "stockUpdated": "2026-12-12 20:04",
+        "stockUpdated": "2026-12-15 09:43",
         "sizes": [
           {
             "label": "S",
@@ -4147,7 +4147,7 @@
         "badge": "30% 할인",
         "tag": "프로 반팔",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-프로-남성-드라이-핏-타이트-반팔-피트니스-탑-VPDpDzNa/FB7933-010",
-        "stockUpdated": "2026-12-12 20:04",
+        "stockUpdated": "2026-12-15 09:43",
         "sizes": [
           {
             "label": "S",
@@ -4185,24 +4185,6 @@
     "equipment": [
       {
         "rank": "01",
-        "name": "NK HERITAGE S WAISTPACK 2.0",
-        "sku": "IB4376-627",
-        "price": 26200,
-        "originalPrice": 35000,
-        "badge": "25% 할인",
-        "tag": "헤리티지 힙색",
-        "nikeUrl": "https://www.nike.com/kr/t/나이키-헤리티지-2-웨이스트-팩1l-bez3ZzvP/IB4376-627",
-        "stockUpdated": "2026-12-12 20:04",
-        "sizes": [
-          {
-            "label": "ONE SIZE",
-            "upc": "198728886805",
-            "avail": true
-          }
-        ]
-      },
-      {
-        "rank": "02",
         "name": "NK BRSLA S DUFF - X",
         "sku": "IB4394-010",
         "price": 46700,
@@ -4210,7 +4192,7 @@
         "badge": "15% 할인",
         "tag": "더플백 S",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-브라질리아-트레이닝-더플백스몰-40l-ie1SAM5f/IB4394-010",
-        "stockUpdated": "2026-12-12 20:04",
+        "stockUpdated": "2026-12-15 09:43",
         "sizes": [
           {
             "label": "ONE SIZE",
@@ -4220,33 +4202,15 @@
         ]
       },
       {
-        "rank": "03",
-        "name": "NIKE SLIM WAISTPACK 4.0",
-        "sku": "II5121-082",
-        "price": 39000,
-        "originalPrice": null,
-        "badge": "러닝 벨트",
-        "tag": "슬림 웨이스트팩",
-        "nikeUrl": "https://www.nike.com/kr/t/나이키-슬림-러닝-웨이스트-팩-4-3p8oFBgs/II5121-082",
-        "stockUpdated": "2026-12-12 20:04",
-        "sizes": [
-          {
-            "label": "ONE SIZE",
-            "upc": "198485554634",
-            "avail": true
-          }
-        ]
-      },
-      {
-        "rank": "04",
+        "rank": "02",
         "name": "NK NSW RPM BKPK 2.0",
         "sku": "FD7544-010",
-        "price": 129000,
-        "originalPrice": null,
-        "badge": "스테디셀러",
+        "price": 116100,
+        "originalPrice": 129000,
+        "badge": "10% 할인",
         "tag": "백팩 2.0",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-스포츠웨어-rpm-백팩26l-6o329SHZ/FD7544-010",
-        "stockUpdated": "2026-12-12 20:04",
+        "stockUpdated": "2026-12-15 09:43",
         "sizes": [
           {
             "label": "ONE SIZE",
@@ -4256,15 +4220,51 @@
         ]
       },
       {
+        "rank": "03",
+        "name": "NK HERITAGE S WAISTPACK 2.0",
+        "sku": "IB4376-627",
+        "price": 26200,
+        "originalPrice": 35000,
+        "badge": "25% 할인",
+        "tag": "헤리티지 힙색",
+        "nikeUrl": "https://www.nike.com/kr/t/나이키-헤리티지-2-웨이스트-팩1l-bez3ZzvP/IB4376-627",
+        "stockUpdated": "2026-12-15 09:43",
+        "sizes": [
+          {
+            "label": "ONE SIZE",
+            "upc": "198728886805",
+            "avail": true
+          }
+        ]
+      },
+      {
+        "rank": "04",
+        "name": "NIKE SLIM WAISTPACK 4.0",
+        "sku": "II5121-082",
+        "price": 35100,
+        "originalPrice": 39000,
+        "badge": "10% 할인",
+        "tag": "슬림 웨이스트팩",
+        "nikeUrl": "https://www.nike.com/kr/t/나이키-슬림-러닝-웨이스트-팩-4-3p8oFBgs/II5121-082",
+        "stockUpdated": "2026-12-15 09:43",
+        "sizes": [
+          {
+            "label": "ONE SIZE",
+            "upc": "198485554634",
+            "avail": true
+          }
+        ]
+      },
+      {
         "rank": "05",
         "name": "NIKE UTILITY ELITE BACKPACK",
         "sku": "FN4173-010",
-        "price": 145000,
-        "originalPrice": null,
-        "badge": "데일리 베스트",
+        "price": 130500,
+        "originalPrice": 145000,
+        "badge": "10% 할인",
         "tag": "37L 대용량 · 방풍",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-유틸리티-엘리트-백팩37l-XApR3uTm/FN4173-010",
-        "stockUpdated": "2026-12-12 20:04",
+        "stockUpdated": "2026-12-15 09:43",
         "sizes": [
           {
             "label": "ONE SIZE",
@@ -4290,7 +4290,7 @@
             {
               "label": "240",
               "upc": "198729681843",
-              "avail": false
+              "avail": true
             },
             {
               "label": "245",
@@ -4353,7 +4353,7 @@
               "avail": false
             }
           ],
-          "stockUpdated": "2026-12-12 20:04"
+          "stockUpdated": "2026-12-15 09:43"
         },
         {
           "sku": "IO4244-500",
@@ -4420,15 +4420,15 @@
               "avail": false
             }
           ],
-          "stockUpdated": "2026-12-12 20:04"
+          "stockUpdated": "2026-12-15 09:43"
         },
         {
           "sku": "IX3952-200",
           "name": "나이키 문 슈 OG",
           "ko": "문 슈 OG",
           "subtitle": "남성 신발",
-          "price": 139000,
-          "originalPrice": null,
+          "price": 125100,
+          "originalPrice": 139000,
           "badge": "헤리티지 추천",
           "tag": "레트로 와플솔",
           "spec": "오리지널 와플 아웃솔 · 가벼운 착화감",
@@ -4517,7 +4517,7 @@
               "avail": false
             }
           ],
-          "stockUpdated": "2026-12-12 20:04"
+          "stockUpdated": "2026-12-15 09:43"
         },
         {
           "sku": "CW2288-001",
@@ -4602,7 +4602,7 @@
             {
               "label": "300",
               "upc": "194500874749",
-              "avail": false
+              "avail": true
             },
             {
               "label": "305",
@@ -4620,14 +4620,14 @@
               "avail": false
             }
           ],
-          "stockUpdated": "2026-12-12 20:04"
+          "stockUpdated": "2026-12-15 09:43"
         },
         {
           "sku": "FN0228-001",
           "name": "나이키 저니 런",
           "ko": "저니 런",
           "subtitle": "남성 로드 러닝화",
-          "price": 107100,
+          "price": 101100,
           "originalPrice": 119000,
           "badge": "입문 러닝 추천",
           "tag": "콤피폼 쿠셔닝",
@@ -4717,7 +4717,7 @@
               "avail": false
             }
           ],
-          "stockUpdated": "2026-12-12 20:04"
+          "stockUpdated": "2026-12-15 09:43"
         }
       ],
       "apparel": [
@@ -4772,7 +4772,7 @@
               "avail": true
             }
           ],
-          "stockUpdated": "2026-12-12 20:04"
+          "stockUpdated": "2026-12-15 09:43"
         },
         {
           "sku": "FZ0635-010",
@@ -4820,15 +4820,15 @@
               "avail": false
             }
           ],
-          "stockUpdated": "2026-12-12 20:04"
+          "stockUpdated": "2026-12-15 09:43"
         },
         {
           "sku": "IX1935-063",
           "name": "나이키 솔로 플리스",
           "ko": "솔로 플리스 루즈 번지 팬츠",
           "subtitle": "남성 루즈 번지 팬츠",
-          "price": 105000,
-          "originalPrice": null,
+          "price": 89200,
+          "originalPrice": 105000,
           "badge": "데일리 추천",
           "tag": "헤비웨이트 플리스",
           "spec": "헤비웨이트 플리스 · 밑단 번지코드 루즈핏 팬츠",
@@ -4872,7 +4872,7 @@
               "avail": true
             }
           ],
-          "stockUpdated": "2026-12-12 20:04"
+          "stockUpdated": "2026-12-15 09:43"
         },
         {
           "sku": "IR2245-010",
@@ -4898,7 +4898,7 @@
             {
               "label": "S",
               "upc": "198959948747",
-              "avail": false
+              "avail": true
             },
             {
               "label": "M",
@@ -4921,7 +4921,7 @@
               "avail": true
             }
           ],
-          "stockUpdated": "2026-12-12 20:04"
+          "stockUpdated": "2026-12-15 09:43"
         },
         {
           "sku": "IZ4051-015",
@@ -4970,7 +4970,7 @@
               "avail": true
             }
           ],
-          "stockUpdated": "2026-12-12 20:04"
+          "stockUpdated": "2026-12-15 09:43"
         }
       ],
       "equipment": [
@@ -5016,7 +5016,7 @@
               "avail": false
             }
           ],
-          "stockUpdated": "2026-12-12 20:04"
+          "stockUpdated": "2026-12-15 09:43"
         },
         {
           "sku": "SX7664-010",
@@ -5059,7 +5059,7 @@
               "avail": false
             }
           ],
-          "stockUpdated": "2026-12-12 20:04"
+          "stockUpdated": "2026-12-15 09:43"
         },
         {
           "sku": "DD0559-010",
@@ -5086,15 +5086,15 @@
               "avail": true
             }
           ],
-          "stockUpdated": "2026-12-12 20:04"
+          "stockUpdated": "2026-12-15 09:43"
         },
         {
           "sku": "DN2555-010",
           "name": "나이키 엘리멘탈 프리미엄",
           "ko": "엘리멘탈 프리미엄 백팩 (21L)",
           "subtitle": "백팩(21L)",
-          "price": 69000,
-          "originalPrice": null,
+          "price": 62100,
+          "originalPrice": 69000,
           "badge": "용인 추천",
           "tag": "프리미엄 데일리 21L",
           "nikeUrl": "https://www.nike.com/kr/t/나이키-엘리멘탈-프리미엄-백팩21l-RPkqYZd3/DN2555-010",
@@ -5105,15 +5105,15 @@
               "avail": true
             }
           ],
-          "stockUpdated": "2026-12-12 20:04"
+          "stockUpdated": "2026-12-15 09:43"
         },
         {
           "sku": "IV4315-010",
           "name": "나이키 JDI 백팩 2.0",
           "ko": "JDI 키즈 미니 백팩 (11L)",
           "subtitle": "키즈 미니 백팩(11L)",
-          "price": 39000,
-          "originalPrice": null,
+          "price": 35100,
+          "originalPrice": 39000,
           "badge": "키즈 추천",
           "tag": "키즈 미니 11L",
           "nikeUrl": "https://www.nike.com/kr/t/나이키-jdi-백팩-2-키즈-미니-백팩11l-YDF9kI0m/IV4315-010",
@@ -5124,7 +5124,7 @@
               "avail": true
             }
           ],
-          "stockUpdated": "2026-12-12 20:04"
+          "stockUpdated": "2026-12-15 09:43"
         }
       ]
     }
