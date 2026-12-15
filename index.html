@@ -41,7 +41,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .lockup{flex:none;display:flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.14em;white-space:nowrap}
 .lockup svg{width:48px;height:18px;fill:var(--ink)}
 .box img{filter:drop-shadow(0 6px 6px rgba(17,17,17,.10)) drop-shadow(0 2px 2px rgba(17,17,17,.06))}
-.card .box img[src^="https://"]{mix-blend-mode:multiply;filter:none}
+.card .box img[src^="https://"]:not([src*="/e_trim/"]){mix-blend-mode:multiply;filter:none}
 /* v26: official Nike studio photos already have natural studio angle and contact shadows */
 .shoe img,.card[aria-pressed=true] .shoe img,.spot .shoe img{rotate:0deg}
 .sale,.off{color:var(--or)}
