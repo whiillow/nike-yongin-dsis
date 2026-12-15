@@ -1,18 +1,18 @@
 {
-  "fetchedAt": "2026-12-15T11:05:02.273Z",
+  "fetchedAt": "2026-12-15T18:10:58.845Z",
   "weather": {
-    "temp": 5,
-    "tMin": 2,
-    "tMax": 7,
-    "rainProb": 1,
+    "temp": 4,
+    "tMin": 3,
+    "tMax": 5,
+    "rainProb": 100,
     "wind": 10,
     "cond": "구름",
-    "code": 3
+    "code": 2
   },
   "context": {
-    "badge": "용인 구름 5°C · 평일 데일리·등교·헬스",
-    "detail": "2026-12-15 20:04 용인(구름 5°C, 최저 2°/최고 7°, 강수 1%) · 평일 · 연말·겨울 한파 시즌 기준으로 용인·기흥·분당 상권 수요(평일 데일리·등교·헬스)에 맞춰 TOP 5 정렬 및 공홈 실시간 재고를 동기화했습니다.",
-    "stamp": "2026-12-15 20:04"
+    "badge": "용인 구름 4°C · 우천 방풍 · 평일 데일리·등교·헬스",
+    "detail": "2026-12-16 03:10 용인(구름 4°C, 최저 3°/최고 5°, 강수 100%) · 평일 · 연말·겨울 한파 시즌 기준으로 용인·기흥·분당 상권 수요(우천 방풍 · 평일 데일리·등교·헬스)에 맞춰 TOP 5 정렬 및 공홈 실시간 재고를 동기화했습니다.",
+    "stamp": "2026-12-16 03:10"
   },
   "items": {
     "DR8882-100": {
@@ -3535,6 +3535,467 @@
           "avail": false
         }
       ]
+    },
+    "DD8959-100": {
+      "active": true,
+      "price": 149000,
+      "fullPrice": 149000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-에어-포스-1-07-여성-신발-oC22E7Fz/DD8959-100",
+      "sizes": [
+        {
+          "label": "220",
+          "upc": "194954083346",
+          "avail": false
+        },
+        {
+          "label": "225",
+          "upc": "194954083353",
+          "avail": false
+        },
+        {
+          "label": "230",
+          "upc": "194954083360",
+          "avail": true
+        },
+        {
+          "label": "235",
+          "upc": "194954083377",
+          "avail": true
+        },
+        {
+          "label": "240",
+          "upc": "194954083384",
+          "avail": true
+        },
+        {
+          "label": "245",
+          "upc": "194954083391",
+          "avail": true
+        },
+        {
+          "label": "250",
+          "upc": "194954083407",
+          "avail": true
+        },
+        {
+          "label": "255",
+          "upc": "194954083414",
+          "avail": false
+        },
+        {
+          "label": "260",
+          "upc": "194954083421",
+          "avail": true
+        },
+        {
+          "label": "265",
+          "upc": "194954083438",
+          "avail": false
+        },
+        {
+          "label": "270",
+          "upc": "194954083445",
+          "avail": true
+        },
+        {
+          "label": "275",
+          "upc": "194954083452",
+          "avail": true
+        },
+        {
+          "label": "280",
+          "upc": "194954083469",
+          "avail": true
+        },
+        {
+          "label": "285",
+          "upc": "194954083476",
+          "avail": true
+        },
+        {
+          "label": "290",
+          "upc": "194954083483",
+          "avail": true
+        }
+      ]
+    },
+    "DD8959-001": {
+      "active": true,
+      "price": 149000,
+      "fullPrice": 149000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-에어-포스-1-07-여성-신발-oC22E7Fz/DD8959-001",
+      "sizes": [
+        {
+          "label": "220",
+          "upc": "194954083193",
+          "avail": false
+        },
+        {
+          "label": "225",
+          "upc": "194954083209",
+          "avail": true
+        },
+        {
+          "label": "230",
+          "upc": "194954083216",
+          "avail": true
+        },
+        {
+          "label": "235",
+          "upc": "194954083223",
+          "avail": true
+        },
+        {
+          "label": "240",
+          "upc": "194954083230",
+          "avail": true
+        },
+        {
+          "label": "245",
+          "upc": "194954083247",
+          "avail": true
+        },
+        {
+          "label": "250",
+          "upc": "194954083254",
+          "avail": true
+        },
+        {
+          "label": "255",
+          "upc": "194954083261",
+          "avail": true
+        },
+        {
+          "label": "260",
+          "upc": "194954083278",
+          "avail": true
+        },
+        {
+          "label": "265",
+          "upc": "194954083285",
+          "avail": false
+        },
+        {
+          "label": "270",
+          "upc": "194954083292",
+          "avail": false
+        },
+        {
+          "label": "275",
+          "upc": "194954083308",
+          "avail": false
+        },
+        {
+          "label": "280",
+          "upc": "194954083315",
+          "avail": false
+        },
+        {
+          "label": "285",
+          "upc": "194954083322",
+          "avail": false
+        },
+        {
+          "label": "290",
+          "upc": "194954083339",
+          "avail": true
+        }
+      ]
+    },
+    "FZ7372-200": {
+      "active": true,
+      "price": 135200,
+      "fullPrice": 169000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-에어-포스-1-07-wb-여성-신발-H5QRvXVe/FZ7372-200",
+      "sizes": [
+        {
+          "label": "220",
+          "upc": "196977593932",
+          "avail": false
+        },
+        {
+          "label": "225",
+          "upc": "196977593468",
+          "avail": true
+        },
+        {
+          "label": "230",
+          "upc": "196977592591",
+          "avail": true
+        },
+        {
+          "label": "235",
+          "upc": "196977594021",
+          "avail": true
+        },
+        {
+          "label": "240",
+          "upc": "196977592737",
+          "avail": true
+        },
+        {
+          "label": "245",
+          "upc": "196977593789",
+          "avail": true
+        },
+        {
+          "label": "250",
+          "upc": "196977593918",
+          "avail": true
+        },
+        {
+          "label": "255",
+          "upc": "196977592706",
+          "avail": true
+        },
+        {
+          "label": "260",
+          "upc": "196977593734",
+          "avail": true
+        }
+      ]
+    },
+    "FQ8901-259": {
+      "active": true,
+      "price": 135200,
+      "fullPrice": 169000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-에어-포스-1-07-여성-신발-oC22E7Fz/FQ8901-259",
+      "sizes": [
+        {
+          "label": "220",
+          "upc": "196969790363",
+          "avail": true
+        },
+        {
+          "label": "225",
+          "upc": "196969790370",
+          "avail": true
+        },
+        {
+          "label": "230",
+          "upc": "196969790387",
+          "avail": true
+        },
+        {
+          "label": "235",
+          "upc": "196969790394",
+          "avail": true
+        },
+        {
+          "label": "240",
+          "upc": "196969790400",
+          "avail": true
+        },
+        {
+          "label": "245",
+          "upc": "196969790417",
+          "avail": true
+        },
+        {
+          "label": "250",
+          "upc": "196969790424",
+          "avail": true
+        },
+        {
+          "label": "255",
+          "upc": "196969790431",
+          "avail": true
+        },
+        {
+          "label": "260",
+          "upc": "196969790448",
+          "avail": true
+        },
+        {
+          "label": "265",
+          "upc": "196969790455",
+          "avail": true
+        },
+        {
+          "label": "270",
+          "upc": "196969790462",
+          "avail": true
+        },
+        {
+          "label": "275",
+          "upc": "196969790479",
+          "avail": true
+        },
+        {
+          "label": "280",
+          "upc": "196969790486",
+          "avail": true
+        },
+        {
+          "label": "285",
+          "upc": "196969790493",
+          "avail": true
+        },
+        {
+          "label": "290",
+          "upc": "196969790509",
+          "avail": true
+        }
+      ]
+    },
+    "BQ5485-700": {
+      "active": true,
+      "price": 116100,
+      "fullPrice": 129000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-에어-포스-1-lv8-3-주니어-신발-UguO6U9X/BQ5485-700",
+      "sizes": [
+        {
+          "label": "225",
+          "upc": "193152343719",
+          "avail": true
+        },
+        {
+          "label": "230",
+          "upc": "193152343726",
+          "avail": true
+        },
+        {
+          "label": "235",
+          "upc": "193152343733",
+          "avail": true
+        },
+        {
+          "label": "240",
+          "upc": "193152343764",
+          "avail": true
+        },
+        {
+          "label": "245",
+          "upc": "193152343771",
+          "avail": true
+        },
+        {
+          "label": "250",
+          "upc": "193152343788",
+          "avail": true
+        }
+      ]
+    },
+    "IH4498-101": {
+      "active": true,
+      "price": 80700,
+      "fullPrice": 95000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-포스-1-로우-이지온-리틀키즈-신발-UguO6U9X/IH4498-101",
+      "sizes": [
+        {
+          "label": "165",
+          "upc": "198486095624",
+          "avail": true
+        },
+        {
+          "label": "170",
+          "upc": "198486089838",
+          "avail": true
+        },
+        {
+          "label": "175",
+          "upc": "198486091343",
+          "avail": true
+        },
+        {
+          "label": "180",
+          "upc": "198486096089",
+          "avail": true
+        },
+        {
+          "label": "185",
+          "upc": "198486094931",
+          "avail": true
+        },
+        {
+          "label": "190",
+          "upc": "198486094511",
+          "avail": true
+        },
+        {
+          "label": "195",
+          "upc": "198486092401",
+          "avail": false
+        },
+        {
+          "label": "200",
+          "upc": "198486089999",
+          "avail": true
+        },
+        {
+          "label": "205",
+          "upc": "198486094474",
+          "avail": false
+        },
+        {
+          "label": "210",
+          "upc": "198486095419",
+          "avail": true
+        },
+        {
+          "label": "215",
+          "upc": "198486091787",
+          "avail": false
+        },
+        {
+          "label": "220",
+          "upc": "198486093392",
+          "avail": false
+        }
+      ]
+    },
+    "IH4491-101": {
+      "active": true,
+      "price": 63700,
+      "fullPrice": 75000,
+      "pdpUrl": "https://www.nike.com/kr/t/나이키-포스-1-로우-이지온-베이비-신발-UguO6U9X/IH4491-101",
+      "sizes": [
+        {
+          "label": "80",
+          "upc": "197863053806",
+          "avail": true
+        },
+        {
+          "label": "90",
+          "upc": "197863053332",
+          "avail": false
+        },
+        {
+          "label": "100",
+          "upc": "197863053608",
+          "avail": true
+        },
+        {
+          "label": "110",
+          "upc": "197863052892",
+          "avail": true
+        },
+        {
+          "label": "120",
+          "upc": "197863052441",
+          "avail": true
+        },
+        {
+          "label": "130",
+          "upc": "197863053394",
+          "avail": true
+        },
+        {
+          "label": "140",
+          "upc": "197863052458",
+          "avail": true
+        },
+        {
+          "label": "150",
+          "upc": "197863051529",
+          "avail": true
+        },
+        {
+          "label": "160",
+          "upc": "197863053271",
+          "avail": true
+        }
+      ]
     }
   },
   "fullData": {
@@ -3542,11 +4003,11 @@
     "store": {
       "name_en": "YONGIN · ORDER IN STORE",
       "name_ko": "나이키 용인점",
-      "updated": "2026-12-15",
+      "updated": "2026-12-16",
       "notice": "공홈 가격 및 재고는 실시간 변동될 수 있으며, 닷컴 선발매·SNKRS 품목은 DSIS 주문이 제한됩니다.",
-      "contextBadge": "용인 구름 5°C · 평일 데일리·등교·헬스",
-      "contextDetail": "2026-12-15 20:04 용인(구름 5°C, 최저 2°/최고 7°, 강수 1%) · 평일 · 연말·겨울 한파 시즌 기준으로 용인·기흥·분당 상권 수요(평일 데일리·등교·헬스)에 맞춰 TOP 5 정렬 및 공홈 실시간 재고를 동기화했습니다.",
-      "contextUpdated": "2026-12-15 20:04"
+      "contextBadge": "용인 구름 4°C · 우천 방풍 · 평일 데일리·등교·헬스",
+      "contextDetail": "2026-12-16 03:10 용인(구름 4°C, 최저 3°/최고 5°, 강수 100%) · 평일 · 연말·겨울 한파 시즌 기준으로 용인·기흥·분당 상권 수요(우천 방풍 · 평일 데일리·등교·헬스)에 맞춰 TOP 5 정렬 및 공홈 실시간 재고를 동기화했습니다.",
+      "contextUpdated": "2026-12-16 03:10"
     },
     "footwear": [
       {
@@ -3558,7 +4019,7 @@
         "badge": "15% 할인",
         "tag": "슬립온 방한",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-버로우-se-여성-슬리퍼-H9vZoFik/DR8882-100",
-        "stockUpdated": "2026-12-15 20:04",
+        "stockUpdated": "2026-12-16 03:10",
         "sizes": [
           {
             "label": "220",
@@ -3596,7 +4057,7 @@
         "badge": "20% 할인",
         "tag": "된장 포스",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-에어-포스-1-07-wb-남성-신발-8GsD4QyI/CJ9179-200",
-        "stockUpdated": "2026-12-15 20:04",
+        "stockUpdated": "2026-12-16 03:10",
         "sizes": [
           {
             "label": "230",
@@ -3694,7 +4155,7 @@
         "badge": "BEST",
         "tag": "클래식 데일리",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-에어-포스-1-07-남성-신발-qdjlTENZ/CW2288-111",
-        "stockUpdated": "2026-12-15 20:04",
+        "stockUpdated": "2026-12-16 03:10",
         "sizes": [
           {
             "label": "240",
@@ -3792,7 +4253,7 @@
         "badge": "15% 할인",
         "tag": "맥스 쿠션 · 90점",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-보메로-18-남성-로드-러닝화-sUlilE2b/HM6803-005",
-        "stockUpdated": "2026-12-15 20:04",
+        "stockUpdated": "2026-12-16 03:10",
         "sizes": [
           {
             "label": "240",
@@ -3963,52 +4424,12 @@
           }
         ],
         "rank": "05",
-        "stockUpdated": "2026-12-15 20:04"
+        "stockUpdated": "2026-12-16 03:10"
       }
     ],
     "apparel": [
       {
-        "sku": "FN3860-010",
-        "name": "나이키 클럽",
-        "ko": "클럽 플리스 후디",
-        "subtitle": "남성 풀오버 플리스 후디",
-        "price": 71100,
-        "originalPrice": 79000,
-        "badge": "10% 할인",
-        "tag": "데일리 플리스",
-        "nikeUrl": "https://www.nike.com/kr/t/나이키-클럽-남성-풀오버-플리스-후디-60rqzRQQ/FN3860-010",
-        "sizes": [
-          {
-            "label": "S",
-            "upc": "197863281636",
-            "avail": true
-          },
-          {
-            "label": "M",
-            "upc": "197863305356",
-            "avail": true
-          },
-          {
-            "label": "L",
-            "upc": "197863312873",
-            "avail": true
-          },
-          {
-            "label": "XL",
-            "upc": "197863311999",
-            "avail": true
-          },
-          {
-            "label": "XXL",
-            "upc": "197863252629",
-            "avail": true
-          }
-        ],
         "rank": "01",
-        "stockUpdated": "2026-12-15 20:04"
-      },
-      {
-        "rank": "02",
         "sku": "IZ8072-010",
         "name": "나이키 테크",
         "ko": "테크 플리스 윈드러너 재킷",
@@ -4055,7 +4476,47 @@
             "avail": false
           }
         ],
-        "stockUpdated": "2026-12-15 20:04"
+        "stockUpdated": "2026-12-16 03:10"
+      },
+      {
+        "sku": "FN3860-010",
+        "name": "나이키 클럽",
+        "ko": "클럽 플리스 후디",
+        "subtitle": "남성 풀오버 플리스 후디",
+        "price": 71100,
+        "originalPrice": 79000,
+        "badge": "10% 할인",
+        "tag": "데일리 플리스",
+        "nikeUrl": "https://www.nike.com/kr/t/나이키-클럽-남성-풀오버-플리스-후디-60rqzRQQ/FN3860-010",
+        "sizes": [
+          {
+            "label": "S",
+            "upc": "197863281636",
+            "avail": true
+          },
+          {
+            "label": "M",
+            "upc": "197863305356",
+            "avail": true
+          },
+          {
+            "label": "L",
+            "upc": "197863312873",
+            "avail": true
+          },
+          {
+            "label": "XL",
+            "upc": "197863311999",
+            "avail": true
+          },
+          {
+            "label": "XXL",
+            "upc": "197863252629",
+            "avail": true
+          }
+        ],
+        "rank": "02",
+        "stockUpdated": "2026-12-16 03:10"
       },
       {
         "rank": "03",
@@ -4066,7 +4527,7 @@
         "badge": "20% 할인",
         "tag": "우먼스 베스트",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-스포츠웨어-윈드푸퍼-여성-써마-핏-다운-베스트-e4TsGULg/IF5888-100",
-        "stockUpdated": "2026-12-15 20:04",
+        "stockUpdated": "2026-12-16 03:10",
         "sizes": [
           {
             "label": "XS",
@@ -4104,7 +4565,7 @@
         "badge": "15% 할인",
         "tag": "조던 컴프레션",
         "nikeUrl": "https://www.nike.com/kr/t/조던-스포츠-남성-드라이-핏-반팔-베이스-레이어-탑-EHpV7ChQ/HV4099-010",
-        "stockUpdated": "2026-12-15 20:04",
+        "stockUpdated": "2026-12-16 03:10",
         "sizes": [
           {
             "label": "S",
@@ -4147,7 +4608,7 @@
         "badge": "30% 할인",
         "tag": "프로 반팔",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-프로-남성-드라이-핏-타이트-반팔-피트니스-탑-VPDpDzNa/FB7933-010",
-        "stockUpdated": "2026-12-15 20:04",
+        "stockUpdated": "2026-12-16 03:10",
         "sizes": [
           {
             "label": "S",
@@ -4192,7 +4653,7 @@
         "badge": "15% 할인",
         "tag": "더플백 S",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-브라질리아-트레이닝-더플백스몰-40l-ie1SAM5f/IB4394-010",
-        "stockUpdated": "2026-12-15 20:04",
+        "stockUpdated": "2026-12-16 03:10",
         "sizes": [
           {
             "label": "ONE SIZE",
@@ -4210,7 +4671,7 @@
         "badge": "10% 할인",
         "tag": "백팩 2.0",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-스포츠웨어-rpm-백팩26l-6o329SHZ/FD7544-010",
-        "stockUpdated": "2026-12-15 20:04",
+        "stockUpdated": "2026-12-16 03:10",
         "sizes": [
           {
             "label": "ONE SIZE",
@@ -4228,7 +4689,7 @@
         "badge": "25% 할인",
         "tag": "헤리티지 힙색",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-헤리티지-2-웨이스트-팩1l-bez3ZzvP/IB4376-627",
-        "stockUpdated": "2026-12-15 20:04",
+        "stockUpdated": "2026-12-16 03:10",
         "sizes": [
           {
             "label": "ONE SIZE",
@@ -4246,7 +4707,7 @@
         "badge": "10% 할인",
         "tag": "슬림 웨이스트팩",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-슬림-러닝-웨이스트-팩-4-3p8oFBgs/II5121-082",
-        "stockUpdated": "2026-12-15 20:04",
+        "stockUpdated": "2026-12-16 03:10",
         "sizes": [
           {
             "label": "ONE SIZE",
@@ -4264,7 +4725,7 @@
         "badge": "10% 할인",
         "tag": "37L 대용량 · 방풍",
         "nikeUrl": "https://www.nike.com/kr/t/나이키-유틸리티-엘리트-백팩37l-XApR3uTm/FN4173-010",
-        "stockUpdated": "2026-12-15 20:04",
+        "stockUpdated": "2026-12-16 03:10",
         "sizes": [
           {
             "label": "ONE SIZE",
@@ -4353,7 +4814,7 @@
               "avail": false
             }
           ],
-          "stockUpdated": "2026-12-15 20:04"
+          "stockUpdated": "2026-12-16 03:10"
         },
         {
           "sku": "IO4244-500",
@@ -4420,7 +4881,7 @@
               "avail": false
             }
           ],
-          "stockUpdated": "2026-12-15 20:04"
+          "stockUpdated": "2026-12-16 03:10"
         },
         {
           "sku": "IX3952-200",
@@ -4517,7 +4978,7 @@
               "avail": false
             }
           ],
-          "stockUpdated": "2026-12-15 20:04"
+          "stockUpdated": "2026-12-16 03:10"
         },
         {
           "sku": "CW2288-001",
@@ -4620,7 +5081,7 @@
               "avail": false
             }
           ],
-          "stockUpdated": "2026-12-15 20:04"
+          "stockUpdated": "2026-12-16 03:10"
         },
         {
           "sku": "FN0228-001",
@@ -4717,7 +5178,7 @@
               "avail": false
             }
           ],
-          "stockUpdated": "2026-12-15 20:04"
+          "stockUpdated": "2026-12-16 03:10"
         }
       ],
       "apparel": [
@@ -4772,7 +5233,7 @@
               "avail": true
             }
           ],
-          "stockUpdated": "2026-12-15 20:04"
+          "stockUpdated": "2026-12-16 03:10"
         },
         {
           "sku": "FZ0635-010",
@@ -4820,7 +5281,7 @@
               "avail": false
             }
           ],
-          "stockUpdated": "2026-12-15 20:04"
+          "stockUpdated": "2026-12-16 03:10"
         },
         {
           "sku": "IX1935-063",
@@ -4872,7 +5333,7 @@
               "avail": true
             }
           ],
-          "stockUpdated": "2026-12-15 20:04"
+          "stockUpdated": "2026-12-16 03:10"
         },
         {
           "sku": "IR2245-010",
@@ -4921,7 +5382,7 @@
               "avail": true
             }
           ],
-          "stockUpdated": "2026-12-15 20:04"
+          "stockUpdated": "2026-12-16 03:10"
         },
         {
           "sku": "IZ4051-015",
@@ -4970,7 +5431,7 @@
               "avail": true
             }
           ],
-          "stockUpdated": "2026-12-15 20:04"
+          "stockUpdated": "2026-12-16 03:10"
         }
       ],
       "equipment": [
@@ -5016,7 +5477,7 @@
               "avail": false
             }
           ],
-          "stockUpdated": "2026-12-15 20:04"
+          "stockUpdated": "2026-12-16 03:10"
         },
         {
           "sku": "SX7664-010",
@@ -5059,7 +5520,7 @@
               "avail": false
             }
           ],
-          "stockUpdated": "2026-12-15 20:04"
+          "stockUpdated": "2026-12-16 03:10"
         },
         {
           "sku": "DD0559-010",
@@ -5086,7 +5547,7 @@
               "avail": true
             }
           ],
-          "stockUpdated": "2026-12-15 20:04"
+          "stockUpdated": "2026-12-16 03:10"
         },
         {
           "sku": "DN2555-010",
@@ -5105,7 +5566,7 @@
               "avail": true
             }
           ],
-          "stockUpdated": "2026-12-15 20:04"
+          "stockUpdated": "2026-12-16 03:10"
         },
         {
           "sku": "IV4315-010",
@@ -5124,7 +5585,7 @@
               "avail": true
             }
           ],
-          "stockUpdated": "2026-12-15 20:04"
+          "stockUpdated": "2026-12-16 03:10"
         }
       ]
     }
