@@ -1,7 +1,7 @@
 /* Yongin DSIS kiosk shell. Same-origin GET only. Not registered from file://. */
-const CACHE = 'yongin-dsis-v64-shell';
+const CACHE = 'yongin-dsis-v65-shell';
 // own cache: every sync renames CACHE, and the cutouts/lookbooks must survive that.
-const HD_CACHE = 'yongin-dsis-hd-v58';
+const HD_CACHE = 'yongin-dsis-hd-v59';
 const CATALOGS = ['nike_kr_smallsize_catalog.json', 'nike_kr_bigsize_catalog.json', 'nike_kr_af1_catalog.json'];
 const SHELL = ['./index.html', './manifest.json', ...CATALOGS];
 const CUTOUTS = [
