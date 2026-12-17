@@ -1,5 +1,5 @@
 /* Yongin DSIS kiosk shell. Same-origin GET only. Not registered from file://. */
-const CACHE = 'yongin-dsis-v62-shell';
+const CACHE = 'yongin-dsis-v63-shell';
 // own cache: every sync renames CACHE, and the cutouts/lookbooks must survive that.
 const HD_CACHE = 'yongin-dsis-hd-v58';
 const CATALOGS = ['nike_kr_smallsize_catalog.json', 'nike_kr_bigsize_catalog.json', 'nike_kr_af1_catalog.json'];
@@ -9,7 +9,16 @@ const CUTOUTS = [
   './assets/hd/HF1078-002.webp',
   './assets/hd/378341-013.webp',
   './assets/hd/HJ9351-001.webp',
-  './assets/hd/HV4696-300.webp'
+  './assets/hd/HV4696-300.webp',
+  // screensaver: full-bleed scene photos + LOW THRU studio shots, so it runs offline
+  './assets/lookbook/CJ9179-200.webp',
+  './assets/lookbook/IR2245-010.webp',
+  './assets/lookbook/IZ4051-015.webp',
+  './assets/lookbook/lowthru-HM6803-021.webp',
+  './assets/lookbook/lowthru-HF1078-002.webp',
+  './assets/lookbook/lowthru-378341-013.webp',
+  './assets/lookbook/lowthru-HJ9351-001.webp',
+  './assets/lookbook/lowthru-HV4696-300.webp'
 ];
 
 self.addEventListener('install', event => {

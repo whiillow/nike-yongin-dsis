@@ -336,9 +336,9 @@ dialog::backdrop{background:rgba(17,17,17,.32)}
 .glint #bccode,.glint #bcstat{animation:fadePop .26s var(--ease)}
 @keyframes fadePop{from{transform:scale(.94);opacity:0}}
 
-/* v44 screensaver: 4-scene, 26s CSS/SVG loop. JS only flips .on per scene, so every animation restarts with its scene;
+/* v63 screensaver: 4 full-bleed Nike lookbook scenes, 26s loop. JS only flips .on per scene, so every animation restarts with its scene;
    base styles are each scene's end state, so reduced motion shows a still, complete frame */
-#attract{position:fixed;inset:0;z-index:9;width:100%;max-width:none;height:100%;max-height:none;border:0;outline:0;overflow:hidden;background:radial-gradient(120% 70% at 50% 40%,#28282C 0%,#151517 55%,#0B0B0C 100%);color:#fff;box-shadow:none;transform:none;text-align:center;touch-action:none;cursor:pointer;transition:opacity .26s var(--ease),overlay .26s allow-discrete,display .26s allow-discrete}
+#attract{position:fixed;inset:0;z-index:9;width:100%;max-width:none;height:100%;max-height:none;border:0;outline:0;overflow:hidden;--a-safe:calc(max(22px,env(safe-area-inset-bottom)) + 104px);background:#0B0B0C;color:#fff;box-shadow:none;transform:none;text-align:center;touch-action:none;cursor:pointer;transition:opacity .26s var(--ease),overlay .26s allow-discrete,display .26s allow-discrete}
 #attract[open]{display:block;transition-duration:.42s}
 @starting-style{#attract[open]{opacity:0;transform:none}}
 #attract::backdrop{background:none}
@@ -358,78 +358,61 @@ dialog::backdrop{background:rgba(17,17,17,.32)}
 #aLang span{padding:4px 7px;border-radius:99px;transition:background .25s,color .25s}
 #aLang span.on{background:#FA5400;color:#fff}
 @keyframes breathe{50%{transform:scale(.7);opacity:.35}}
-@keyframes aTextRise{from{opacity:0;transform:translateY(12px)}}
-@keyframes aPop{from{opacity:0;transform:translateY(18px) scale(.9)}}
-.a-stage{position:absolute;top:clamp(100px,11vh,132px);bottom:clamp(110px,12vh,140px);left:max(28px,env(safe-area-inset-left));right:max(28px,env(safe-area-inset-right));pointer-events:none}
-.a-scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2.4vh,28px);opacity:0;visibility:hidden;transform:translateY(14px) scale(.985);transition:opacity .5s var(--ease),transform .7s var(--ease),visibility 0s .5s}
-.a-scene.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
-.a-h{margin:0;font-size:clamp(28px,min(5.4vw,5.6vh),54px);font-weight:900;line-height:1.14;letter-spacing:-.045em;color:#fff;white-space:pre-line;text-wrap:balance}
-.a-sub{font-size:clamp(16px,min(2.3vw,2.4vh),22px);font-weight:700;letter-spacing:-.02em;color:#FF8A4C}
-.a-note{max-width:34em;font-size:clamp(12px,min(1.7vw,1.8vh),15px);font-weight:500;line-height:1.45;letter-spacing:-.01em;color:#8E8E93}
-.on .a-h{animation:aTextRise .6s var(--ease) .1s both}
-.a-vis{position:relative;flex:none;width:min(84vw,480px);height:min(34vh,340px);perspective:900px}
-/* S1 empty shoebox: lid hinged on its back edge flips open */
-.sbox{position:absolute;left:50%;bottom:6%;width:min(66vw,300px);aspect-ratio:1.55;translate:-50% 0;perspective:700px}
-.sb-in,.sb-lid{position:absolute;left:0;right:0;top:0;height:36%;clip-path:polygon(9% 0,91% 0,100% 100%,0 100%)}
-.sb-in{background:linear-gradient(#050505,#2A2A2D)}
-.sb-lid{z-index:2;transform-origin:50% 0;transform:rotateX(-118deg);background:linear-gradient(180deg,#FF8A4C,#FA5400);box-shadow:inset 0 2px 0 rgba(255,255,255,.3)}
-.sb-front{position:absolute;left:0;right:0;bottom:0;z-index:3;height:64%;display:grid;place-items:center;border-radius:0 0 10px 10px;background:linear-gradient(180deg,#F26A1B,#D84A00);box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 26px 40px -14px rgba(0,0,0,.7)}
-.sb-front b{padding:6px 14px 4px;border-radius:6px;background:#fff;color:#111;font:800 clamp(12px,1.8vw,15px)/1 var(--mono);letter-spacing:.12em}
-.sb-q{position:absolute;left:50%;top:-58%;z-index:4;translate:-50% 0;font-size:clamp(44px,7vw,68px);font-weight:900;line-height:1;color:#FF8A4C;text-shadow:0 8px 24px rgba(250,84,0,.45)}
-.on .sbox{animation:sbNudge 1s ease-in-out .3s both}
-.on .sb-lid{animation:lidOpen .7s cubic-bezier(.3,1.5,.5,1) 1.1s both}
-.on .sb-q{animation:qFloat .7s var(--ease) 1.7s both}
-.on .a-sub{animation:aTextRise .6s var(--ease) 2.3s both}
-@keyframes sbNudge{35%{transform:translateY(-8px) rotate(-2.5deg)}50%{transform:none}65%{transform:translateY(-5px) rotate(2deg)}80%{transform:none}}
-@keyframes lidOpen{from{transform:rotateX(0)}}
-@keyframes qFloat{from{opacity:0;transform:translateY(60%) scale(.6)}}
-/* S2 pad -> shoe pops out -> parcel -> FREE stamp */
-.tab{position:absolute;left:50%;bottom:0;width:64%;aspect-ratio:4/3;translate:-50% 0;transform:rotateX(58deg);transform-origin:50% 100%;border-radius:22px;background:#1C1C1E;border:3px solid #3A3A3C;box-shadow:0 40px 40px -20px rgba(0,0,0,.7)}
-.tab i{position:absolute;inset:8px;border-radius:14px;background:radial-gradient(80% 70% at 50% 40%,rgba(250,84,0,.55),rgba(250,84,0,.08) 70%),#111}
-.a2-shoe{position:absolute;left:50%;bottom:28%;width:58%;max-height:62%;object-fit:contain;translate:-50% 0;opacity:0;filter:drop-shadow(0 22px 16px rgba(0,0,0,.55))}
-.parcel{position:absolute;left:50%;bottom:30%;width:min(44%,210px);aspect-ratio:1.3;translate:-50% 0;border-radius:6px;background:linear-gradient(90deg,transparent 42%,#E9C99B 42% 58%,transparent 58%),linear-gradient(180deg,#D6A86C,#B8854A);box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 24px 30px -12px rgba(0,0,0,.7)}
-.parcel::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:26%;background:linear-gradient(90deg,transparent 42%,#F1D8B2 42% 58%,transparent 58%),#E2B880;clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)}
-.stamp{position:absolute;right:-22%;top:-38%;width:58%;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;background:var(--or);color:#fff;transform:rotate(-14deg);box-shadow:inset 0 0 0 4px var(--or),inset 0 0 0 6px rgba(255,255,255,.85),0 10px 24px rgba(250,84,0,.55);line-height:1.05}
-.stamp b{font:900 clamp(17px,2.6vw,24px)/1 var(--mono);letter-spacing:.06em}
-.stamp span{margin-top:3px;font-size:clamp(11px,1.6vw,14px);font-weight:800;white-space:nowrap}
-.on .tab{animation:aPop .6s var(--ease) .2s both}
-.on .a2-shoe{animation:shoePop 2.3s var(--ease) .6s both}
-.on .parcel{animation:parcelIn .6s cubic-bezier(.3,1.6,.5,1) 2.5s both,parcelHit .35s ease-out 3.35s}
-.on .stamp{animation:stampSlam .4s cubic-bezier(.5,0,.75,0) 3s both}
-@keyframes shoePop{0%{opacity:0;transform:translateY(40%) scale(.4)}28%{opacity:1;transform:translateY(-14%) scale(1) rotate(-8deg)}70%{opacity:1;transform:translateY(-18%) scale(1) rotate(-4deg)}100%{opacity:0;transform:translateY(0) scale(.3) rotate(0)}}
-@keyframes parcelIn{from{opacity:0;transform:scale(.2)}}
-@keyframes parcelHit{40%{transform:translateY(5px) scaleY(.94)}}
-@keyframes stampSlam{from{opacity:0;transform:scale(2.8) rotate(-40deg)}}
-/* S3 three steps */
-.a-steps{display:flex;flex-direction:column;gap:clamp(10px,1.4vh,14px);width:min(86vw,520px);list-style:none;perspective:900px}
-.a-step{display:flex;align-items:center;gap:16px;padding:clamp(12px,1.6vh,16px) 20px;border-radius:24px;background:linear-gradient(180deg,#2E2E31,#1F1F22);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 14px 30px -12px rgba(0,0,0,.7);text-align:left}
-.a-step:last-child{background:linear-gradient(180deg,#3A2416,#24160E);box-shadow:inset 0 0 0 1.5px rgba(250,84,0,.55),inset 0 1px 0 rgba(255,255,255,.1),0 14px 30px -12px rgba(250,84,0,.35)}
-.a-step>i{flex:none;display:grid;place-items:center;width:34px;height:34px;padding-top:2px;border-radius:50%;background:var(--or);font:900 16px/1 var(--mono);font-style:normal;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 10px rgba(250,84,0,.45)}
-.a-step svg{flex:none;width:30px;height:30px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
-.a-step b{display:block;font-size:clamp(17px,min(2.4vw,2.4vh),21px);font-weight:800;letter-spacing:-.03em}
-.a-step small{display:block;margin-top:2px;font-size:clamp(12px,min(1.7vw,1.8vh),14.5px);font-weight:500;color:#A1A1A6}
-.on .a-step{animation:stepIn .6s var(--ease) calc(.4s + var(--k)*.45s) both}
-.on .a-steps+.a-note{animation:aTextRise .6s var(--ease) 1.9s both}
-@keyframes stepIn{from{opacity:0;transform:translateY(26px) rotateX(-38deg)}}
-/* S4 LOW THRU 5 turntable */
-.a4-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px}
-.a4-badge{display:inline-flex;align-items:center;height:34px;padding:2px 16px 0;border:1.5px solid var(--or);border-radius:99px;color:#FF8A4C;font-size:clamp(13px,1.8vw,15px);font-weight:800;white-space:nowrap}
-.on .a4-badge{animation:aPop .5s var(--ease) .35s both}
-.a4-vis{height:min(30vh,320px)}
-.tt{position:absolute;left:50%;bottom:2%;width:min(78%,340px);aspect-ratio:1;translate:-50% 0;border-radius:50%;transform:rotateX(76deg);background:radial-gradient(closest-side,#3B3B40 0 60%,#1C1C1F 61% 96%,transparent 97%),repeating-conic-gradient(rgba(255,255,255,.07) 0 4deg,transparent 4deg 12deg);box-shadow:0 0 0 2px rgba(250,84,0,.45),0 0 70px rgba(250,84,0,.28);animation:ttSpin 7s linear infinite}
-@keyframes ttSpin{to{transform:rotateX(76deg) rotate(1turn)}}
-#a4Img{position:absolute;left:50%;bottom:16%;width:min(74%,330px);height:76%;object-fit:contain;translate:-50% 0;filter:drop-shadow(0 26px 18px rgba(0,0,0,.6))}
-#a4Img.turn{animation:turn 2.2s ease-in-out both}
-@keyframes turn{0%{opacity:0;transform:rotateY(-80deg) scale(.86)}16%{opacity:1;transform:rotateY(-14deg) scale(1)}50%{transform:rotateY(0) translateY(-6px) scale(1.03)}84%{opacity:1;transform:rotateY(14deg) scale(1)}100%{opacity:0;transform:rotateY(80deg) scale(.86)}}
-.a4-meta{display:flex;flex-direction:column;align-items:center;gap:4px}
-#a4Name{font-size:clamp(22px,min(3.4vw,3.4vh),32px);font-weight:900;letter-spacing:-.035em}
-#a4Copy{font-size:clamp(14px,min(2vw,2vh),18px);font-weight:600;color:#C7C7CC}
-#a4Dots{display:flex;gap:6px;margin-top:6px}
-#a4Dots i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.25);transition:width .3s var(--ease),background .3s}
-#a4Dots i.on{width:22px;background:var(--or)}
-.a4-promo{font-size:clamp(15px,min(2.2vw,2.2vh),20px);font-weight:800;letter-spacing:-.025em;color:#fff}
+@keyframes aTextRise{from{opacity:0;transform:translateY(14px)}}
+/* scene 4 is a light studio: the brand mark and language pill switch to dark ink */
+.a-brand,.a-brand svg,#aLang{transition:color .6s var(--ease),fill .6s var(--ease),background .6s var(--ease),border-color .6s var(--ease)}
+#attract.is-light .a-brand{color:#111;text-shadow:none}
+#attract.is-light .a-brand svg{fill:#111;filter:none}
+#attract.is-light #aLang{background:rgba(255,255,255,.72);border-color:rgba(17,17,17,.12);color:rgba(17,17,17,.55)}
+.a-stage{position:absolute;inset:0;pointer-events:none}
+/* every scene is a full-bleed photo; the outgoing one keeps its zoom while it fades, then resets unseen */
+.a-scene{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .9s var(--ease),visibility 0s .9s}
+.a-scene.on{opacity:1;visibility:visible;transition-delay:0s}
+.a-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 0s .9s}
+.on .a-photo{transform:scale(1.06);transition:transform 5s ease-out}
+.a-scene:not([data-s="4"])::before,.a-scene:not([data-s="4"])::after{content:"";position:absolute;left:0;right:0;z-index:1}
+.a-scene:not([data-s="4"])::before{top:0;height:24%;background:linear-gradient(rgba(10,10,12,.5),transparent)}
+.a-scene:not([data-s="4"])::after{bottom:0;height:45%;background:linear-gradient(to top,rgba(10,10,12,.88) 0%,rgba(10,10,12,.42) 55%,transparent 100%)}
+.a-scene[data-s="3"]::after{height:58%}
+.a-copy{position:absolute;left:max(40px,env(safe-area-inset-left));right:max(40px,env(safe-area-inset-right));bottom:var(--a-safe);z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(12px,1.6vh,18px);text-align:left}
+.on .a-copy>*{animation:aTextRise .7s var(--ease) calc(.25s + var(--i,0)*.12s) both}
+.a-eyebrow{font:700 clamp(11px,1.5vw,13px)/1 var(--mono);letter-spacing:.2em;color:rgba(255,255,255,.82)}
+.a-h{font-size:clamp(34px,min(7vw,4.7vh),60px);font-weight:900;line-height:1.04;letter-spacing:-.05em;color:#fff;white-space:pre-line;text-wrap:balance;text-shadow:0 2px 28px rgba(0,0,0,.28)}
+.a-sub{max-width:30em;font-size:clamp(15px,min(2.4vw,1.8vh),20px);font-weight:500;line-height:1.45;letter-spacing:-.015em;color:rgba(255,255,255,.86)}
+.a-note{font-size:clamp(12px,min(1.7vw,1.4vh),14px);font-weight:500;line-height:1.45;letter-spacing:-.01em;color:rgba(255,255,255,.62)}
+/* S2 white capsule */
+.a-pill{display:inline-flex;align-items:center;gap:10px;height:46px;padding:2px 22px 0 18px;border-radius:99px;background:#fff;color:#111;font-size:clamp(14px,2vw,17px);font-weight:800;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
+.a-pill::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#FA5400}
+/* S3 frosted 3-step dock */
+.a-dock{display:grid;grid-template-columns:repeat(3,1fr);width:100%;margin-top:4px;list-style:none;border-radius:20px;overflow:hidden;background:rgba(18,18,20,.5);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3)}
+.a-dock li{display:flex;flex-direction:column;gap:8px;padding:clamp(14px,1.8vh,20px) 18px}
+.a-dock li+li{border-left:1px solid rgba(255,255,255,.12)}
+.a-dock i{font:800 12px/1 var(--mono);font-style:normal;letter-spacing:.12em;color:#FF6A1A}
+.a-dock b{font-size:clamp(15px,min(2.3vw,1.8vh),19px);font-weight:800;line-height:1.3;letter-spacing:-.025em;color:#fff}
+/* S4 LOW THRU 5: #F5F5F5 studio shots crossfade under a dark glass card */
+.a-scene[data-s="4"]{background:#F5F5F5}
+/* nudged up so the pair clears the card; the exposed strip is the same studio grey */
+.a4-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#F5F5F5;padding:0 16px;translate:0 -5%;opacity:0;transition:opacity .9s var(--ease),transform 0s .9s}
+.a4-shot.on{opacity:1;transform:scale(1.04);transition:opacity .9s var(--ease),transform 3.3s ease-out}
+.a4-shot.miss{object-fit:contain;padding:22% 10%}
+.a4-head{position:absolute;top:clamp(104px,9.5vh,128px);left:max(40px,env(safe-area-inset-left));right:max(40px,env(safe-area-inset-right));z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:14px;text-align:left}
+.a4-head .a-h{color:#111;font-size:clamp(28px,min(5.4vw,3.6vh),46px);text-shadow:none}
+.a4-badge{display:inline-flex;align-items:center;gap:8px;height:36px;padding:2px 16px 0 14px;border:1.5px solid #111;border-radius:99px;color:#111;font-size:clamp(13px,1.8vw,15px);font-weight:800;white-space:nowrap}
+.a4-badge::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#FA5400}
+.on .a4-head>*{animation:aTextRise .7s var(--ease) .25s both}
+.on .a4-head>.a4-badge{animation-delay:.4s}
+.a4-card{gap:6px;padding:18px 20px 16px;border-radius:24px;background:rgba(17,17,17,.74);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);box-shadow:0 24px 48px -20px rgba(0,0,0,.45)}
+.a4-now{display:flex;flex-direction:column;gap:4px}
+.a4-now.swap{animation:aTextRise .5s var(--ease) both}
+#a4Name{font-size:clamp(22px,min(3.6vw,2.6vh),30px);font-weight:900;letter-spacing:-.04em;color:#fff}
+#a4Copy{font-size:clamp(14px,min(2vw,1.6vh),17px);font-weight:500;color:rgba(255,255,255,.78)}
+.a4-promo{margin-top:6px;font-size:clamp(14px,min(2vw,1.6vh),16px);font-weight:700;letter-spacing:-.02em;color:#fff}
+#a4Thumbs{display:flex;gap:8px;width:100%;margin-top:8px}
+#a4Thumbs i{flex:1;max-width:76px;aspect-ratio:1;display:grid;place-items:center;border-radius:12px;background:#F5F5F5;border:2px solid transparent;transition:border-color .4s var(--ease),transform .4s var(--ease)}
+#a4Thumbs i.on{border-color:#FA5400;transform:translateY(-2px)}
+#a4Thumbs img{width:86%;height:86%;object-fit:contain}
 /* fixed bottom CTA: reuses the hero's free-delivery capsule */
-.a-cta{position:absolute;left:max(24px,env(safe-area-inset-left));right:max(24px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));z-index:4;display:flex;align-items:center;gap:14px;padding:7px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 18px 40px rgba(0,0,0,.45);pointer-events:none}
+.a-cta{position:absolute;left:max(24px,env(safe-area-inset-left));right:max(24px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));z-index:4;display:flex;align-items:center;gap:14px;padding:7px;border-radius:99px;background:rgba(17,17,17,.62);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 18px 40px rgba(0,0,0,.45);pointer-events:none}
 .a-cta .ben-chip-free-lg{flex:none;height:56px;font-size:clamp(17px,2.4vw,21px)}
 .a-cue{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:10px;padding-top:2px;font-size:clamp(15px,2.2vw,20px);font-weight:800;letter-spacing:-.02em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .a-cue::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#FA5400;box-shadow:0 0 10px rgba(250,84,0,.8);animation:breathe 2.2s ease-in-out infinite}
@@ -447,7 +430,7 @@ dialog::backdrop{background:rgba(17,17,17,.32)}
 #langDlg .l-opt small{font:700 11px/1 var(--mono);letter-spacing:.08em;color:var(--t2)}
 #langDlg .l-opt[aria-pressed=true]{border-color:var(--or);background:rgba(250,84,0,.07);color:var(--or)}
 #langDlg .l-opt[aria-pressed=true] small{color:var(--or)}
-@media(max-width:520px){#aLang{display:none}.a-cta{flex-direction:column;gap:6px;border-radius:30px}.a-stage{bottom:150px}}
+@media(max-width:520px){#aLang{display:none}.a-cta{flex-direction:column;gap:6px;border-radius:30px}#attract{--a-safe:190px}.a-dock{grid-template-columns:1fr}.a-dock li+li{border-left:0;border-top:1px solid rgba(255,255,255,.12)}}
 
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;animation:none!important;scroll-behavior:auto!important}
@@ -616,30 +599,41 @@ dialog{scrollbar-width:none}
   </div>
   <!-- copy comes from ATTRACT_I18N via [data-a]; the loop switches language every 26s -->
   <div class="a-stage">
+    <!-- photos load from data-src when the screensaver first opens -->
     <section class="a-scene" data-s="1">
-      <h2 class="a-h" data-a="s1"></h2>
-      <div class="a-vis" aria-hidden="true"><div class="sbox"><i class="sb-in"></i><i class="sb-lid"></i><span class="sb-front"><b>SIZE ?</b></span><span class="sb-q">?</span></div></div>
-      <p class="a-sub" data-a="s1sub"></p>
+      <img class="a-photo" data-src="assets/lookbook/CJ9179-200.webp" alt="">
+      <div class="a-copy">
+        <span class="a-eyebrow">NIKE YONGIN · IN-STORE ORDER</span>
+        <h2 class="a-h" data-a="s1" style="--i:1"></h2>
+        <p class="a-sub" data-a="s1sub" style="--i:2"></p>
+      </div>
     </section>
     <section class="a-scene" data-s="2">
-      <h2 class="a-h" data-a="s2"></h2>
-      <div class="a-vis" aria-hidden="true"><i class="tab"><i></i></i><img class="a2-shoe" id="a2Shoe" alt=""><span class="parcel"><span class="stamp"><b>FREE</b><span data-a="stamp"></span></span></span></div>
+      <img class="a-photo" data-src="assets/lookbook/IR2245-010.webp" alt="">
+      <div class="a-copy">
+        <span class="a-eyebrow">FREE SHIPPING · DIRECT TO DOOR</span>
+        <h2 class="a-h" data-a="s2" style="--i:1"></h2>
+        <span class="a-pill" data-a="pill2" style="--i:2"></span>
+      </div>
     </section>
     <section class="a-scene" data-s="3">
-      <h2 class="a-h" data-a="s3"></h2>
-      <ol class="a-steps">
-        <li class="a-step" style="--k:0"><i>1</i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M10 18.5h4"/><circle cx="12" cy="10" r="2.5"/></svg><span><b data-a="st1"></b><small data-a="st1s"></small></span></li>
-        <li class="a-step" style="--k:1"><i>2</i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg><span><b data-a="st2"></b><small data-a="st2s"></small></span></li>
-        <li class="a-step" style="--k:2"><i>3</i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5h4v5"/></svg><span><b data-a="st3"></b><small data-a="st3s"></small></span></li>
-      </ol>
-      <p class="a-note" data-a="note3"></p>
+      <img class="a-photo" data-src="assets/lookbook/IZ4051-015.webp" alt="">
+      <div class="a-copy">
+        <span class="a-eyebrow">PICK · PAY · DELIVERED</span>
+        <h2 class="a-h" data-a="s3" style="--i:1"></h2>
+        <ol class="a-dock" style="--i:2"><li><i>01</i><b data-a="st1"></b></li><li><i>02</i><b data-a="st2"></b></li><li><i>03</i><b data-a="st3"></b></li></ol>
+        <p class="a-note" data-a="note3" style="--i:3"></p>
+      </div>
     </section>
     <section class="a-scene" data-s="4">
+      <div id="a4Gallery"></div>
       <div class="a4-head"><h2 class="a-h" data-a="s4"></h2><span class="a4-badge" data-a="badge4"></span></div>
-      <div class="a-vis a4-vis" aria-hidden="true"><i class="tt"></i><img id="a4Img" alt=""></div>
-      <div class="a4-meta"><b id="a4Name"></b><span id="a4Copy"></span><span id="a4Dots"><i></i><i></i><i></i><i></i><i></i></span></div>
-      <p class="a4-promo" data-a="promo"></p>
-      <p class="a-note" data-a="note4"></p>
+      <div class="a-copy a4-card">
+        <div class="a4-now"><b id="a4Name"></b><span id="a4Copy"></span></div>
+        <p class="a4-promo" data-a="promo"></p>
+        <p class="a-note" data-a="note4"></p>
+        <div id="a4Thumbs" aria-hidden="true"></div>
+      </div>
     </section>
   </div>
   <!-- not the first .ben-chip in the document: applyLang() only rewrites the hero chip -->
@@ -1660,46 +1654,59 @@ function arm(){
 }
 // promo copy is conditional by policy: no price claims, rates or stock words on the screensaver
 const ATTRACT_I18N={
-  ko:{s1:'찾던 사이즈,\n없었죠?',s1sub:'괜찮아요. 방법이 있어요.',s2:'여기서 주문하면\n집까지 무료로 보내드려요.',stamp:'무료배송',
-    s3:'고르고, 카운터에서 계산하고,\n집에서 받기.',st1:'패드에서 고르기',st1s:'모델·사이즈·컬러 선택',st2:'카운터에서 결제',st2s:'NPOS로 간편하게',st3:'집 앞까지 무료배송',st3s:'택배로 편하게 받기',
+  ko:{s1:'찾던 사이즈,\n없었나요?',s1sub:'매장에 없는 사이즈와 컬러도 지금 바로 주문할 수 있어요.',s2:'여기서 주문하면\n집까지 무료배송.',pill2:'전 상품 무료배송 · 매장 결제',
+    s3:'고르고, 계산하고,\n집에서 받기.',st1:'패드에서 선택',st2:'카운터 NPOS 결제',st3:'집 앞 무료배송',
     note3:'교환은 어렵고, 반품은 나이키 정책에 따라 신청할 수 있어요.',s4:'오늘 신어보기 좋은 5켤레',badge4:'매장 혜택 확인',
     promo:'매장 프로모션이 붙는 날엔 더 반가운 가격이 될 수 있어요.',note4:'적용 여부와 기간은 직원에게 확인해 주세요.',free:'전 상품 무료배송',cue:'화면을 눌러 찾아보기 →'},
-  en:{s1:'Couldn’t find\nyour size?',s1sub:'No worries — there’s a way.',s2:'Order here and we’ll ship it\nto your door for free.',stamp:'DELIVERY',
-    s3:'Pick it, pay at the counter,\nget it at home.',st1:'Pick on the pad',st1s:'Model, size & color',st2:'Pay at the counter',st2s:'Quick checkout via NPOS',st3:'Free delivery to your door',st3s:'Sent by courier',
+  en:{s1:'Couldn’t find\nyour size?',s1sub:'Sizes and colors we don’t have in store can be ordered right here, right now.',s2:'Order here.\nFree delivery home.',pill2:'Free delivery on everything · Pay in store',
+    s3:'Pick it. Pay.\nGet it at home.',st1:'Pick on the pad',st2:'Pay at the counter (NPOS)',st3:'Free delivery to your door',
     note3:'Exchanges aren’t available; returns follow Nike’s return policy.',s4:'5 pairs worth trying on today',badge4:'Ask about in-store perks',
     promo:'On in-store promotion days, the price may be even friendlier.',note4:'Please check eligibility and dates with our staff.',free:'Free delivery on everything',cue:'Tap the screen to explore →'},
-  zh:{s1:'没找到\n想要的尺码？',s1sub:'别担心，有办法。',s2:'在这里下单，\n免费送货到家。',stamp:'免费配送',
-    s3:'挑选、柜台结账、\n在家收货。',st1:'在平板上挑选',st1s:'选择款式·尺码·颜色',st2:'柜台结账',st2s:'通过 NPOS 快速支付',st3:'免费送货上门',st3s:'快递轻松收货',
+  zh:{s1:'没找到\n想要的尺码？',s1sub:'店里没有的尺码和颜色，现在也能直接下单。',s2:'在这里下单，\n免费送货到家。',pill2:'全场免费配送 · 门店结账',
+    s3:'挑选、结账、\n在家收货。',st1:'在平板上挑选',st2:'柜台 NPOS 结账',st3:'免费送货上门',
     note3:'不支持换货，退货可按耐克政策申请。',s4:'今天值得试穿的 5 双',badge4:'咨询门店礼遇',
     promo:'遇上门店活动日，价格可能会更让人惊喜。',note4:'是否适用及活动期间请咨询店员。',free:'全场免费配送',cue:'轻触屏幕开始浏览 →'},
-  ja:{s1:'お探しのサイズ、\nありませんでしたか？',s1sub:'大丈夫、方法があります。',s2:'ここで注文すれば\nご自宅まで送料無料でお届け。',stamp:'送料無料',
-    s3:'選んで、レジで会計して、\nおうちで受け取り。',st1:'タブレットで選ぶ',st1s:'モデル・サイズ・カラー',st2:'レジでお会計',st2s:'NPOSでスムーズに',st3:'ご自宅まで送料無料',st3s:'宅配でお届け',
+  ja:{s1:'お探しのサイズ、\nありませんでしたか？',s1sub:'店頭にないサイズやカラーも、今すぐここで注文できます。',s2:'ここで注文すれば、\nご自宅まで送料無料。',pill2:'全品送料無料 · 店頭でお支払い',
+    s3:'選んで、払って、\nおうちで受け取り。',st1:'タブレットで選ぶ',st2:'レジでNPOS決済',st3:'ご自宅まで送料無料',
     note3:'交換はできませんが、返品はナイキのポリシーに沿って申請できます。',s4:'今日試したい5足',badge4:'店舗特典を確認',
     promo:'店舗プロモーションの日は、もっとうれしい価格になることも。',note4:'適用の有無や期間はスタッフにご確認ください。',free:'全品送料無料',cue:'画面をタッチして探す →'}
 };
-const A_LANGS=Object.keys(ATTRACT_I18N),A_SCENES=[0,4000,9000,14000],A_LOOP=26000,A_SHOE_MS=2200;
+const A_LANGS=Object.keys(ATTRACT_I18N),A_SCENES=[0,4500,9000,13500],A_LOOP=26000,A_SHOE_MS=2400;
 const aImg=(el,p)=>{el.onerror=()=>{el.onerror=null;el.src=IMGS[p.sku]||NOIMG};el.src=p.img};
-const aScene=n=>$$('.a-scene').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));
+const aScene=n=>{
+  $$('.a-scene').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));
+  $('#attract').classList.toggle('is-light',n===4);
+};
 function aShoe(i,lc){
   const p=LOW_THRU_5[i];aSku=p.sku;
-  aImg($('#a4Img'),p);
   $('#a4Name').textContent=lc==='ko'?p.name:trName(p,lc);
   $('#a4Copy').textContent=p.copy[lc];
-  $$('#a4Dots i').forEach((d,k)=>d.classList.toggle('on',k===i));
-  replay($('#a4Img'),'turn');
+  $$('.a4-shot').forEach((el,k)=>el.classList.toggle('on',k===i));
+  $$('#a4Thumbs i').forEach((el,k)=>el.classList.toggle('on',k===i));
+  replay($('.a4-now'),'swap');
 }
-// one language per 26s loop; scenes at 0/4/9/14s, then the 5 shoes 2.2s apart until 25.3s
+// one language per 26s loop; scenes at 0/4.5/9/13.5s, then the 5 shoes 2.4s apart until 25.5s
 function aRun(){
   aT.forEach(clearTimeout);
   const lc=A_LANGS[aLoop++%A_LANGS.length],tr=ATTRACT_I18N[lc];
   $$('#attract [data-a]').forEach(el=>el.textContent=tr[el.dataset.a]);
   $$('#aLang span').forEach((s,k)=>s.classList.toggle('on',A_LANGS[k]===lc));
+  // scene 4 fades in from the bare studio, not from last loop's fifth shoe
+  $$('.a4-shot.on').forEach(el=>el.classList.remove('on'));
   aT=A_SCENES.map((t,k)=>setTimeout(aScene,t,k+1));
-  LOW_THRU_5.forEach((p,i)=>aT.push(setTimeout(aShoe,A_SCENES[3]+300+i*A_SHOE_MS,i,lc)));
+  LOW_THRU_5.forEach((p,i)=>aT.push(setTimeout(aShoe,A_SCENES[3]+i*A_SHOE_MS,i,lc)));
   aT.push(setTimeout(aRun,A_LOOP));
   replay($('#aBar'),'run');
 }
 $('#aBrand').prepend($('.lockup svg').cloneNode(true));
+// one studio shot + one thumbnail per LOW_THRU_5 entry; a missing shot falls back to the cutout
+LOW_THRU_5.forEach(p=>{
+  const shot=new Image();
+  shot.className='a4-shot';shot.alt='';shot.dataset.src=`assets/lookbook/lowthru-${p.sku}.webp`;
+  shot.onerror=()=>{shot.classList.add('miss');aImg(shot,p)};
+  $('#a4Gallery').append(shot);
+  $('#a4Thumbs').insertAdjacentHTML('beforeend','<i><img alt=""></i>');
+});
 // touchend, not just click: swipes and long presses wake it too, and preventDefault keeps the tap from reaching the button underneath
 ['click','touchend','keydown'].forEach(t=>$('#attract').addEventListener(t,e=>{e.preventDefault();$('#attract').close()}));
 $('#bc').addEventListener('close',()=>{if(bcItem){bcItem=null;render()}});
@@ -1721,8 +1728,8 @@ const ACT={
   attract(){
     if(lang!=='ko'){lang='ko';applyLang()}
     // the screensaver needs no catalog: it shows the fixed LOW_THRU_5 set, so it opens even offline
-    LOW_THRU_5.forEach(p=>{new Image().src=p.img});
-    aImg($('#a2Shoe'),LOW_THRU_5[0]);
+    $$('#a4Thumbs img').forEach((el,i)=>aImg(el,LOW_THRU_5[i]));
+    $$('#attract img[data-src]').forEach(el=>el.src||=el.dataset.src);
     aSku='';aLoop=0;
     $('#attract').showModal();aRun();
   },
