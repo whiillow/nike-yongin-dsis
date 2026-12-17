@@ -1,5 +1,5 @@
 /* Yongin DSIS kiosk shell. Same-origin GET only. Not registered from file://. */
-const CACHE = 'yongin-dsis-v63-shell';
+const CACHE = 'yongin-dsis-v64-shell';
 // own cache: every sync renames CACHE, and the cutouts/lookbooks must survive that.
 const HD_CACHE = 'yongin-dsis-hd-v58';
 const CATALOGS = ['nike_kr_smallsize_catalog.json', 'nike_kr_bigsize_catalog.json', 'nike_kr_af1_catalog.json'];
@@ -10,7 +10,11 @@ const CUTOUTS = [
   './assets/hd/378341-013.webp',
   './assets/hd/HJ9351-001.webp',
   './assets/hd/HV4696-300.webp',
-  // screensaver: full-bleed scene photos + LOW THRU studio shots, so it runs offline
+  // screensaver: full-bleed campaign photos + LOW THRU studio shots, so it runs offline
+  './assets/lookbook/camp-01-studio.webp',
+  './assets/lookbook/camp-02-running.webp',
+  './assets/lookbook/camp-03-winter.webp',
+  './assets/lookbook/camp-04-acg.webp',
   './assets/lookbook/CJ9179-200.webp',
   './assets/lookbook/IR2245-010.webp',
   './assets/lookbook/IZ4051-015.webp',

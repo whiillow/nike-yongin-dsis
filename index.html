@@ -336,9 +336,9 @@ dialog::backdrop{background:rgba(17,17,17,.32)}
 .glint #bccode,.glint #bcstat{animation:fadePop .26s var(--ease)}
 @keyframes fadePop{from{transform:scale(.94);opacity:0}}
 
-/* v63 screensaver: 4 full-bleed Nike lookbook scenes, 26s loop. JS only flips .on per scene, so every animation restarts with its scene;
-   base styles are each scene's end state, so reduced motion shows a still, complete frame */
-#attract{position:fixed;inset:0;z-index:9;width:100%;max-width:none;height:100%;max-height:none;border:0;outline:0;overflow:hidden;--a-safe:calc(max(22px,env(safe-area-inset-bottom)) + 104px);background:#0B0B0C;color:#fff;box-shadow:none;transform:none;text-align:center;touch-action:none;cursor:pointer;transition:opacity .26s var(--ease),overlay .26s allow-discrete,display .26s allow-discrete}
+/* v64 screensaver: 9 slides on one horizontal track (4 campaign photos + 5 LOW THRU studio shots + a clone of slide 1 for the wrap).
+   JS sets --idx and flips .on; every motion is a transition, so .snap (transition:none) can swap the clone for slide 1 without a visible jump */
+#attract{position:fixed;inset:0;z-index:9;width:100%;max-width:none;height:100%;max-height:none;border:0;outline:0;overflow:hidden;--a-safe:calc(max(22px,env(safe-area-inset-bottom)) + 124px);background:#0B0B0C;color:#fff;box-shadow:none;transform:none;text-align:center;touch-action:none;cursor:pointer;transition:opacity .26s var(--ease),overlay .26s allow-discrete,display .26s allow-discrete}
 #attract[open]{display:block;transition-duration:.42s}
 @starting-style{#attract[open]{opacity:0;transform:none}}
 #attract::backdrop{background:none}
@@ -358,25 +358,32 @@ dialog::backdrop{background:rgba(17,17,17,.32)}
 #aLang span{padding:4px 7px;border-radius:99px;transition:background .25s,color .25s}
 #aLang span.on{background:#FA5400;color:#fff}
 @keyframes breathe{50%{transform:scale(.7);opacity:.35}}
-@keyframes aTextRise{from{opacity:0;transform:translateY(14px)}}
-/* scene 4 is a light studio: the brand mark and language pill switch to dark ink */
+/* light slides (studio 1 + LOW THRU): the brand mark, language pill and page dots switch to dark ink */
 .a-brand,.a-brand svg,#aLang{transition:color .6s var(--ease),fill .6s var(--ease),background .6s var(--ease),border-color .6s var(--ease)}
 #attract.is-light .a-brand{color:#111;text-shadow:none}
 #attract.is-light .a-brand svg{fill:#111;filter:none}
 #attract.is-light #aLang{background:rgba(255,255,255,.72);border-color:rgba(17,17,17,.12);color:rgba(17,17,17,.55)}
-.a-stage{position:absolute;inset:0;pointer-events:none}
-/* every scene is a full-bleed photo; the outgoing one keeps its zoom while it fades, then resets unseen */
-.a-scene{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .9s var(--ease),visibility 0s .9s}
-.a-scene.on{opacity:1;visibility:visible;transition-delay:0s}
-.a-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 0s .9s}
-.on .a-photo{transform:scale(1.06);transition:transform 5s ease-out}
-.a-scene:not([data-s="4"])::before,.a-scene:not([data-s="4"])::after{content:"";position:absolute;left:0;right:0;z-index:1}
-.a-scene:not([data-s="4"])::before{top:0;height:24%;background:linear-gradient(rgba(10,10,12,.5),transparent)}
-.a-scene:not([data-s="4"])::after{bottom:0;height:45%;background:linear-gradient(to top,rgba(10,10,12,.88) 0%,rgba(10,10,12,.42) 55%,transparent 100%)}
-.a-scene[data-s="3"]::after{height:58%}
+#attract.snap *{transition:none!important}
+.a-stage{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.a-track{display:flex;height:100%;transform:translate3d(calc(var(--idx,0)*-100%),0,0);transition:transform .88s var(--ease);will-change:transform}
+.a-slide{position:relative;flex:none;width:100%;height:100%;overflow:hidden;background:#0B0B0C}
+.a-slide[data-light]{background:#F5F5F5}
+/* depth: the landing photo grows .97 → 1.05 (4s < every dwell, so the clone is at rest when it is swapped); the leaving one shrinks and dims */
+.a-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(.97);filter:brightness(.72);transition:transform .88s var(--ease),filter .88s var(--ease)}
+.on .a-photo{transform:scale(1.05);filter:none;transition:transform 4s ease-out,filter .88s var(--ease)}
+.a-slide::before,.a-slide::after{content:"";position:absolute;left:0;right:0;z-index:1}
+.a-slide:not([data-light])::before{top:0;height:24%;background:linear-gradient(rgba(10,10,12,.5),transparent)}
+.a-slide:not([data-light])::after{bottom:0;height:48%;background:linear-gradient(to top,rgba(10,10,12,.86) 0%,rgba(10,10,12,.4) 55%,transparent 100%)}
+.a-slide[data-s="3"]::after{height:60%}
+.a-slide[data-s="1"]::after{bottom:0;height:42%;background:linear-gradient(to top,rgba(245,245,245,.92) 0%,rgba(245,245,245,.5) 55%,transparent 100%)}
 .a-copy{position:absolute;left:max(40px,env(safe-area-inset-left));right:max(40px,env(safe-area-inset-right));bottom:var(--a-safe);z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(12px,1.6vh,18px);text-align:left}
-.on .a-copy>*{animation:aTextRise .7s var(--ease) calc(.25s + var(--i,0)*.12s) both}
+/* copy rises in after the slide lands; on the way out it holds until it is off screen, then resets unseen */
+.a-copy>*,.a4-head>*{opacity:0;transform:translateY(14px);transition:opacity 0s .88s,transform 0s .88s}
+.on .a-copy>*,.on .a4-head>*{opacity:1;transform:none;transition:opacity .7s var(--ease) calc(.35s + var(--i,0)*.12s),transform .7s var(--ease) calc(.35s + var(--i,0)*.12s)}
 .a-eyebrow{font:700 clamp(11px,1.5vw,13px)/1 var(--mono);letter-spacing:.2em;color:rgba(255,255,255,.82)}
+.a-slide[data-light] .a-eyebrow{color:rgba(17,17,17,.6)}
+.a-slide[data-light] .a-h{color:#111;text-shadow:none}
+.a-slide[data-light] .a-sub{color:rgba(17,17,17,.74)}
 .a-h{font-size:clamp(34px,min(7vw,4.7vh),60px);font-weight:900;line-height:1.04;letter-spacing:-.05em;color:#fff;white-space:pre-line;text-wrap:balance;text-shadow:0 2px 28px rgba(0,0,0,.28)}
 .a-sub{max-width:30em;font-size:clamp(15px,min(2.4vw,1.8vh),20px);font-weight:500;line-height:1.45;letter-spacing:-.015em;color:rgba(255,255,255,.86)}
 .a-note{font-size:clamp(12px,min(1.7vw,1.4vh),14px);font-weight:500;line-height:1.45;letter-spacing:-.01em;color:rgba(255,255,255,.62)}
@@ -389,36 +396,38 @@ dialog::backdrop{background:rgba(17,17,17,.32)}
 .a-dock li+li{border-left:1px solid rgba(255,255,255,.12)}
 .a-dock i{font:800 12px/1 var(--mono);font-style:normal;letter-spacing:.12em;color:#FF6A1A}
 .a-dock b{font-size:clamp(15px,min(2.3vw,1.8vh),19px);font-weight:800;line-height:1.3;letter-spacing:-.025em;color:#fff}
-/* S4 LOW THRU 5: #F5F5F5 studio shots crossfade under a dark glass card */
-.a-scene[data-s="4"]{background:#F5F5F5}
-/* nudged up so the pair clears the card; the exposed strip is the same studio grey */
-.a4-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#F5F5F5;padding:0 16px;translate:0 -5%;opacity:0;transition:opacity .9s var(--ease),transform 0s .9s}
-.a4-shot.on{opacity:1;transform:scale(1.04);transition:opacity .9s var(--ease),transform 3.3s ease-out}
-.a4-shot.miss{object-fit:contain;padding:22% 10%}
-.a4-head{position:absolute;top:clamp(104px,9.5vh,128px);left:max(40px,env(safe-area-inset-left));right:max(40px,env(safe-area-inset-right));z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:14px;text-align:left}
-.a4-head .a-h{color:#111;font-size:clamp(28px,min(5.4vw,3.6vh),46px);text-shadow:none}
-.a4-badge{display:inline-flex;align-items:center;gap:8px;height:36px;padding:2px 16px 0 14px;border:1.5px solid #111;border-radius:99px;color:#111;font-size:clamp(13px,1.8vw,15px);font-weight:800;white-space:nowrap}
-.a4-badge::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#FA5400}
-.on .a4-head>*{animation:aTextRise .7s var(--ease) .25s both}
-.on .a4-head>.a4-badge{animation-delay:.4s}
-.a4-card{gap:6px;padding:18px 20px 16px;border-radius:24px;background:rgba(17,17,17,.74);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);box-shadow:0 24px 48px -20px rgba(0,0,0,.45)}
-.a4-now{display:flex;flex-direction:column;gap:4px}
-.a4-now.swap{animation:aTextRise .5s var(--ease) both}
-#a4Name{font-size:clamp(22px,min(3.6vw,2.6vh),30px);font-weight:900;letter-spacing:-.04em;color:#fff}
-#a4Copy{font-size:clamp(14px,min(2vw,1.6vh),17px);font-weight:500;color:rgba(255,255,255,.78)}
+/* S5–S9 LOW THRU: one #F5F5F5 studio shot per slide, white spec tag + dark glass card */
+/* contain, nudged up so the pair clears the cards; the exposed strip is the same studio grey */
+.a-lt .a-photo{object-fit:contain;padding:0 16px;translate:0 -13%}
+.a-lt .a-photo.miss{padding:22% 10%}
+.a4-head{position:absolute;top:clamp(104px,9.5vh,128px);left:max(40px,env(safe-area-inset-left));right:max(40px,env(safe-area-inset-right));z-index:2;text-align:left}
+.a4-head .a-h{font-size:clamp(28px,min(5.4vw,3.6vh),46px)}
+.a-spec{align-self:flex-end;display:grid;grid-template-columns:auto auto;gap:7px 18px;padding:14px 18px 13px;border-radius:14px;background:#fff;border:1px solid rgba(17,17,17,.08);box-shadow:0 14px 32px -18px rgba(0,0,0,.3);text-align:left}
+.a-spec span,.a-spec b{font:700 11px/1.2 var(--mono);letter-spacing:.14em;color:rgba(17,17,17,.45)}
+.a-spec b{color:#111;letter-spacing:.06em}
+.a-spec em{grid-column:1/-1;display:flex;align-items:center;gap:7px;padding-top:9px;border-top:1px solid rgba(17,17,17,.1);font-style:normal;font-size:clamp(13px,1.8vw,15px);font-weight:800;line-height:1;letter-spacing:-.01em;color:#111}
+.a-spec em::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#FA5400}
+.a4-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;padding:18px 20px 16px;border-radius:24px;background:rgba(17,17,17,.74);border:1px solid rgba(255,255,255,.1);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);box-shadow:0 24px 48px -20px rgba(0,0,0,.45);text-align:left}
+.a4-name{font-size:clamp(22px,min(3.6vw,2.6vh),30px);font-weight:900;letter-spacing:-.04em;color:#fff}
+.a4-copy{font-size:clamp(14px,min(2vw,1.6vh),17px);font-weight:500;color:rgba(255,255,255,.78)}
 .a4-promo{margin-top:6px;font-size:clamp(14px,min(2vw,1.6vh),16px);font-weight:700;letter-spacing:-.02em;color:#fff}
-#a4Thumbs{display:flex;gap:8px;width:100%;margin-top:8px}
-#a4Thumbs i{flex:1;max-width:76px;aspect-ratio:1;display:grid;place-items:center;border-radius:12px;background:#F5F5F5;border:2px solid transparent;transition:border-color .4s var(--ease),transform .4s var(--ease)}
-#a4Thumbs i.on{border-color:#FA5400;transform:translateY(-2px)}
-#a4Thumbs img{width:86%;height:86%;object-fit:contain}
+.a4-thumbs{display:flex;gap:8px;width:100%;margin-top:8px}
+.a4-thumbs i{flex:1;max-width:76px;aspect-ratio:1;display:grid;place-items:center;border-radius:12px;background:#F5F5F5;border:2px solid transparent}
+.a4-thumbs i.on{border-color:#FA5400;transform:translateY(-2px)}
+.a4-thumbs img{width:86%;height:86%;object-fit:contain}
+/* iOS page dots: the current one stretches into a 28px capsule that fills over the slide's dwell (--d) */
+.a-dots{position:absolute;left:0;right:0;bottom:calc(var(--a-safe) - 34px);z-index:4;display:flex;justify-content:center;gap:7px;pointer-events:none}
+.a-dots i{position:relative;width:7px;height:7px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.4);transition:width .5s var(--ease),background .6s var(--ease)}
+.a-dots i.on{width:28px}
+.a-dots i.on::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:0 50%;animation:aFill var(--d,4s) linear both;transition:background .6s var(--ease)}
+#attract.is-light .a-dots i{background:rgba(17,17,17,.18)}
+#attract.is-light .a-dots i.on::after{background:#111}
+@keyframes aFill{from{transform:scaleX(0)}}
 /* fixed bottom CTA: reuses the hero's free-delivery capsule */
 .a-cta{position:absolute;left:max(24px,env(safe-area-inset-left));right:max(24px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));z-index:4;display:flex;align-items:center;gap:14px;padding:7px;border-radius:99px;background:rgba(17,17,17,.62);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 18px 40px rgba(0,0,0,.45);pointer-events:none}
 .a-cta .ben-chip-free-lg{flex:none;height:56px;font-size:clamp(17px,2.4vw,21px)}
 .a-cue{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:10px;padding-top:2px;font-size:clamp(15px,2.2vw,20px);font-weight:800;letter-spacing:-.02em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .a-cue::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#FA5400;box-shadow:0 0 10px rgba(250,84,0,.8);animation:breathe 2.2s ease-in-out infinite}
-#aBar{position:absolute;left:0;right:0;bottom:0;z-index:5;height:3px;background:var(--or);transform-origin:0 50%}
-#aBar.run{animation:attractBar 26s linear}
-@keyframes attractBar{from{transform:scaleX(0)}}
 
 .lang-btn{gap:5px;padding:0 12px;font-family:var(--mono);font-size:12px;font-weight:800;letter-spacing:.04em}
 .lang-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -597,63 +606,65 @@ dialog{scrollbar-width:none}
     <span class="a-brand" id="aBrand">NIKE YONGIN</span>
     <div id="aLang" aria-hidden="true"><span class="on">KR</span><span>EN</span><span>中文</span><span>日本語</span></div>
   </div>
-  <!-- copy comes from ATTRACT_I18N via [data-a]; the loop switches language every 26s -->
+  <!-- copy comes from ATTRACT_I18N via [data-a]; the language advances once per lap -->
   <div class="a-stage">
-    <!-- photos load from data-src when the screensaver first opens -->
-    <section class="a-scene" data-s="1">
-      <img class="a-photo" data-src="assets/lookbook/CJ9179-200.webp" alt="">
-      <div class="a-copy">
-        <span class="a-eyebrow">NIKE YONGIN · IN-STORE ORDER</span>
-        <h2 class="a-h" data-a="s1" style="--i:1"></h2>
-        <p class="a-sub" data-a="s1sub" style="--i:2"></p>
-      </div>
-    </section>
-    <section class="a-scene" data-s="2">
-      <img class="a-photo" data-src="assets/lookbook/IR2245-010.webp" alt="">
-      <div class="a-copy">
-        <span class="a-eyebrow">FREE SHIPPING · DIRECT TO DOOR</span>
-        <h2 class="a-h" data-a="s2" style="--i:1"></h2>
-        <span class="a-pill" data-a="pill2" style="--i:2"></span>
-      </div>
-    </section>
-    <section class="a-scene" data-s="3">
-      <img class="a-photo" data-src="assets/lookbook/IZ4051-015.webp" alt="">
-      <div class="a-copy">
-        <span class="a-eyebrow">PICK · PAY · DELIVERED</span>
-        <h2 class="a-h" data-a="s3" style="--i:1"></h2>
-        <ol class="a-dock" style="--i:2"><li><i>01</i><b data-a="st1"></b></li><li><i>02</i><b data-a="st2"></b></li><li><i>03</i><b data-a="st3"></b></li></ol>
-        <p class="a-note" data-a="note3" style="--i:3"></p>
-      </div>
-    </section>
-    <section class="a-scene" data-s="4">
-      <div id="a4Gallery"></div>
-      <div class="a4-head"><h2 class="a-h" data-a="s4"></h2><span class="a4-badge" data-a="badge4"></span></div>
-      <div class="a-copy a4-card">
-        <div class="a4-now"><b id="a4Name"></b><span id="a4Copy"></span></div>
-        <p class="a4-promo" data-a="promo"></p>
-        <p class="a-note" data-a="note4"></p>
-        <div id="a4Thumbs" aria-hidden="true"></div>
-      </div>
-    </section>
+    <!-- photos load from data-src when the screensaver first opens; JS appends the 5 LOW THRU slides and a clone of slide 1 -->
+    <div class="a-track">
+      <section class="a-slide" data-s="1" data-light>
+        <img class="a-photo" data-src="assets/lookbook/camp-01-studio.webp" alt="">
+        <div class="a-copy">
+          <span class="a-eyebrow">NIKE YONGIN · IN-STORE ORDER</span>
+          <h2 class="a-h" data-a="s1" style="--i:1"></h2>
+          <p class="a-sub" data-a="s1sub" style="--i:2"></p>
+          <span class="a-pill" data-a="more" style="--i:3"></span>
+        </div>
+      </section>
+      <section class="a-slide" data-s="2">
+        <img class="a-photo" data-src="assets/lookbook/camp-02-running.webp" alt="">
+        <div class="a-copy">
+          <span class="a-eyebrow">FREE SHIPPING · DIRECT TO DOOR</span>
+          <h2 class="a-h" data-a="s2" style="--i:1"></h2>
+          <span class="a-pill" data-a="pill2" style="--i:2"></span>
+        </div>
+      </section>
+      <section class="a-slide" data-s="3">
+        <img class="a-photo" data-src="assets/lookbook/camp-03-winter.webp" alt="">
+        <div class="a-copy">
+          <span class="a-eyebrow">PICK · PAY · DELIVERED</span>
+          <h2 class="a-h" data-a="s3" style="--i:1"></h2>
+          <ol class="a-dock" style="--i:2"><li><i>01</i><b data-a="st1"></b></li><li><i>02</i><b data-a="st2"></b></li><li><i>03</i><b data-a="st3"></b></li></ol>
+          <p class="a-note" data-a="note3" style="--i:3"></p>
+        </div>
+      </section>
+      <section class="a-slide" data-s="4">
+        <img class="a-photo" data-src="assets/lookbook/camp-04-acg.webp" alt="">
+        <div class="a-copy">
+          <span class="a-eyebrow">ACG · GORE-TEX · WINTER</span>
+          <h2 class="a-h" data-a="w" style="--i:1"></h2>
+          <p class="a-sub" data-a="wsub" style="--i:2"></p>
+          <span class="a-pill" data-a="more" style="--i:3"></span>
+        </div>
+      </section>
+    </div>
   </div>
+  <div class="a-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <!-- not the first .ben-chip in the document: applyLang() only rewrites the hero chip -->
   <div class="a-cta"><span class="ben-chip ben-chip-free-lg" data-a="free"></span><span class="a-cue" data-a="cue"></span></div>
-  <i id="aBar"></i>
 </dialog>
 
 <script async src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js" integrity="sha384-Kk5SjBOKprEnGfyBWfD2zROFd1Cu8kwOXxG2GIhYPcoDL2rBJS9P8Ud1ZMy4412a" crossorigin="anonymous"></script>
 <script>
-// Scene 4 uses {sku, name, img, copy[lang]} independently of ordering and pricing.
+// Screensaver slides 5–9 use {sku, cat, name, img, copy[lang]} independently of ordering and pricing.
 const LOW_THRU_5 = [
-  {sku:'HM6803-021',name:'보메로 18',img:'assets/hd/HM6803-021.webp',copy:{
+  {sku:'HM6803-021',cat:'ROAD RUNNING',name:'보메로 18',img:'assets/hd/HM6803-021.webp',copy:{
     ko:'여유롭게 달리고 싶은 날이라면',en:'For days when you feel like an easy run',zh:'想轻松慢跑时',ja:'ゆったり走りたい日に'}},
-  {sku:'HF1078-002',name:'프리 2025',img:'assets/hd/HF1078-002.webp',copy:{
+  {sku:'HF1078-002',cat:'WORKOUT',name:'프리 2025',img:'assets/hd/HF1078-002.webp',copy:{
     ko:'가볍게 몸을 풀고 싶다면',en:'For a light warm-up',zh:'想轻松热身时',ja:'軽く体をほぐしたい日に'}},
-  {sku:'378341-013',name:'샥스 NZ',img:'assets/hd/378341-013.webp',copy:{
+  {sku:'378341-013',cat:'LIFESTYLE',name:'샥스 NZ',img:'assets/hd/378341-013.webp',copy:{
     ko:'레트로한 포인트를 더하고 싶다면',en:'For a touch of retro style',zh:'想添一点复古感时',ja:'レトロな雰囲気を添えたい日に'}},
-  {sku:'HJ9351-001',name:'T90 SP',img:'assets/hd/HJ9351-001.webp',copy:{
+  {sku:'HJ9351-001',cat:'LIFESTYLE',name:'T90 SP',img:'assets/hd/HJ9351-001.webp',copy:{
     ko:'축구 감성을 일상에 담고 싶다면',en:'For a football-inspired everyday look',zh:'想把足球风融入日常时',ja:'普段の装いにサッカーのエッセンスを加えたい日に'}},
-  {sku:'HV4696-300',name:'에어맥스 95 G',img:'assets/hd/HV4696-300.webp',copy:{
+  {sku:'HV4696-300',cat:'GOLF',name:'에어맥스 95 G',img:'assets/hd/HV4696-300.webp',copy:{
     ko:'필드에서 색다른 스타일을 원한다면',en:'For a fresh look on the course',zh:'想在高尔夫球场换个造型时',ja:'ゴルフコースで気分を変えたい日に'}}
 ];
 
@@ -1644,7 +1655,7 @@ function toast(txt){
 
 /* attract screen: a modal dialog, so a refresh in progress waits for it like for any other sheet */
 const IDLE_MS=45000;
-let idleT,aT=[],aLoop=0,aSku='';
+let idleT,aT,aLoop=0,aIdx=0,aLc='ko',aSku='';
 function arm(){
   clearTimeout(idleT);
   if(!$('#attract').open)idleT=setTimeout(()=>{
@@ -1657,65 +1668,89 @@ const ATTRACT_I18N={
   ko:{s1:'찾던 사이즈,\n없었나요?',s1sub:'매장에 없는 사이즈와 컬러도 지금 바로 주문할 수 있어요.',s2:'여기서 주문하면\n집까지 무료배송.',pill2:'전 상품 무료배송 · 매장 결제',
     s3:'고르고, 계산하고,\n집에서 받기.',st1:'패드에서 선택',st2:'카운터 NPOS 결제',st3:'집 앞 무료배송',
     note3:'교환은 어렵고, 반품은 나이키 정책에 따라 신청할 수 있어요.',s4:'오늘 신어보기 좋은 5켤레',badge4:'매장 혜택 확인',
-    promo:'매장 프로모션이 붙는 날엔 더 반가운 가격이 될 수 있어요.',note4:'적용 여부와 기간은 직원에게 확인해 주세요.',free:'전 상품 무료배송',cue:'화면을 눌러 찾아보기 →'},
+    promo:'매장 프로모션이 붙는 날엔 더 반가운 가격이 될 수 있어요.',note4:'적용 여부와 기간은 직원에게 확인해 주세요.',free:'전 상품 무료배송',cue:'화면을 눌러 찾아보기 →',
+    w:'매장에 없는 겨울 아이템도\n바로 주문.',wsub:'ACG 고어텍스부터 패딩까지, 패드에서 고르고 집으로 받아보세요.',more:'더 보러 가기'},
   en:{s1:'Couldn’t find\nyour size?',s1sub:'Sizes and colors we don’t have in store can be ordered right here, right now.',s2:'Order here.\nFree delivery home.',pill2:'Free delivery on everything · Pay in store',
     s3:'Pick it. Pay.\nGet it at home.',st1:'Pick on the pad',st2:'Pay at the counter (NPOS)',st3:'Free delivery to your door',
     note3:'Exchanges aren’t available; returns follow Nike’s return policy.',s4:'5 pairs worth trying on today',badge4:'Ask about in-store perks',
-    promo:'On in-store promotion days, the price may be even friendlier.',note4:'Please check eligibility and dates with our staff.',free:'Free delivery on everything',cue:'Tap the screen to explore →'},
+    promo:'On in-store promotion days, the price may be even friendlier.',note4:'Please check eligibility and dates with our staff.',free:'Free delivery on everything',cue:'Tap the screen to explore →',
+    w:'Winter gear not in store?\nOrder it now.',wsub:'From ACG GORE-TEX to puffers: pick on the pad, get it at home.',more:'See more'},
   zh:{s1:'没找到\n想要的尺码？',s1sub:'店里没有的尺码和颜色，现在也能直接下单。',s2:'在这里下单，\n免费送货到家。',pill2:'全场免费配送 · 门店结账',
     s3:'挑选、结账、\n在家收货。',st1:'在平板上挑选',st2:'柜台 NPOS 结账',st3:'免费送货上门',
     note3:'不支持换货，退货可按耐克政策申请。',s4:'今天值得试穿的 5 双',badge4:'咨询门店礼遇',
-    promo:'遇上门店活动日，价格可能会更让人惊喜。',note4:'是否适用及活动期间请咨询店员。',free:'全场免费配送',cue:'轻触屏幕开始浏览 →'},
+    promo:'遇上门店活动日，价格可能会更让人惊喜。',note4:'是否适用及活动期间请咨询店员。',free:'全场免费配送',cue:'轻触屏幕开始浏览 →',
+    w:'店里没有的冬季单品，\n也能马上下单。',wsub:'从 ACG GORE-TEX 到羽绒服，在平板上挑选，送货到家。',more:'查看更多'},
   ja:{s1:'お探しのサイズ、\nありませんでしたか？',s1sub:'店頭にないサイズやカラーも、今すぐここで注文できます。',s2:'ここで注文すれば、\nご自宅まで送料無料。',pill2:'全品送料無料 · 店頭でお支払い',
     s3:'選んで、払って、\nおうちで受け取り。',st1:'タブレットで選ぶ',st2:'レジでNPOS決済',st3:'ご自宅まで送料無料',
     note3:'交換はできませんが、返品はナイキのポリシーに沿って申請できます。',s4:'今日試したい5足',badge4:'店舗特典を確認',
-    promo:'店舗プロモーションの日は、もっとうれしい価格になることも。',note4:'適用の有無や期間はスタッフにご確認ください。',free:'全品送料無料',cue:'画面をタッチして探す →'}
+    promo:'店舗プロモーションの日は、もっとうれしい価格になることも。',note4:'適用の有無や期間はスタッフにご確認ください。',free:'全品送料無料',cue:'画面をタッチして探す →',
+    w:'店頭にない冬アイテムも、\nすぐに注文。',wsub:'ACG GORE-TEXからダウンまで、タブレットで選んでご自宅へ。',more:'もっと見る'}
 };
-const A_LANGS=Object.keys(ATTRACT_I18N),A_SCENES=[0,4500,9000,13500],A_LOOP=26000,A_SHOE_MS=2400;
+// 4 campaign slides × 4.2s + 5 LOW THRU × 3.2s ≈ 33s per lap, one language per lap
+const A_LANGS=Object.keys(ATTRACT_I18N),A_N=9,A_MS=i=>i<4?4200:3200;
 const aImg=(el,p)=>{el.onerror=()=>{el.onerror=null;el.src=IMGS[p.sku]||NOIMG};el.src=p.img};
-const aScene=n=>{
-  $$('.a-scene').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));
-  $('#attract').classList.toggle('is-light',n===4);
-};
-function aShoe(i,lc){
-  const p=LOW_THRU_5[i];aSku=p.sku;
-  $('#a4Name').textContent=lc==='ko'?p.name:trName(p,lc);
-  $('#a4Copy').textContent=p.copy[lc];
-  $$('.a4-shot').forEach((el,k)=>el.classList.toggle('on',k===i));
-  $$('#a4Thumbs i').forEach((el,k)=>el.classList.toggle('on',k===i));
-  replay($('.a4-now'),'swap');
-}
-// one language per 26s loop; scenes at 0/4.5/9/13.5s, then the 5 shoes 2.4s apart until 25.5s
-function aRun(){
-  aT.forEach(clearTimeout);
-  const lc=A_LANGS[aLoop++%A_LANGS.length],tr=ATTRACT_I18N[lc];
-  $$('#attract [data-a]').forEach(el=>el.textContent=tr[el.dataset.a]);
+// LOW_THRU_5 names and lines ride the same [data-a] path as the rest, as n0..n4 / c0..c4
+function aText(lc,skip){
+  const tr={...ATTRACT_I18N[lc]};
+  LOW_THRU_5.forEach((p,i)=>{tr['n'+i]=lc==='ko'?p.name:trName(p,lc);tr['c'+i]=p.copy[lc]});
+  $$('#attract [data-a]').forEach(el=>{if(!skip?.contains(el))el.textContent=tr[el.dataset.a]});
   $$('#aLang span').forEach((s,k)=>s.classList.toggle('on',A_LANGS[k]===lc));
-  // scene 4 fades in from the bare studio, not from last loop's fifth shoe
-  $$('.a4-shot.on').forEach(el=>el.classList.remove('on'));
-  aT=A_SCENES.map((t,k)=>setTimeout(aScene,t,k+1));
-  LOW_THRU_5.forEach((p,i)=>aT.push(setTimeout(aShoe,A_SCENES[3]+i*A_SHOE_MS,i,lc)));
-  aT.push(setTimeout(aRun,A_LOOP));
-  replay($('#aBar'),'run');
+}
+// snap: jump without transitions (open, and swapping the clone for the real slide 1)
+function aSet(i,snap){
+  const at=$('#attract'),s=$$('.a-slide')[i];
+  at.classList.toggle('snap',!!snap);
+  at.style.setProperty('--idx',i);
+  at.style.setProperty('--d',A_MS(i%A_N)+'ms');
+  at.classList.toggle('is-light','light' in s.dataset);
+  $$('.a-slide').forEach(el=>el.classList.toggle('on',el===s));
+  $$('.a-dots i').forEach((el,k)=>el.classList.toggle('on',k===i%A_N));
+  aSku=s.dataset.sku||aSku;
+  if(snap){void at.offsetWidth;at.classList.remove('snap')}
+}
+// always forward: slide 9 → clone of slide 1; the swap back to index 0 waits for the next tick, when the clone's zoom has settled,
+// so it is invisible (a transitionend reset would catch the zoom mid-way)
+function aGo(){
+  if(aIdx===A_N){aText(aLc);aSet(aIdx=0,true)}
+  // new lap, new language: everywhere except the slide that is leaving
+  if(++aIdx===A_N){aLc=A_LANGS[++aLoop%A_LANGS.length];aText(aLc,$$('.a-slide')[A_N-1])}
+  aSet(aIdx);
+  aT=setTimeout(aGo,A_MS(aIdx%A_N));
+}
+function aRun(){
+  clearTimeout(aT);
+  aLoop=aIdx=0;aLc=A_LANGS[0];aSku='';
+  aText(aLc);aSet(0,true);
+  aT=setTimeout(aGo,A_MS(0));
 }
 $('#aBrand').prepend($('.lockup svg').cloneNode(true));
-// one studio shot + one thumbnail per LOW_THRU_5 entry; a missing shot falls back to the cutout
-LOW_THRU_5.forEach(p=>{
-  const shot=new Image();
-  shot.className='a4-shot';shot.alt='';shot.dataset.src=`assets/lookbook/lowthru-${p.sku}.webp`;
+// one slide per LOW_THRU_5 entry (a missing studio shot falls back to the cutout), then the clone of slide 1 for the forward wrap
+LOW_THRU_5.forEach((p,i)=>{
+  $('.a-track').insertAdjacentHTML('beforeend',`<section class="a-slide a-lt" data-light data-sku="${p.sku}">
+    <img class="a-photo" data-src="assets/lookbook/lowthru-${p.sku}.webp" alt="">
+    <div class="a4-head"><h2 class="a-h" data-a="s4"></h2></div>
+    <div class="a-copy">
+      <div class="a-spec"><span>SKU</span><b>${p.sku}</b><span>CATEGORY</span><b>${p.cat}</b><em data-a="badge4"></em></div>
+      <div class="a4-card" style="--i:1"><b class="a4-name" data-a="n${i}"></b><span class="a4-copy" data-a="c${i}"></span>
+        <p class="a4-promo" data-a="promo"></p><p class="a-note" data-a="note4"></p>
+        <div class="a4-thumbs" aria-hidden="true">${LOW_THRU_5.map((_,k)=>`<i${k===i?' class="on"':''}><img alt=""></i>`).join('')}</div>
+      </div>
+    </div>
+  </section>`);
+  const shot=$('.a-track').lastElementChild.querySelector('.a-photo');
   shot.onerror=()=>{shot.classList.add('miss');aImg(shot,p)};
-  $('#a4Gallery').append(shot);
-  $('#a4Thumbs').insertAdjacentHTML('beforeend','<i><img alt=""></i>');
 });
+$('.a-track').append($('.a-slide').cloneNode(true));
+console.assert($$('.a-slide').length===A_N+1&&$$('.a-dots i').length===A_N,'screensaver: 9 slides + clone, 9 dots');
 // touchend, not just click: swipes and long presses wake it too, and preventDefault keeps the tap from reaching the button underneath
 ['click','touchend','keydown'].forEach(t=>$('#attract').addEventListener(t,e=>{e.preventDefault();$('#attract').close()}));
 $('#bc').addEventListener('close',()=>{if(bcItem){bcItem=null;render()}});
 $('#attract').addEventListener('close',()=>{
-  aT.forEach(clearTimeout);aScene(0);
+  clearTimeout(aT);
   visits.clear();
   lastTap.i=-1;
   af1Mode=false;
-  // land on the LOW THRU shoe the customer last saw, if it is in the current shelf
+  // land on the LOW THRU shoe on screen (or last seen), if it is in the current shelf
   const i=visibleList().findIndex(p=>p.sku===aSku);
   select(i<0?0:i);
   arm();
@@ -1728,9 +1763,8 @@ const ACT={
   attract(){
     if(lang!=='ko'){lang='ko';applyLang()}
     // the screensaver needs no catalog: it shows the fixed LOW_THRU_5 set, so it opens even offline
-    $$('#a4Thumbs img').forEach((el,i)=>aImg(el,LOW_THRU_5[i]));
+    $$('.a4-thumbs img').forEach((el,i)=>aImg(el,LOW_THRU_5[i%LOW_THRU_5.length]));
     $$('#attract img[data-src]').forEach(el=>el.src||=el.dataset.src);
-    aSku='';aLoop=0;
     $('#attract').showModal();aRun();
   },
   async refresh(b){
