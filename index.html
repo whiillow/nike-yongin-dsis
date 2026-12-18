@@ -1858,7 +1858,10 @@ function drawCode(){
 }
 function openBarcode(custom=null){
   bcItem=(custom&&custom.sku)?custom:null;
-  const p=bcItem||cur(),S=sizesOf(p);
+  const p=bcItem||cur();
+  if(!p)return;
+  const S=sizesOf(p);
+  if(!bcItem&&!S.some(s=>s.avail&&s.label===sz))return;
   if(bcItem){
     const pref=bcItem._prefSz&&S.find(s=>s.avail&&s.label===bcItem._prefSz);
     bcSz=(pref||S.find(s=>s.avail)||S[0])?.label||'';
@@ -2135,7 +2138,8 @@ $('#attract').addEventListener('close',()=>{
 ['pointerdown','touchstart','keydown','wheel','input','click','close'].forEach(t=>document.addEventListener(t,arm,{capture:true,passive:true}));
 arm();
 
-let lastTap={i:-1,t:0};
+let lastTap={i:-1,t:0,sku:''};
+document.addEventListener('pointercancel',()=>{lastTap.i=-1});
 const ACT={
   attract(){
     if(lang!=='ko'){lang='ko';applyLang()}
@@ -2168,6 +2172,7 @@ const ACT={
   close(el){el.closest('dialog').close()}
 };
 document.addEventListener('click',e=>{
+  if(!e.target.closest('button[data-card]'))lastTap.i=-1;
   if(e.target.matches('dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();return}
   const t=e.target.closest('button');
   if(!t){
@@ -2193,10 +2198,19 @@ document.addEventListener('click',e=>{
   else if(d.recobc){const m=activeFinder().moods[mood]||[];const sp=productPool(cat).find(p=>p.sku===d.recobc)||sportProd(d.recobc,m[0],m[4],m[3],m[5]);if(sp)openBarcode(sp)}
   else if(d.sw){
     const focused=document.activeElement===t;
-    varSku=d.sw;render();
+    // Keep this model's selected size if it is available in the new color.
+    varSku=szOf=d.sw;render();
     if(focused)$('#spotTxt [data-sw][aria-pressed="true"]')?.focus({preventScroll:true});
   }
-  else if(d.card){const i=+d.card,now=Date.now(),dbl=lastTap.i===i&&now-lastTap.t<450;lastTap={i,t:dbl?0:now};select(i);if(dbl)openBarcode()}
+  else if(d.card){
+    const i=+d.card,now=Date.now();
+    // Re-selecting the active card must not reset the chosen color and size.
+    if(i!==idx)select(i);
+    const sku=cur()?.sku;
+    const dbl=sku&&lastTap.i===i&&lastTap.sku===sku&&now-lastTap.t<450;
+    lastTap={i:dbl?-1:i,t:now,sku};
+    if(dbl)openBarcode();
+  }
   else if(d.go)select(+d.go);
   else if(d.mood){
     mood=+d.mood;
