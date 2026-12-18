@@ -77,9 +77,9 @@
         },
         {
           "label": "240",
-          "upc": "193152246843",
-          "avail": false,
-          "level": "OOS"
+          "upc": "193152246850",
+          "avail": true,
+          "level": "HIGH"
         },
         {
           "label": "245",
@@ -4159,8 +4159,8 @@
           },
           {
             "label": "240",
-            "upc": "193152246843",
-            "avail": false
+            "upc": "193152246850",
+            "avail": true
           },
           {
             "label": "245",
