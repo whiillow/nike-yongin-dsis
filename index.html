@@ -64,17 +64,23 @@ s{color:#9A9AA2;font-weight:500}
 .tabs{--thumb:linear-gradient(180deg,#FFFFFF,#F3F5F9)}
 .tabs button[aria-pressed=true]{color:var(--ink)}
 .tabs::before{box-shadow:0 1px 3px rgba(15,23,42,.18),0 0 0 .5px rgba(15,23,42,.08),inset 0 1px 0 #fff}
-#tabs.has-lens::before{visibility:hidden;transition:none}
-#tabs.has-lens,#tabs.has-lens button{touch-action:pan-y pinch-zoom}
-#tabs.is-dragging,#tabs.is-dragging button{cursor:grabbing}
+.seg.has-lens::before{visibility:hidden;transition:none}
+.seg.has-lens,.seg.has-lens button{touch-action:pan-y pinch-zoom}
+.has-lens.is-dragging,.has-lens.is-dragging button{cursor:grabbing}
 #tabs.has-lens button:focus-visible{outline:none}
 #tabs.has-lens button:focus-visible::after{content:"";position:absolute;inset:2px;z-index:2;border:2px solid var(--ink);border-radius:inherit;pointer-events:none}
-.category-lens{position:absolute;top:50%;left:0;z-index:1;pointer-events:none;border-radius:999px;isolation:isolate;background:linear-gradient(180deg,#eef2f9 0%,#fff 11%,#f5f8fb 34%,#ecf1f9 77%,#e0e7f2 89%,#fff 99%);box-shadow:0 0 0 .6px #67779455,0 1px 2px #3344603b,0 4px 9px -2px #52648257,0 12px 20px -9px #1427444d}
+:root{--selection-glass:linear-gradient(180deg,#eef2f9 0%,#fff 11%,#f5f8fb 34%,#ecf1f9 77%,#e0e7f2 89%,#fff 99%);--selection-glass-compact:0 0 0 .55px #6777944b,0 1px 3px #52648242,inset 0 0 0 1px #ffffffaf,inset 0 0 3px 1px #9babc373,inset 0 2px 3px #fff}
+.category-lens{position:absolute;top:50%;left:0;z-index:1;pointer-events:none;border-radius:999px;isolation:isolate;background:var(--selection-glass);box-shadow:0 0 0 .6px #67779455,0 1px 2px #3344603b,0 4px 9px -2px #52648257,0 12px 20px -9px #1427444d}
 .category-lens::before,.category-lens::after,.category-lens canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
 .category-lens::before{content:"";background:radial-gradient(82% 48% at 66% 1%,#fff9,transparent 80%),linear-gradient(120deg,#becce15e 2%,#ffffff69 13%,transparent 30%,#ffffff40 76%,#b7c4dc55 96%);box-shadow:inset 0 0 0 1.2px #ffffffaf,inset 0 0 5px 2px #9babc373,inset 0 4px 8px #fff,inset 1px -4px 5px #ffffff9f}
 .category-lens::after{content:"";background:radial-gradient(80% 42% at var(--glint,37%) 0%,#fff 0%,#ffffffad 7%,transparent 32%),radial-gradient(60% 10% at 75% 99%,#fff,transparent),linear-gradient(175deg,#ffffff75 1%,transparent 26%,transparent 70%,#ffffff5e);box-shadow:inset 1.5px 1.5px 1.6px #fff,inset -1.3px -1.2px 1px #fbfeff,inset 0 -2.5px 2.2px -1px #8291ab88,inset 0 3px 4px -1px #667c97aa}
+.category-lens.compact-lens{top:0;box-shadow:var(--selection-glass-compact)}
+.compact-lens::before{background:linear-gradient(90deg,#8eadd56b,transparent 11%,transparent 89%,#c7aad17a);box-shadow:none;opacity:var(--rim,0)}
+.compact-lens::after{background:radial-gradient(56% 24% at var(--glint,37%) 0%,#fff,transparent);box-shadow:none}
+.has-lens > button > .lens-label{position:relative;z-index:2}
 @media(forced-colors:active){
-  #tabs button[aria-pressed=true]{border:2px solid Highlight;color:Highlight}
+  :is(.lens-group > button,#big295Btn,#small235Btn,#af1Btn)[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px;color:Highlight}
+  :is(.lens-group > button,#big295Btn,#small235Btn,#af1Btn)[aria-pressed=true]:focus-visible{outline-offset:2px}
   #tabs.has-lens button:focus-visible::after{border-color:CanvasText}
 }
 /* one scrollable row, however many sizes Nike.com lists; the 2px bleed keeps pillPop from being clipped */
@@ -143,8 +149,13 @@ time{display:none}
 /* 235- · 295+ · AF1: equal-width 3D capsules on the same 28px row, so the trio reads symmetric */
 :is(#big295Btn,#small235Btn,#af1Btn){position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:28px;margin:-3px 0;padding:1px 12px 0;border:0;border-radius:99px;background:linear-gradient(180deg,#fff,#F1F3F7);color:var(--ink);font-size:11.5px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(15,23,42,.10),0 0 0 .5px rgba(15,23,42,.08);transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s var(--ease),color .2s var(--ease)}
 :is(#big295Btn,#small235Btn,#af1Btn)::after{content:"";position:absolute;inset:-10px 0}
-:is(#big295Btn,#small235Btn,#af1Btn):active{transform:scale(.95);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(15,23,42,.08)}
 :is(#big295Btn,#small235Btn,#af1Btn)[aria-pressed=true]{background:linear-gradient(180deg,#3A3A3C,#111);color:#fff;box-shadow:var(--raise)}
+@media(forced-colors:none){
+  :is(#big295Btn,#small235Btn,#af1Btn):active{transform:scale(.975);background:var(--selection-glass);box-shadow:var(--selection-glass-compact);color:var(--ink)}
+}
+@media(prefers-reduced-motion:reduce){
+  :is(#big295Btn,#small235Btn,#af1Btn):active{transform:none}
+}
 
 #sfilters{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:-6px 0 12px}
 #sfilters button{height:32px;padding:0 12px;border:1px solid var(--edge);border-radius:99px;background:#fff;color:var(--t2);font-size:12px;font-weight:700;cursor:pointer;transition:background .18s,color .18s,border-color .18s}
@@ -152,11 +163,12 @@ time{display:none}
 .smeta{font-size:11.5px;font-weight:600;color:var(--t2);margin:-4px 0 10px}
 .find-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
 .find-head h2{margin-bottom:0;flex:none}
-#sport{--n:5;flex:none;width:270px;height:28px;margin:-3px 0;padding:2px}
+#sport{--n:5;flex:none;width:270px;max-width:100%;height:28px;margin:-3px 0;padding:2px}
 #sport::before{top:2px;bottom:2px;left:2px;width:calc((100% - 4px)/5)}
 #sport button{font-size:11.5px;letter-spacing:-.01em;color:var(--t2)}
 #sport button[aria-pressed=true]{color:#fff}
 #sport button::after{content:"";position:absolute;inset:-10px 0}
+:is(#shelf,#gender,#rangeFilter,#sport).lens-group{grid-template-columns:repeat(var(--n),minmax(max-content,1fr))}
 .cdots{display:inline-flex;align-items:center;gap:3px;flex:none}
 .cdot,.sw{display:inline-grid;place-items:center;border:1px solid rgba(17,17,17,.24);border-radius:50%;background:#EBEDF2}
 .cdot{width:15px;height:15px;overflow:hidden}
@@ -239,6 +251,10 @@ h1{font-size:18px;font-weight:900;line-height:1.2;letter-spacing:-.03em}
 .chips{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px;margin-bottom:10px}
 .chip{height:36px;border:none;border-radius:99px;background:linear-gradient(180deg,#FFFFFF,#ECEFF5);color:#48484D;font-size:12.5px;font-weight:700;white-space:nowrap;box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgba(15,23,42,.10),0 1px 2px rgba(15,23,42,.08);transition:transform .4s var(--ease),background .4s var(--ease),color .4s var(--ease),box-shadow .4s var(--ease)}
 .chip[aria-pressed=true]{background:linear-gradient(180deg,#3A3A3C,#111113);color:#fff;font-weight:800;box-shadow:var(--raise)}
+#chips,#sfilters{position:relative}
+:is(#shelf,#gender,#rangeFilter,#sport,#chips,#sfilters).has-lens > button[aria-pressed=true]{color:var(--ink)}
+:is(#chips,#sfilters).has-lens > button[aria-pressed=true]{background:linear-gradient(180deg,#fff,#eceff5);box-shadow:0 0 0 .5px rgba(15,23,42,.10)}
+@media(min-width:700px){#chips.has-lens,#chips.has-lens button{touch-action:pan-y pinch-zoom}}
 .reco{display:grid;grid-template-columns:102px minmax(0,1fr) auto;gap:6px 18px;min-height:96px;padding:14px 20px;border-radius:24px;border-color:var(--line);box-shadow:var(--ios-card);align-items:center;cursor:pointer;transition:border-color .25s var(--ease),box-shadow .25s var(--ease)}
 .reco:active{border-color:rgba(17,17,17,.22)}
 .reco .reco-thumb{width:100%;aspect-ratio:800/460;margin:-4px 0;border-radius:16px;background:transparent;overflow:hidden;display:flex;align-items:center;justify-content:center}
@@ -492,6 +508,7 @@ dialog::backdrop{background:rgba(17,17,17,.32)}
 
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;animation:none!important;scroll-behavior:auto!important}
+  .category-lens,.category-lens::before,.category-lens::after{transition:none!important}
   #attract{transition-duration:.26s!important}
   #attract[open]{transition-duration:.42s!important}}
 @keyframes fadeIn{from{opacity:0}}
@@ -1148,7 +1165,7 @@ function applyLang(){
   $('#bc .hint').textContent=t.bcHint;
   $$('#sport button').forEach(b=>{if(t.sport[b.dataset.sport])b.textContent=t.sport[b.dataset.sport]});
   render();
-  categoryLens?.measure();
+  for(const lens of selectionLenses.values())lens?.measure();
 }
 const productTitle=p=>lang==='ko'?(p._af1Title||KO[p.model||p.sku]||p.ko||p.name):trName(p,lang);
 const LI={en:0,zh:1,ja:2};
@@ -1897,7 +1914,11 @@ if(CSS.supports('width','1cqw')){
 }
 // touch the DOM only when markup changes, so thumbs slide and focus survives
 const fill=(el,h)=>{if(el._h!==h)el.innerHTML=el._h=h};
-const press=(el,i,buttons=el.children)=>{el.style.setProperty('--i',i);[...buttons].forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
+const press=(el,i)=>{
+  el.style.setProperty('--i',i);
+  [...el.querySelectorAll(':scope > button')].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+  selectionLenses.get(el)?.select(i);
+};
 // reading offsetWidth between remove and add makes the CSS animation start over
 const replay=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
 
@@ -1936,9 +1957,7 @@ function render(){
     fill($('.dock .cta'),`<span class="cta-label">${T().scan} · ${esc(sz)} · ${won(p.price)}</span>`);
     $('.dock .cta').disabled=!S.some(s=>s.avail);
   }
-  const categoryIndex=CATS.indexOf(cat);
-  press(categoryTabs,categoryIndex,categoryButtons);
-  categoryLens?.select(categoryIndex);
+  press(categoryTabs,CATS.indexOf(cat));
   fill($('#catName'),`<span>${T().tabs[cat]}</span>`);
   press($('#shelf'),collection?-1:Object.keys(T().shelf).indexOf(shelfMode));
   press($('#gender'),GENDERS.indexOf(genderFilter));
@@ -2190,7 +2209,7 @@ function search(){
   const q=$('#sq').value.trim();
   const size=q.match(SIZE_QUERY);
   const mode=sFilter==='af1'?'af1':size?.[1]||(/빅사이즈/.test(q)?'295+':sFilter);
-  $$('#sfilters button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sf===mode));
+  press($('#sfilters'),$$('#sfilters button').findIndex(b=>b.dataset.sf===mode));
   const small=['235-','220','225','230','235'].includes(mode);
   const kind=mode==='all'||mode==='af1'?mode:small?'small':'big';
   const tokens=searchTokens(mode==='af1'?q:q.replace(size?.[0]||'',' ').replace('빅사이즈',''));
@@ -2489,12 +2508,13 @@ let currentDay;
 setInterval(()=>{
   if(currentDay!==koreaDate.format(new Date())&&!$('dialog[open]'))render();
 },15000);
-function createCategoryLens(tabs,buttons){
-  const last=buttons.length-1;
+function createSelectionLens(tabs,{category=false,draggable=true,scrollable=false}={}){
+  let buttons=[];
   const buttonIndex=target=>buttons.indexOf(target.closest('button'));
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const forcedColors=matchMedia('(forced-colors: active)');
   let cancelPress=()=>{};
+  tabs.classList.add('lens-group');
   tabs.addEventListener('keydown',event=>{
     const i=buttonIndex(event.target);
     if(i<0)return;
@@ -2502,39 +2522,47 @@ function createCategoryLens(tabs,buttons){
       if(cancelPress())event.preventDefault();
       return;
     }
-    const next={ArrowLeft:(i+last)%buttons.length,ArrowRight:(i+1)%buttons.length,Home:0,End:last};
+    const next={ArrowLeft:(i+buttons.length-1)%buttons.length,ArrowRight:(i+1)%buttons.length,Home:0,End:buttons.length-1};
     if(!Object.hasOwn(next,event.key))return;
     event.preventDefault();
     cancelPress();
     const button=buttons[next[event.key]];
     button.focus({preventScroll:true});
+    if(scrollable&&tabs.scrollWidth>tabs.clientWidth){
+      const left=button.offsetLeft-tabs.scrollLeft,right=left+button.offsetWidth-tabs.clientWidth;
+      tabs.scrollLeft+=left<0?left:Math.max(0,right);
+    }
     button.click();
   });
 
-  const lens=document.createElement('div'),canvas=document.createElement('canvas');
-  const source=document.createElement('canvas');
+  const lens=document.createElement('span');
+  const canvas=category?document.createElement('canvas'):null;
+  const source=category?document.createElement('canvas'):null;
   let ctx,sourceCtx;
-  try{
-    ctx=canvas.getContext('2d');
-    sourceCtx=source.getContext('2d',{willReadFrequently:true});
-  }catch{return null}
-  if(!ctx||!sourceCtx||!window.Path2D||!sourceCtx.roundRect||!window.ResizeObserver)return null;
-  lens.className='category-lens';
+  if(category){
+    try{
+      ctx=canvas.getContext('2d');
+      sourceCtx=source.getContext('2d',{willReadFrequently:true});
+    }catch{}
+    if(ctx&&sourceCtx)lens.append(canvas);
+  }
+  const graphics=!!(ctx&&sourceCtx&&window.Path2D&&sourceCtx.roundRect);
+  lens.className=category?'category-lens':'category-lens compact-lens';
   lens.setAttribute('aria-hidden','true');
   lens.hidden=true;
-  lens.append(canvas);
   tabs.append(lens);
 
   const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
   const sourceScale=3;
-  let active=0,position=0,speed=0,bulge=0,bulgeSpeed=0,frame=0,previousTime=0;
-  let gesture=null,blockPointerClick=false,ready=false;
+  let active=-1,position=0,speed=0,bulge=0,bulgeSpeed=0,frame=0,previousTime=0;
+  let gesture=null,blockedPointer=null,ready=false,geometry=[];
   let firstCenter,step,width,height,tabWidth,tabHeight,ratio,sourcePixels,optics,pixels;
 
   function paintSource(rect){
-    source.width=Math.ceil(rect.width*sourceScale);
-    source.height=Math.ceil(rect.height*sourceScale);
+    source.width=Math.ceil(tabWidth*sourceScale);
+    source.height=Math.ceil(tabHeight*sourceScale);
     const c=sourceCtx;
+    const scaleX=tabWidth/rect.width,scaleY=tabHeight/rect.height;
     c.scale(sourceScale,sourceScale);
     c.fillStyle=c.strokeStyle='#111113';
     c.lineWidth=1.85;
@@ -2545,8 +2573,8 @@ function createCategoryLens(tabs,buttons){
       const style=getComputedStyle(button);
       const paths=[...svg.querySelectorAll('path')].map(path=>new Path2D(path.getAttribute('d')));
       c.save();
-      c.translate(icon.left-rect.left,icon.top-rect.top);
-      c.scale(icon.width/24,icon.height/24);
+      c.translate((icon.left-rect.left)*scaleX,(icon.top-rect.top)*scaleY);
+      c.scale(icon.width*scaleX/24,icon.height*scaleY/24);
       if(button.dataset.cat==='equipment'){
         const shape=svg.querySelector('rect');
         const bag=new Path2D();
@@ -2571,7 +2599,7 @@ function createCategoryLens(tabs,buttons){
       if('letterSpacing' in c)c.letterSpacing=style.letterSpacing==='normal'?'0px':style.letterSpacing;
       c.textAlign='center';
       c.textBaseline='middle';
-      c.fillText(label.textContent,text.left-rect.left+text.width/2,text.top-rect.top+text.height/2);
+      c.fillText(label.textContent,(text.left-rect.left+text.width/2)*scaleX,(text.top-rect.top+text.height/2)*scaleY);
     }
     sourcePixels=c.getImageData(0,0,source.width,source.height).data;
   }
@@ -2605,7 +2633,23 @@ function createCategoryLens(tabs,buttons){
   }
 
   function draw(){
-    const center=firstCenter+position*step,expansion=clamp(bulge,0,1.1);
+    lens.hidden=active<0;
+    if(lens.hidden)return;
+    const expansion=clamp(bulge,0,1.1);
+    if(!category){
+      // Keep compact labels in the DOM above the lens at their original size.
+      const index=clamp(position,0,geometry.length-1),left=Math.floor(index),mix=index-left;
+      const a=geometry[left],b=geometry[Math.ceil(index)];
+      const w=a.width+(b.width-a.width)*mix,h=a.height+(b.height-a.height)*mix;
+      const x=a.x+(b.x-a.x)*mix,y=a.y+(b.y-a.y)*mix;
+      lens.style.width=w+'px';
+      lens.style.height=h+'px';
+      lens.style.transform=`translate3d(${x-w/2}px,${y-h/2}px,0) scale(${1+.013*expansion},${1+.027*expansion})`;
+      lens.style.setProperty('--glint',(38+index/Math.max(1,buttons.length-1)*25)+'%');
+      lens.style.setProperty('--rim',Math.min(.25,Math.abs(index-Math.round(index))));
+      return;
+    }
+    const center=firstCenter+position*step;
     const stretchX=1+expansion*.064,stretchY=1+expansion*.11;
     lens.style.transform=`translate3d(${center-width/2}px,-50%,0) scale(${stretchX},${stretchY})`;
     lens.style.setProperty('--glint',(26+position*24)+'%');
@@ -2632,19 +2676,19 @@ function createCategoryLens(tabs,buttons){
   function snap(){
     cancelAnimationFrame(frame);
     frame=speed=bulge=bulgeSpeed=0;
-    position=active;
+    position=Math.max(active,0);
     if(ready)draw();
   }
 
   function tick(now){
-    const dt=Math.min(.033,(now-previousTime)/1000)/5;
+    const dt=clamp((now-previousTime)/1000,0,.033)/5;
     previousTime=now;
     const target=gesture?.drag?gesture.at:active;
     const expanded=gesture||Math.abs(active-position)>.05?1:0;
-    const stiffness=gesture?.drag?62:21;
+    const stiffness=gesture?.drag?62:category?21:29;
     for(let n=0;n<5;n++){
       speed+=(stiffness**2*(target-position)-1.69*stiffness*speed)*dt;
-      position=clamp(position+speed*dt,-.016,last+.016);
+      position=clamp(position+speed*dt,-.016,buttons.length-1+.016);
       bulgeSpeed+=(650*(expanded-bulge)-36*bulgeSpeed)*dt;
       bulge+=bulgeSpeed*dt;
     }
@@ -2656,7 +2700,7 @@ function createCategoryLens(tabs,buttons){
   }
 
   function run(){
-    if(!ready)return;
+    if(!ready||active<0)return;
     if(reduced.matches||document.hidden){snap();return}
     if(!frame){previousTime=performance.now();frame=requestAnimationFrame(tick)}
   }
@@ -2669,93 +2713,136 @@ function createCategoryLens(tabs,buttons){
     if(tabs.hasPointerCapture(id))tabs.releasePointerCapture(id);
   }
 
-  cancelPress=()=>{
+  cancelPress=(blockClick=true)=>{
     if(!gesture)return false;
-    blockPointerClick=true;
+    if(blockClick)blockedPointer=gesture.id;
     endGesture();
     run();
     return true;
   };
 
+  function refreshButtons(){
+    const next=[...tabs.querySelectorAll(':scope > button')];
+    const replaced=next.length!==buttons.length||next.some((button,i)=>button!==buttons[i]);
+    buttons=next;
+    if(!category){
+      for(const button of buttons){
+        if(button.firstElementChild)continue;
+        const label=document.createElement('span');
+        label.className='lens-label';
+        label.textContent=button.textContent;
+        button.replaceChildren(label);
+      }
+    }
+    if(!tabs.contains(lens))tabs.append(lens);
+    return replaced;
+  }
+
+  function readGeometry(){
+    return buttons.map(button=>({
+      x:button.offsetLeft+button.offsetWidth/2,y:button.offsetTop+button.offsetHeight/2,
+      width:button.offsetWidth,height:button.offsetHeight-1
+    }));
+  }
+
   function measure(force=true){
-    const rect=tabs.getBoundingClientRect();
+    const layoutWidth=tabs.offsetWidth,layoutHeight=tabs.offsetHeight;
     const pixelRatio=clamp(devicePixelRatio||1,1.5,2.25);
-    if(!force&&ready&&rect.width===tabWidth&&rect.height===tabHeight&&pixelRatio===ratio)return;
+    if(!force&&ready&&layoutWidth===tabWidth&&layoutHeight===tabHeight&&pixelRatio===ratio)return;
+    refreshButtons();
     cancelPress();
     ready=false;
     lens.hidden=true;
     tabs.classList.remove('has-lens');
-    if(!rect.width||!rect.height||forcedColors.matches){snap();return}
-    const first=buttons[0].getBoundingClientRect(),second=buttons[1].getBoundingClientRect();
-    tabWidth=rect.width;
-    tabHeight=rect.height;
+    if(!layoutWidth||!layoutHeight||buttons.length<2||forcedColors.matches||(category&&!graphics)){snap();return}
+    tabWidth=layoutWidth;
+    tabHeight=layoutHeight;
     ratio=pixelRatio;
-    firstCenter=first.left-rect.left+first.width/2;
-    step=second.left-first.left;
-    width=first.width+3;
-    height=tabHeight+3;
-    lens.style.width=width+'px';
-    lens.style.height=height+'px';
-    canvas.width=Math.ceil(width*ratio);
-    canvas.height=Math.ceil(height*ratio);
-    try{paintSource(rect);mapOptics()}catch{snap();return}
+    tabs.classList.add('has-lens');
+    geometry=readGeometry();
+    firstCenter=geometry[0].x;
+    step=geometry[1].x-firstCenter;
+    if(category){
+      width=geometry[0].width+3;
+      height=tabHeight+3;
+      lens.style.width=width+'px';
+      lens.style.height=height+'px';
+      canvas.width=Math.ceil(width*ratio);
+      canvas.height=Math.ceil(height*ratio);
+      try{paintSource(tabs.getBoundingClientRect());mapOptics()}catch{tabs.classList.remove('has-lens');snap();return}
+    }
     ready=true;
     snap();
-    lens.hidden=false;
-    tabs.classList.add('has-lens');
+  }
+
+  function positionAt(clientX){
+    const center=geometry[gesture.i].x+(clientX-gesture.x)*gesture.scale;
+    const right=geometry.findIndex(item=>item.x>center);
+    if(right<0)return geometry.length-1;
+    if(right===0)return 0;
+    const left=geometry[right-1].x;
+    return right-1+(center-left)/(geometry[right].x-left);
   }
 
   tabs.addEventListener('pointerdown',event=>{
     if(!event.isPrimary||event.button!==0||gesture)return;
-    blockPointerClick=false;
+    blockedPointer=null;
     const i=buttonIndex(event.target);
-    if(!ready||i<0)return;
-    gesture={id:event.pointerId,x:event.clientX,y:event.clientY,i,at:position,drag:false};
+    if(!ready||i<0||active<0)return;
+    gesture={id:event.pointerId,x:event.clientX,y:event.clientY,i,at:position,drag:false,
+      scale:tabWidth/tabs.getBoundingClientRect().width};
     run();
   });
   window.addEventListener('pointermove',event=>{
     if(gesture?.id!==event.pointerId)return;
     const dx=event.clientX-gesture.x,dy=event.clientY-gesture.y;
     if(!gesture.drag){
-      if(Math.abs(dy)>6&&Math.abs(dy)>Math.abs(dx)){cancelPress();return}
+      // Let native touch slop decide whether vertical movement is a tap or scroll.
+      if(Math.abs(dy)>6&&Math.abs(dy)>Math.abs(dx)){cancelPress(false);return}
       if(Math.abs(dx)<4||Math.abs(dx)<Math.abs(dy))return;
+      if(!draggable||(scrollable&&tabs.scrollWidth>tabs.clientWidth)){cancelPress(false);return}
       gesture.drag=true;
       tabs.classList.add('is-dragging');
       tabs.setPointerCapture(event.pointerId);
     }
-    gesture.at=clamp(gesture.i+dx/step,0,last);
+    gesture.at=positionAt(event.clientX);
     if(!reduced.matches)run();
   },{passive:true});
   window.addEventListener('pointerup',event=>{
-    if(gesture?.id!==event.pointerId)return;
-    const {drag,i,x}=gesture;
-    const next=clamp(Math.round(i+(event.clientX-x)/step),0,last);
-    endGesture();
-    if(drag){
-      blockPointerClick=true;
-      if(document.activeElement===buttons[i])buttons[next].focus({preventScroll:true});
-      buttons[next].click();
+    const id=event.pointerId;
+    if(gesture?.id===id){
+      const {drag,i}=gesture;
+      const next=drag?Math.round(positionAt(event.clientX)):i;
+      endGesture();
+      if(drag){
+        // Route the drag through the same delegated activation as a native tap.
+        blockedPointer=id;
+        if(document.activeElement===buttons[i])buttons[next].focus({preventScroll:true});
+        buttons[next].click();
+      }
+      run();
     }
-    run();
+    if(blockedPointer===id)setTimeout(()=>{if(blockedPointer===id)blockedPointer=null},0);
   });
   for(const event of ['pointercancel','lostpointercapture']){
     tabs.addEventListener(event,e=>{
-      if(gesture?.id===e.pointerId&&(e.type==='pointercancel'||e.target===tabs))cancelPress();
+      if(e.type==='pointercancel'&&blockedPointer===e.pointerId)blockedPointer=null;
+      if(gesture?.id===e.pointerId&&(e.type==='pointercancel'||e.target===tabs))cancelPress(false);
     });
   }
   tabs.addEventListener('click',event=>{
-    if(blockPointerClick&&event.isTrusted&&event.detail>0){
-      blockPointerClick=false;
-      event.stopPropagation();
+    if(blockedPointer!==null&&(!('pointerId' in event)||event.pointerId===blockedPointer)&&event.isTrusted&&event.detail>0){
+      blockedPointer=null;
+      event.stopImmediatePropagation();
     }
   },true);
   reduced.addEventListener('change',()=>{cancelPress();snap()});
   forcedColors.addEventListener('change',()=>measure());
-  window.addEventListener('blur',cancelPress);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelPress();snap()}});
-  const resize=new ResizeObserver(()=>measure(false));
-  resize.observe(tabs);
-  for(const surface of [canvas,source]){
+  window.addEventListener('blur',()=>cancelPress(false));
+  window.addEventListener('resize',()=>measure(false));
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelPress(false);snap()}});
+  if(window.ResizeObserver)new ResizeObserver(()=>measure(false)).observe(tabs);
+  for(const surface of graphics?[canvas,source]:[]){
     surface.addEventListener('contextlost',()=>{
       cancelPress();
       ready=false;
@@ -2771,9 +2858,15 @@ function createCategoryLens(tabs,buttons){
   return {
     measure,
     select(index){
-      if(active===index)return;
-      active=index;
-      if(ready){
+      const replaced=refreshButtons();
+      const previous=active;
+      active=index<buttons.length?index:-1;
+      if(replaced||(!ready&&tabs.offsetWidth)){measure();return}
+      if(previous===active)return;
+      if(ready&&!category)geometry=readGeometry();
+      // A wrapped search filter changes rows without sweeping the other controls.
+      if(active<0||previous<0||geometry[previous]?.y!==geometry[active]?.y){snap();return}
+      if(ready&&category){
         try{paintSource(tabs.getBoundingClientRect())}catch{measure();return}
       }
       run();
@@ -2784,7 +2877,10 @@ function createCategoryLens(tabs,buttons){
 const categoryTabs=$('#tabs');
 categoryTabs.innerHTML=CATS.map(c=>`<button type="button" data-cat="${c}" aria-controls="cards">${TAB_SVG[c]}<span></span></button>`).join('');
 const categoryButtons=[...categoryTabs.children];
-const categoryLens=createCategoryLens(categoryTabs,categoryButtons);
+const selectionLenses=new Map([
+  [categoryTabs,{category:true}],[$('#shelf'),{}],[$('#gender'),{}],[$('#rangeFilter'),{}],
+  [$('#sport'),{}],[$('#chips'),{scrollable:true}],[$('#sfilters'),{draggable:false}]
+].map(([group,options])=>[group,createSelectionLens(group,options)]));
 applyLang();document.body.dataset.ready='1';
 let lastAutoSync=0;
 async function loadCatalog(kind,force=false){
