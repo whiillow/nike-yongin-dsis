@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="icon" href="data:,">
 <style>
-:root{--or:#FA5400;--sale:#B33A00;--canvas:#E8EDF5;--canvas-bg:radial-gradient(ellipse at 45% 0%,#F8FAFD 0%,transparent 66%),linear-gradient(180deg,#EBF0F7,var(--canvas));--ink:#111113;--t2:#5E5E61;--panel:#F2F2F7;--surface:#FFFFFF;--edge:rgba(15,23,42,.08);--line:rgba(15,23,42,.08);--ease:cubic-bezier(.22,1,.36,1);--mono:Menlo,ui-monospace,monospace;--ios-card:0 0 0 1px rgba(15,23,42,.07),inset 0 1.5px 0 rgba(255,255,255,.98),inset 0 -2px 4px rgba(15,23,42,.07),0 1px 2px rgba(15,23,42,.08),0 10px 22px -4px rgba(15,23,42,.16),0 24px 44px -14px rgba(15,23,42,.16);--ios-sel:0 0 0 2px #111113,inset 0 1.5px 0 #fff,inset 0 -2px 4px rgba(15,23,42,.06),0 2px 4px rgba(15,23,42,.10),0 14px 28px -6px rgba(15,23,42,.22),0 28px 50px -16px rgba(15,23,42,.20);--raise:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.12),0 1px 2px rgba(15,23,42,.18);--shoe-shadow:drop-shadow(0 9px 6px rgba(15,23,42,.18)) drop-shadow(0 2px 2px rgba(15,23,42,.08))}
+:root{--or:#FA5400;--sale:#B33A00;--canvas:#E8EDF5;--canvas-bg:radial-gradient(ellipse at 45% 0%,#F8FAFD 0%,transparent 66%),linear-gradient(180deg,#EBF0F7,var(--canvas));--ink:#111113;--t2:#5E5E61;--panel:#F2F2F7;--surface:#FFFFFF;--edge:rgba(15,23,42,.08);--line:rgba(15,23,42,.08);--ease:cubic-bezier(.22,1,.36,1);--mono:Menlo,ui-monospace,monospace;--ios-card:0 0 0 1px rgba(15,23,42,.07),inset 0 1.5px 0 rgba(255,255,255,.98),inset 0 -2px 4px rgba(15,23,42,.07),0 1px 2px rgba(15,23,42,.08),0 10px 22px -4px rgba(15,23,42,.16),0 24px 44px -14px rgba(15,23,42,.16);--ios-sel:0 0 0 2px #111113,inset 0 1.5px 0 #fff,inset 0 -2px 4px rgba(15,23,42,.06),0 2px 4px rgba(15,23,42,.10),0 14px 28px -6px rgba(15,23,42,.22),0 28px 50px -16px rgba(15,23,42,.20);--raise:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.12),0 1px 2px rgba(15,23,42,.18);--shoe-shadow:drop-shadow(0 1px 1px rgba(15,23,42,.2))}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overscroll-behavior:none}
 body{background:var(--canvas-bg);color:var(--ink);font-family:Inter,"Apple SD Gothic Neo",Pretendard,-apple-system,"Noto Sans KR",sans-serif;font-size:14px;line-height:1.4;word-break:keep-all;font-variant-numeric:tabular-nums;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;overflow:hidden;touch-action:manipulation}
@@ -43,8 +43,8 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .tools{display:flex;gap:8px;margin-left:auto}
 .lockup{flex:none;display:flex;align-items:center;gap:12px;font-size:12px;font-weight:800;letter-spacing:.14em;white-space:nowrap}
 .lockup svg{width:48px;height:18px;fill:var(--ink)}
-.box img{filter:var(--shoe-shadow);object-fit:contain;object-position:center bottom}
-:is(.box,.reco-thumb) img:is([data-photo-matte],[src^="https://"]:not([src*="/e_trim/"])){filter:none}
+/* Only padded HD cutouts have room for a shadow. Inline and CDN crops can touch the slot edge. */
+:is(.box,.reco-thumb) img[src^="assets/hd/"]:not([data-photo-matte]){filter:var(--shoe-shadow)}
 /* v5: aligned cutouts sit flat on the white card — no forced studio tilt */
 .shoe img,.card[aria-pressed=true] .shoe img,.spot .shoe img{rotate:0deg}
 .sale,.off{color:var(--sale)}
@@ -229,7 +229,7 @@ h1{font-size:18px;font-weight:900;line-height:1.2;letter-spacing:-.03em}
 .reco{display:grid;grid-template-columns:102px minmax(0,1fr) auto;gap:6px 18px;min-height:96px;padding:14px 20px;border-radius:24px;border-color:var(--line);box-shadow:var(--ios-card);align-items:center;cursor:pointer;transition:border-color .25s var(--ease),box-shadow .25s var(--ease)}
 .reco:active{border-color:rgba(17,17,17,.22)}
 .reco .reco-thumb{width:100%;aspect-ratio:800/460;margin:-4px 0;border-radius:16px;background:transparent;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.reco .reco-thumb img{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:var(--shoe-shadow)}
+.reco .reco-thumb img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
 .reco .reco-body{min-width:0;display:flex;flex-direction:column;animation:rise .6s var(--ease)}
 .reco b{font-size:19px;font-weight:900;line-height:1.2;letter-spacing:-.03em;color:var(--ink)}
 .reco .sku{display:flex;align-items:center;gap:8px;height:20px;margin-top:4px;white-space:nowrap}
@@ -680,6 +680,7 @@ dialog{scrollbar-width:none}
     #cards .box, #spotImg, #reco .reco-thumb { container-type:size; }
     /* Match the visible cutout to its slot. Keep room for the contact shadow. */
     img[data-cutout-shape][src^="assets/hd/"] {
+      --shoe-shadow:drop-shadow(0 3px 2.2px rgba(15,23,42,.18)) drop-shadow(0 1px 1px rgba(15,23,42,.08));
       --cutout-inset:10px;
       --cutout-top:10px;
       --cutout-bottom:10px;
