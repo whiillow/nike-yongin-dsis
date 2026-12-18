@@ -44,7 +44,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .lockup{flex:none;display:flex;align-items:center;gap:12px;font-size:12px;font-weight:800;letter-spacing:.14em;white-space:nowrap}
 .lockup svg{width:48px;height:18px;fill:var(--ink)}
 .box img{filter:var(--shoe-shadow);object-fit:contain;object-position:center bottom}
-.card .box img[src^="https://"]:not([src*="/e_trim/"]){mix-blend-mode:multiply;filter:none}
+:is(.box,.reco-thumb) img:is([data-photo-matte],[src^="https://"]:not([src*="/e_trim/"])){filter:none}
 /* v5: aligned cutouts sit flat on the white card — no forced studio tilt */
 .shoe img,.card[aria-pressed=true] .shoe img,.spot .shoe img{rotate:0deg}
 .sale,.off{color:var(--sale)}
@@ -145,11 +145,16 @@ time{display:none}
 #sport button[aria-pressed=true]{color:#fff}
 #sport button::after{content:"";position:absolute;inset:-10px 0}
 .cdots{display:inline-flex;align-items:center;gap:3px;flex:none}
-.cdot{width:7px;height:7px;border-radius:50%;border:1px solid rgba(17,17,17,.22);display:inline-block}
-.swatches{display:inline-flex;align-items:center;gap:5px;margin-left:4px;flex:none}
-.sw{position:relative;width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(17,17,17,.24);padding:0;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
-.sw::after{content:"";position:absolute;inset:-10px}
-.sw[aria-pressed=true]{box-shadow:0 0 0 2px #F6F6F6,0 0 0 3.5px var(--ink);transform:scale(1.08)}
+.cdot,.sw{display:inline-grid;place-items:center;border:1px solid rgba(17,17,17,.24);border-radius:50%;background:#EBEDF2}
+.cdot{width:15px;height:15px;overflow:hidden}
+.cdot[data-current]{box-shadow:0 0 0 1px var(--ink)}
+.swatches{display:inline-flex;align-items:center;flex-wrap:wrap;max-width:100%;gap:8px}
+.sw{width:46px;height:46px;padding:4px;flex:none}
+.sw[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+.sw img,.cdot img{width:100%;height:100%;min-height:0;object-fit:contain;border-radius:50%}
+.sw img,.sw-missing{grid-area:1/1}
+.sw img{background:#EBEDF2}
+.sw-missing{font:600 11px var(--mono)}
 .empty-g{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:12px;height:212px;border:1px dashed var(--edge);border-radius:20px;color:var(--t2);font-size:13px;font-weight:600}
 @keyframes spin{to{transform:rotate(1turn)}}
 #toast{position:absolute;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));z-index:5;width:max-content;max-width:calc(100% - 48px);padding:13px 22px 10px;border-radius:24px;background:var(--ink);color:#fff;font-size:13px;font-weight:600;text-align:center;opacity:0;visibility:hidden;transform:translate(-50%,12px);transition:opacity .3s var(--ease),transform .3s var(--ease),visibility .3s;pointer-events:none}
@@ -203,8 +208,9 @@ h1{font-size:18px;font-weight:900;line-height:1.2;letter-spacing:-.03em}
 .card .tag,.card .sku{flex:none;height:14px;margin:0 4px;color:var(--t2);font-size:11px;font-weight:600;line-height:14px;letter-spacing:0}
 .card .tag,.card .sku>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .card .sku{display:flex;align-items:center;gap:4px}
-.card .cdots{gap:2px}
-.card .cdot{width:6px;height:6px}
+.card .sku>span:first-child{flex:none}
+.card .cdots{gap:2px;flex:0 1 auto;min-width:0}
+.card .cdot{width:14px;height:14px;min-width:0}
 .pr{font-variant-numeric:tabular-nums;white-space:nowrap}
 .pr strong{font-size:16px;font-weight:900;line-height:22px;letter-spacing:-.02em;white-space:nowrap}
 .pr strong.sale{color:var(--sale)}
@@ -531,6 +537,7 @@ dialog{scrollbar-width:none}
   .cta{height:48px;font-size:15px}}
 @media (min-width:700px) and (orientation:portrait) {
   .scroll { gap:clamp(14px,1.8vh,24px); padding-top:10px; padding-bottom:6px; }
+  .scroll[data-category="equipment"] { row-gap:12px; padding-bottom:10px; }
   .hero-banner { min-height:clamp(144px,13.6vh,178px); padding:20px 28px; }
   .hero-title { font-size:clamp(36px,5.8vw,48px); }
   .hero-sub { font-size:14px; }
@@ -631,6 +638,10 @@ dialog{scrollbar-width:none}
   .bar { padding-bottom:max(10px,env(safe-area-inset-bottom)); }
   .bar .hint { margin-bottom:4px; font-size:12px; line-height:14px; color:var(--t2); }
   .dock .cta { height:56px; font-size:17px; }
+}
+@media (min-width:1100px) and (max-height:840px) and (orientation:landscape) {
+  .scroll[data-category="equipment"] { row-gap:7px; }
+  .scroll[data-category="equipment"] .hero-banner { min-height:clamp(93px,calc(20vh - 52px),134px); padding-block:10px; }
 }
 @media (min-width:1360px) and (min-height:820px) and (max-height:960px) and (orientation:landscape) {
   #cards .card { --media-height:clamp(148px,calc(27vh - 86px),166px); --name-leading:20px; }
@@ -976,8 +987,19 @@ function applyLang(){
   $$('#sport button').forEach(b=>{if(t.sport[b.dataset.sport])b.textContent=t.sport[b.dataset.sport]});
   render();
 }
-const ko=p=>lang==='ko'?(p._af1Title||KO[p.model||p.sku]||p.ko||p.name):trName(p,lang);
+const productTitle=p=>lang==='ko'?(p._af1Title||KO[p.model||p.sku]||p.ko||p.name):trName(p,lang);
 const LI={en:0,zh:1,ja:2};
+const colorsFor=p=>PROD_META[p.model||p.sku]?.c||[];
+function withoutColorSuffix(name,colors){
+  if(!name||colors.length<2)return name;
+  // Existing color suffixes can describe the base SKU. Retain other descriptors such as gender.
+  return name.replace(/\s*[（(]([^()（）]+)[)）]/g,(part,label)=>{
+    const normalized=label.trim().toLowerCase();
+    const basic=/^(?:blk|wht|黑|白|黒|블랙|화이트|black|white)$/i.test(normalized);
+    return basic||colors.some(row=>[row[2],trCol(row[2])].some(value=>value.toLowerCase()===normalized))?'':part;
+  });
+}
+const ko=p=>withoutColorSuffix(productTitle(p),colorsFor(p));
 const PROD_I18N={
   'HM6803-021':['Vomero 18','Vomero 18','ボメロ 18'],
   'HF1078-002':['Free 2025','Free 2025','フリー 2025'],
@@ -1374,7 +1396,7 @@ function productPool(c){
   for(const p of base){
     for(const [sku,,colorLabel] of PROD_META[p.sku]?.c||[]){
       if(sku!==p.sku&&LIVE_EXTRA[sku]){
-        add({...p,sku,model:p.sku,gender:genderOf(p),colorLabel,ko:KO[p.sku]||p.ko});
+        add({...p,sku,model:p.sku,gender:genderOf(p),colorLabel,imageUrl:null,ko:KO[p.sku]||p.ko});
       }
     }
   }
@@ -1504,13 +1526,13 @@ const baseCur=()=>{const list=visibleList();return list[idx]||list[0]};
 
 function cur(b=baseCur()){
   if(!b||!varSku||varSku===b.sku)return b;
-  const sw=(PROD_META[b.sku]?.c||[]).find(x=>x[0]===varSku);
+  const sw=colorsFor(b).find(x=>x[0]===varSku);
   if(!sw)return b;
   const l=LIVE_EXTRA[sw[0]];
   const pr=l?.price||sw[3]||b.price;
   const orig=l?(l.fullPrice>pr?l.fullPrice:null):(sw[4]||null);
-  const szs=l?.sizes?.length?l.sizes.map(s=>({label:s.label,upc:s.upc,avail:!!s.avail})):(sw[5]?Z(sw[5]):b.sizes);
-  return {...b,sku:sw[0],colorLabel:sw[2],price:pr,originalPrice:orig,sizes:szs,nikeUrl:l?.pdpUrl||sw[6]||b.nikeUrl};
+  const szs=l?.sizes?.length?l.sizes.map(s=>({label:s.label,upc:s.upc,avail:!!s.avail})):(sw[5]?Z(sw[5]):[]);
+  return {...b,sku:sw[0],model:b.model||b.sku,imageUrl:null,colorLabel:sw[2],price:pr,originalPrice:orig,sizes:szs,nikeUrl:l?.pdpUrl||sw[6]||nike(sw[0])};
 }
 function allItems(){
   return CATS.flatMap(c=>productPool(c).map(p=>({c,p})));
@@ -1523,7 +1545,113 @@ function stock(p,S){
   return `<span>${txt}</span><a href="${esc(url(p))}" target="_blank" rel="noopener">${t.live}</a>`;
 }
 
-const thumb=p=>p.imageUrl||IMGS[p.sku]||VAR_IMGS[p.sku]||NOIMG;
+function availableColors(p){
+  return colorsFor(p).filter(([sku,,,,,sizes])=>{
+    if(sku===p.sku)return true;
+    const live=LIVE_EXTRA[sku];
+    return live?orderable(live):!!sizes&&orderable({sizes:Z(sizes)});
+  });
+}
+const inlinePhoto=sku=>IMGS[sku]||VAR_IMGS[sku]||'';
+const thumb=p=>p.imageUrl||inlinePhoto(p.sku)||NOIMG;
+const nikeCDN=src=>src.startsWith('https://static.nike.com/');
+const productPhoto=(src,fallback=NOIMG,attrs='')=>
+  `<img${nikeCDN(src)?' crossorigin="anonymous"':''} src="${esc(src)}" data-fb="${esc(fallback)}" ${attrs}>`;
+function setProductPhoto(el,src,fallback=NOIMG){
+  el.style.removeProperty('content');
+  el.removeAttribute('data-photo-matte');
+  if(nikeCDN(src))el.crossOrigin='anonymous';else el.removeAttribute('crossorigin');
+  el.dataset.fb=fallback;
+  el.src=src;
+}
+document.addEventListener('error',event=>{
+  const el=event.target;
+  if(!(el instanceof HTMLImageElement)||!el.dataset.fb)return;
+  const next=el.dataset.fb;
+  if(el.getAttribute('src')!==next)setProductPhoto(el,next);
+  else if(next!==NOIMG)setProductPhoto(el,NOIMG);
+},true);
+const colorPhoto=sku=>{
+  const src=inlinePhoto(sku);
+  return src?`<img src="${esc(src)}" alt="" onerror="this.remove()">`:'';
+};
+const productMatteSelector='.box img,.reco-thumb img,.sw img,.cdot img,.a4-thumbs img';
+const productMattes=new Map();
+function removePhotoMatte(img){
+  const scale=Math.min(1,480/Math.max(img.naturalWidth,img.naturalHeight));
+  const width=Math.max(1,Math.round(img.naturalWidth*scale));
+  const height=Math.max(1,Math.round(img.naturalHeight*scale));
+  const canvas=document.createElement('canvas');
+  canvas.width=4;canvas.height=1;
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});
+  if(!ctx)return '';
+  const corners=[[0,0],[img.naturalWidth-1,0],[0,img.naturalHeight-1],[img.naturalWidth-1,img.naturalHeight-1]];
+  corners.forEach(([x,y],i)=>ctx.drawImage(img,x,y,1,1,i,0,1,1));
+  const edge=ctx.getImageData(0,0,4,1).data;
+  const matte=[0,1,2].map(c=>Math.round((edge[c]+edge[4+c]+edge[8+c]+edge[12+c])/4));
+  if(Math.min(...matte)<225||Math.max(...matte)-Math.min(...matte)>12||
+     corners.some((_,i)=>edge[i*4+3]<250||matte.some((v,c)=>Math.abs(edge[i*4+c]-v)>6)))return '';
+
+  canvas.width=width;canvas.height=height;
+  ctx.drawImage(img,0,0,width,height);
+  const frame=ctx.getImageData(0,0,width,height),pixels=frame.data;
+  const [mr,mg,mb]=matte;
+  function isMatte(i,tolerance){
+    const j=i*4,r=pixels[j],g=pixels[j+1],b=pixels[j+2];
+    return pixels[j+3]>=250&&r>=mr-tolerance&&r<=mr+3&&g>=mg-tolerance&&g<=mg+3&&b>=mb-tolerance&&b<=mb+3&&
+      Math.max(r,g,b)-Math.min(r,g,b)<=15;
+  }
+  let flat=0;
+  const border=[];
+  for(let x=0;x<width;x++)border.push(x,(height-1)*width+x);
+  for(let y=1;y<height-1;y++)border.push(y*width,(y+1)*width-1);
+  for(const i of border)if(isMatte(i,7))flat++;
+  if(flat<border.length*.9)return '';
+
+  // Keep foreground pixels. Remove the connected studio matte and retain its soft contact shadow as alpha.
+  const queue=new Int32Array(width*height),seen=new Uint8Array(width*height);
+  let end=0;
+  function add(i,from){
+    if(seen[i])return;
+    const j=i*4;
+    if(!isMatte(i,34)||Math.abs(pixels[j]-from)>10)return;
+    seen[i]=1;
+    queue[end++]=i;
+  }
+  for(const i of border)add(i,mr);
+  for(let n=0;n<end;n++){
+    const i=queue[n],j=i*4,x=i%width;
+    const red=pixels[j];
+    if(x>0)add(i-1,red);
+    if(x<width-1)add(i+1,red);
+    if(i>=width)add(i-width,red);
+    if(i<width*(height-1))add(i+width,red);
+  }
+  for(let n=0;n<end;n++){
+    const j=queue[n]*4,shade=Math.max(mr-pixels[j],mg-pixels[j+1],mb-pixels[j+2]);
+    pixels[j]=pixels[j+1]=pixels[j+2]=0;
+    pixels[j+3]=shade<=5?0:Math.round(shade*255/mr);
+  }
+  ctx.putImageData(frame,0,0);
+  return canvas.toDataURL();
+}
+function showProductMatte(img){
+  const src=img.currentSrc;
+  if(!productMattes.has(src)){
+    let matte='';
+    try{matte=removePhotoMatte(img)}catch{} // a foreign source can still be displayed by the browser
+    if(productMattes.size>=64)productMattes.delete(productMattes.keys().next().value);
+    productMattes.set(src,matte);
+  }
+  const matte=productMattes.get(src);
+  img.style.content=matte?`url("${matte}")`:'';
+  img.toggleAttribute('data-photo-matte',!!matte);
+}
+document.addEventListener('load',event=>{
+  const img=event.target;
+  if(img instanceof HTMLImageElement&&img.matches(productMatteSelector)&&img.naturalWidth)showProductMatte(img);
+},true);
+
 // Prefer normalized assets/hd cutouts on http(s); fall back to inline thumbs / Nike CDN
 const hdUrl=sku=>sku&&/^https?:$/.test(location.protocol)&&(IMGS[sku]||VAR_IMGS[sku])?`assets/hd/${sku}.webp`:'';
 const img=p=>{
@@ -1536,12 +1664,6 @@ const pct=(p,cls='')=>off(p)?`<em class="off ${cls}">-${off(p)}%</em>`:'';
 const was=p=>off(p)?`<s>${won(p.originalPrice)}</s>`:'';
 const price=p=>`<strong${off(p)?' class="sale"':''}>${won(p.price)}</strong>`;
 // Aligned 800×460 RGBA cutouts sit next to index.html; a single-file copy (file:, data:, blob:) has only IMGS/VAR_IMGS
-function setHiResImg(el,sku){
-  const hd=hdUrl(sku);
-  if(!hd)return; // el already shows img(p)
-  el.onerror=()=>{el.onerror=null;el.src=IMGS[sku]||VAR_IMGS[sku]||NOIMG};
-  el.src=hd;
-}
 const KIOSK_CUTOUTS='#cards img[src^="assets/hd/"],#spotImg img[src^="assets/hd/"],#reco img[src^="assets/hd/"]';
 const kioskLayout=matchMedia('(min-width:700px) and (orientation:portrait), (min-width:1100px) and (max-height:960px) and (orientation:landscape)');
 const cutoutBounds=new Map();
@@ -1614,16 +1736,15 @@ function render(){
       szOf=p.sku;
       sz=(S.find(s=>s.avail)||S[0])?.label||'';
     }
-    const oldPic=$('#spotImg img');
-    const picSrc=IMGS[p.sku]||VAR_IMGS[p.sku]||img(b);
-    const picSku=(IMGS[p.sku]||VAR_IMGS[p.sku])?p.sku:b.sku;
-    fill($('#spotImg'),`<i class="aura"></i><img src="${esc(picSrc)}" alt="">`);
-    if($('#spotImg img')!==oldPic&&!b.imageUrl)setHiResImg($('#spotImg img'),picSku);
+    fill($('#spotImg'),`<i class="aura"></i>${productPhoto(img(p),thumb(p),`alt="" data-photo-sku="${esc(p.sku)}"`)}`);
     $('#spotImg').classList.toggle('shoe',cat==='footwear');
-    const sws=(PROD_META[b.sku]?.c||[]).filter(([s])=>{if(s===b.sku)return true;const l=LIVE_EXTRA[s];return !l||(l.active!==false&&l.sizes?.some(x=>x.avail))});
-    const swHtml=sws.length>1?`<span class="swatches" role="group" aria-label="${local('구매 가능 색상','Available colors','可选颜色','選べるカラー')}">${sws.map(([s,hex,lbl])=>`<button type="button" class="sw" data-sw="${esc(s)}" aria-pressed="${s===p.sku}" aria-label="${esc(trCol(lbl))}" title="${esc(trCol(lbl))}" style="background:${hex}"></button>`).join('')}</span>`:'';
-    const curSw=sws.find(x=>x[0]===p.sku);
-    fill($('#spotTxt'),`<h1>${esc(ko(b))}</h1><p class="en">${lang==='ko'?(ko(b)===b.name?'':esc([b.name,b.subtitle].filter(Boolean).join(' · '))):(lang==='en'?'':esc(PROD_I18N[b.model||b.sku]?.[0]||''))}</p><p class="sku">${esc(p.sku)}${b.tag?` <span class="tag">${esc(trTag(b.tag))}</span>`:''}${swHtml}${curSw&&sws.length>1?`<span class="sw-name">${esc(trCol(curSw[2]))}</span>`:''}</p>`);
+    const sws=availableColors(b);
+    const swHtml=sws.length>1?`<span class="swatches" role="group" aria-label="${local('구매 가능 색상','Available colors','可选颜色','選べるカラー')}">${sws.map(([sku,,label])=>{
+      const text=`${trCol(label)} · ${sku}`;
+      return `<button type="button" class="sw" data-sw="${esc(sku)}" aria-pressed="${sku===p.sku}" aria-label="${esc(text)}" title="${esc(text)}"><span class="sw-missing" aria-hidden="true">${esc(sku.split('-').pop())}</span>${colorPhoto(sku)}</button>`;
+    }).join('')}</span>`:'';
+    const curSw=colorsFor(b).find(([sku])=>sku===p.sku);
+    fill($('#spotTxt'),`<h1>${esc(ko(p))}</h1><p class="en">${lang==='ko'?(ko(p)===b.name?'':esc([withoutColorSuffix(b.name,colorsFor(b)),b.subtitle].filter(Boolean).join(' · '))):(lang==='en'?'':esc(PROD_I18N[b.model||b.sku]?.[0]||''))}</p><p class="sku">${esc(p.sku)}${b.tag?` <span class="tag">${esc(trTag(b.tag))}</span>`:''}${swHtml}${curSw&&colorsFor(b).length>1?`<span class="sw-name">${esc(trCol(curSw[2]))}</span>`:''}</p>`);
     fill($('#spotPr'),`${off(p)?`<span>${pct(p,'tint')}${was(p)}</span>`:''}${price(p)}`);
     fill($('#stock'),stock(p,S));
     ['#sizes','#bcsizes'].map($).forEach(el=>{
@@ -1647,7 +1768,7 @@ function render(){
   if(list.length){
     fill($('#cards'),list.map((x,i)=>{
       const bLbl=af1Mode?(lang==='ko'?x._nick:'AF1'):'';
-      return card(x,`data-card="${i}" style="--d:${i}"`,cat,'',bLbl);
+      return card(i===idx?cur(x):x,`data-card="${i}" style="--d:${i}"`,cat,'',bLbl,availableColors(x));
     }).join(''));press($('#cards'),idx);
     $('#rail').hidden=false;
     $('#rail').style.setProperty('--n',list.length);
@@ -1670,12 +1791,11 @@ function reco(){
   const spItem=sku&&SPORT_GTINS[sku]?sportProd(sku,label,name,tag,href):null;
   const rp=p||spItem||RECO_PRICES[sku];
   const badge=trTag(tag||p?.tag||label);
-  const fallback=(sku&&(IMGS[sku]||VAR_IMGS[sku]||RECO_EXTRA_IMGS[sku]))||(label==='중급'?RECO_EXTRA_IMGS.RECO_MID:label==='고수'?RECO_EXTRA_IMGS.RECO_PRO:'');
+  const fallback=(sku&&(inlinePhoto(sku)||RECO_EXTRA_IMGS[sku]||spItem?._img))||'';
   const hd=hdUrl(sku);
   const imgSrc=hd||fallback;
   const altTxt=esc(p?ko(p):(sku&&lang!=='ko'&&PROD_I18N[sku]?PROD_I18N[sku][LI[lang]]:(name||KO[sku]||'')));
-  const fallbackAttrs=hd?` data-fb="${esc(fallback)}" onerror="this.onerror=null;this.src=this.dataset.fb"`:'';
-  const thumbHtml=imgSrc?`<span class="reco-thumb"><img src="${esc(imgSrc)}" alt="${altTxt}"${fallbackAttrs}></span>`:'';
+  const thumbHtml=imgSrc?`<span class="reco-thumb">${productPhoto(imgSrc,fallback,`alt="${altTxt}"`)}</span>`:'';
   const skuLine=`${sku?`<span>${esc(sku)}</span>`:''}${badge?`<span class="tag">${esc(badge)}</span>`:''}`;
   const prHtml=rp?`${off(rp)?`<span>${pct(rp,'tint')}${was(rp)}</span>`:''}${price(rp)}`:'';
   const linkHtml=spItem||p?`<button class="reco-bc" data-recobc="${esc(sku)}">${T().scan}</button>`:`<a class="reco-link" href="${esc(href||nike(sku))}" target="_blank" rel="noopener">${T().live}</a>`;
@@ -1693,13 +1813,10 @@ function select(i,c=cat,m=shelfMode){
   $('#home').style.setProperty('--enter',dir>0?'spotEnterR':'spotEnterL');
   replay($('#home'),'go');
 }
-function card(p,attrs,c=cat,from='',szBadge=''){
-  const sws=PROD_META[p.sku]?.c||[];
-  const dots=sws.length>1?`<span class="cdots" aria-label="${local('색상','Colors','颜色','カラー')} ${sws.length}">${sws.slice(0,4).map(([,hex])=>`<i class="cdot" style="background:${hex}"></i>`).join('')}</span>`:'';
-  const src=img(p), fb=thumb(p);
-  const onerr=src!==fb?' onerror="this.onerror=null;this.src=this.dataset.fb"':'';
+function card(p,attrs,c=cat,from='',szBadge='',sws=availableColors(p)){
+  const dots=sws.length>1?`<span class="cdots" aria-label="${local('색상','Colors','颜色','カラー')} ${sws.length}">${sws.map(([sku,,label])=>`<i class="cdot" data-color-sku="${esc(sku)}" ${sku===p.sku?'data-current':''} title="${esc(trCol(label)+' · '+sku)}">${colorPhoto(sku)}</i>`).join('')}</span>`:'';
   const badges=pct(p,'tint')+(from?`<em class="from" title="${esc(from)}">${esc(from)}</em>`:'');
-  return `<button class="card" ${attrs}><span class="box${c==='footwear'?' shoe':''}">${szBadge?`<em class="szb">${esc(szBadge)}</em>`:''}<img src="${esc(src)}" data-fb="${esc(fb)}" alt="" loading="lazy"${onerr}>${badges?`<span class="card-badges">${badges}</span>`:''}</span><span class="nm">${esc(ko(p))}</span><span class="tag">${esc(trTag(p.tag))}</span><span class="sku"><span>${esc(p.sku)}</span>${dots}</span><span class="pr">${off(p)?`<span class="pr-top">${was(p)}${pct(p)}</span>`:''}<span>${price(p)}</span></span></button>`;
+  return `<button class="card" ${attrs}><span class="box${c==='footwear'?' shoe':''}">${szBadge?`<em class="szb">${esc(szBadge)}</em>`:''}${productPhoto(img(p),thumb(p),'alt="" loading="lazy"')}${badges?`<span class="card-badges">${badges}</span>`:''}</span><span class="nm">${esc(ko(p))}</span><span class="tag">${esc(trTag(p.tag))}</span><span class="sku"><span>${esc(p.sku)}</span>${dots}</span><span class="pr">${off(p)?`<span class="pr-top">${was(p)}${pct(p)}</span>`:''}<span>${price(p)}</span></span></button>`;
 }
 
 /* barcode: JsBarcode when the CDN is reachable, built-in UPC-A / Code128-B otherwise */
@@ -1741,7 +1858,10 @@ function drawCode(){
 }
 function openBarcode(custom=null){
   bcItem=(custom&&custom.sku)?custom:null;
-  const p=bcItem||cur(),S=sizesOf(p);
+  const p=bcItem||cur();
+  if(!p)return;
+  const S=sizesOf(p);
+  if(!bcItem&&!S.some(s=>s.avail&&s.label===sz))return;
   if(bcItem){
     const pref=bcItem._prefSz&&S.find(s=>s.avail&&s.label===bcItem._prefSz);
     bcSz=(pref||S.find(s=>s.avail)||S[0])?.label||'';
@@ -1750,10 +1870,9 @@ function openBarcode(custom=null){
   }
   const bcSrc=bcItem?(bcItem._img||img(p)):img(p);
   const bcFb=bcItem?(bcItem._img||thumb(p)):thumb(p);
-  $('#bcimg').onerror=()=>{ $('#bcimg').onerror=null; $('#bcimg').src=bcFb; };
-  $('#bcimg').src=bcSrc;
+  setProductPhoto($('#bcimg'),bcSrc,bcFb);
   $('#bcname').textContent=ko(p);
-  $('#bcsku').textContent=[p.sku,trTag(p.tag)].filter(Boolean).join(' · ');
+  $('#bcsku').textContent=[p.sku,trCol(colorsFor(p).find(([sku])=>sku===p.sku)?.[2]),trTag(p.tag)].filter(Boolean).join(' · ');
   $('#bcpr').innerHTML=price(p)+was(p)+pct(p);
   drawCode();
   $('#bc').classList.remove('glint'); // reopening would replay it
@@ -1915,7 +2034,7 @@ function toast(txt){
 
 
 /* attract screen: a modal dialog, so a refresh in progress waits for it like for any other sheet */
-const IDLE_MS=45000;
+const IDLE_MS=30000;
 let idleT,aT,aLoop=0,aIdx=0,aLc='ko',aSku='';
 function arm(){
   clearTimeout(idleT);
@@ -1949,7 +2068,7 @@ const ATTRACT_I18N={
 };
 // 4 campaign slides × 4.2s + 5 LOW THRU × 3.2s ≈ 33s per lap, one language per lap
 const A_LANGS=Object.keys(ATTRACT_I18N),A_N=9,A_MS=i=>i<4?4200:3200;
-const aImg=(el,p)=>{el.onerror=()=>{el.onerror=null;el.src=IMGS[p.sku]||NOIMG};el.src=p.img};
+const aImg=(el,p)=>setProductPhoto(el,p.img,inlinePhoto(p.sku)||NOIMG);
 // LOW_THRU_5 names and lines ride the same [data-a] path as the rest, as n0..n4 / c0..c4
 function aText(lc,skip){
   const tr={...ATTRACT_I18N[lc]};
@@ -2019,7 +2138,8 @@ $('#attract').addEventListener('close',()=>{
 ['pointerdown','touchstart','keydown','wheel','input','click','close'].forEach(t=>document.addEventListener(t,arm,{capture:true,passive:true}));
 arm();
 
-let lastTap={i:-1,t:0};
+let lastTap={i:-1,t:0,sku:''};
+document.addEventListener('pointercancel',()=>{lastTap.i=-1});
 const ACT={
   attract(){
     if(lang!=='ko'){lang='ko';applyLang()}
@@ -2052,6 +2172,7 @@ const ACT={
   close(el){el.closest('dialog').close()}
 };
 document.addEventListener('click',e=>{
+  if(!e.target.closest('button[data-card]'))lastTap.i=-1;
   if(e.target.matches('dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();return}
   const t=e.target.closest('button');
   if(!t){
@@ -2075,8 +2196,21 @@ document.addEventListener('click',e=>{
   }
   else if(d.sport){if(d.sport!==sportTab){sportTab=d.sport;mood=0;render();replay($('#chips'),'pop')}}
   else if(d.recobc){const m=activeFinder().moods[mood]||[];const sp=productPool(cat).find(p=>p.sku===d.recobc)||sportProd(d.recobc,m[0],m[4],m[3],m[5]);if(sp)openBarcode(sp)}
-  else if(d.sw){varSku=d.sw;render();replay(t,'pop')}
-  else if(d.card){const i=+d.card,now=Date.now(),dbl=lastTap.i===i&&now-lastTap.t<450;lastTap={i,t:dbl?0:now};select(i);if(dbl)openBarcode()}
+  else if(d.sw){
+    const focused=document.activeElement===t;
+    // Keep this model's selected size if it is available in the new color.
+    varSku=szOf=d.sw;render();
+    if(focused)$('#spotTxt [data-sw][aria-pressed="true"]')?.focus({preventScroll:true});
+  }
+  else if(d.card){
+    const i=+d.card,now=Date.now();
+    // Re-selecting the active card must not reset the chosen color and size.
+    if(i!==idx)select(i);
+    const sku=cur()?.sku;
+    const dbl=sku&&lastTap.i===i&&lastTap.sku===sku&&now-lastTap.t<450;
+    lastTap={i:dbl?-1:i,t:now,sku};
+    if(dbl)openBarcode();
+  }
   else if(d.go)select(+d.go);
   else if(d.mood){
     mood=+d.mood;
