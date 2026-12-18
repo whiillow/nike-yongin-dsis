@@ -72,16 +72,13 @@ s{color:#9A9AA2;font-weight:500}
 #sizes{flex-wrap:wrap;align-content:flex-start;gap:4px 5px;height:auto;max-height:60px;overflow-x:hidden;overflow-y:auto;padding:1px 0}
 #sizes button{min-width:44px;height:27px;padding:2px 9px 0;border-radius:10px;font-size:12px;font-weight:800}
 .sizes button:focus-visible{outline-offset:-4px}
-.sizes button[aria-pressed=true]:focus-visible{outline-color:#fff}
-:is(.sw,.sizes button,.seg button,#sfilters button,.reco-bc):enabled:active{filter:brightness(.88)}
-.sw:focus-visible,.card:focus-visible{outline:3px solid #0758BE;outline-offset:2px}
 .sizes button[aria-pressed=true]{background:linear-gradient(180deg,#3A3A3C,#111113)!important;color:#fff;font-weight:800;box-shadow:var(--raise)}
 /* Keep unavailable sizes visible: grey fill, strikethrough, reduced opacity */
 .sizes button:disabled{background:#E6E6EA!important;color:var(--ink);font-weight:600;text-decoration:line-through;opacity:.42;box-shadow:none;cursor:default}
 
 
 .cta{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 20px;border-radius:99px;background:linear-gradient(180deg,#FF8A45 0%,#FA5400 55%,#EE4F00 100%);color:#fff;font-size:16px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -2px 3px rgba(120,40,0,.22),0 2px 4px rgba(216,67,0,.22),0 12px 26px -8px rgba(240,78,0,.45);transition:transform .4s var(--ease)}
-.cta-label{display:inline-flex;align-items:center;justify-content:center;gap:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cta-label{display:inline-flex;align-items:center;justify-content:center;gap:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:rise .5s var(--ease)}
 .cta .won,.cta .w{display:inline;color:inherit;white-space:nowrap;flex:none}
 
 .title{font-size:12px;font-weight:700;letter-spacing:.14em;white-space:nowrap}
@@ -164,7 +161,7 @@ time{display:none}
 #toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
 .cards,.sres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:14px 12px}
 @media(min-width:700px){.cards,.sres{row-gap:16px}.cards{grid-template-columns:repeat(5,minmax(0,1fr))}.sres{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.chip{animation:rise .7s var(--ease) backwards;animation-delay:calc(var(--d)*45ms)}
+.cards .card,.chip{animation:rise .7s var(--ease) backwards;animation-delay:calc(var(--d)*45ms)}
 @keyframes rise{from{transform:translateY(16px) scale(.98);opacity:0}}
 .card[aria-pressed=true]::before{content:"✓";position:absolute;top:8px;right:8px;z-index:2;width:24px;height:24px;border-radius:50%;background:linear-gradient(180deg,#3A3A3C,#111113);color:#fff;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1;box-shadow:var(--raise)}
 /* @leem0gi #6: skeleton shimmer feedback while refreshing */
@@ -233,7 +230,7 @@ h1{font-size:18px;font-weight:900;line-height:1.2;letter-spacing:-.03em}
 .reco:active{border-color:rgba(17,17,17,.22)}
 .reco .reco-thumb{width:100%;aspect-ratio:800/460;margin:-4px 0;border-radius:16px;background:transparent;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .reco .reco-thumb img{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:var(--shoe-shadow)}
-.reco .reco-body{min-width:0;display:flex;flex-direction:column}
+.reco .reco-body{min-width:0;display:flex;flex-direction:column;animation:rise .6s var(--ease)}
 .reco b{font-size:19px;font-weight:900;line-height:1.2;letter-spacing:-.03em;color:var(--ink)}
 .reco .sku{display:flex;align-items:center;gap:8px;height:20px;margin-top:4px;white-space:nowrap}
 .reco .tag{min-width:0;overflow:hidden;text-overflow:ellipsis;padding:3px 9px;border-radius:999px;background:linear-gradient(180deg,#FFFFFF,#ECEFF5);color:#3A3A3C;font-family:Inter,"Apple SD Gothic Neo",Pretendard,-apple-system,"Noto Sans KR",sans-serif;font-size:11px;font-weight:700;line-height:14px;letter-spacing:0;box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgba(15,23,42,.12)}
@@ -326,7 +323,7 @@ dialog::backdrop{background:rgba(17,17,17,.32)}
 #bc .sizes button{min-width:52px;height:42px;border-radius:14px;flex:0 0 auto}
 
 .panel{width:min(672px,calc(100% - 48px - env(safe-area-inset-left) - env(safe-area-inset-right)));max-height:min(88%,900px);margin:auto;border-radius:28px;padding:24px max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));background:linear-gradient(180deg,#FFFFFF,#F7F9FC);box-shadow:var(--ios-card);border:1px solid var(--line)}
-#searchDlg{background:linear-gradient(180deg,#F8FAFD,#EEF2F8);transition:none}
+#searchDlg{background:linear-gradient(180deg,#F8FAFD,#EEF2F8)}
 
 .field{width:100%;background:#fff;border:1px solid rgba(15,23,42,.10);border-radius:12px;padding:12px 14px;font-size:16px;margin-top:4px;box-shadow:inset 0 1px 2px rgba(15,23,42,.04)}
 .field::placeholder{color:var(--t2)}
@@ -338,23 +335,27 @@ dialog::backdrop{background:rgba(17,17,17,.32)}
 #snike a{display:block;margin-bottom:16px;line-height:51px;text-align:center;text-overflow:ellipsis;background:linear-gradient(180deg,#3A3A3C,#111113);box-shadow:var(--raise);border-radius:99px;color:#fff;font-weight:800}
 
 
-/* Keep the price, sizes and hit targets still. Only the clicked product enters its own photo box. */
-#spotImg img.linked{animation:photoIn .26s cubic-bezier(.2,.76,.28,1)}
-@keyframes photoIn{from{opacity:.55;transform:translate(var(--from-x),-7px) scale(.84)}}
-#sres [data-intro] .box img{animation:resultIn .2s cubic-bezier(.2,.76,.28,1) calc(var(--order)*32ms) backwards}
-@keyframes resultIn{from{opacity:.35;transform:translateY(7px) scale(.96)}}
+/* v17 motion. select() re-adds .go on #home, which restarts every .go animation; only transforms, so card geometry never changes */
+.go .spot .box img{animation:var(--enter,spotEnterR) .7s cubic-bezier(.16,1,.3,1)}
+@keyframes spotEnterR{from{transform:translateX(22px);opacity:0}}
+@keyframes spotEnterL{from{transform:translateX(-22px);opacity:0}}
+.aura{position:absolute;left:6%;top:50%;width:88%;aspect-ratio:1;margin-top:-44%;border:1px solid rgba(250,84,0,.4);border-radius:50%;background:radial-gradient(closest-side,rgba(250,84,0,.12),transparent);opacity:0;pointer-events:none}
+
+.go #spotTxt>*,.go #spotPr>*{animation:glide .28s var(--ease) backwards}
+.go #spotTxt .en{animation-delay:.03s}
+.go #spotTxt .sku{animation-delay:.06s}
+.go #spotPr>*{animation-delay:.09s}
+@keyframes glide{from{transform:translateY(8px);opacity:0}}
+.go #sizes button:enabled:not(.pop){animation:pillIn .36s cubic-bezier(.16,1,.3,1) calc(var(--d)*20ms) backwards}
+@keyframes pillIn{from{transform:translateY(4px);opacity:0}}
 .pop{animation:pillPop .26s ease-out}
 @keyframes pillPop{from{transform:scale(.92)}55%{transform:scale(1.05)}to{transform:none}}
 
 /* v5 iOS 3D cards: soft elevation on white; cutouts sit directly on the card (no grey well) */
 :root{--shadow-3d:var(--ios-card);--shadow-3d-press:inset 0 1px 0 rgba(255,255,255,.95),0 1px 1px rgba(17,17,17,.06),0 2px 6px -2px rgba(17,17,17,.10)}
-.card{--media-height:104px;--name-leading:17px;--card-shade:#F7F9FC;position:relative;display:flex;flex-direction:column;overflow:hidden;min-width:0;height:100%;padding:8px;border:1px solid var(--line);border-radius:24px;text-align:left;background:linear-gradient(180deg,#fff 47%,var(--card-shade));box-shadow:var(--ios-card)}
+.card{--media-height:104px;--name-leading:17px;--card-shade:#F7F9FC;position:relative;display:flex;flex-direction:column;overflow:hidden;min-width:0;height:100%;padding:8px;border:1px solid var(--line);border-radius:24px;text-align:left;background:linear-gradient(180deg,#fff 47%,var(--card-shade));box-shadow:var(--ios-card);transition:transform .5s var(--ease),box-shadow .5s var(--ease),background .5s var(--ease),border-color .5s var(--ease)}
 .card[aria-pressed=true]{--card-shade:#EDF1F8;border-color:transparent;box-shadow:var(--ios-sel)}
-.card:active{box-shadow:var(--shadow-3d-press)}
-.card:active .box img{opacity:.78}
-@media(prefers-reduced-motion:no-preference){
-  .card:active .box img{scale:.96}
-}
+.card:active{transform:scale(.97);box-shadow:var(--shadow-3d-press);transition-duration:.12s}
 @media(max-width:699px){.card{--media-height:102px}}
 @supports(corner-shape:squircle){.card{corner-shape:squircle}}
 
@@ -403,13 +404,9 @@ dialog::backdrop{background:rgba(17,17,17,.32)}
 .a-track{display:flex;height:100%;transform:translate3d(calc(var(--idx,0)*-100%),0,0);transition:transform .88s var(--ease);will-change:transform}
 .a-slide{position:relative;flex:none;width:100%;height:100%;overflow:hidden;background:#0B0B0C}
 .a-slide[data-light]{background:#F5F5F5}
-/* The five product slides keep their contained studio zoom. */
+/* depth: the landing photo grows .97 → 1.05 (4s < every dwell, so the clone is at rest when it is swapped); the leaving one shrinks and dims */
 .a-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(.97);filter:brightness(.72);transition:transform .88s var(--ease),filter .88s var(--ease)}
 .on .a-photo{transform:scale(1.05);filter:none;transition:transform 4s ease-out,filter .88s var(--ease)}
-/* Counter the track motion only on full-bleed campaigns. Reserve 6% on each side. */
-.a-slide:not(.a-lt) .a-photo{transform:translateX(6%) scale(1.12);transition:transform .88s var(--ease),filter .88s var(--ease)}
-.a-slide.on + .a-slide:not(.a-lt) .a-photo{transform:translateX(-6%) scale(1.12);transition:none}
-.a-slide.on:not(.a-lt) .a-photo{transform:scale(1.05)}
 .a-slide::before,.a-slide::after{content:"";position:absolute;left:0;right:0;z-index:1}
 .a-slide:not([data-light])::before{top:0;height:24%;background:linear-gradient(rgba(10,10,12,.5),transparent)}
 .a-slide:not([data-light])::after{bottom:0;height:48%;background:linear-gradient(to top,rgba(10,10,12,.86) 0%,rgba(10,10,12,.4) 55%,transparent 100%)}
@@ -481,10 +478,9 @@ dialog::backdrop{background:rgba(17,17,17,.32)}
 @media(max-width:520px){#aLang{display:none}.a-cta{flex-direction:column;gap:6px;border-radius:30px}#attract{--a-safe:190px}.a-dock{grid-template-columns:1fr}.a-dock li+li{border-left:0;border-top:1px solid rgba(255,255,255,.12)}}
 
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
-  .a-slide .a-photo{transform:none!important}
-  :is(.cta,.pill,.chip,#big295Btn,#small235Btn,#af1Btn):active{transform:none!important;filter:brightness(.9)}
-}
+  *,*::before,*::after{transition-duration:.01ms!important;animation:none!important;scroll-behavior:auto!important}
+  #attract{transition-duration:.26s!important}
+  #attract[open]{transition-duration:.42s!important}}
 @keyframes fadeIn{from{opacity:0}}
 /* Apple SD Gothic Neo sits high in its line box */
 .cta,.pill,.chip,.seg button{padding-top:3px}
@@ -1797,7 +1793,7 @@ function render(){
       szOf=p.sku;
       sz=(S.find(s=>s.avail)||S[0])?.label||'';
     }
-    fill($('#spotImg'),productPhoto(img(p),thumb(p),`alt="" data-photo-sku="${esc(p.sku)}"`));
+    fill($('#spotImg'),`<i class="aura"></i>${productPhoto(img(p),thumb(p),`alt="" data-photo-sku="${esc(p.sku)}"`)}`);
     $('#spotImg').classList.toggle('shoe',cat==='footwear');
     const sws=availableColors(b);
     const swHtml=sws.length>1?`<span class="swatches" role="group" aria-label="${local('구매 가능 색상','Available colors','可选颜色','選べるカラー')}">${sws.map(([sku,,label])=>{
@@ -1829,8 +1825,7 @@ function render(){
   if(list.length){
     fill($('#cards'),list.map((x,i)=>{
       const bLbl=af1Mode?(lang==='ko'?x._nick:'AF1'):'';
-      const product=i===idx?cur(x):x;
-      return card(product,`data-card="${i}" data-sku="${esc(product.sku)}"`,cat,'',bLbl,availableColors(x));
+      return card(i===idx?cur(x):x,`data-card="${i}" style="--d:${i}"`,cat,'',bLbl,availableColors(x));
     }).join(''));press($('#cards'),idx);
     $('#rail').hidden=false;
     $('#rail').style.setProperty('--n',list.length);
@@ -1864,24 +1859,16 @@ function reco(){
   return `${thumbHtml}<div class="reco-body"><b>${altTxt}</b><span class="sku">${skuLine}</span><p>${esc(trRecoCopy(sku,copy))}</p></div><div class="reco-pr">${prHtml}${linkHtml}</div>`;
 }
 function select(i,c=cat,m=shelfMode){
+  // across categories or shelves, follow the thumb
+  const dir=(c!==cat?CATS.indexOf(c)-CATS.indexOf(cat):m!==shelfMode?(m==='recommended'?1:-1):i-idx)>=0?1:-1;
   if(c!==cat||m!==shelfMode)lastTap.i=-1; // a tap there is not half of a double tap here
   if(c!==cat){cat=c;mood=0;genderFilter='all';af1Mode=false;sportTab='running'}
   shelfMode=m;idx=i;varSku=null;
   const g=activeFinder().moods.findIndex(x=>x[1]===baseCur()?.sku);
   if(g>=0)mood=g;
   render();
-}
-function selectCard(button){
-  const focused=document.activeElement===button;
-  const slot=$('#spotImg'),previous=slot.querySelector('img');
-  const source=button.getBoundingClientRect(),target=slot.getBoundingClientRect();
-  select(+button.dataset.card);
-  const photo=slot.querySelector('img');
-  if(focused&&!button.isConnected)$('#cards .card[aria-pressed=true]')?.focus({preventScroll:true});
-  if(!photo||photo===previous||photo.dataset.photoSku!==button.dataset.sku)return;
-  const dx=(source.left+source.width/2)-(target.left+target.width/2);
-  photo.style.setProperty('--from-x',Math.min(10,Math.max(-10,dx*.04))+'px');
-  photo.classList.add('linked');
+  $('#home').style.setProperty('--enter',dir>0?'spotEnterR':'spotEnterL');
+  replay($('#home'),'go');
 }
 function card(p,attrs,c=cat,from='',szBadge='',sws=availableColors(p)){
   const dots=sws.length>1?`<span class="cdots" aria-label="${local('색상','Colors','颜色','カラー')} ${sws.length}">${sws.map(([sku,,label])=>`<i class="cdot" data-color-sku="${esc(sku)}" ${sku===p.sku?'data-current':''} title="${esc(trCol(label)+' · '+sku)}">${colorPhoto(sku)}</i>`).join('')}</span>`:'';
@@ -2002,10 +1989,7 @@ function sizeProduct(item,mode){
     imageUrl:item.img,sizes,_prefSz:preferred.label,tag:small?'220–235 mm':'295+ mm'};
 }
 const SIZE_QUERY=/(?:^|\s)(235-|295\+|305\+|220|225|230|235|295|300|305|310|315|320)(?:mm)?(?=\s|$)/i;
-// Consume once, even when a new catalog arrives asynchronously. Typing cancels the reveal.
-let revealHits=false;
 function setFilter(mode){
-  revealHits=!$('#searchDlg').open||mode!==sFilter;
   sFilter=mode;
   search();
 }
@@ -2024,10 +2008,8 @@ let results=[],resultsKind=new Set();
 function moreResults(){
   const box=$('#sres'),start=box.childElementCount;
   const chunk=results.slice(start,start+60);
-  const intro=revealHits&&start===0?(matchMedia('(min-width:700px)').matches?4:2):0;
-  if(chunk.length)revealHits=false;
   box.insertAdjacentHTML('beforeend',chunk.map(({p,c,from,badge},i)=>
-    card(p,`data-hit="${start+i}"`+(i<intro?` data-intro style="--order:${i}"`:''),c,from,badge)).join(''));
+    card(p,`data-hit="${start+i}"`,c,from,badge)).join(''));
   $('#moreResults').hidden=start+chunk.length>=results.length;
   $('#moreResults').textContent=local('더 보기','Show more','加载更多','もっと見る');
 }
@@ -2280,7 +2262,7 @@ document.addEventListener('click',e=>{
   else if(d.card){
     const i=+d.card,now=Date.now();
     // Re-selecting the active card must not reset the chosen color and size.
-    if(i!==idx)selectCard(t);
+    if(i!==idx)select(i);
     const sku=cur()?.sku;
     const dbl=sku&&lastTap.i===i&&lastTap.sku===sku&&now-lastTap.t<450;
     lastTap={i:dbl?-1:i,t:now,sku};
@@ -2299,7 +2281,7 @@ document.addEventListener('click',e=>{
   }
 });
 document.addEventListener('touchstart',()=>{},{passive:true}); // iOS Safari applies :active only when a touch listener exists
-$('#sq').addEventListener('input',()=>{revealHits=false;search()});
+$('#sq').addEventListener('input',search);
 $('#sform').addEventListener('submit',e=>{e.preventDefault();const v=$('#sq').value.trim();window.open(v?nike(v):'https://www.nike.com/kr/','_blank','noopener')});
 
 function fitViewport(){
