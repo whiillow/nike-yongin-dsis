@@ -83,17 +83,29 @@ s{color:#9A9AA2;font-weight:500}
   :is(.lens-group > button,#big295Btn,#small235Btn,#af1Btn)[aria-pressed=true]:focus-visible{outline-offset:2px}
   #tabs.has-lens button:focus-visible::after{border-color:CanvasText}
 }
-/* one scrollable row, however many sizes Nike.com lists; the 2px bleed keeps pillPop from being clipped */
-.sizes{position:relative;display:flex;gap:8px;width:100%;height:46px;margin:0;padding:1px 0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.sizes::-webkit-scrollbar{display:none}
-.sizes button{flex:none;min-width:52px;height:44px;padding:3px 14px 0;border:0;border-radius:14px;background:linear-gradient(180deg,#FFFFFF,#F1F3F7)!important;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(15,23,42,.10),0 0 0 .5px rgba(15,23,42,.10);transition:background .35s var(--ease),color .35s var(--ease),box-shadow .35s var(--ease),opacity .35s var(--ease)}
-/* @leem0gi #9 · #13: expose sizes in a scannable 2-row grid in spotlight */
-#sizes{flex-wrap:wrap;align-content:flex-start;gap:4px 5px;height:auto;max-height:60px;overflow-x:hidden;overflow-y:auto;padding:1px 0}
+.sizes{display:flex;flex-wrap:wrap;gap:8px;width:100%;margin:0;padding:1px 0}
+.sizes button{position:relative;isolation:isolate;flex:none;min-width:52px;height:44px;padding:3px 14px 0;border:0;border-radius:14px;background:linear-gradient(180deg,#fff,#f1f3f7);font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(15,23,42,.10),0 0 0 .5px rgba(15,23,42,.10)}
+/* @leem0gi #9 · #13: wrap sizes in spotlight so every row can be reached in the page scroll */
+#sizes{gap:4px 5px}
 #sizes button{min-width:44px;height:27px;padding:2px 9px 0;border-radius:10px;font-size:12px;font-weight:800}
 .sizes button:focus-visible{outline-offset:-4px}
-.sizes button[aria-pressed=true]{background:linear-gradient(180deg,#3A3A3C,#111113)!important;color:#fff;font-weight:800;box-shadow:var(--raise)}
+.sizes button[aria-pressed=true]:enabled{background:transparent;color:#fff;box-shadow:none}
+.sizes button[aria-pressed=true]:focus-visible{outline-color:#b4d6ff}
+/* The glass can compress without moving the label, focus outline or hit area. */
+.size-glass{position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;visibility:hidden;
+  background:linear-gradient(90deg,transparent,#ffffff99 38%,#ffffff3d,transparent) center 1px/76% 1px no-repeat,
+    radial-gradient(95% 55% at 22% -5%,#ffffff35,transparent),linear-gradient(175deg,#48494c,#242528 48%,#151518 77%,#29292e);
+  box-shadow:inset 0 0 0 1px #1114,inset 0 1.5px 1px #ffffff69,inset 0 -1px 2px #ffffff24,0 2px 4px #0a0c1533}
+.sizes button[aria-pressed=true]:enabled .size-glass{visibility:visible}
 /* Keep unavailable sizes visible: grey fill, strikethrough, reduced opacity */
-.sizes button:disabled{background:#E6E6EA!important;color:var(--ink);font-weight:600;text-decoration:line-through;opacity:.42;box-shadow:none;cursor:default}
+.sizes button:disabled{background:#e6e6ea;color:var(--ink);font-weight:600;text-decoration:line-through;opacity:.42;box-shadow:none;cursor:default}
+@media(forced-colors:active){
+  .sizes button{border:1px solid ButtonText}
+  .sizes button[aria-pressed=true]:enabled{forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:Highlight}
+  .sizes button[aria-pressed=true]:focus-visible{outline-color:HighlightText}
+  .sizes button:disabled{color:GrayText;border-color:GrayText;opacity:1}
+  .size-glass{display:none}
+}
 
 
 .cta{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 20px;border-radius:99px;background:linear-gradient(180deg,#FF8A45 0%,#FA5400 55%,#EE4F00 100%);color:#fff;font-size:16px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -2px 3px rgba(120,40,0,.22),0 2px 4px rgba(216,67,0,.22),0 12px 26px -8px rgba(240,78,0,.45);transition:transform .4s var(--ease)}
@@ -339,7 +351,7 @@ dialog::backdrop{background:rgba(17,17,17,.32)}
 .bc-top strong.sale{color:var(--sale)}
 .bc-top s{margin-left:0;font-size:13px;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 55%/100% 1px no-repeat}
 .bc-top .off{font-size:12px}
-.scan{background:linear-gradient(180deg,#FFFFFF,#FBFCFE);color:#000;border:0;border-radius:20px;padding:18px 16px 14px;text-align:center;box-shadow:inset 0 2px 5px rgba(15,23,42,.07),inset 0 0 0 .5px rgba(15,23,42,.06),0 1px 0 #fff}
+.scan{position:relative;overflow:hidden;background:linear-gradient(180deg,#FFFFFF,#FBFCFE);color:#000;border:0;border-radius:20px;padding:18px 16px 14px;text-align:center;box-shadow:inset 0 2px 5px rgba(15,23,42,.07),inset 0 0 0 .5px rgba(15,23,42,.06),0 1px 0 #fff}
 .scan svg{display:block;width:100%;max-width:330px;height:auto;margin:0 auto;background:transparent}
 .scan p{font:800 18px/1.2 Inter,Menlo,ui-monospace,monospace;letter-spacing:.18em;margin-top:10px;-webkit-user-select:text;user-select:text;overflow-wrap:anywhere}
 .stat{justify-self:center;display:inline-flex;align-items:center;gap:7px;padding:0 12px;height:30px;border:0;border-radius:99px;background:linear-gradient(180deg,#F1FBF4,#E3F5E9);font-size:13px;font-weight:700;color:#15702F;box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgba(21,112,47,.25)}
@@ -375,8 +387,6 @@ dialog::backdrop{background:rgba(17,17,17,.32)}
 .go #spotTxt .sku{animation-delay:.06s}
 .go #spotPr>*{animation-delay:.09s}
 @keyframes glide{from{transform:translateY(8px);opacity:0}}
-.go #sizes button:enabled:not(.pop){animation:pillIn .36s cubic-bezier(.16,1,.3,1) calc(var(--d)*20ms) backwards}
-@keyframes pillIn{from{transform:translateY(4px);opacity:0}}
 .pop{animation:pillPop .26s ease-out}
 @keyframes pillPop{from{transform:scale(.92)}55%{transform:scale(1.05)}to{transform:none}}
 
@@ -393,13 +403,6 @@ dialog::backdrop{background:rgba(17,17,17,.32)}
 
 .rail button[aria-pressed=true]::before{background:var(--or);animation:dotGlow 1.8s ease-out infinite}
 @keyframes dotGlow{from{box-shadow:0 0 0 0 rgba(250,84,0,.36)}70%,to{box-shadow:0 0 0 8px rgba(250,84,0,0)}}
-
-.scan{position:relative;overflow:hidden}
-.scan::after{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(90deg,transparent,rgba(250,84,0,.14) 80%,rgba(250,84,0,.75) 98%,transparent);transform:translateX(-101%);pointer-events:none}
-.glint .scan::after{animation:scanGlint .42s ease-in-out}
-@keyframes scanGlint{to{transform:translateX(335%)}}
-.glint #bccode,.glint #bcstat{animation:fadePop .26s var(--ease)}
-@keyframes fadePop{from{transform:scale(.94);opacity:0}}
 
 /* v64 screensaver: 9 slides on one horizontal track (4 campaign photos + 5 LOW THRU studio shots + a clone of slide 1 for the wrap).
    JS sets --idx and flips .on; every motion is a transition, so .snap (transition:none) can swap the clone for slide 1 without a visible jump */
@@ -1730,7 +1733,6 @@ function allItems(){
   return CATS.flatMap(c=>productPool(c).map(p=>({c,p})));
 }
 const sizesOf=p=>p.sizes||[];
-const center=el=>{const b=el.querySelector('[aria-pressed=true]');if(b)el.scrollLeft=b.offsetLeft-(el.clientWidth-b.offsetWidth)/2};
 function stock(p,S){
   const n=S.filter(s=>s.avail).length,t=T();
   const txt=n?t.selSize:`<em class="oos">${t.oos}</em>`;
@@ -1921,6 +1923,14 @@ const press=(el,i)=>{
 };
 // reading offsetWidth between remove and add makes the CSS animation start over
 const replay=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
+const sizeMotion=matchMedia('(prefers-reduced-motion: no-preference)');
+let sizePress;
+sizeMotion.addEventListener?.('change',()=>sizePress?.cancel());
+
+function renderSizes(el,sizes,selected){
+  fill(el,sizes.map(s=>`<button type="button" data-sz="${esc(s.label)}"${s.avail?'':' disabled aria-disabled="true"'}><span class="size-glass" aria-hidden="true"></span>${esc(s.label)}</button>`).join(''));
+  press(el,sizes.findIndex(s=>s.avail&&s.label===selected));
+}
 
 function render(){
   currentDay=koreaDate.format(new Date());
@@ -1951,9 +1961,8 @@ function render(){
     fill($('#spotTxt'),`<h1>${esc(ko(p))}</h1><p class="en">${esc(sub)}</p><p class="sku">${esc(p.sku)}${b.tag&&!collection?` <span class="tag">${esc(trTag(b.tag))}</span>`:''}${swHtml}${curSw&&sws.length>1&&collection!=='af1'?`<span class="sw-name">${esc(trCol(curSw[2]))}</span>`:''}</p>`);
     fill($('#spotPr'),`${off(p)?`<span>${pct(p,'tint')}${was(p)}</span>`:''}${price(p)}`);
     fill($('#stock'),stock(p,S));
-    ['#sizes','#bcsizes'].map($).forEach(el=>{
-      fill(el,S.map((s,i)=>`<button data-sz="${esc(s.label)}" style="--d:${i}"${s.avail?'':' disabled aria-disabled="true"'}>${esc(s.label)}</button>`).join(''));press(el,S.findIndex(s=>s.label===sz));center(el);
-    });
+    renderSizes($('#sizes'),S,sz);
+    if(!bcItem||!$('#bc').open)renderSizes($('#bcsizes'),S,sz);
     fill($('.dock .cta'),`<span class="cta-label">${T().scan} · ${esc(sz)} · ${won(p.price)}</span>`);
     $('.dock .cta').disabled=!S.some(s=>s.avail);
   }
@@ -2046,6 +2055,7 @@ function setCollection(next,filter='all'){
   $('#cards').scrollTop=$('#scroll').scrollTop=0;
 }
 function select(i,c=cat,m=shelfMode){
+  sizePress?.cancel();
   // across categories or shelves, follow the thumb
   const dir=(c!==cat?CATS.indexOf(c)-CATS.indexOf(cat):m!==shelfMode?(m==='recommended'?1:-1):i-idx)>=0?1:-1;
   if(c!==cat||m!==shelfMode)lastTap.i=-1; // a tap there is not half of a double tap here
@@ -2118,8 +2128,7 @@ function openBarcode(custom=null){
   if(bcItem){
     const pref=bcItem._prefSz&&S.find(s=>s.avail&&s.label===bcItem._prefSz);
     bcSz=(pref||S.find(s=>s.avail)||S[0])?.label||'';
-    fill($('#bcsizes'),S.map((s,i)=>`<button data-sz="${esc(s.label)}" style="--d:${i}"${s.avail?'':' disabled aria-disabled="true"'}>${esc(s.label)}</button>`).join(''));
-    press($('#bcsizes'),S.findIndex(s=>s.label===bcSz));
+    renderSizes($('#bcsizes'),S,bcSz);
   }
   const bcSrc=bcItem?(bcItem._img||img(p)):img(p);
   const bcFb=bcItem?(bcItem._img||thumb(p)):thumb(p);
@@ -2128,9 +2137,7 @@ function openBarcode(custom=null){
   $('#bcsku').textContent=[p.sku,trCol(colorsFor(p).find(([sku])=>sku===p.sku)?.[2]),trTag(p.tag)].filter(Boolean).join(' · ');
   $('#bcpr').innerHTML=price(p)+was(p)+pct(p);
   drawCode();
-  $('#bc').classList.remove('glint'); // reopening would replay it
   $('#bc').showModal();
-  center($('#bcsizes'));
 }
 
 
@@ -2430,7 +2437,23 @@ document.addEventListener('click',e=>{
   const d=t.dataset;
   if(d.act)ACT[d.act](t);
   else if(d.setlang){lang=d.setlang;applyLang();$('#langDlg').close()}
-  else if(d.sz){if(bcItem&&$('#bc').open){bcSz=d.sz;const S=sizesOf(bcItem);press($('#bcsizes'),S.findIndex(s=>s.label===bcSz));replay(t,'pop');drawCode();replay($('#bc'),'glint')}else{sz=d.sz;render();replay(t,'pop');if($('#bc').open){drawCode();replay($('#bc'),'glint')}}}
+  else if(d.sz){
+    if(t.disabled)return;
+    if(bcItem&&$('#bc').open){
+      bcSz=d.sz;
+      press($('#bcsizes'),sizesOf(bcItem).findIndex(s=>s.label===bcSz));
+    }else{
+      sz=d.sz;
+      render();
+    }
+    if($('#bc').open)drawCode();
+    sizePress?.cancel();
+    if(sizeMotion.matches)sizePress=t.querySelector('.size-glass')?.animate?.([
+      {transform:'scale(1)'},
+      {transform:'scale(.94)',filter:'brightness(1.16)',offset:.32},
+      {transform:'scale(1)'}
+    ],{duration:160,easing:'ease-out'});
+  }
   else if(d.cat&&d.cat!==cat)select(0,d.cat);
   else if(d.shelf&&(d.shelf!==shelfMode||collection)){setCollection('');select(0,cat,d.shelf)}
   else if(d.gender&&d.gender!==genderFilter){genderFilter=d.gender;setCollection(collection);select(0)}
