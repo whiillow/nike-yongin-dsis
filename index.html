@@ -35,8 +35,8 @@ input,textarea{-webkit-user-select:text;user-select:text}
 }
 
 .seg,.spot,.reco{background:linear-gradient(180deg,#FFFFFF 0%,#F7F9FC 100%);border:1px solid var(--line)}
-.chip,.pill{background:linear-gradient(180deg,#FFFFFF,#F1F3F7);border:1px solid rgba(15,23,42,.10);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(15,23,42,.08)}
-.cta:active,.pill:active,.chip:active{transform:scale(.97)}
+.pill{background:linear-gradient(180deg,#FFFFFF,#F1F3F7);border:1px solid rgba(15,23,42,.10);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(15,23,42,.08)}
+.cta:active,.pill:active{transform:scale(.97)}
 
 .screen{position:absolute;inset:0;display:flex;flex-direction:column}
 .top{flex:none;height:56px;margin:max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) 0 max(24px,env(safe-area-inset-left));display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid rgba(15,23,42,.06)}
@@ -198,7 +198,7 @@ time{display:none}
 #toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
 .cards,.sres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:14px 12px}
 @media(min-width:700px){.cards,.sres{row-gap:16px}.cards{grid-template-columns:repeat(5,minmax(0,1fr))}.sres{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.cards .card,.chip{animation:rise .7s var(--ease) backwards;animation-delay:calc(var(--d)*45ms)}
+.cards .card{animation:rise .7s var(--ease) backwards;animation-delay:calc(var(--d)*45ms)}
 @keyframes rise{from{transform:translateY(16px) scale(.98);opacity:0}}
 .card[aria-pressed=true]::before{content:"✓";position:absolute;top:8px;right:8px;z-index:2;width:24px;height:24px;border-radius:50%;background:linear-gradient(180deg,#3A3A3C,#111113);color:#fff;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1;box-shadow:var(--raise)}
 /* @leem0gi #6: skeleton shimmer feedback while refreshing */
@@ -261,11 +261,19 @@ h1{font-size:18px;font-weight:900;line-height:1.2;letter-spacing:-.03em}
 .card .pr s{color:#6C6C74}
 .card .pr-top .off{margin-left:0;font-size:10.5px;line-height:12px}
 .chips{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px;margin-bottom:10px}
-.chip{height:36px;border:none;border-radius:99px;background:linear-gradient(180deg,#FFFFFF,#ECEFF5);color:#48484D;font-size:12.5px;font-weight:700;white-space:nowrap;box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgba(15,23,42,.10),0 1px 2px rgba(15,23,42,.08);transition:transform .4s var(--ease),background .4s var(--ease),color .4s var(--ease),box-shadow .4s var(--ease)}
-.chip[aria-pressed=true]{background:linear-gradient(180deg,#3A3A3C,#111113);color:#fff;font-weight:800;box-shadow:var(--raise)}
+.chip{position:relative;height:36px;border:none;border-radius:99px;color:#48484D;font-size:12.5px;font-weight:700;white-space:nowrap;transition:color .4s var(--ease)}
+.chip[aria-pressed=true]{color:var(--ink);font-weight:800}
+/* Animate the pill surface below the lens and keep the label above it. */
+.chip::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,#FFFFFF,#ECEFF5);box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgba(15,23,42,.10),0 1px 2px rgba(15,23,42,.08);transition:transform .4s var(--ease),background .4s var(--ease),box-shadow .4s var(--ease)}
+.chip>.lens-label{position:relative;display:inline-block;transition:transform .4s var(--ease)}
+.chip:active::before,.chip:active>.lens-label{transform:scale(.97)}
+.chips.has-lens .chip:not(.pop)::before{animation:rise .7s var(--ease) backwards;animation-delay:calc(var(--d)*45ms)}
+.chips:not(.has-lens) .chip[aria-pressed=true]::before{background:linear-gradient(180deg,#3A3A3C,#111113);box-shadow:var(--raise)}
+.chips:not(.has-lens) .chip[aria-pressed=true]>.lens-label{color:#fff}
+#chips.has-lens>.chip[aria-pressed=true]::before{box-shadow:0 0 0 .5px rgba(15,23,42,.10)}
 #chips,#sfilters{position:relative}
-:is(#shelf,#gender,#rangeFilter,#sport,#chips,#sfilters).has-lens > button[aria-pressed=true]{color:var(--ink)}
-:is(#chips,#sfilters).has-lens > button[aria-pressed=true]{background:linear-gradient(180deg,#fff,#eceff5);box-shadow:0 0 0 .5px rgba(15,23,42,.10)}
+:is(#shelf,#gender,#rangeFilter,#sport,#sfilters).has-lens > button[aria-pressed=true]{color:var(--ink)}
+#sfilters.has-lens > button[aria-pressed=true]{background:linear-gradient(180deg,#fff,#eceff5);box-shadow:0 0 0 .5px rgba(15,23,42,.10)}
 @media(min-width:700px){#chips.has-lens,#chips.has-lens button{touch-action:pan-y pinch-zoom}}
 .reco{display:grid;grid-template-columns:102px minmax(0,1fr) auto;gap:6px 18px;min-height:96px;padding:14px 20px;border-radius:24px;border-color:var(--line);box-shadow:var(--ios-card);align-items:center;cursor:pointer;transition:border-color .25s var(--ease),box-shadow .25s var(--ease)}
 .reco:active{border-color:rgba(17,17,17,.22)}
@@ -387,7 +395,7 @@ dialog::backdrop{background:rgba(17,17,17,.32)}
 .go #spotTxt .sku{animation-delay:.06s}
 .go #spotPr>*{animation-delay:.09s}
 @keyframes glide{from{transform:translateY(8px);opacity:0}}
-.pop{animation:pillPop .26s ease-out}
+.chips.pop,.chip.pop::before,.chip.pop>.lens-label{animation:pillPop .26s ease-out}
 @keyframes pillPop{from{transform:scale(.92)}55%{transform:scale(1.05)}to{transform:none}}
 
 /* v5 iOS 3D cards: soft elevation on white; cutouts sit directly on the card (no grey well) */
@@ -2025,7 +2033,7 @@ function render(){
   fill($('#findTitle'),`<span>${lang==='ko'?F.title:T().guideTitle[cat]}</span>`);
   const sp=$('#sport');if(sp){const showSp=cat==='footwear'&&genderFilter!=='kids';sp.hidden=!showSp;if(showSp)press(sp,SPORTS.indexOf(sportTab));}
   $('#chips').style.setProperty('--n',F.moods.length);
-  fill($('#chips'),F.moods.map(([m],i)=>`<button class="chip" data-mood="${i}" style="--d:${i}">${esc(trChip(m))}</button>`).join(''));press($('#chips'),mood);
+  fill($('#chips'),F.moods.map(([m],i)=>`<button class="chip" data-mood="${i}" style="--d:${i}"><span class="lens-label">${esc(trChip(m))}</span></button>`).join(''));press($('#chips'),mood);
   fill($('#reco'),reco());
 }
 
