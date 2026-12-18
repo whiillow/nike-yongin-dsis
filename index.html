@@ -121,18 +121,18 @@ time{display:none}
 #shelf{--n:2;flex:none;width:164px;height:28px;margin:-3px 0;padding:2px}
 #shelf::before{top:2px;bottom:2px;left:2px;width:calc((100% - 4px)/2)}
 #shelf{--thumb:linear-gradient(180deg,#3A3A3C,#111113)}
-#shelf button,#gender button{font-size:11.5px;letter-spacing:-.01em;color:var(--t2)}
-#shelf button[aria-pressed=true],#gender button[aria-pressed=true]{color:#fff}
-#shelf button::after,#gender button::after{content:"";position:absolute;inset:-10px 0}
-#gender{--n:4;flex:none;width:184px;height:28px;margin:-3px 0;padding:2px}
-#gender::before{top:2px;bottom:2px;left:2px;width:calc((100% - 4px)/4);background:linear-gradient(180deg,#FFFFFF,#F3F5F9);box-shadow:0 1px 3px rgba(15,23,42,.16),0 0 0 .5px rgba(15,23,42,.08),inset 0 1px 0 #fff}
-#gender button[aria-pressed=true]{color:var(--ink)}
+#shelf button,:is(#gender,#rangeFilter) button{font-size:11.5px;letter-spacing:-.01em;color:var(--t2)}
+#shelf button[aria-pressed=true],:is(#gender,#rangeFilter) button[aria-pressed=true]{color:#fff}
+#shelf button::after,:is(#gender,#rangeFilter) button::after{content:"";position:absolute;inset:-10px 0}
+:is(#gender,#rangeFilter){--n:4;flex:none;width:184px;height:28px;margin:-3px 0;padding:2px}
+:is(#gender,#rangeFilter)::before{top:2px;bottom:2px;left:2px;width:calc((100% - 4px)/var(--n));background:linear-gradient(180deg,#FFFFFF,#F3F5F9);box-shadow:0 1px 3px rgba(15,23,42,.16),0 0 0 .5px rgba(15,23,42,.08),inset 0 1px 0 #fff}
+:is(#gender,#rangeFilter) button[aria-pressed=true]{color:var(--ink)}
 /* 235- · 295+ · AF1: equal-width 3D capsules on the same 28px row, so the trio reads symmetric */
 :is(#big295Btn,#small235Btn,#af1Btn){position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:28px;margin:-3px 0;padding:1px 12px 0;border:0;border-radius:99px;background:linear-gradient(180deg,#fff,#F1F3F7);color:var(--ink);font-size:11.5px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(15,23,42,.10),0 0 0 .5px rgba(15,23,42,.08);transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s var(--ease),color .2s var(--ease)}
 :is(#big295Btn,#small235Btn,#af1Btn)::after{content:"";position:absolute;inset:-10px 0}
 :is(#big295Btn,#small235Btn,#af1Btn):active{transform:scale(.95);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(15,23,42,.08)}
 :is(#big295Btn,#small235Btn,#af1Btn)[aria-pressed=true]{background:linear-gradient(180deg,#3A3A3C,#111);color:#fff;box-shadow:var(--raise)}
-.card .szb{position:absolute;left:4px;bottom:4px;z-index:1;padding:2px 6px;border-radius:6px;background:rgba(17,17,17,.86);color:#fff;font-size:9.5px;font-weight:700;line-height:13px;letter-spacing:-.01em;pointer-events:none}
+
 #sfilters{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:-6px 0 12px}
 #sfilters button{height:32px;padding:0 12px;border:1px solid var(--edge);border-radius:99px;background:#fff;color:var(--t2);font-size:12px;font-weight:700;cursor:pointer;transition:background .18s,color .18s,border-color .18s}
 #sfilters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -269,7 +269,7 @@ h1{font-size:18px;font-weight:900;line-height:1.2;letter-spacing:-.03em}
   .bar{background:linear-gradient(transparent,var(--canvas) 16px)}
   .bar .hint{color:var(--t2)}
   #catTitle{flex-wrap:wrap;row-gap:10px}
-  #gender{order:10;width:100%;margin:0}
+  :is(#gender,#rangeFilter){order:10;width:100%;margin:0}
   .tools .pill{width:40px;padding:0}.tools .pill>span:not(#langCode){display:none}
   .lockup{gap:8px;letter-spacing:.08em}
   .scroll{padding-bottom:calc(136px + max(24px,env(safe-area-inset-bottom)))}
@@ -542,8 +542,8 @@ dialog{scrollbar-width:none}
   .hero-title { font-size:clamp(36px,5.8vw,48px); }
   .hero-sub { font-size:14px; }
   #catTitle { margin-bottom:16px; }
-  #shelf, #gender, :is(#big295Btn,#small235Btn,#af1Btn), #refreshBtn { height:36px; }
-  #shelf button, #gender button, :is(#big295Btn,#small235Btn,#af1Btn) { font-size:12.5px; }
+  #shelf, :is(#gender,#rangeFilter), :is(#big295Btn,#small235Btn,#af1Btn), #refreshBtn { height:36px; }
+  #shelf button, :is(#gender,#rangeFilter) button, :is(#big295Btn,#small235Btn,#af1Btn) { font-size:12.5px; }
   #cards .card { --media-height:clamp(112px,calc(22vh - 136px),148px); --name-leading:19px; }
   #scroll[data-category="footwear"] #cards .card { --media-height:clamp(88px,calc(12vh - 42px),112px); }
   #cards .nm { font-size:14.5px; }
@@ -606,8 +606,8 @@ dialog{scrollbar-width:none}
   #tabs { grid-row:2; grid-column:1/6; }
   #catTitle { grid-row:2; grid-column:6/-1; align-self:center; margin:0; }
   #cards { grid-row:3; grid-column:1/-1; }
-  #shelf, #gender, :is(#big295Btn,#small235Btn,#af1Btn), #refreshBtn { height:34px; }
-  #shelf button,#gender button,:is(#big295Btn,#small235Btn,#af1Btn),#refreshBtn { font-size:12.5px; }
+  #shelf, :is(#gender,#rangeFilter), :is(#big295Btn,#small235Btn,#af1Btn), #refreshBtn { height:34px; }
+  #shelf button,:is(#gender,#rangeFilter) button,:is(#big295Btn,#small235Btn,#af1Btn),#refreshBtn { font-size:12.5px; }
   #cards .card { --media-height:clamp(92px,calc(24vh - 77px),149px); --name-leading:19px; padding:8px 10px; }
   #cards .nm { margin-top:5px; font-size:15px; }
   #cards .tag,#cards .sku { height:16px; line-height:16px; font-size:12px; }
@@ -771,6 +771,82 @@ dialog{scrollbar-width:none}
   .reco .reco-thumb { height:67px; }
 }
 
+/* Home collections share one scrollable shelf. Keep the selected sizes and barcode in view. */
+#scroll[data-collection] {
+  display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto auto minmax(168px,1fr) auto;
+  gap:12px; justify-content:start; padding-bottom:6px;
+}
+#scroll[data-collection]+.bar { position:static; flex:none; padding-top:6px; }
+#scroll[data-collection] .shelf-sec { display:contents; }
+#scroll[data-collection] #catTitle { margin:0; }
+#scroll[data-collection] #shelf::before { opacity:0; }
+#scroll[data-collection] .find-sec, #scroll[data-collection] #spotTxt .en:empty { display:none; }
+#scroll[data-collection] .spot { grid-column:1/-1; }
+#scroll[data-collection] #sizes { max-height:none; height:auto; flex-wrap:wrap; overflow:visible; }
+#scroll[data-collection] #spotImg img:not([data-cutout-shape]) { object-position:center; }
+#scroll[data-collection] #cards {
+  min-height:0; align-content:start; overflow-y:auto; overflow-x:hidden; grid-auto-rows:max-content;
+  gap:12px; padding:4px 8px 14px; margin:-3px -8px 0; scrollbar-width:thin; scrollbar-color:#c3cad7 transparent;
+}
+#cards .compact:nth-child(n+11) { animation:none; }
+#cards .compact { box-shadow:0 1px 2px #0f172a1c,0 4px 8px #0f172a0c,0 0 0 .5px #d6dbe4; }
+#cards .compact[aria-pressed=true] { box-shadow:0 0 0 2px #111,0 4px 10px #0f172a30; }
+#scroll[data-collection] #cards .card, #sres .compact { --media-height:94px; height:auto; min-height:max-content; }
+.compact .box img:not([data-cutout-shape]) { inset:26px 0 4px; height:calc(100% - 30px); }
+.card.compact .pr { display:flex; container-type:inline-size; gap:3px; align-items:baseline; padding:5px 0 1px; margin:4px 3px 0; min-height:27px; flex:none; }
+.compact .pr-top { order:1; }
+:is(#cards,#sres) .compact .pr s { font-size:clamp(9px,8.1cqi,10px); }
+:is(#cards,#sres) .compact .pr strong { font-size:clamp(13px,12.4cqi,16px); }
+#rangeFilter { width:226px; }
+@media (min-width:1100px) and (max-height:960px) and (orientation:landscape) {
+  #scroll[data-collection] { grid-template-columns:repeat(12,minmax(0,1fr)); grid-template-rows:auto auto minmax(168px,1fr) auto; gap:8px 14px; }
+  #scroll[data-collection] .hero-banner { min-height:68px; padding-block:6px; }
+  #scroll[data-collection] .hero-sub { display:none; }
+  #scroll[data-collection] .hero-title { font-size:31px; }
+  #scroll[data-collection] .ben-chip { height:46px; }
+  #scroll[data-collection] #cards { row-gap:10px; }
+  #scroll[data-collection] #cards .card { --media-height:84px; padding-block:4px; }
+  #cards .compact .nm { margin-top:3px; height:33px; line-height:16.5px; }
+  #cards .compact .pr { min-height:23px; padding:3px 0 1px; margin:2px 3px 0; }
+  #cards .compact .box img:not([data-cutout-shape]) { inset:17px 16px 4px; width:calc(100% - 32px); height:calc(100% - 21px); }
+  #cards .compact .pr strong { font-size:18px; }
+  #cards .compact .pr s { font-size:12px; }
+}
+@media (min-width:700px) and (max-width:839px) {
+  #cards .compact { padding-inline:5px; }
+  #cards .compact .pr { margin-inline:2px; }
+}
+@media (min-width:700px) and (max-width:1099px) and (orientation:landscape) {
+  #scroll[data-collection] .hero-banner { padding-block:6px; min-height:68px; }
+  #scroll[data-collection] .hero-sub { display:none; }
+}
+@media (max-width:699px) {
+  #rangeFilter { width:100%; }
+  #scroll[data-collection] { grid-template-rows:auto auto minmax(176px,1fr) auto; padding-inline:16px; }
+  #scroll[data-collection] .hero-banner { display:none; }
+  #scroll[data-collection] #tabs { height:42px; }
+  #scroll[data-collection] #catTitle { min-height:60px; }
+  #scroll[data-collection] #cards .card { --media-height:80px; }
+  #scroll[data-collection] .spot { padding:9px 12px; gap:4px 8px; grid-template-columns:78px minmax(0,1fr); }
+  #scroll[data-collection] .stock { grid-area:size; }
+  #scroll[data-collection] #spotPr { display:flex; align-items:baseline; gap:6px; }
+  #scroll[data-collection] #spotPr strong { font-size:18px; }
+  #scroll[data-collection] #sizes { gap:4px; }
+  #scroll[data-collection] #sizes button { min-width:44px; height:36px; padding-inline:4px; }
+}
+@media (max-width:385px) {
+  #scroll[data-collection] #shelf { width:140px; }
+  #scroll[data-collection] #catTitle { column-gap:4px; }
+  #scroll[data-collection] #sizes button { min-width:40px; height:32px; }
+}
+@media (min-width:700px) {
+  :lang(ja) #scroll[data-collection="af1"] #gender { width:230px; }
+}
+@media (max-width:385px) {
+  #scroll[data-collection] .spot { padding-block:6px; }
+  #scroll[data-collection] #catTitle { row-gap:8px; min-height:58px; }
+}
+
 </style>
 </head>
 <body>
@@ -797,7 +873,7 @@ dialog{scrollbar-width:none}
         </div>
       </div>
       <div class="seg tabs" id="tabs" role="group" aria-label="카테고리"></div>
-      <div class="shelf-sec"><h2 id="catTitle"><span id="catName"></span><span class="seg" id="shelf" role="group" aria-label="추천 목록"><button data-shelf="top5">TOP 5</button><button data-shelf="recommended">이벤트 추천</button></span><span class="seg" id="gender" role="group" aria-label="성별 필터"><button data-gender="all">전체</button><button data-gender="men">남성</button><button data-gender="women">여성</button><button data-gender="kids">키즈</button></span><button type="button" id="big295Btn" data-big295="1" aria-pressed="false" aria-label="295mm 이상 빅사이즈 필터">295+</button><button type="button" id="small235Btn" data-small235="1" aria-pressed="false" aria-label="여성 220–235mm 신발">235-</button><button type="button" id="af1Btn" data-af1="1" aria-pressed="false" aria-label="에어포스 1 인기 라인업 필터">AF1</button><button id="refreshBtn" data-act="refresh"><i aria-hidden="true">↻</i>새로고침</button></h2><div class="cards" id="cards"></div><div class="rail" id="rail" role="group" aria-label="상품 순번"></div></div>
+      <div class="shelf-sec"><h2 id="catTitle"><span id="catName"></span><span class="seg" id="shelf" role="group" aria-label="추천 목록"><button data-shelf="top5">TOP 5</button><button data-shelf="recommended">이벤트 추천</button></span><span class="seg" id="gender" role="group" aria-label="성별 필터"><button data-gender="all">전체</button><button data-gender="men">남성</button><button data-gender="women">여성</button><button data-gender="kids">키즈</button></span><span class="seg" id="rangeFilter" role="group" hidden></span><button type="button" id="big295Btn" data-big295="1" aria-pressed="false" aria-label="295mm 이상 빅사이즈 필터">295+</button><button type="button" id="small235Btn" data-small235="1" aria-pressed="false" aria-label="여성 220–235mm 신발">235-</button><button type="button" id="af1Btn" data-af1="1" aria-pressed="false" aria-label="에어포스 1 인기 라인업 필터">AF1</button><button id="refreshBtn" data-act="refresh"><i aria-hidden="true">↻</i>새로고침</button></h2><div class="cards" id="cards"></div><div class="rail" id="rail" role="group" aria-label="상품 순번"></div></div>
       <div class="spot">
         <span class="box" id="spotImg"></span>
         <div id="spotTxt" aria-live="polite"></div>
@@ -1016,7 +1092,7 @@ function applyLang(){
   $('[data-sf="235-"]').textContent=t.sf235;
   for(const small of [true,false]){
     const btn=$(small?'#small235Btn':'#big295Btn');
-    btn.setAttribute('aria-haspopup','dialog');
+    btn.setAttribute('aria-controls','cards');
     btn.title=sizeTitle(small);
     btn.setAttribute('aria-label',btn.title);
   }
@@ -1412,7 +1488,9 @@ function adopt(next){
 let cat='footwear', idx=0, mood=0;
 let sz, szOf; // selected size label, and the product it was picked for
 const GENDERS=['all','men','women','kids'];
-let shelfMode='top5', genderFilter='all', varSku=null, af1Mode=false, sFilter='all';
+let shelfMode='top5', genderFilter='all', varSku=null, sFilter='all';
+let collection='', range='all';
+const ranges={small:['all','220','225','230','235'],big:['all','295','300','305+']};
 const catalogs={
   small:{file:'nike_kr_smallsize_catalog.json',items:[]},
   big:{file:'nike_kr_bigsize_catalog.json',items:[]},
@@ -1430,7 +1508,7 @@ function af1ItemToProd(a){
   return {
     sku:a.sku,name:a.name,ko:shortName,_af1Title:a.nick?`${shortName} · ${a.nick}`:shortName,
     subtitle:a.sub,price,originalPrice:orig>price?orig:null,active:live?.active,
-    tag:a.tag||'AF1',_nick:a.nick,kw:a.kw,gender:a.g,nikeUrl:live?.pdpUrl||live?.nikeUrl||a.pdp,
+    tag:a.tag||'AF1',kw:a.kw,gender:a.g,nikeUrl:live?.pdpUrl||live?.nikeUrl||a.pdp,
     imageUrl:(IMGS[a.sku]||VAR_IMGS[a.sku])?'':a.img,
     sizes:live?.sizes??a.sizes.map(([label,upc,avail])=>({label,upc,avail:avail!==false}))
   };
@@ -1558,7 +1636,7 @@ function rotateTop(pool,key){
   return list;
 }
 function recordExposure(list){
-  if(af1Mode||shelfMode!=='top5'||!list.length)return;
+  if(collection||shelfMode!=='top5'||!list.length)return;
   const key=cat+':'+genderFilter,visit=visits.get(key);
   const row=list.map(p=>p.sku);
   visit.synced=!!data.extra;
@@ -1567,7 +1645,17 @@ function recordExposure(list){
   try{localStorage.setItem(historyKey(key),JSON.stringify([row,...visit.recent.slice(0,1)]))}catch{}
 }
 function visibleList(c=cat){
-  if(c==='footwear'&&af1Mode){
+  if(c==='footwear'&&ranges[collection]){
+    const catalog=catalogs[collection];
+    const mode=range==='all'?(collection==='small'?'235-':'295+'):range;
+    // Keep the validated products and mounted grid across taps and size changes.
+    if(catalog.viewMode!==mode){
+      catalog.view=catalog.items.map(item=>sizeProduct(item,mode)).filter(Boolean);
+      catalog.viewMode=mode;
+    }
+    return catalog.view;
+  }
+  if(c==='footwear'&&collection==='af1'){
     return AF1_CATALOG.items.filter(a=>genderFilter==='all'||a.g===genderFilter).map(af1ItemToProd).filter(orderable);
   }
   const g=genderFilter;
@@ -1603,7 +1691,12 @@ function stock(p,S){
   return `<span>${txt}</span><a href="${esc(url(p))}" target="_blank" rel="noopener">${t.live}</a>`;
 }
 
-function availableColors(p){
+function availableColors(p,list){
+  if(list){
+    // Keep swatches inside the active catalog, including its exact-size constraint.
+    const group=colorsFor(p).length?colorsFor(p):list.map(colorsFor).find(rows=>rows.some(([sku])=>sku===p.sku));
+    return group?.filter(([sku])=>list.some(x=>x.sku===sku))||[];
+  }
   return colorsFor(p).filter(([sku,,,,,sizes])=>{
     if(sku===p.sku)return true;
     const live=LIVE_EXTRA[sku];
@@ -1792,17 +1885,20 @@ function render(){
     const b=list[idx],p=cur(b),S=sizesOf(p);
     if(szOf!==p.sku||!S.some(s=>s.avail&&s.label===sz)){
       szOf=p.sku;
-      sz=(S.find(s=>s.avail)||S[0])?.label||'';
+      sz=(S.find(s=>s.avail&&s.label===p._prefSz)||S.find(s=>s.avail)||S[0])?.label||'';
     }
     fill($('#spotImg'),`<i class="aura"></i>${productPhoto(img(p),thumb(p),`alt="" data-photo-sku="${esc(p.sku)}"`)}`);
     $('#spotImg').classList.toggle('shoe',cat==='footwear');
-    const sws=availableColors(b);
+    const sws=availableColors(b,collection&&list);
     const swHtml=sws.length>1?`<span class="swatches" role="group" aria-label="${local('구매 가능 색상','Available colors','可选颜色','選べるカラー')}">${sws.map(([sku,,label])=>{
       const text=`${trCol(label)} · ${sku}`;
       return `<button type="button" class="sw" data-sw="${esc(sku)}" aria-pressed="${sku===p.sku}" aria-label="${esc(text)}" title="${esc(text)}"><span class="sw-missing" aria-hidden="true">${esc(sku.split('-').pop())}</span>${colorPhoto(sku)}</button>`;
     }).join('')}</span>`:'';
-    const curSw=colorsFor(b).find(([sku])=>sku===p.sku);
-    fill($('#spotTxt'),`<h1>${esc(ko(p))}</h1><p class="en">${lang==='ko'?(ko(p)===b.name?'':esc([withoutColorSuffix(b.name,colorsFor(b)),b.subtitle].filter(Boolean).join(' · '))):(lang==='en'?'':esc(PROD_I18N[b.model||b.sku]?.[0]||''))}</p><p class="sku">${esc(p.sku)}${b.tag?` <span class="tag">${esc(trTag(b.tag))}</span>`:''}${swHtml}${curSw&&colorsFor(b).length>1?`<span class="sw-name">${esc(trCol(curSw[2]))}</span>`:''}</p>`);
+    const curSw=sws.find(([sku])=>sku===p.sku);
+    const sub=collection?(lang==='ko'?b.subtitle:T().gender[genderOf(b)]):
+      lang==='ko'?(ko(p)===b.name?'':[withoutColorSuffix(b.name,colorsFor(b)),b.subtitle].filter(Boolean).join(' · ')):
+      lang==='en'?'':PROD_I18N[b.model||b.sku]?.[0];
+    fill($('#spotTxt'),`<h1>${esc(ko(p))}</h1><p class="en">${esc(sub)}</p><p class="sku">${esc(p.sku)}${b.tag&&!collection?` <span class="tag">${esc(trTag(b.tag))}</span>`:''}${swHtml}${curSw&&sws.length>1&&collection!=='af1'?`<span class="sw-name">${esc(trCol(curSw[2]))}</span>`:''}</p>`);
     fill($('#spotPr'),`${off(p)?`<span>${pct(p,'tint')}${was(p)}</span>`:''}${price(p)}`);
     fill($('#stock'),stock(p,S));
     ['#sizes','#bcsizes'].map($).forEach(el=>{
@@ -1812,28 +1908,60 @@ function render(){
     $('.dock .cta').disabled=!S.some(s=>s.avail);
   }
   press($('#tabs'),CATS.indexOf(cat));
-  fill($('#catName'),`<span>${T().tabs[cat]}</span>`);press($('#shelf'),Object.keys(T().shelf).indexOf(shelfMode));press($('#gender'),GENDERS.indexOf(genderFilter));
-  $('#small235Btn').hidden=$('#big295Btn').hidden=cat!=='footwear';
-  const baf1=$('#af1Btn');if(baf1){baf1.hidden=cat!=='footwear';baf1.setAttribute('aria-pressed',cat==='footwear'&&af1Mode);}
+  fill($('#catName'),`<span>${T().tabs[cat]}</span>`);
+  press($('#shelf'),collection?-1:Object.keys(T().shelf).indexOf(shelfMode));
+  press($('#gender'),GENDERS.indexOf(genderFilter));
+  const group=$('#rangeFilter'),opts=ranges[collection];
+  $('#gender').hidden=!!opts;
+  group.hidden=!opts;
+  if(opts){
+    group.setAttribute('aria-label',sizeTitle(collection==='small'));
+    group.style.setProperty('--n',opts.length);
+    fill(group,opts.map(key=>`<button data-range="${key}">${key==='all'?T().gender.all:key}</button>`).join(''));
+    press(group,opts.indexOf(range));
+  }
+  for(const [key,id] of [['small','#small235Btn'],['big','#big295Btn'],['af1','#af1Btn']]){
+    const btn=$(id);
+    btn.hidden=cat!=='footwear';
+    btn.setAttribute('aria-pressed',collection===key);
+  }
+  if(collection)$('#scroll').dataset.collection=collection;
+  else delete $('#scroll').dataset.collection;
   const ctx=$('.ctx-pill');
   const themes=eventThemes(currentDay).map(key=>local(...THEMES[key].names));
   const sky=trCtx((data.store.contextBadge||'').split(' · ')[0]);
   ctx.textContent=[...themes,sky].filter(Boolean).join(' · ');
   ctx.title=ctx.textContent;
-  const st=/\d{4}-(\d\d)-(\d\d) (\d\d:\d\d)/.exec(data.store.stockAt||''),stL={KR:'재고 기준',EN:'Stock as of',中文:'库存更新',日本語:'在庫更新'}[T().code]||'Stock';
+  const stockAt=opts?catalogs[collection].stamp:data.store.stockAt;
+  const st=/\d{4}-(\d\d)-(\d\d) (\d\d:\d\d)/.exec(stockAt||''),stL={KR:'재고 기준',EN:'Stock as of',中文:'库存更新',日本語:'在庫更新'}[T().code]||'Stock';
   $('.bar .hint').textContent=T().barHint+(st?` · ${stL} ${+st[1]}/${+st[2]} ${st[3]}`:'');
   $('#scroll').dataset.category=cat;
+  const cards=$('#cards'),rail=$('#rail');
+  rail.hidden=!!collection||!list.length;
   if(list.length){
-    fill($('#cards'),list.map((x,i)=>{
-      const bLbl=af1Mode?(lang==='ko'?x._nick:'AF1'):'';
-      return card(i===idx?cur(x):x,`data-card="${i}" style="--d:${i}"`,cat,'',bLbl,availableColors(x));
-    }).join(''));press($('#cards'),idx);
-    $('#rail').hidden=false;
-    $('#rail').style.setProperty('--n',list.length);
-    fill($('#rail'),list.map((x,i)=>`<button data-go="${i}" aria-label="${i+1} ${esc(ko(x))}">${String(i+1).padStart(2,'0')}</button>`).join(''));press($('#rail'),idx);
+    if(cards._list!==list||cards.langKey!==lang){
+      fill(cards,list.map((x,i)=>card(i===idx?cur(x):x,`data-card="${i}" aria-pressed="false" style="--d:${Math.min(i,9)}"`,cat,'',!!collection)).join(''));
+      cards._list=opts?list:null;
+      cards.langKey=lang;
+    }
+    cards.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed',false);
+    cards.children[idx].setAttribute('aria-pressed',true);
+    if(collection)return;
+    rail.style.setProperty('--n',list.length);
+    fill(rail,list.map((x,i)=>`<button data-go="${i}" aria-label="${i+1} ${esc(ko(x))}">${String(i+1).padStart(2,'0')}</button>`).join(''));press(rail,idx);
   }else{
-    fill($('#cards'),`<div class="empty-g"><span>${T().emptyG}</span><button class="pill" data-gender="all">${T().viewAll}</button></div>`);
-    $('#rail').hidden=true;
+    cards._list=null;
+    const source=catalogs[collection];
+    if(source&&!source.items.length){
+      const retry=!source.pending;
+      const message=retry?local('목록을 불러오지 못했습니다.','Couldn’t load styles.','加载失败。','読み込めませんでした。'):
+        local('불러오는 중…','Loading…','加载中…','読み込み中…');
+      fill($('.dock .cta'),`<span class="cta-label">${message}</span>`);
+      fill(cards,`<div class="empty-g" role="status"><span>${message}</span>${retry?`<button class="pill" data-retry="${collection}">${local('다시 시도','Retry','重试','再試行')}</button>`:''}</div>`);
+    }else{
+      fill(cards,`<div class="empty-g"><span>${T().emptyG}</span><button class="pill" data-${opts?'range':'gender'}="all">${T().viewAll}</button></div>`);
+    }
+    if(collection)return;
   }
   fill($('#findTitle'),`<span>${lang==='ko'?F.title:T().guideTitle[cat]}</span>`);
   const sp=$('#sport');if(sp){const showSp=cat==='footwear'&&genderFilter!=='kids';sp.hidden=!showSp;if(showSp)press(sp,SPORTS.indexOf(sportTab));}
@@ -1859,11 +1987,19 @@ function reco(){
   const linkHtml=spItem||p?`<button class="reco-bc" data-recobc="${esc(sku)}">${T().scan}</button>`:`<a class="reco-link" href="${esc(href||nike(sku))}" target="_blank" rel="noopener">${T().live}</a>`;
   return `${thumbHtml}<div class="reco-body"><b>${altTxt}</b><span class="sku">${skuLine}</span><p>${esc(trRecoCopy(sku,copy))}</p></div><div class="reco-pr">${prHtml}${linkHtml}</div>`;
 }
+function setCollection(next,filter='all'){
+  collection=next;
+  range=filter;
+  mood=0;
+  lastTap.i=-1;
+  szOf=null;
+  $('#cards').scrollTop=$('#scroll').scrollTop=0;
+}
 function select(i,c=cat,m=shelfMode){
   // across categories or shelves, follow the thumb
   const dir=(c!==cat?CATS.indexOf(c)-CATS.indexOf(cat):m!==shelfMode?(m==='recommended'?1:-1):i-idx)>=0?1:-1;
   if(c!==cat||m!==shelfMode)lastTap.i=-1; // a tap there is not half of a double tap here
-  if(c!==cat){cat=c;mood=0;genderFilter='all';af1Mode=false;sportTab='running'}
+  if(c!==cat){cat=c;genderFilter='all';setCollection('');sportTab='running'}
   shelfMode=m;idx=i;varSku=null;
   const g=activeFinder().moods.findIndex(x=>x[1]===baseCur()?.sku);
   if(g>=0)mood=g;
@@ -1871,10 +2007,13 @@ function select(i,c=cat,m=shelfMode){
   $('#home').style.setProperty('--enter',dir>0?'spotEnterR':'spotEnterL');
   replay($('#home'),'go');
 }
-function card(p,attrs,c=cat,from='',szBadge='',sws=availableColors(p)){
+function card(p,attrs,c=cat,from='',compact=false){
+  const sws=compact?[]:availableColors(p);
   const dots=sws.length>1?`<span class="cdots" aria-label="${local('색상','Colors','颜色','カラー')} ${sws.length}">${sws.map(([sku,,label])=>`<i class="cdot" data-color-sku="${esc(sku)}" ${sku===p.sku?'data-current':''} title="${esc(trCol(label)+' · '+sku)}">${colorPhoto(sku)}</i>`).join('')}</span>`:'';
-  const badges=pct(p,'tint')+(from?`<em class="from" title="${esc(from)}">${esc(from)}</em>`:'');
-  return `<button class="card" ${attrs}><span class="box${c==='footwear'?' shoe':''}">${szBadge?`<em class="szb">${esc(szBadge)}</em>`:''}${productPhoto(img(p),thumb(p),'alt="" loading="lazy"')}${badges?`<span class="card-badges">${badges}</span>`:''}</span><span class="nm">${esc(ko(p))}</span><span class="tag">${esc(trTag(p.tag))}</span><span class="sku"><span>${esc(p.sku)}</span>${dots}</span><span class="pr">${off(p)?`<span class="pr-top">${was(p)}${pct(p)}</span>`:''}<span>${price(p)}</span></span></button>`;
+  const badges=pct(p,'tint')+(from&&!compact?`<em class="from" title="${esc(from)}">${esc(from)}</em>`:'');
+  const meta=compact?'':`<span class="tag">${esc(trTag(p.tag))}</span><span class="sku"><span>${esc(p.sku)}</span>${dots}</span>`;
+  const title=compact?ko(p).replace(/^나이키\s+/,''):ko(p);
+  return `<button class="card${compact?' compact':''}" ${attrs}><span class="box${c==='footwear'?' shoe':''}">${productPhoto(img(p),thumb(p),'alt="" loading="lazy"')}${badges?`<span class="card-badges">${badges}</span>`:''}</span><span class="nm">${esc(title)}</span>${meta}<span class="pr">${off(p)?`<span class="pr-top">${was(p)}${compact?'':pct(p)}</span>`:''}<span>${price(p)}</span></span></button>`;
 }
 
 /* barcode: JsBarcode when the CDN is reachable, built-in UPC-A / Code128-B otherwise */
@@ -2001,16 +2140,12 @@ function openSearch(mode='all'){
   $('#searchDlg').showModal();
   $('#searchDlg').scrollTop=0;
 }
-$('#searchDlg').addEventListener('close',()=>{
-  $('#small235Btn').setAttribute('aria-pressed',false);
-  $('#big295Btn').setAttribute('aria-pressed',false);
-});
 let results=[],resultsKind=new Set();
 function moreResults(){
   const box=$('#sres'),start=box.childElementCount;
   const chunk=results.slice(start,start+60);
-  box.insertAdjacentHTML('beforeend',chunk.map(({p,c,from,badge},i)=>
-    card(p,`data-hit="${start+i}"`,c,from,badge)).join(''));
+  box.insertAdjacentHTML('beforeend',chunk.map(({p,c,from},i)=>
+    card(p,`data-hit="${start+i}"`,c,from,!!(p._af1Title||p._prefSz))).join(''));
   $('#moreResults').hidden=start+chunk.length>=results.length;
   $('#moreResults').textContent=local('더 보기','Show more','加载更多','もっと見る');
 }
@@ -2025,12 +2160,10 @@ function search(){
   const matches=p=>textMatch([ko(p),p.name,p.modelName,p.subtitle,p.sku,p.tag,p.kw].join(' '),tokens);
   const seen=new Set();
   results=[];
-  $('#small235Btn').setAttribute('aria-pressed',kind==='small');
-  $('#big295Btn').setAttribute('aria-pressed',kind==='big');
-  function add(p,c,from,badge=''){
+  function add(p,c,from=''){
     if(!p||seen.has(p.sku)||!matches(p))return;
     seen.add(p.sku);
-    results.push({p,c,from,badge});
+    results.push({p,c,from});
   }
   if(kind==='all'){
     for(const {p,c} of allItems())add(p,c,T().tabs[c]);
@@ -2043,10 +2176,10 @@ function search(){
     for(const item of catalog.items){
       if(k==='af1'){
         const p=af1ItemToProd(item);
-        if(orderable(p))add(p,'footwear',T().gender[item.g],lang==='ko'?item.nick:'AF1');
+        if(orderable(p))add(p,'footwear');
       }else{
         const p=sizeProduct(item,kind==='all'?(k==='small'?'235-':'295+'):mode);
-        if(p)add(p,'footwear',k==='small'?'235-':'295+',p.sizes.map(s=>s.label).join('·'));
+        if(p)add(p,'footwear');
       }
     }
   }
@@ -2187,7 +2320,7 @@ $('#attract').addEventListener('close',()=>{
   clearTimeout(aT);
   visits.clear();
   lastTap.i=-1;
-  af1Mode=false;
+  setCollection('');
   // land on the LOW THRU shoe on screen (or last seen), if it is in the current shelf
   const i=visibleList().findIndex(p=>p.sku===aSku);
   select(i<0?0:i);
@@ -2243,10 +2376,16 @@ document.addEventListener('click',e=>{
   else if(d.setlang){lang=d.setlang;applyLang();$('#langDlg').close()}
   else if(d.sz){if(bcItem&&$('#bc').open){bcSz=d.sz;const S=sizesOf(bcItem);press($('#bcsizes'),S.findIndex(s=>s.label===bcSz));replay(t,'pop');drawCode();replay($('#bc'),'glint')}else{sz=d.sz;render();replay(t,'pop');if($('#bc').open){drawCode();replay($('#bc'),'glint')}}}
   else if(d.cat&&d.cat!==cat)select(0,d.cat);
-  else if(d.shelf&&(d.shelf!==shelfMode||af1Mode)){af1Mode=false;select(0,cat,d.shelf)}
-  else if(d.gender&&d.gender!==genderFilter){genderFilter=d.gender;mood=0;lastTap.i=-1;select(0)}
-  else if(d.big295||d.small235)openSearch(d.small235?'235-':'295+');
-  else if(d.af1){af1Mode=!af1Mode;if(af1Mode)loadCatalog('af1');mood=0;lastTap.i=-1;select(0)}
+  else if(d.shelf&&(d.shelf!==shelfMode||collection)){setCollection('');select(0,cat,d.shelf)}
+  else if(d.gender&&d.gender!==genderFilter){genderFilter=d.gender;setCollection(collection);select(0)}
+  else if(d.big295||d.small235||d.af1){
+    const key=d.small235?'small':d.big295?'big':'af1';
+    setCollection(collection===key?'':key);
+    if(collection)loadCatalog(collection);
+    select(0);
+  }
+  else if(d.range&&d.range!==range){setCollection(collection,d.range);select(0)}
+  else if(d.retry===collection&&collection){loadCatalog(collection,true);render()}
   else if(d.sf){
     const field=$('#sq');
     field.value=field.value.replace(SIZE_QUERY,' ').replace('빅사이즈','').trim();
@@ -2257,13 +2396,23 @@ document.addEventListener('click',e=>{
   else if(d.sw){
     const focused=document.activeElement===t;
     // Keep this model's selected size if it is available in the new color.
-    varSku=szOf=d.sw;render();
+    if(collection){
+      const i=visibleList().findIndex(p=>p.sku===d.sw);
+      if(i<0)return;
+      szOf=d.sw;
+      select(i);
+      $('#cards').children[i].scrollIntoView({block:'nearest'});
+    }else{varSku=szOf=d.sw;render()}
     if(focused)$('#spotTxt [data-sw][aria-pressed="true"]')?.focus({preventScroll:true});
   }
   else if(d.card){
     const i=+d.card,now=Date.now();
     // Re-selecting the active card must not reset the chosen color and size.
-    if(i!==idx)select(i);
+    if(i!==idx){
+      select(i);
+      // The detail can grow to fit more sizes. Keep the tapped row fully visible.
+      if(collection)t.scrollIntoView({block:'nearest'});
+    }
     const sku=cur()?.sku;
     const dbl=sku&&lastTap.i===i&&lastTap.sku===sku&&now-lastTap.t<450;
     lastTap={i:dbl?-1:i,t:now,sku};
@@ -2315,15 +2464,18 @@ async function loadCatalog(kind,force=false){
     if(!r.ok)throw new Error('Catalog unavailable');
     const j=await r.json();
     if(!Array.isArray(j.items)||!j.items.length)throw new Error('Empty catalog');
+    // A barcode can reference the current grid index. Keep that snapshot until it closes.
+    if($('#bc').open)await new Promise(resolve=>$('#bc').addEventListener('close',resolve,{once:true}));
+    const selected=collection===kind&&baseCur()?.sku;
     catalog.items=j.items;
+    catalog.viewMode=null;
     catalog.stamp=j.stamp;
-    if(kind==='af1'){
-      pools.delete('footwear');
-      if(cat==='footwear'&&!$('#bc').open)render();
-    }
+    if(kind==='af1')pools.delete('footwear');
+    if(selected)idx=Math.max(0,visibleList().findIndex(p=>p.sku===selected));
   }catch{catalog.failed=true}
   finally{
     catalog.pending=false;
+    if(collection===kind||(kind==='af1'&&cat==='footwear'&&!collection&&!$('#bc').open))render();
     if($('#searchDlg').open&&!$('#bc').open&&resultsKind.has(kind))search();
   }
 }
