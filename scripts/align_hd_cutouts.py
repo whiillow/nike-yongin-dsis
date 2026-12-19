@@ -9,7 +9,8 @@ Matches the approved mockup pipeline:
   - lossless WebP with alpha preserved
 
 Safe to re-run; skips files that are already on the target canvas with
-matching geometry (optional --force to rebuild all).
+matching geometry. --force rebuilds only eligible files, never Nike's
+pre-trimmed gallery or 1200px cutouts.
 """
 from __future__ import annotations
 
@@ -46,7 +47,9 @@ def align(src: Image.Image) -> Image.Image:
         y = 4
     if y + nh > CH:
         y = CH - nh
-    canvas.paste(resized, (x, y), resized)
+    # RGBA already carries transparency. Using the same image as a mask
+    # would multiply both its colors and its alpha by its alpha again.
+    canvas.paste(resized, (x, y))
     return canvas
 
 
@@ -76,11 +79,14 @@ def main() -> int:
         default=Path(__file__).resolve().parents[1] / "assets" / "hd",
         help="Directory of *.webp cutouts",
     )
-    ap.add_argument("--force", action="store_true", help="Rebuild every file")
+    ap.add_argument("--force", action="store_true", help="Rebuild eligible files even if already aligned")
     args = ap.parse_args()
 
     # Nike gallery cutouts retain their original trim and aspect ratio.
-    files = sorted(p for p in args.dir.glob("*.webp") if not p.name.startswith("catalog-"))
+    files = sorted(
+        p for p in args.dir.glob("*.webp")
+        if not p.name.startswith("catalog-") and not p.name.endswith("-1200.webp")
+    )
     if not files:
         print(f"No webp files in {args.dir}", file=sys.stderr)
         return 1
