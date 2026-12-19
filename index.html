@@ -555,6 +555,7 @@ dialog::backdrop{background:rgba(17,17,17,.32)}
 
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;animation:none!important;scroll-behavior:auto!important}
+  #scroll:not([data-category=footwear]) #reco .pose-measure :is(.sku,.tag){transition-property:none}
   .category-lens,.category-lens::before,.category-lens::after{transition:none!important}
   #attract{transition-duration:.26s!important}
   #attract[open]{transition-duration:.42s!important}}
