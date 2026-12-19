@@ -23,14 +23,54 @@ function checkGuides(stock, big, small) {
     if (sport) $('#sport [data-sport="'+sport+'"]').click();
     $('#chips [data-mood="'+i+'"]').click();
   }
+  // Check shopper-facing labels and tags, including those inherited from daily stock.
+  const sportLabels = {
+    running:['탄력 있는 쿠션','푹신한 쿠션','안정적인 지지','도로 레이스'],
+    football:['짧은 인조잔디 TF','가속 MG','볼 컨트롤 MG','긴 인조잔디 AG'],
+    tennis:['내구성','빠른 복귀','좌우 지지','반발력'],
+    basketball:['정지와 출발','중족부 고정','발 전체 쿠션','도약'],
+    training:['고중량 운동','유연한 앞꿈치','러닝과 근력']
+  };
+  const running = [pegasus,'HM6803-005','HJ1102-001','IM5546-800'];
+  const football = ['IM5811-102','IO1485-102','HJ4564-100','IB4469-102'];
+  const liters = {'FD7544-010':26,'IB4376-627':1,'FN4173-010':37,'IB4394-010':40,
+    'DD0559-010':21,'IV4315-010':11,'HJ4186-010':20};
+  const unsupported = /\d+\s*점|입문|초보|중급|고수|페이스\s*업|아시아\s*핏|스윙맨|가드|슈터|포지션|최상급|방풍|컴프레션/;
   function inspect(category, gender, sport) {
     show(category,gender,sport,0);
     const rows = activeFinder().moods;
-    check($$('#chips [data-mood]').length === rows.length, 'Missing chips '+category);
+    const labels = $$('#chips [data-mood]').map(b => b.textContent.trim());
+    check(labels.length === rows.length, 'Missing chips '+category);
+    if (sport) check(labels.join() === sportLabels[sport].join(), 'Wrong guide labels '+sport+' '+labels);
+    if (category === 'equipment') {
+      const skus = rows.map(row => row[1]);
+      check(skus.length === {all:6,men:4,women:4,kids:2}[gender], 'Wrong equipment count '+gender);
+      if (gender === 'kids') check(skus.join() === 'IV4315-010,HJ4186-010', 'Wrong kids backpacks');
+      if (gender === 'all') check(skus.at(-1) === 'DD0559-010' && /공용.*21L/.test(labels.at(-1)), 'Missing unisex 21L');
+    }
     rows.forEach((row,i) => {
       $('#chips [data-mood="'+i+'"]').click();
       const sku = row[1], title = $('#reco .reco-body b').textContent.replace('↗','').trim();
       const link = row[5] || LIVE_EXTRA[sku]?.pdpUrl;
+      const copy = $('#reco .reco-body p').textContent;
+      const poolItem = productPool(category).find(p => p.sku === sku);
+      const tag = $('#reco .tag')?.textContent;
+      check(tag && (!poolItem || poolItem.tag === tag), 'Missing or inconsistent guide tag '+sku);
+      const text = [labels[i],$('#reco .reco-body').textContent].join(' ');
+      check(!unsupported.test(text), 'Unsupported guide claim '+sku+' '+text);
+      if (sport === 'running') check(sku === running[i], 'Wrong running purpose '+sku);
+      if (sku === 'HJ1102-001') check(/아치/.test(copy) && /뒤꿈치/.test(copy), 'Missing Structure support');
+      if (sport === 'football') {
+        check(sku === football[i], 'Wrong playing surface '+sku);
+        if (i === 1 || i === 2) check(/천연/.test(copy) && /인조/.test(copy), 'Incomplete MG surfaces '+sku);
+      }
+      if (category === 'equipment') {
+        const volumes = text.match(/\d+L/g) || [];
+        check(volumes.every(v => v === liters[sku]+'L') && (!liters[sku] || volumes.length), 'Wrong capacity '+sku);
+      }
+      if (sku === 'DD0559-010') check((!poolItem || genderOf(poolItem) === 'unisex') && !/필통|초등|키즈/.test(text), 'Wrong 21L features');
+      if (sku === 'IB4376-627') check(!/어린이|키즈|초등/.test(text), 'Unisex waist pack shown as kids');
+      if (sku === 'IB4394-010') check(!/남성용|여성용|신발 전용/.test(text), 'Wrong duffel claim');
       if (sport === 'running' && i === 0)
         check(sku === pegasus && title.includes('페가수스 42'), 'Wrong entry shoe '+sku+' '+title);
       check(title && $('#reco .sku span').textContent === sku, 'Wrong guide '+sku);
@@ -53,6 +93,7 @@ function checkGuides(stock, big, small) {
         check(button.dataset.recobc === sku && !followed && $('#bc').open &&
           $('#bcsku').textContent.startsWith(sku) && $('#bcname').textContent === title,
           'Wrong barcode product '+sku);
+        check($('#bcsku').textContent.includes(tag) && !unsupported.test($('#bcsku').textContent), 'Wrong barcode tag '+sku);
         for (const size of $$('#bcsizes button:not(:disabled)')) {
           size.click();
           const code = $('#bccode').textContent, label = size.dataset.sz;
