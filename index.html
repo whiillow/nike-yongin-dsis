@@ -855,6 +855,70 @@ dialog{scrollbar-width:none}
 }
 .card.compact .pr { display:flex; container-type:inline-size; gap:3px; align-items:baseline; padding:5px 0 1px; margin:0 3px; min-height:27px; flex:none; }
 .compact .pr-top { order:1; }
+/* Size shelves share the filter lens. Keep the photo plane and chip centers clear. */
+:is([data-collection="big"],[data-collection="small"]) #cards .compact{
+  --rim:linear-gradient(130deg,#92a3bc,#f6faff 28%,#9daec5 68%,#e1e9f6);
+  --glass-edge:inset 0 0 0 1px #fffe,inset 0 1.5px 4px #9eb0ca80,inset 0 -3px 5px #8093af45;
+  border-color:transparent;
+  background:radial-gradient(80% 7% at 35% 0,#fff,transparent) padding-box,
+    linear-gradient(175deg,#e3eaf6,#fff 17%,#fff 55%,#f6f9ff 76%,#e5edf9 94%,#f8fbff) padding-box,
+    var(--rim) border-box;
+  box-shadow:var(--glass-edge),0 1px 2px #26395a33,0 4px 8px -2px #41597d33;
+  transition:scale .32s var(--ease);
+}
+:is([data-collection="big"],[data-collection="small"]) #cards .compact[aria-pressed=true]{
+  --rim:linear-gradient(122deg,#192433 3%,#909dad 16%,#1e2939 37%,#0d1421 72%,#768296 88%,#172137);
+  box-shadow:var(--glass-edge),0 0 0 1.5px #16202e,0 2px 4px #25395745,0 5px 10px -2px #344e7457;
+}
+:is([data-collection="big"],[data-collection="small"]) #cards .compact[aria-pressed=true]::before{
+  background:radial-gradient(70% 44% at 35% 5%,#ffffff85,transparent 75%),
+    linear-gradient(165deg,#4f5663,#262b35 44%,#0c1018 75%,#434b58);
+  box-shadow:inset 0 0 0 1px #09101e85,inset 0 2px 1px #ffffff69,inset 0 -1.5px 2px #ffffff40,0 1px 3px #0812214d;
+}
+:is([data-collection="big"],[data-collection="small"]) #cards .compact .tint{
+  background:radial-gradient(75% 28% at 31% 4%,#fff9,transparent),
+    linear-gradient(175deg,#ef722d,#ba3b02 36%,#a52c00 75%,#d9530f);
+  box-shadow:inset 0 0 0 .75px #87280275,inset 0 1.5px 1px #ffffff91,inset 0 -1px 2px #ffcc8e83,0 2px 4px #a337003d;
+  text-shadow:0 1px 1px #77200070;
+}
+:is([data-collection="big"],[data-collection="small"]) #cards .color-count{
+  position:relative;isolation:isolate;color:#232c3a;text-shadow:0 1px #fff;
+}
+:is([data-collection="big"],[data-collection="small"]) #cards .color-count::before{
+  content:"";position:absolute;z-index:-1;inset:2px -1px 2px -1.5px;pointer-events:none;border-radius:99px;
+  background:var(--selection-glass);box-shadow:var(--selection-glass-compact);
+}
+:is([data-collection="big"],[data-collection="small"]) #cards .color-chip:not(.is-pending,.is-missing){
+  background-image:radial-gradient(48% 28% at 38% 16%,#ffffffe0,transparent),
+    radial-gradient(48% 20% at 60% 92%,#ffffff8c,transparent);
+  box-shadow:inset 0 0 0 .65px #0d152354,inset 0 -1px 1.5px #10172736,0 1px 1px #17253c26;
+}
+:is([data-collection="big"],[data-collection="small"]) #cards .compact .pr{
+  position:relative;border-top-color:transparent;
+}
+:is([data-collection="big"],[data-collection="small"]) #cards .compact .pr::before{
+  content:"";position:absolute;inset:-1px 0 auto;height:1px;
+  background:linear-gradient(90deg,transparent,#7f91b56b 23%,#8192b35c 74%,transparent);
+  box-shadow:0 1px 0 #fff;
+}
+@media (prefers-reduced-motion:no-preference){
+  :is([data-collection="big"],[data-collection="small"]) #cards .compact:active{
+    transform:none;scale:.977;transition-duration:.11s;
+  }
+  :is([data-collection="big"],[data-collection="small"]) #cards .compact[aria-pressed=true]::before{
+    transform-origin:20% 50%;animation:cardTick .34s var(--ease);
+  }
+  :is([data-collection="big"],[data-collection="small"]) #cards .compact[aria-pressed=true]::after{
+    content:"";position:absolute;inset:0 auto auto 0;width:62%;height:9px;opacity:0;pointer-events:none;
+    background:radial-gradient(closest-side,#fff,#ffffffbf 30%,transparent);
+    animation:cardGleam .48s ease-out;
+  }
+}
+@keyframes cardTick{0%{transform:scale(.7)}54%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes cardGleam{0%{transform:translateX(-100%)}35%{opacity:1}100%{transform:translateX(164%)}}
+@media (prefers-reduced-motion:reduce){
+  :is([data-collection="big"],[data-collection="small"]) #cards .compact:active{transform:none}
+}
 :is(#cards,#sres) .compact .pr s { font-size:clamp(9px,8.1cqi,10px); }
 :is(#cards,#sres) .compact .pr strong { font-size:clamp(13px,12.4cqi,16px); }
 #rangeFilter { width:226px; }
@@ -889,19 +953,30 @@ dialog{scrollbar-width:none}
 #spotTxt .size-colors{
   grid-area:1/2;position:relative;min-width:0;display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;
   scrollbar-width:thin;scrollbar-color:#c3cad7 transparent;scroll-snap-type:x proximity;
+  width:max-content;padding:2px;scroll-padding:2px;border-radius:16px;isolation:isolate;
+  background:linear-gradient(180deg,#dce2ecb3,#edf1f8cc 40%,#e6ebf4ab);
+  box-shadow:inset 0 1px 3px #3546652b,inset 0 0 0 .5px #6c7d9b30,0 1px 0 #fffd;
 }
 #spotTxt .size-colors .sw{
-  position:relative;isolation:isolate;width:58px;height:44px;border:0;padding:2px 4px 6px;
+  position:relative;z-index:2;width:58px;height:44px;border:0;padding:2px 4px 6px;
   border-radius:14px;box-shadow:none;background:none;scroll-snap-align:start;
 }
 .size-colors .sw img{display:block;background:none;border-radius:0;max-width:100%;min-width:0}
 .size-colors .sw:has(img) .sw-missing{visibility:hidden}
-.size-colors .sw::before,.size-colors .sw::after{
-  content:"";position:absolute;opacity:0;transition:opacity .22s var(--ease);
+.size-colors .compact-lens{border-radius:14px}
+.size-colors .compact-lens::after{
+  background:radial-gradient(65% 40% at var(--glint) 0%,#fff,transparent 70%),linear-gradient(120deg,#ffffff59,transparent 42%,#ffffff2e);
+  box-shadow:inset 0 1px 1px #fff,inset 0 -2px 3px #8291ab42;
 }
-.size-colors .sw::before{inset:1px 0 2px;z-index:-1;border-radius:inherit;background:linear-gradient(#fff9,#e6e8eb99);box-shadow:inset 0 1px 1px #fff}
-.size-colors .sw::after{bottom:2px;width:19px;height:2px;border-radius:2px;background:currentColor}
-.size-colors .sw[aria-pressed=true]::before,.size-colors .sw[aria-pressed=true]::after{opacity:1}
+.size-colors .compact-lens::before,.size-colors:not(.has-lens) .sw[aria-pressed=true]::before{
+  content:"";position:absolute;inset:auto 0 3px;width:21px;height:2.5px;margin:auto;opacity:1;
+  border-radius:99px;background:linear-gradient(#48494c,#151518);box-shadow:0 1px 1px #fff,0 -1px 1px #1827411f;
+}
+@media(prefers-reduced-motion:no-preference){
+  .size-colors .sw img{transition:transform .26s var(--ease)}
+  .size-colors .sw[aria-pressed=true] img{transform:translateY(-1px) scale(1.06)}
+  #spotTxt .size-colors .sw:active img{transform:scale(.93);transition-duration:.08s}
+}
 .size-colors .sw:focus-visible{outline-offset:-2px}
 @media (min-width:700px) and (orientation:portrait) {
   #spotTxt .size-colors .sw { width:63px; }
@@ -964,6 +1039,13 @@ dialog{scrollbar-width:none}
   #scroll[data-collection] #catTitle { row-gap:8px; min-height:58px; }
 }
 
+@media (max-width:355px) {
+  #scroll:is([data-collection="big"],[data-collection="small"]) .spot:has(.size-colors) { row-gap:2.5px; }
+  #scroll:is([data-collection="big"],[data-collection="small"]) #spotPr { gap:3px; }
+  #scroll:is([data-collection="big"],[data-collection="small"]) #spotPr strong.sale { font-size:15px; }
+  #scroll:is([data-collection="big"],[data-collection="small"]) #spotPr s { margin-left:3px; font-size:10px; }
+  #scroll:is([data-collection="big"],[data-collection="small"]) #spotPr .tint { font-size:10px; padding-inline:4px; }
+}
 @media (max-width:699px) and (max-height:795px) {
   #scroll:is([data-collection="big"],[data-collection="small"]) { grid-template-rows:auto auto minmax(88px,1fr) auto; gap:8px; }
 }
@@ -2075,14 +2157,19 @@ const chipObserver=new IntersectionObserver(entries=>{
   loadChips();
 });
 
-function sizeColors(variants,sku){
-  if(variants.length<2)return '';
-  const label=local('구매 가능 색상','Available colors','可选颜色','選べるカラー');
-  return `<span class="swatches size-colors" role="group" aria-label="${label}">${variants.map(v=>{
+// Keep one lens and the same focused buttons across color changes.
+const colorStrip=document.createElement('span');
+colorStrip.className='swatches size-colors';
+colorStrip.setAttribute('role','group');
+function renderSizeColors(variants,sku){
+  colorStrip.setAttribute('aria-label',local('구매 가능 색상','Available colors','可选颜色','選べるカラー'));
+  fill(colorStrip,variants.map(v=>{
     const source=inlinePhoto(v.sku)||v.imageUrl;
     const photo=source?`<img${nikeCDN(source)?' crossorigin="anonymous"':''} src="${esc(source)}" alt="" onerror="this.remove()">`:'';
-    return `<button type="button" class="sw" data-sw="${esc(v.sku)}" aria-pressed="${v.sku===sku}" aria-label="${esc(v.sku)}" title="${esc(v.sku)}"><span class="sw-missing" aria-hidden="true">${esc(v.sku.split('-').pop())}</span>${photo}</button>`;
-  }).join('')}</span>`;
+    return `<button type="button" class="sw" data-sw="${esc(v.sku)}" aria-label="${esc(v.sku)}" title="${esc(v.sku)}"><span class="sw-missing" aria-hidden="true">${esc(v.sku.split('-').pop())}</span>${photo}</button>`;
+  }).join(''));
+  press(colorStrip,variants.findIndex(v=>v.sku===sku));
+  revealSizeColor();
 }
 
 function revealSizeColor(){
@@ -2094,7 +2181,7 @@ function revealSizeColor(){
     strip.scrollLeft=active.offsetLeft-(strip.clientWidth-active.offsetWidth)/2;
   }
 }
-const colorViewport=window.ResizeObserver&&new ResizeObserver(revealSizeColor);
+if(window.ResizeObserver)new ResizeObserver(revealSizeColor).observe(colorStrip);
 
 function render(){
   currentDay=koreaDate.format(new Date());
@@ -2114,7 +2201,7 @@ function render(){
     fill($('#spotImg'),`<i class="aura"></i>${productPhoto(img(p),thumb(p),`alt="" data-photo-sku="${esc(p.sku)}"`)}`);
     $('#spotImg').classList.toggle('shoe',cat==='footwear');
     const sws=b.variants?[]:availableColors(b,collection&&list);
-    const swHtml=b.variants?sizeColors(b.variants,p.sku):sws.length>1?`<span class="swatches" role="group" aria-label="${local('구매 가능 색상','Available colors','可选颜色','選べるカラー')}">${sws.map(([sku,,label])=>{
+    const swHtml=sws.length>1?`<span class="swatches" role="group" aria-label="${local('구매 가능 색상','Available colors','可选颜色','選べるカラー')}">${sws.map(([sku,,label])=>{
       const text=`${trCol(label)} · ${sku}`;
       return `<button type="button" class="sw" data-sw="${esc(sku)}" aria-pressed="${sku===p.sku}" aria-label="${esc(text)}" title="${esc(text)}"><span class="sw-missing" aria-hidden="true">${esc(sku.split('-').pop())}</span>${colorPhoto(sku)}</button>`;
     }).join('')}</span>`:'';
@@ -2122,18 +2209,17 @@ function render(){
     const sub=collection?(lang==='ko'?b.subtitle:T().gender[genderOf(b)]):
       lang==='ko'?(ko(p)===b.name?'':[withoutColorSuffix(b.name,colorsFor(b)),b.subtitle].filter(Boolean).join(' · ')):
       lang==='en'?'':PROD_I18N[b.model||b.sku]?.[0];
-    const strip=b.variants?.length>1&&$('.size-colors');
-    const offset=strip&&strip.scrollLeft;
-    fill($('#spotTxt'),`<h1>${esc(ko(p))}</h1><p class="en">${esc(sub)}</p><p class="sku">${esc(p.sku)}${b.tag&&!collection?` <span class="tag">${esc(trTag(b.tag))}</span>`:''}${swHtml}${curSw&&sws.length>1&&collection!=='af1'?`<span class="sw-name">${esc(trCol(curSw[2]))}</span>`:''}</p>`);
     if(b.variants?.length>1){
-      const next=$('.size-colors');
-      if(strip!==next){
-        if(offset&&varSku)next.scrollLeft=offset;
-        colorViewport?.disconnect();
-        colorViewport?.observe(next);
-        revealSizeColor();
+      const detail=$('#spotTxt');
+      if(!colorStrip.isConnected){
+        fill(detail,'<h1></h1><p class="en"></p><p class="sku"></p>');
+        detail.querySelector('.sku').append('',colorStrip);
       }
-    }
+      detail.querySelector('h1').textContent=ko(p);
+      detail.querySelector('.en').textContent=sub;
+      colorStrip.previousSibling.data=p.sku;
+      renderSizeColors(b.variants,p.sku);
+    }else fill($('#spotTxt'),`<h1>${esc(ko(p))}</h1><p class="en">${esc(sub)}</p><p class="sku">${esc(p.sku)}${b.tag&&!collection?` <span class="tag">${esc(trTag(b.tag))}</span>`:''}${swHtml}${curSw&&sws.length>1&&collection!=='af1'?`<span class="sw-name">${esc(trCol(curSw[2]))}</span>`:''}</p>`);
     fill($('#spotPr'),`${off(p)?`<span>${pct(p,'tint')}${was(p)}</span>`:''}${price(p)}`);
     fill($('#stock'),stock(p,S));
     renderSizes($('#sizes'),S,sz);
@@ -3164,7 +3250,8 @@ categoryTabs.innerHTML=CATS.map(c=>`<button type="button" data-cat="${c}" aria-c
 const categoryButtons=[...categoryTabs.children];
 const selectionLenses=new Map([
   [categoryTabs,{category:true}],[$('#shelf'),{}],[$('#gender'),{}],[$('#rangeFilter'),{}],
-  [$('#sport'),{}],[$('#chips'),{scrollable:true}],[$('#sfilters'),{draggable:false}]
+  [$('#sport'),{}],[$('#chips'),{scrollable:true}],[$('#sfilters'),{draggable:false}],
+  [colorStrip,{scrollable:true}]
 ].map(([group,options])=>[group,createSelectionLens(group,options)]));
 applyLang();document.body.dataset.ready='1';
 let lastAutoSync=0;
