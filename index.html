@@ -292,6 +292,9 @@ h1{font-size:18px;font-weight:900;line-height:1.2;letter-spacing:-.03em}
 .reco .reco-pr s{margin-left:6px;font-size:12px;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 55%/100% 1px no-repeat}
 .reco .reco-pr .tint{font-size:12px}
 .reco .reco-link{font-size:11.5px;font-weight:600;color:var(--ink);margin-top:2px;padding:6px 0 4px 12px}
+.reco-pdp{text-decoration:none}
+.reco-pdp span{font-size:.78em;margin-left:.25em;vertical-align:top;color:var(--t2)}
+.reco-pdp:focus-visible{outline-offset:-1px}
 .reco .reco-bc{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 12px;margin-top:4px;border-radius:99px;background:linear-gradient(180deg,#FF8A45,#FA5400);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 12px rgba(250,84,0,.28)}
 /* An optional action scene uses only the space between the guide copy and the price. */
 #reco.with-scene{position:relative}
@@ -1292,10 +1295,10 @@ const CATS=['footwear','apparel','equipment'];
 // moods: [label, TOP 5 sku or null, copy, tag, name, url]; name and url only when there is no sku
 const FINDER={
   footwear:{title:'러닝 레벨 가이드',moods:[
-    ['입문','FD2722-002','처음 러닝을 시작하거나 매일 편하게 신기 좋은 나이키 대표 만능 러닝화예요.'],
-    ['초보','HM6803-005','푹신한 쿠셔닝으로 거리를 천천히 늘려가는 초보 러너에게 좋아요.'],
-    ['중급','HJ1102-001','안정적인 지지력이나 페이스 업 훈련을 원하는 중급 러너에게 추천해요.','안정화','스트럭처 26','https://www.nike.com/kr/w?q=Structure+26'],
-    ['고수','IM5546-800','하프·풀코스 대회 기록(PB) 단축을 노리는 러너를 위한 카본 레이싱화예요.','레이싱','알파플라이 4','https://www.nike.com/kr/w?q=Alphafly']]},
+    ['입문','IB1873-008','발 전체에 들어간 에어 줌이 매일 달릴 때 한 걸음마다 탄력을 더해 줘요.','데일리 러닝','페가수스 42','https://www.nike.com/kr/t/나이키-페가수스-42-남성-로드-러닝화-XuHjeH83/IB1873-008'],
+    ['초보','HM6803-005','푹신한 쿠셔닝으로 거리를 천천히 늘려가는 초보 러너에게 좋아요.',null,'보메로 18','https://www.nike.com/kr/t/나이키-보메로-18-남성-로드-러닝화-sUlilE2b/HM6803-005'],
+    ['중급','HJ1102-001','안정적인 지지력이나 페이스 업 훈련을 원하는 중급 러너에게 추천해요.','안정화','스트럭처 26','https://www.nike.com/kr/t/나이키-스트럭처-26-남성-로드-러닝화-7dh5Vy5s/HJ1102-001'],
+    ['고수','IM5546-800','하프·풀코스 대회 기록(PB) 단축을 노리는 러너를 위한 카본 레이싱화예요.','레이싱','알파플라이 4','https://www.nike.com/kr/t/나이키-알파플라이-4-남성-로드-레이싱화-wSgcfUv7/IM5546-800']]},
   apparel:{title:'소재 기술별 의류 추천',moods:[
     ['써마핏','IF5888-100','체온을 따뜻하게 지켜주는 써마핏 보온 소재예요. 맨투맨 위에 겹쳐 입기 좋아요.','Therma-FIT · 보온'],
     ['드라이핏','FB7933-010','땀을 빠르게 말려주는 드라이핏 소재예요. 헬스나 러닝할 때 운동복 안에 입기 좋아요.','Dri-FIT · 땀 건조'],
@@ -1409,6 +1412,7 @@ const PROD_I18N={
   'HM6803-005':['Vomero 18','Vomero 18 缓震跑鞋','ボメロ 18'],
   'CJ9179-200':["Air Force 1 '07 WB","Air Force 1 '07 WB 小麦色","エア フォース 1 '07 WB"],
   'CW2288-111':["Air Force 1 '07","Air Force 1 '07 经典白","エア フォース 1 '07"],
+  'IB1873-008':['Pegasus 42','Pegasus 42 跑鞋','ペガサス 42'],
   'FD2722-002':['Pegasus 41','Pegasus 41 跑鞋','ペガサス 41'],
   'FQ7262-403':['Pegasus Plus','Pegasus Plus 竞速跑鞋','ペガサス プラス'],
   'IO4244-500':['Dunk Low Suede','Dunk Low 麂皮板鞋','ダンク LOW スエード'],
@@ -1559,6 +1563,7 @@ const TAG_I18N={
   '하이브리드':['Hybrid','跑训两用','ハイブリッド']
 };
 const COLOR_I18N={
+  '포톤 더스트/볼트/화이트/블랙':['Photon Dust/Volt/White/Black','光子灰/荧光黄/白色/黑色','フォトンダスト/ボルト/ホワイト/ブラック'],
   '블랙':['Black','黑色','ブラック'],'화이트':['White','白色','ホワイト'],
   '샌드드리프트':['Sanddrift','浅沙色','サンドドリフト'],'플랙스':['Flax','小麦色','フラックス'],
   '그레이 포그':['Grey Fog','雾灰色','グレーフォグ'],'파티클 로즈':['Particle Rose','淡玫瑰粉','パーティクルローズ'],
@@ -1646,6 +1651,11 @@ function trCtx(s,lc=lang){
 }
 function trRecoCopy(sku,copy,lc=lang){
   if(lc==='ko')return copy;
+  if(sku===PEGASUS_42)return {
+    en:'Full-length Air Zoom adds spring to every step on your daily runs.',
+    zh:'全掌 Air Zoom 气垫，为日常跑步的每一步增添回弹。',
+    ja:'フルレングスのエア ズームが、毎日のランに弾むような反発力をプラス。'
+  }[lc]||copy;
   const nm=PROD_I18N[sku]?.[LI[lc]]||'Nike';
   const tpl={
     en:`Recommended pick: ${nm}. Available for in-store ordering with free delivery.`,
@@ -1690,20 +1700,26 @@ const GENDER_FINDER={
       ['초등 등교 · 21L','DD0559-010','교과서와 공책을 넉넉히 담을 수 있는 21L 등교용 백팩이에요.']]}
   }
 };
-const RECO_PRICES={"IM5811-102":{"price":169000,"originalPrice":169000},"IO1485-102":{"price":119000,"originalPrice":119000},"HJ4564-100":{"price":109000,"originalPrice":109000},"IB4469-102":{"price":309000,"originalPrice":309000},"FD6574-121":{"price":99000,"originalPrice":99000},"FZ2155-121":{"price":99000,"originalPrice":99000},"IF7052-103":{"price":139000,"originalPrice":139000},"FV5552-125":{"price":199000,"originalPrice":199000},"IH7421-100":{"price":169000,"originalPrice":169000},"IO1745-600":{"price":159000,"originalPrice":159000},"IO8110-600":{"price":209000,"originalPrice":209000},"IO8206-300":{"price":259000,"originalPrice":259000},"HJ1875-010":{"price":152100,"originalPrice":179000},"II7406-002":{"price":135100,"originalPrice":159000},"IV5066-001":{"price":189000,"originalPrice":189000}};
-const SPORT_GTINS={"HJ1102-001":[152100,169000,"240:198481478989:0|245:198481464579:0|250:198481560356:1|255:198481546107:1|260:198481410651:1|265:198481451074:1|270:198481331246:1|275:198481339082:1|280:198481304332:1|285:198481551965:1|290:198481462018:1|295:198481459155:0|300:198481565719:0|305:198481568383:0|310:198481494323:0"],"IM5811-102":[169000,169000,"230:198966985315:1|240:198966996304:1|245:198967045902:1|250:198967039284:1|255:198966994744:1|260:198966978492:1|265:198966995093:1|270:198967005982:1|275:198966980303:1|280:198966979093:1|285:198967029667:1|290:198967028325:1|295:198967031622:1|300:198966987340:1"],"IO1485-102":[119000,119000,"230:198966987906:0|240:198967005883:1|245:198966998278:1|250:198967001366:1|255:198967032384:1|260:198967003025:1|265:198967026666:1|270:198967000321:1|275:198967030175:1|280:198967033442:1|285:198967029377:1|290:198967029209:1|295:198967042710:1|300:198966996908:1"],"HJ4564-100":[109000,109000,"230:198958428837:0|240:198958435422:0|245:198958423337:0|250:198958437945:1|255:198958429308:1|260:198958441454:1|265:198958424167:1|270:198958439949:1|275:198958435576:1|280:198958432766:1|285:198958441232:1|290:198958439093:1|295:198958434562:0|300:198958441058:0"],"IB4469-102":[309000,309000,"230:198966971660:0|240:198966972711:0|245:198967019859:1|250:198967033756:1|255:198966997332:1|260:198967032285:1|265:198967029056:1|270:198967003681:1|275:198966977426:1|280:198967021708:1|285:198966996137:1|290:198967000901:1|295:198966999237:0|300:198966974449:0"],"FD6574-121":[99000,99000,"240:198966674592:1|245:198966674905:1|250:198966667747:1|255:198966672956:1|260:198966675766:1|265:198966670952:1|270:198966667860:1|275:198966674141:1|280:198966669604:0|285:198966676657:1|290:198966669215:1|295:198966676480:0|300:198966675988:0"],"FZ2155-121":[99000,99000,"240:198966676251:1|245:198966675001:1|250:198966667471:1|255:198966675575:1|260:198966672246:1|265:198966671546:1|270:198966673144:1|275:198966671232:1|280:198966673700:1|285:198966677142:1|290:198966669949:1|295:198966667532:0|300:198966667099:1"],"IF7052-103":[139000,139000,"240:199778226559:0|245:199778229307:1|250:199778226214:1|255:199778225217:1|260:199778228577:1|265:199778226436:1|270:199778228065:1|275:199778226955:1|280:199778229437:1|285:199778229420:0|290:199778229543:1|295:199778227181:0|300:199778225170:0"],"FV5552-125":[199000,199000,"240:198966671751:1|245:198966676183:1|250:198966673502:1|255:198966668232:1|260:198966673199:1|265:198966676732:1|270:198966673595:1|275:198966672048:1|280:198966671690:1|285:198966669727:1|290:198966670143:1|295:198966672154:0|300:198966668041:1"],"IH7421-100":[169000,169000,"220:198967946407:0|225:198967947930:1|230:198967945714:1|235:198967944892:1|240:198967943062:0|245:198967953184:0|250:198967945134:1|255:198967951111:1|260:198967946896:1|265:198967949750:1|270:198967946926:0|275:198967943796:0|280:198967951968:1|285:198967946162:1|290:198967950244:0"],"IO1745-600":[159000,159000,"250:198967981583:1|255:198967986045:1|260:198967977562:1|265:198967981743:1|270:198967986250:1|275:198967988445:1|280:198967981453:1|285:198967973007:1|290:198967980340:1|295:198967972833:1|300:198967987264:1|310:198967989084:1"],"IO8110-600":[209000,209000,"240:199780754439:0|245:199780754743:0|250:199780754620:1|255:199780755153:1|260:199780756082:1|265:199780755054:1|270:199780755405:1|275:199780755221:1|280:199780754064:1|285:199780756051:1|290:199780755252:1|300:199780754088:1|310:199780756068:0"],"IO8206-300":[259000,259000,"240:199782224350:1|245:199782223063:1|250:199782215907:1|255:199782219516:1|260:199782193687:1|265:199782249681:1|270:199782220888:1|275:199782223605:1|280:199782197708:1|285:199782249704:1|290:199782221816:1|300:199782226729:1|310:199782243016:1"],"HJ1875-010":[152100,179000,"240:198959736177:0|245:198959742796:0|250:198959726789:1|255:198959731585:0|260:198959725249:1|265:198959736733:1|270:198959727601:1|275:198959749818:1|280:198959748569:0|285:198959733138:1|290:198959725492:0|295:198959748422:0|300:198959736405:0|305:198959733466:0|310:198959726611:0"],"II7406-002":[135100,159000,"220:198728790041:0|225:198728790003:0|230:198728790508:1|235:198728791277:1|240:198728789908:1|245:198728787164:1|250:198728785115:1|255:198728788406:1|260:198728786174:0"],"IV5066-001":[189000,189000,"240:198966675902:1|245:198966674226:1|250:198966671867:1|255:198966668980:1|260:198966670013:1|265:198966670822:1|270:198966672673:1|275:198966675230:1|280:198966668119:1|285:198966672123:1|290:198966671799:1|295:198966668317:1|300:198966670747:1"],"IM5546-800":[349000,349000,"240:198967813075:1|245:198967812160:1|250:198967803519:1|255:198967805131:1|260:198967820059:1|265:198967819046:1|270:198967806756:1|275:198967823722:1|280:198967823029:1|285:198967810234:1|290:198967824064:1|295:198967824095:0|300:198967810340:0"]};
+const PEGASUS_42='IB1873-008';
+const PEGASUS_IMAGE='https://static.nike.com/a/images/e_trim/w_600,c_limit,f_webp,q_85/t_default/ca0587b0-8837-4b8e-90e1-98fa3ae000f5/AIR+ZOOM+PEGASUS+42.png';
+const SPORT_GTINS={"IB1873-008":[135200,169000,"240:198960370681:0|245:198960876503:0|250:198960772157:1|255:198960432587:1|260:198960612149:1|265:198960731369:1|270:198960827567:1|275:198960741924:1|280:198960922156:1|285:198960831731:1|290:198960723449:1|295:198960692660:1|300:198960828762:0|305:198960443156:0|310:198960830697:0"],"HM6803-005":[160600,189000,"240:197863392240:0|245:197863393292:0|250:197863392301:1|255:197863392684:1|260:197863392714:1|265:197863392165:1|270:197863392929:1|275:197863393315:1|280:197863393513:1|285:197863394077:1|290:197863392585:0|295:197863393469:0|300:197863393865:0|305:197863393476:0|310:197863393902:0"],"HJ1102-001":[143600,169000,"240:198481478989:0|245:198481464579:0|250:198481560356:1|255:198481546107:1|260:198481410651:1|265:198481451074:1|270:198481331246:1|275:198481339082:1|280:198481304332:1|285:198481551965:1|290:198481462018:1|295:198481459155:0|300:198481565719:0|305:198481568383:0|310:198481494323:0"],"IM5811-102":[169000,169000,"230:198966985315:0|240:198966996304:0|245:198967045902:1|250:198967039284:1|255:198966994744:1|260:198966978492:1|265:198966995093:1|270:198967005982:1|275:198966980303:1|280:198966979093:1|285:198967029667:1|290:198967028325:1|295:198967031622:0|300:198966987340:1"],"IO1485-102":[119000,119000,"230:198966987906:0|240:198967005883:0|245:198966998278:1|250:198967001366:1|255:198967032384:1|260:198967003025:1|265:198967026666:1|270:198967000321:1|275:198967030175:1|280:198967033442:1|285:198967029377:1|290:198967029209:1|295:198967042710:1|300:198966996908:1"],"HJ4564-100":[109000,109000,"230:198958428837:0|240:198958435422:0|245:198958423337:0|250:198958437945:1|255:198958429308:1|260:198958441454:1|265:198958424167:1|270:198958439949:1|275:198958435576:1|280:198958432766:1|285:198958441232:1|290:198958439093:1|295:198958434562:0|300:198958441058:0"],"IB4469-102":[309000,309000,"230:198966971660:0|240:198966972711:0|245:198967019859:1|250:198967033756:1|255:198966997332:1|260:198967032285:1|265:198967029056:1|270:198967003681:1|275:198966977426:1|280:198967021708:1|285:198966996137:1|290:198967000901:1|295:198966999237:0|300:198966974449:0"],"FD6574-121":[99000,99000,"240:198966674592:1|245:198966674905:1|250:198966667747:1|255:198966672956:1|260:198966675766:1|265:198966670952:0|270:198966667860:1|275:198966674141:1|280:198966669604:0|285:198966676657:1|290:198966669215:0|295:198966676480:0|300:198966675988:0"],"FZ2155-121":[89100,99000,"240:198966676251:1|245:198966675001:1|250:198966667471:1|255:198966675575:1|260:198966672246:1|265:198966671546:1|270:198966673144:1|275:198966671232:1|280:198966673700:1|285:198966677142:1|290:198966669949:1|295:198966667532:0|300:198966667099:0"],"IF7052-103":[139000,139000,"240:199778226559:0|245:199778229307:1|250:199778226214:1|255:199778225217:1|260:199778228577:1|265:199778226436:1|270:199778228065:1|275:199778226955:1|280:199778229437:1|285:199778229420:0|290:199778229543:0|295:199778227181:0|300:199778225170:0"],"FV5552-125":[179100,199000,"240:198966671751:1|245:198966676183:1|250:198966673502:1|255:198966668232:1|260:198966673199:1|265:198966676732:1|270:198966673595:1|275:198966672048:1|280:198966671690:1|285:198966669727:1|290:198966670143:1|295:198966672154:0|300:198966668041:1"],"IH7421-100":[169000,169000,"220:198967946407:0|225:198967947930:1|230:198967945714:1|235:198967944892:1|240:198967943062:1|245:198967953184:1|250:198967945134:0|255:198967951111:0|260:198967946896:1|265:198967949750:0|270:198967946926:0|275:198967943796:0|280:198967951968:0|285:198967946162:0|290:198967950244:0"],"IO1745-600":[159000,159000,"250:198967981583:1|255:198967986045:1|260:198967977562:1|265:198967981743:1|270:198967986250:1|275:198967988445:1|280:198967981453:1|285:198967973007:1|290:198967980340:1|295:198967972833:1|300:198967987264:1|310:198967989084:1"],"IO8110-600":[209000,209000,"240:199780754439:0|245:199780754743:0|250:199780754620:1|255:199780755153:1|260:199780756082:1|265:199780755054:1|270:199780755405:1|275:199780755221:1|280:199780754064:1|285:199780756051:1|290:199780755252:1|300:199780754088:1|310:199780756068:0"],"IO8206-300":[259000,259000,"240:199782224350:1|245:199782223063:0|250:199782215907:1|255:199782219516:1|260:199782193687:1|265:199782249681:1|270:199782220888:1|275:199782223605:1|280:199782197708:1|285:199782249704:1|290:199782221816:1|300:199782226729:1|310:199782243016:0"],"HJ1875-010":[152100,179000,"240:198959736177:0|245:198959742796:0|250:198959726789:0|255:198959731585:0|260:198959725249:1|265:198959736733:1|270:198959727601:0|275:198959749818:0|280:198959748569:0|285:198959733138:0|290:198959725492:0|295:198959748422:0|300:198959736405:0|305:198959733466:0|310:198959726611:0"],"II7406-002":[135100,159000,"220:198728790041:0|225:198728790003:0|230:198728790508:1|235:198728791277:1|240:198728789908:1|245:198728787164:1|250:198728785115:1|255:198728788406:0|260:198728786174:0"],"IV5066-001":[189000,189000,"240:198966675902:1|245:198966674226:1|250:198966671867:1|255:198966668980:1|260:198966670013:1|265:198966670822:1|270:198966672673:1|275:198966675230:1|280:198966668119:1|285:198966672123:1|290:198966671799:1|295:198966668317:1|300:198966670747:1"],"IM5546-800":[349000,349000,"240:198967813075:1|245:198967812160:1|250:198967803519:1|255:198967805131:1|260:198967820059:1|265:198967819046:1|270:198967806756:1|275:198967823722:1|280:198967823029:1|285:198967810234:1|290:198967824064:1|295:198967824095:0|300:198967810340:0"]};
 function sportProd(sku,label,name,tag,href){
   const g=SPORT_GTINS[sku];if(!g)return null;
   const sizes=g[2].split('|').map(x=>{const [l,u,a]=x.split(':');return{label:l,upc:u,avail:a==='1'}});
-  return {sku,name:name||KO[sku]||sku,ko:name||KO[sku]||sku,tag:tag||label||'',price:g[0],originalPrice:g[1],sizes,nikeUrl:href||nike(sku),_img:RECO_EXTRA_IMGS[sku]||''};
+  const p={sku,name:name||KO[sku]||sku,ko:name||KO[sku]||sku,tag:tag||label||'',price:g[0],originalPrice:g[1],sizes,nikeUrl:href,_img:RECO_EXTRA_IMGS[sku]||''};
+  if(sku===PEGASUS_42){
+    p.colorLabel='포톤 더스트/볼트/화이트/블랙';
+    p.imageUrl=PEGASUS_IMAGE;
+  }
+  return p;
 }
 const SPORTS=['running','football','tennis','basketball','training'];
 const SPORT_FINDER={
   running:{title:'종목별 신발 가이드',moods:[
-    ['입문','FD2722-002','처음 러닝을 시작하거나 매일 편하게 신기 좋은 나이키 대표 만능 러닝화예요.'],
-    ['초보','HM6803-005','푹신한 쿠셔닝으로 거리를 천천히 늘려가는 초보 러너에게 좋아요.'],
-    ['중급','HJ1102-001','안정적인 지지력이나 페이스 업 훈련을 원하는 중급 러너에게 추천해요.','안정화','스트럭처 26','https://www.nike.com/kr/w?q=Structure+26'],
-    ['고수','IM5546-800','하프·풀코스 대회 기록(PB) 단축을 노리는 러너를 위한 카본 레이싱화예요.','레이싱','알파플라이 4','https://www.nike.com/kr/w?q=Alphafly']]},
+    ['입문','IB1873-008','발 전체에 들어간 에어 줌이 매일 달릴 때 한 걸음마다 탄력을 더해 줘요.','데일리 러닝','페가수스 42','https://www.nike.com/kr/t/나이키-페가수스-42-남성-로드-러닝화-XuHjeH83/IB1873-008'],
+    ['초보','HM6803-005','푹신한 쿠셔닝으로 거리를 천천히 늘려가는 초보 러너에게 좋아요.',null,'보메로 18','https://www.nike.com/kr/t/나이키-보메로-18-남성-로드-러닝화-sUlilE2b/HM6803-005'],
+    ['중급','HJ1102-001','안정적인 지지력이나 페이스 업 훈련을 원하는 중급 러너에게 추천해요.','안정화','스트럭처 26','https://www.nike.com/kr/t/나이키-스트럭처-26-남성-로드-러닝화-7dh5Vy5s/HJ1102-001'],
+    ['고수','IM5546-800','하프·풀코스 대회 기록(PB) 단축을 노리는 러너를 위한 카본 레이싱화예요.','레이싱','알파플라이 4','https://www.nike.com/kr/t/나이키-알파플라이-4-남성-로드-레이싱화-wSgcfUv7/IM5546-800']]},
   football:{title:'종목별 신발 가이드',moods:[
     ['풋살 · TF','IM5811-102','짧은 인조잔디·풋살장에서 폭발적인 가속과 민첩한 턴을 돕는 로우탑 풋살화예요.','풋살','머큐리얼 베이퍼 17 프로 TF','https://www.nike.com/kr/t/나이키-머큐리얼-베이퍼-17-프로-인조-잔디-로우-탑-축구화-eGoiOnfG/IM5811-102'],
     ['스피드 · MG','IO1485-102','천연·인조잔디 멀티 그라운드에서 발목을 잡아주며 빠르게 치고 나가는 스피드 축구화예요.','스피드','머큐리얼 슈퍼플라이 11 아카데미 MG','https://www.nike.com/kr/t/나이키-머큐리얼-슈퍼플라이-11-아카데미-멀티-그라운드-하이-탑-클리트-축구화-VqpVCkUf/IO1485-102'],
@@ -1715,8 +1731,8 @@ const SPORT_FINDER={
     ['안정 · 챌린지','IF7052-103','격렬한 사이드 스텝과 급정지에서도 발목을 단단히 지지해 주는 안정형 하드코트 테니스화예요.','안정','GP 챌린지 프로','https://www.nike.com/kr/t/나이키-gp-챌린지-프로-남성-하드-코트-테니스화-6z034Kkq/IF7052-103'],
     ['스피드 · 프로','FV5552-125','낮은 지상고와 에어 줌 반응성으로 빠른 네트 대시와 공격적인 플레이에 최적화된 최상급 모델이에요.','스피드','베이퍼 12','https://www.nike.com/kr/t/나이키-베이퍼-12-남성-하드-코트-테니스화-CQJJISbH/FV5552-125']]},
   basketball:{title:'종목별 신발 가이드',moods:[
-    ['가드 · 스피드','IH7421-100','날렵한 접지력과 빠른 방향 전환에 최적화되어 가드·슈터 포지션에 추천하는 EP 농구화예요.','가드','케이틀린 1 EP','https://www.nike.com/kr/t/케이틀린-1-아이스-콜드-ep-농구화-0EqhIqaQ/IH7421-100'],
-    ['경량 · 스윙맨','IO1745-600','가벼운 무게와 부드러운 착화감으로 야외·실내 코트 모두 편하게 뛰는 아시아 핏(PF) 농구화예요.','경량','테이텀 5 PF','https://www.nike.com/kr/t/테이텀-5-pf-농구화-OtZ3wUbd/IO1745-600'],
+    ['가드 · 스피드','IH7421-100','날렵한 접지력과 빠른 방향 전환에 최적화되어 가드·슈터 포지션에 추천하는 EP 농구화예요.','가드','케이틀린 1 EP','https://www.nike.com/kr/t/케이틀린-1-아이스-콜드-ep-농구화-oHpD9SIS/IH7421-100'],
+    ['경량 · 스윙맨','IO1745-600','가벼운 무게와 부드러운 착화감으로 야외·실내 코트 모두 편하게 뛰는 아시아 핏(PF) 농구화예요.','경량','테이텀 5 PF','https://www.nike.com/kr/t/테이텀-5-pf-농구화-pSsoPMLv/IO1745-600'],
     ['올라운드','IO8110-600','탄탄한 쿠셔닝과 밸런스로 슛·돌파·리바운드를 고루 소화하는 올라운드 플레이어용 모델이에요.','올라운드','KD19 EP','https://www.nike.com/kr/t/kd19-앤트-펄-ep-농구화-m9JaSDN3/IO8110-600'],
     ['파워 · 쿠션','IO8206-300','강력한 충격 흡수와 발목 지지력으로 점프·몸싸움이 많은 파워 포지션에 최적화된 최상급 농구화예요.','파워','르브론 XXIV EP','https://www.nike.com/kr/t/르브론-xxiv-ep-더-기프티드-농구화-z35C82sR/IO8206-300']]},
   training:{title:'종목별 신발 가이드',moods:[
@@ -2087,7 +2103,7 @@ document.addEventListener('load',event=>{
 },true);
 
 // Prefer normalized assets/hd cutouts on http(s); fall back to inline thumbs / Nike CDN
-const hdUrl=sku=>sku&&/^https?:$/.test(location.protocol)&&(IMGS[sku]||VAR_IMGS[sku])?`assets/hd/${sku}.webp`:'';
+const hdUrl=sku=>sku&&/^https?:$/.test(location.protocol)&&(sku===PEGASUS_42||IMGS[sku]||VAR_IMGS[sku])?`assets/hd/${sku}.webp`:'';
 const img=p=>{
   const hd=catalogPhoto(p.sku)||hdUrl(p.sku);
   return hd||thumb(p);
@@ -2331,6 +2347,7 @@ function render(){
     btn.setAttribute('aria-pressed',collection===key);
   }
   const guide=$('#reco'),withScene=!collection&&(F===SPORT_FINDER[sportTab]||cat==='apparel'||cat==='equipment');
+  if(!collection&&F===SPORT_FINDER.training&&!catalogs.small.failed)loadCatalog('small');
   guide.classList.toggle('with-scene',withScene);
   if(collection){$('#scroll').dataset.collection=collection;fill(guide,'')}
   else delete $('#scroll').dataset.collection;
@@ -2385,20 +2402,53 @@ function render(){
 const GUIDE_VARIANTS=new Set([
   'FD7544-010-men','IB4376-627-women','II5121-082-women','FN4173-010-women','IB4394-010-women'
 ]);
+function guideUrl(sku,href){
+  return [href,LIVE_EXTRA[sku]?.pdpUrl].find(u=>u?.startsWith('https://www.nike.com/kr/t/')&&u.endsWith('/'+sku));
+}
+// Resolve display and barcode from the same SKU. Never use a different color or a search result.
+function guideProduct([label,sku,,tag,name,href]){
+  const item=productPool(cat).find(p=>p.sku===sku),live=LIVE_EXTRA[sku];
+  if(live&&live.active===false)return null;
+  if(item&&sku!==PEGASUS_42)return item;
+  const p=sportProd(sku,label,name,tag,guideUrl(sku,href));
+  if(!p)return null;
+  if(live){
+    if(!live.sizes?.some(scannable))return null;
+    p.price=live.price??p.price;
+    p.originalPrice=live.fullPrice??p.price;
+    p.sizes=live.sizes.map(s=>({...s,avail:scannable(s)}));
+    return p;
+  }
+  const row=catalogs.big.items.find(r=>r.sku===sku)||catalogs.small.items.find(r=>r.sku===sku);
+  if(!row)return sku===PEGASUS_42&&catalogs.big.items.length?null:p;
+  if(!guideUrl(sku,row.pdp)||row.active===false||!row.sizes?.length)return null;
+  if(row.price>0){
+    p.price=row.price;
+    p.originalPrice=row.orig||row.price;
+  }
+  // Raw catalog rows normally cover the entire shoe. A range-only feed can
+  // confirm availability inside its range, never the loss of all other sizes.
+  const inRange=size=>row.small?+size<=235:+size>=295;
+  const full=row.sizes.some(([size])=>!inRange(size));
+  for(const s of p.sizes){
+    if(full||inRange(s.label))s.avail=row.sizes.some(([size,upc,avail])=>size===s.label&&upc===s.upc&&avail!==false);
+  }
+  return orderable(p)?p:null;
+}
 function reco(F,withScene){
-  const [label,sku,copy,tag,name,href]=F.moods[mood]||F.moods[0];
-  const p=productPool(cat).find(x=>x.sku===sku);
-  const spItem=sku&&SPORT_GTINS[sku]?sportProd(sku,label,name,tag,href):null;
-  const rp=p||spItem||RECO_PRICES[sku];
+  const row=F.moods[mood]||F.moods[0];
+  const [label,sku,copy,tag,name,href]=row,p=guideProduct(row),pdp=guideUrl(sku,href);
   const badge=productTag(sku,tag||p?.tag||label);
-  const fallback=(sku&&(catalogBackups.get(sku)||inlinePhoto(sku)||RECO_EXTRA_IMGS[sku]))||'';
+  const fallback=sku===PEGASUS_42?PEGASUS_IMAGE:catalogBackups.get(sku)||inlinePhoto(sku)||RECO_EXTRA_IMGS[sku]||'';
   const hd=catalogPhoto(sku)||hdUrl(sku);
   const imgSrc=hd||fallback;
   const altTxt=esc(p?ko(p):(sku&&lang!=='ko'&&PROD_I18N[sku]?PROD_I18N[sku][LI[lang]]:(name||KO[sku]||'')));
   const thumbHtml=imgSrc?`<span class="reco-thumb">${productPhoto(imgSrc,fallback,`alt="${altTxt}"`)}</span>`:'';
   const skuLine=`${sku?`<span>${esc(sku)}</span>`:''}${badge?`<span class="tag">${esc(badge)}</span>`:''}`;
-  const prHtml=rp?`${off(rp)?`<span>${pct(rp,'tint')}${was(rp)}</span>`:''}${price(rp)}`:'';
-  const linkHtml=spItem||p?`<button class="reco-bc" data-recobc="${esc(sku)}">${T().scan}</button>`:`<a class="reco-link" href="${esc(href||nike(sku))}" target="_blank" rel="noopener">${T().live}</a>`;
+  const title=sku===PEGASUS_42&&p&&pdp?`<a class="reco-pdp" href="${esc(pdp)}" target="_blank" rel="noopener" aria-label="${altTxt} · ${T().live}">${altTxt}<span aria-hidden="true">↗</span></a>`:altTxt;
+  const prHtml=p?`${off(p)?`<span>${pct(p,'tint')}${was(p)}</span>`:''}${price(p)}`:'';
+  const linkHtml=p?`<button class="reco-bc" data-recobc="${esc(sku)}">${T().scan}</button>`:
+    pdp?`<a class="reco-link" href="${esc(pdp)}" target="_blank" rel="noopener">${T().live}</a>`:`<span class="oos">${T().oos}</span>`;
   const guideShot=cat!=='footwear';
   const variant=sku+'-'+genderFilter;
   const sceneSku=guideShot&&GUIDE_VARIANTS.has(variant)?variant:sku;
@@ -2407,7 +2457,7 @@ function reco(F,withScene){
   const text=guideShot&&lang==='ko'
     ?summary.replace(/[가-힣A-Za-z0-9]+(?:·[가-힣A-Za-z0-9]+)+/g,'<span class="keep">$&</span>')
     :withScene?summary.replace(/[가-힣]+·/g,'<span>$&</span>'):summary;
-  return `${thumbHtml}<div class="reco-body"><b>${altTxt}</b><span class="sku">${skuLine}</span><p>${text}</p></div><div class="reco-pr">${prHtml}${linkHtml}</div>${scene}`;
+  return `${thumbHtml}<div class="reco-body"><b>${title}</b><span class="sku">${skuLine}</span><p>${text}</p></div><div class="reco-pr">${prHtml}${linkHtml}</div>${scene}`;
 }
 function fitPose(){
   const card=$('#reco'),photo=card.querySelector('.pose-cut');
@@ -2999,7 +3049,7 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('button');
   if(!t){
     const rc=e.target.closest('#reco');
-    if(rc&&!e.target.closest('a'))rc.querySelector('button,a')?.click();
+    if(rc&&!e.target.closest('a'))rc.querySelector('.reco-pr button,.reco-pr a')?.click();
     return;
   }
   const d=t.dataset;
@@ -3040,7 +3090,12 @@ document.addEventListener('click',e=>{
     setFilter(d.sf);
   }
   else if(d.sport){if(d.sport!==sportTab){sportTab=d.sport;mood=0;render();replay($('#chips'),'pop')}}
-  else if(d.recobc){const m=activeFinder().moods[mood]||[];const sp=productPool(cat).find(p=>p.sku===d.recobc)||sportProd(d.recobc,m[0],m[4],m[3],m[5]);if(sp)openBarcode(sp)}
+  else if(d.recobc){
+    const row=activeFinder().moods[mood];
+    if(row?.[1]!==d.recobc)return;
+    const p=guideProduct(row);
+    if(p)openBarcode(p);
+  }
   else if(d.sw){
     const focused=document.activeElement===t;
     // Keep this model's selected size if it is available in the new color.
@@ -3492,6 +3547,7 @@ async function loadCatalog(kind,force=false){
     if(!Array.isArray(j.items)||!j.items.length)throw new Error('Empty catalog');
     // A barcode can reference the current grid index. Keep that snapshot until it closes.
     if($('#bc').open)await new Promise(resolve=>$('#bc').addEventListener('close',resolve,{once:true}));
+    if(force&&catalog.items.length&&$('#searchDlg').open)await new Promise(resolve=>$('#searchDlg').addEventListener('close',resolve,{once:true}));
     const selected=collection===kind&&cur();
     catalog.items=j.items;
     catalog.viewMode=null;
@@ -3510,6 +3566,7 @@ async function loadCatalog(kind,force=false){
   finally{
     catalog.pending=false;
     if(collection===kind||(kind==='af1'&&cat==='footwear'&&!collection&&!$('#bc').open))render();
+    else if(!collection&&cat==='footwear'&&activeFinder()===SPORT_FINDER[sportTab])fill($('#reco'),reco(activeFinder(),true));
     if($('#searchDlg').open&&!$('#bc').open&&resultsKind.has(kind))search();
   }
 }
