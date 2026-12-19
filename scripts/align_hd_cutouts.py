@@ -79,7 +79,8 @@ def main() -> int:
     ap.add_argument("--force", action="store_true", help="Rebuild every file")
     args = ap.parse_args()
 
-    files = sorted(args.dir.glob("*.webp"))
+    # Nike gallery cutouts retain their original trim and aspect ratio.
+    files = sorted(p for p in args.dir.glob("*.webp") if not p.name.startswith("catalog-"))
     if not files:
         print(f"No webp files in {args.dir}", file=sys.stderr)
         return 1
