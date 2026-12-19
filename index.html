@@ -312,6 +312,15 @@ h1{font-size:18px;font-weight:900;line-height:1.2;letter-spacing:-.03em}
 .pose-cut:is([src$="HM6803-005.webp"],[src$="HJ4564-100.webp"],[src$="IO8110-600.webp"],[src$="IV5066-001.webp"]){object-position:50% 52%}
 /* The ball sits near an edge in these scenes. */
 .pose-cut:is([data-scene="tennis"],[src$="IO1745-600.webp"]){--feather:linear-gradient(90deg,transparent,#0002 2%,#000a 6%,#000 12% 88%,#000a 94%,#0002 98%,transparent)}
+#reco p .keep{white-space:nowrap}
+@media (min-width:1100px) and (orientation:landscape){
+  #scroll:not([data-category=footwear]) #reco .pose-wrap .sku{gap:4px}
+  #scroll:not([data-category=footwear]) #reco .pose-wrap .tag{padding-inline:6px}
+}
+.pose-cut:is([data-scene="apparel"],[data-scene="equipment"]){
+  object-position:50% 50%;object-fit:contain;
+  --feather:linear-gradient(90deg,transparent,#00000012 2%,#0005 5%,#000b 8%,#000e 11%,#000 15% 85%,#000e 89%,#000b 92%,#0005 95%,#00000012 98%,transparent);
+}
 .pose-cut.full-height{-webkit-mask-image:var(--feather);mask-image:var(--feather)}
 @keyframes pose-in{from{opacity:0;transform:translateX(6px) scale(.992)}to{opacity:1;transform:none}}
 .hint{font-size:12px;color:var(--t2)}
@@ -546,6 +555,7 @@ dialog::backdrop{background:rgba(17,17,17,.32)}
 
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;animation:none!important;scroll-behavior:auto!important}
+  #scroll:not([data-category=footwear]) #reco .pose-measure :is(.sku,.tag){transition-property:none}
   .category-lens,.category-lens::before,.category-lens::after{transition:none!important}
   #attract{transition-duration:.26s!important}
   #attract[open]{transition-duration:.42s!important}}
@@ -1272,7 +1282,7 @@ const FINDER={
   apparel:{title:'소재 기술별 의류 추천',moods:[
     ['써마핏','IF5888-100','체온을 따뜻하게 지켜주는 써마핏 보온 소재예요. 맨투맨 위에 겹쳐 입기 좋아요.','Therma-FIT · 보온'],
     ['드라이핏','FB7933-010','땀을 빠르게 말려주는 드라이핏 소재예요. 헬스나 러닝할 때 운동복 안에 입기 좋아요.','Dri-FIT · 땀 건조'],
-    ['에어로핏','HV4099-010','가볍고 통기성이 뛰어나 격한 운동이나 농구·러닝 중에도 쾌적하게 입기 좋아요.','Aero-FIT · 경량 통기'],
+    ['조던 드라이핏','HV4099-010','땀을 빠르게 말리고, 가볍고 신축성 있는 소재가 드리블할 때 몸을 따라 늘어나요.'],
     ['테크 플리스','IZ8072-010','가볍고 보온성이 뛰어난 테크 플리스 소재의 시그니처 풀집 윈드러너 재킷이에요.','Tech Fleece · 보온 아우터']]},
   equipment:{title:'대상·용도별 용품 추천',moods:[
     ['학생 · 등교','FD7544-010','교과서·노트북·체육복까지 넉넉히 들어가는 학생 데일리 등교 백팩이에요.'],
@@ -1448,8 +1458,8 @@ const PROD_I18N={
 };
 const TAG_I18N={
   '데일리 베스트':['Everyday favorite','日常优选','デイリーの定番'],
-  '37L 대용량 · 방풍':['37L capacity · Wind protection','37L 大容量 · 防风','大容量37L・防風'],
-  '필통 파우치 포함':['Pencil case included','附带笔袋','ペンケース付き'],
+  '37L · 분리 수납':['37L · Compartments','37L · 分区收纳','37L・仕分け収納'],
+  '교재 수납':['Schoolbooks','课本收纳','教科書収納'],
   '남성 · 올흰(올백)':['Men · White','男款 · 纯白','メンズ・ホワイト'],
   '남성 · 올검':['Men · Black','男款 · 纯黑','メンズ・ブラック'],
   '남성 · 된장포스':['Men · Wheat','男款 · 小麦色','メンズ・ウィート'],
@@ -1513,7 +1523,7 @@ const TAG_I18N={
   '레이싱':['Racing','竞速碳板','レーシング'],
   'Therma-FIT · 보온':['Therma-FIT · Warm','Therma-FIT 保暖','Therma-FIT・保温'],
   'Dri-FIT · 땀 건조':['Dri-FIT · Quick Dry','Dri-FIT 速干','Dri-FIT・速乾'],
-  'Aero-FIT · 경량 통기':['Aero-FIT · Breathable','Aero-FIT 透气','Aero-FIT・通気'],
+  'Dri-FIT · 땀 발산':['Dri-FIT · Wicking','Dri-FIT 排汗','Dri-FIT・吸汗速乾'],
   'Tech Fleece · 보온 아우터':['Tech Fleece · Warm','Tech Fleece 保暖','Tech Fleece・保温'],
   '풋살':['Futsal','五人制足球','フットサル'],
   '스피드':['Speed','速度型','スピード'],
@@ -1548,7 +1558,7 @@ const CHIP_I18N={
   '입문':['Starter','入门','入門'],'초보':['Beginner','新手','初級'],
   '중급':['Intermediate','进阶','中級'],'고수':['Pro Race','竞速','上級'],
   '써마핏':['Therma-FIT','保暖科技','サーマフィット'],'드라이핏':['Dri-FIT','速干科技','ドライフィット'],
-  '에어로핏':['Aero-FIT','轻盈透气','エアロフィット'],'테크 플리스':['Tech Fleece','科技抓绒','テックフリース'],
+  '조던 드라이핏':['Jordan Dri-FIT','Jordan Dri-FIT','ジョーダン Dri-FIT'],'테크 플리스':['Tech Fleece','科技抓绒','テックフリース'],
   '학생 · 등교':['Student · School','学生·上学','学生・通学'],
   '어린이 · 키즈':['Kids · Mini','儿童·轻量','キッズ'],
   '어른 · 러닝':['Adult · Run','成人·跑步','大人・ラン'],
@@ -1591,6 +1601,9 @@ function trName(p,lc=lang){
   return p.modelName||(/^[ -~]+$/.test(p.name||'')?p.name:(r?.[0]||KO[p.sku]||p.name));
 }
 function trTag(s,lc=lang){if(!s||lc==='ko')return s||'';const r=TAG_I18N[s];return r?r[LI[lc]]:s}
+// Keep the approved labels consistent even when the stock feed carries older tags.
+const GUIDE_TAGS={'HV4099-010':'Dri-FIT · 땀 발산','FN4173-010':'37L · 분리 수납','DD0559-010':'교재 수납'};
+const productTag=(sku,tag)=>trTag(GUIDE_TAGS[sku]||tag);
 function trCol(s,lc=lang){if(!s||lc==='ko')return s||'';const r=COLOR_I18N[s];return r?r[LI[lc]]:s}
 function trChip(s,lc=lang){if(!s||lc==='ko')return s||'';const r=CHIP_I18N[s];return r?r[LI[lc]]:s}
 function trCtx(s,lc=lang){
@@ -1655,7 +1668,7 @@ const GENDER_FINDER={
     kids:{title:'키즈 용도별 용품 추천',moods:[
       ['유치원 · 11L 미니','IV4315-010','어린이 체형에 꼭 맞는 11L 경량 JDI 2.0 미니 백팩이에요. 나들이·학원용으로 좋아요.'],
       ['주니어 · 20L 등교','HJ4186-010','수납공간이 넉넉하고 가벼워 초등학생 등교·방과후 활동에 딱 맞는 20L 주니어 백팩이에요.'],
-      ['초등 등교 · 21L','DD0559-010','탈부착 필통 파우치가 기본 포함된 초등학생 실속 등교 21L 백팩이에요.']]}
+      ['초등 등교 · 21L','DD0559-010','교과서와 공책을 넉넉히 담을 수 있는 21L 등교용 백팩이에요.']]}
   }
 };
 const RECO_PRICES={"IM5811-102":{"price":169000,"originalPrice":169000},"IO1485-102":{"price":119000,"originalPrice":119000},"HJ4564-100":{"price":109000,"originalPrice":109000},"IB4469-102":{"price":309000,"originalPrice":309000},"FD6574-121":{"price":99000,"originalPrice":99000},"FZ2155-121":{"price":99000,"originalPrice":99000},"IF7052-103":{"price":139000,"originalPrice":139000},"FV5552-125":{"price":199000,"originalPrice":199000},"IH7421-100":{"price":169000,"originalPrice":169000},"IO1745-600":{"price":159000,"originalPrice":159000},"IO8110-600":{"price":209000,"originalPrice":209000},"IO8206-300":{"price":259000,"originalPrice":259000},"HJ1875-010":{"price":152100,"originalPrice":179000},"II7406-002":{"price":135100,"originalPrice":159000},"IV5066-001":{"price":189000,"originalPrice":189000}};
@@ -2254,6 +2267,7 @@ function render(){
       return `<button type="button" class="sw" data-sw="${esc(sku)}" aria-pressed="${sku===p.sku}" aria-label="${esc(text)}" title="${esc(text)}"><span class="sw-missing" aria-hidden="true">${esc(sku.split('-').pop())}</span>${colorPhoto(sku)}</button>`;
     }).join('')}</span>`:'';
     const curSw=sws.find(([sku])=>sku===p.sku);
+    const badge=collection?'':productTag(p.sku,b.tag);
     const sub=collection?(lang==='ko'?b.subtitle:T().gender[genderOf(b)]):
       lang==='ko'?(ko(p)===b.name?'':[withoutColorSuffix(b.name,colorsFor(b)),b.subtitle].filter(Boolean).join(' · ')):
       lang==='en'?'':PROD_I18N[b.model||b.sku]?.[0];
@@ -2267,7 +2281,7 @@ function render(){
       detail.querySelector('.en').textContent=sub;
       colorStrip.previousSibling.data=p.sku;
       renderSizeColors(b.variants,p.sku);
-    }else fill($('#spotTxt'),`<h1>${esc(ko(p))}</h1><p class="en">${esc(sub)}</p><p class="sku">${esc(p.sku)}${b.tag&&!collection?` <span class="tag">${esc(trTag(b.tag))}</span>`:''}${swHtml}${curSw&&sws.length>1&&collection!=='af1'?`<span class="sw-name">${esc(trCol(curSw[2]))}</span>`:''}</p>`);
+    }else fill($('#spotTxt'),`<h1>${esc(ko(p))}</h1><p class="en">${esc(sub)}</p><p class="sku">${esc(p.sku)}${badge?` <span class="tag">${esc(badge)}</span>`:''}${swHtml}${curSw&&sws.length>1&&collection!=='af1'?`<span class="sw-name">${esc(trCol(curSw[2]))}</span>`:''}</p>`);
     fill($('#spotPr'),`${off(p)?`<span>${pct(p,'tint')}${was(p)}</span>`:''}${price(p)}`);
     fill($('#stock'),stock(p,S));
     renderSizes($('#sizes'),S,sz);
@@ -2293,7 +2307,7 @@ function render(){
     btn.hidden=cat!=='footwear';
     btn.setAttribute('aria-pressed',collection===key);
   }
-  const guide=$('#reco'),withScene=!collection&&F===SPORT_FINDER[sportTab];
+  const guide=$('#reco'),withScene=!collection&&(F===SPORT_FINDER[sportTab]||cat==='apparel'||cat==='equipment');
   guide.classList.toggle('with-scene',withScene);
   if(collection){$('#scroll').dataset.collection=collection;fill(guide,'')}
   else delete $('#scroll').dataset.collection;
@@ -2345,12 +2359,15 @@ function render(){
   fill(guide,reco(F,withScene));
 }
 
+const GUIDE_VARIANTS=new Set([
+  'FD7544-010-men','IB4376-627-women','II5121-082-women','FN4173-010-women','IB4394-010-women'
+]);
 function reco(F,withScene){
   const [label,sku,copy,tag,name,href]=F.moods[mood]||F.moods[0];
   const p=productPool(cat).find(x=>x.sku===sku);
   const spItem=sku&&SPORT_GTINS[sku]?sportProd(sku,label,name,tag,href):null;
   const rp=p||spItem||RECO_PRICES[sku];
-  const badge=trTag(tag||p?.tag||label);
+  const badge=productTag(sku,tag||p?.tag||label);
   const fallback=(sku&&(catalogBackups.get(sku)||inlinePhoto(sku)||RECO_EXTRA_IMGS[sku]))||'';
   const hd=catalogPhoto(sku)||hdUrl(sku);
   const imgSrc=hd||fallback;
@@ -2359,9 +2376,14 @@ function reco(F,withScene){
   const skuLine=`${sku?`<span>${esc(sku)}</span>`:''}${badge?`<span class="tag">${esc(badge)}</span>`:''}`;
   const prHtml=rp?`${off(rp)?`<span>${pct(rp,'tint')}${was(rp)}</span>`:''}${price(rp)}`:'';
   const linkHtml=spItem||p?`<button class="reco-bc" data-recobc="${esc(sku)}">${T().scan}</button>`:`<a class="reco-link" href="${esc(href||nike(sku))}" target="_blank" rel="noopener">${T().live}</a>`;
-  const scene=withScene?`<img class="pose-cut" data-scene="${sportTab}" src="assets/action/${esc(sku)}.webp" alt="" aria-hidden="true" hidden>`:'';
+  const guideShot=cat!=='footwear';
+  const variant=sku+'-'+genderFilter;
+  const sceneSku=guideShot&&GUIDE_VARIANTS.has(variant)?variant:sku;
+  const scene=withScene?`<img class="pose-cut" data-scene="${guideShot?cat:sportTab}" src="assets/action/${esc(sceneSku)}.webp" alt="" aria-hidden="true" hidden>`:'';
   const summary=esc(trRecoCopy(sku,copy));
-  const text=withScene?summary.replace(/[가-힣]+·/g,'<span>$&</span>'):summary;
+  const text=guideShot&&lang==='ko'
+    ?summary.replace(/[가-힣A-Za-z0-9]+(?:·[가-힣A-Za-z0-9]+)+/g,'<span class="keep">$&</span>')
+    :withScene?summary.replace(/[가-힣]+·/g,'<span>$&</span>'):summary;
   return `${thumbHtml}<div class="reco-body"><b>${altTxt}</b><span class="sku">${skuLine}</span><p>${text}</p></div><div class="reco-pr">${prHtml}${linkHtml}</div>${scene}`;
 }
 function fitPose(){
@@ -2387,8 +2409,9 @@ function fitPose(){
       return price.left-right;
     }
     // On wide cards keep a single line when the scene already fits at full height.
-    const target=rect.height*2.53;
-    if(gap()<(wide?rect.height*2+16:165)){
+    const guideShot=['apparel','equipment'].includes(photo.dataset.scene);
+    const target=guideShot?(rect.height-2)*2:rect.height*2.53;
+    if(gap()<(wide?(guideShot?rect.height*1.7:rect.height*2+16):165)){
       copy.classList.add('pose-wrap');
       copy.classList.toggle('wide',wide);
       // Widen just enough for long names/translations without moving any surrounding content.
@@ -2403,7 +2426,7 @@ function fitPose(){
     }
     const space=gap(),width=Math.min(target,space-(wide?24:space>245?16:12));
     if(width<108){reset();photo.hidden=true;return}
-    const height=Math.min(rect.height-2,width*(wide?.51:.496));
+    const height=Math.min(rect.height-2,width*(guideShot?.5:wide?.51:.496));
     Object.assign(photo.style,{left:(price.left-rect.left-(space+width)/2-card.clientLeft)+'px',
       top:((rect.height-height)/2-card.clientTop)+'px',width:width+'px',height:height+'px'});
     photo.classList.toggle('full-height',height===rect.height-2);
@@ -2445,7 +2468,7 @@ function card(p,attrs,c=cat,from='',compact=false){
   const varies=count>1&&p.variants.some(v=>v.price!==p.price);
   const colors=count>1?cardColors(p.variants):'';
   const badges=pct(p,'tint')+colors+(from&&!compact?`<em class="from" title="${esc(from)}">${esc(from)}</em>`:'');
-  const meta=compact?'':`<span class="tag">${esc(trTag(p.tag))}</span><span class="sku"><span>${esc(p.sku)}</span>${dots}</span>`;
+  const meta=compact?'':`<span class="tag">${esc(productTag(p.sku,p.tag))}</span><span class="sku"><span>${esc(p.sku)}</span>${dots}</span>`;
   const title=compact?ko(p).replace(/^나이키\s+/,''):ko(p);
   // Only the compact label changes; details, assistive text, and search keep the full title.
   const shortTitle=compact&&lang==='ko'?title.replace(/^에어 포스 1\b/, 'AF1').replace(/^포스 1 로우 이지온/, 'AF1 이지온')
@@ -2508,7 +2531,7 @@ function openBarcode(custom=null){
   const bcFb=bcItem?(bcItem._img||thumb(p)):thumb(p);
   setProductPhoto($('#bcimg'),bcSrc,bcFb);
   $('#bcname').textContent=ko(p);
-  $('#bcsku').textContent=[p.sku,trCol(colorsFor(p).find(([sku])=>sku===p.sku)?.[2]),trTag(p.tag)].filter(Boolean).join(' · ');
+  $('#bcsku').textContent=[p.sku,trCol(colorsFor(p).find(([sku])=>sku===p.sku)?.[2]),productTag(p.sku,p.tag)].filter(Boolean).join(' · ');
   $('#bcpr').innerHTML=price(p)+was(p)+pct(p);
   drawCode();
   $('#bc').showModal();
