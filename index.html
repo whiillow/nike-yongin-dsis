@@ -863,8 +863,28 @@ dialog{scrollbar-width:none}
   #scroll:is([data-collection="big"],[data-collection="small"]) .compact .pr s { font-size:clamp(8px,7.15cqi,10px); letter-spacing:-.025em; }
   #scroll:is([data-collection="big"],[data-collection="small"]) .compact .pr s .w { display:none; }
 }
-.color-count{font:700 11px/18px "Apple SD Gothic Neo",sans-serif;color:#454853;white-space:nowrap}
-#cards .compact .card-badges:has(.color-count){gap:4px}
+/* Keep the same clearance for the check before and after a card is selected. */
+#cards .compact .card-badges:has(.color-count){container-type:inline-size;right:29px;gap:clamp(3px,100% - 116px,6px)}
+.color-count{display:inline-flex;align-items:center;gap:3px;min-width:0;height:22px;font:700 11px/1 Arial,sans-serif;color:#36393f;white-space:nowrap}
+.color-chip{width:12px;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 1px #0d15233b}
+.color-chip.is-pending,.color-chip.is-missing{box-shadow:none;border:1px dashed #979daa}
+.color-chip.is-missing{background:linear-gradient(135deg,transparent 43%,#979daa 45% 55%,transparent 57%)}
+@container (width < 120px) {
+  .card-badges:has(.color-count) .tint{font-size:11px;padding-inline:4px}
+  .color-count{font-size:10px;gap:2px}
+  .color-chip{width:11px}
+}
+@container (width < 99px) {
+  .card-badges:has(.color-count) .tint{font-size:10px;padding-inline:3px}
+  .color-count{gap:1px}
+  .color-chip{width:10px}
+  .color-more{margin-left:1px}
+}
+@media (min-width:700px) and (max-width:768px), (max-width:339px) {
+  #cards .compact:has(.color-more)::before{top:11px;right:6px;width:18px;height:18px;font-size:11px}
+  #cards .compact .card-badges:has(.color-more){right:21px}
+  #cards .compact .card-badges:has(.color-more) .tint{font:700 10px/1 Arial,sans-serif}
+}
 #spotTxt .sku:has(.size-colors){display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center}
 #spotTxt .size-colors{
   grid-area:1/2;position:relative;min-width:0;display:flex;flex-wrap:nowrap;gap:4px;overflow-x:auto;
@@ -898,6 +918,8 @@ dialog{scrollbar-width:none}
   #cards .compact .nm { margin:0 4px; line-height:16.5px; }
   #cards .compact .pr { min-height:23px; padding:3px 0 1px; }
   #cards .compact .box img:not([data-cutout-shape]) { inset:17px 16px 4px; width:calc(100% - 32px); height:calc(100% - 21px); }
+  #cards .compact .box:has(.color-count) img:not([data-cutout-shape]) { top:26px; height:calc(100% - 30px); }
+  #scroll[data-category="footwear"] #cards .box:has(.color-count) img[data-cutout-shape] { --cutout-top:26px; }
   #cards .compact .pr strong { font-size:18px; }
   #cards .compact .pr s { font-size:12px; }
 }
@@ -1988,6 +2010,71 @@ function renderSizes(el,sizes,selected){
   press(el,sizes.findIndex(s=>s.avail&&s.label===selected));
 }
 
+function cardColors(variants){
+  const shown=variants.slice(0,4),more=variants.length-shown.length;
+  const label=variants.length+local('색',' colors','色','色');
+  const chips=shown.map(v=>`<i class="color-chip is-pending" data-sku="${esc(v.sku)}" data-src="${esc(v.imageUrl||'')}" aria-hidden="true"></i>`).join('');
+  return `<span class="color-count" role="img" aria-label="${label}">${chips}${more?`<span class="color-more" aria-hidden="true">+${more}</span>`:''}</span>`;
+}
+
+// Nike's cropped side views put the upper in the middle. Ignore the studio
+// backdrop and take channel medians to limit the effect of logos and shadows.
+function upperColor(photo){
+  const canvas=document.createElement('canvas');
+  canvas.width=48;canvas.height=11;
+  const ctx=canvas.getContext('2d');
+  ctx.drawImage(photo,-8,-10,64,32);
+  const pixels=ctx.getImageData(0,0,48,11).data,channels=[[],[],[]];
+  for(let i=0;i<pixels.length;i+=4){
+    const r=pixels[i],g=pixels[i+1],b=pixels[i+2];
+    if(pixels[i+3]<160||(r>=244&&Math.max(r,g,b)-Math.min(r,g,b)<4))continue;
+    channels[0].push(r);channels[1].push(g);channels[2].push(b);
+  }
+  if(!channels[0].length)return '';
+  return `rgb(${channels.map(c=>c.sort((a,b)=>a-b)[Math.floor(c.length/2)]).join(',')})`;
+}
+
+const chipColors=new Map(),queuedChips=new Set(),loadingChips=new Set();
+async function paintChip(chip){
+  const src=inlinePhoto(chip.dataset.sku)||chip.dataset.src;
+  let color=chipColors.get(src);
+  if(src&&!color){
+    const photo=new Image();
+    photo.fetchPriority='low';
+    if(nikeCDN(src))photo.crossOrigin='anonymous';
+    const timeout=setTimeout(()=>photo.removeAttribute('src'),8000);
+    try{
+      photo.src=src;
+      await photo.decode();
+      color=upperColor(photo);
+      if(color)chipColors.set(src,color);
+    }catch{} // A missing or unreadable photo has no known color.
+    finally{clearTimeout(timeout)}
+  }
+  if(!chip.isConnected)return;
+  chip.classList.remove('is-pending');
+  if(color)chip.style.backgroundColor=color;
+  else chip.classList.add('is-missing');
+}
+function loadChips(){
+  for(const chip of queuedChips){
+    if(loadingChips.size>=3)break;
+    queuedChips.delete(chip);
+    if(!chip.isConnected||loadingChips.has(chip))continue;
+    loadingChips.add(chip);
+    paintChip(chip).finally(()=>{loadingChips.delete(chip);loadChips()});
+  }
+}
+const chipObserver=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+    for(const chip of target.querySelectorAll('.is-pending')){
+      if(isIntersecting)queuedChips.add(chip);
+      else queuedChips.delete(chip);
+    }
+  }
+  loadChips();
+});
+
 function sizeColors(variants,sku){
   if(variants.length<2)return '';
   const label=local('구매 가능 색상','Available colors','可选颜色','選べるカラー');
@@ -2085,11 +2172,16 @@ function render(){
   $('#scroll').dataset.category=cat;
   const cards=$('#cards'),rail=$('#rail');
   rail.hidden=!!collection||!list.length;
+  if(cards._list!==list||cards.langKey!==lang){
+    chipObserver.disconnect();
+    queuedChips.clear();
+  }
   if(list.length){
     if(cards._list!==list||cards.langKey!==lang){
       fill(cards,list.map((x,i)=>card(!opts&&i===idx?cur(x):x,`data-card="${i}" aria-pressed="false" style="--d:${Math.min(i,9)}"`,cat,'',!!collection)).join(''));
       cards._list=opts?list:null;
       cards.langKey=lang;
+      if(opts)cards.querySelectorAll('.color-count').forEach(el=>chipObserver.observe(el));
     }
     cards.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed',false);
     cards.children[idx].setAttribute('aria-pressed',true);
@@ -2160,7 +2252,7 @@ function card(p,attrs,c=cat,from='',compact=false){
   const dots=sws.length>1?`<span class="cdots" aria-label="${local('색상','Colors','颜色','カラー')} ${sws.length}">${sws.map(([sku,,label])=>`<i class="cdot" data-color-sku="${esc(sku)}" ${sku===p.sku?'data-current':''} title="${esc(trCol(label)+' · '+sku)}">${colorPhoto(sku)}</i>`).join('')}</span>`:'';
   const count=p.variants?.length;
   const varies=count>1&&p.variants.some(v=>v.price!==p.price);
-  const colors=count>1?`<span class="color-count">${count}${local('색',' colors','色','色')}</span>`:'';
+  const colors=count>1?cardColors(p.variants):'';
   const badges=pct(p,'tint')+colors+(from&&!compact?`<em class="from" title="${esc(from)}">${esc(from)}</em>`:'');
   const meta=compact?'':`<span class="tag">${esc(trTag(p.tag))}</span><span class="sku"><span>${esc(p.sku)}</span>${dots}</span>`;
   const title=compact?ko(p).replace(/^나이키\s+/,''):ko(p);
