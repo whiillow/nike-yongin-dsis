@@ -1,9 +1,10 @@
 /* Yongin DSIS kiosk shell. Same-origin GET only. Not registered from file://. */
-const CACHE = 'yongin-dsis-v83-shell';
+const CACHE = 'yongin-dsis-v84-shell';
 // own cache: every sync renames CACHE, and the cutouts/lookbooks must survive that.
 const HD_CACHE = 'yongin-dsis-hd-v59';
 const CATALOGS = ['nike_kr_smallsize_catalog.json', 'nike_kr_bigsize_catalog.json', 'nike_kr_af1_catalog.json'];
-const SHELL = ['./index.html', './manifest.json', ...CATALOGS];
+// A newly installed worker must not seed its offline shell with the previous page from HTTP cache.
+const SHELL = [new Request('./index.html', {cache: 'reload'}), './manifest.json', ...CATALOGS];
 const LOOKBOOK = ['./lookbook/index.html', './lookbook/lookbook.css', './lookbook/lookbook.js'];
 const LOOKBOOK_PATH = new URL('./lookbook/', self.location.href).pathname;
 const LOOKBOOK_IMAGES = [
@@ -11,6 +12,13 @@ const LOOKBOOK_IMAGES = [
   'DD8959-100', 'DD8959-001', 'IX7363-104',
   'IV4311-102', 'IV4311-100', 'HQ0458-202'
 ].flatMap(sku => ['.png', '-1.jpg', '-2.jpg', '-3.jpg', '-4.jpg'].map(suffix => './lookbook/images/' + sku + suffix));
+const ACTION_PHOTOS = [
+  'FD2722-002', 'HM6803-005', 'HJ1102-001', 'IM5546-800',
+  'IM5811-102', 'IO1485-102', 'HJ4564-100', 'IB4469-102',
+  'FD6574-121', 'FZ2155-121', 'IF7052-103', 'FV5552-125',
+  'IH7421-100', 'IO1745-600', 'IO8110-600', 'IO8206-300',
+  'HJ1875-010', 'II7406-002', 'IV5066-001'
+].map(sku => './assets/action/' + sku + '.webp');
 const CATALOG_CUTOUTS = [
   './assets/hd/catalog-CT8012-900.webp',
   './assets/hd/catalog-HJ1102-001.webp',
@@ -55,7 +63,7 @@ async function installShell() {
   const [shell, photos] = await Promise.all([caches.open(CACHE), caches.open(HD_CACHE)]);
   await Promise.all([shell.addAll(SHELL), photos.addAll(CUTOUTS)]);
   // Gallery files can arrive separately. One missing photo must not block activation.
-  await Promise.allSettled(CATALOG_CUTOUTS.map(path => photos.add(path)));
+  await Promise.allSettled([...CATALOG_CUTOUTS, ...ACTION_PHOTOS].map(path => photos.add(path)));
   // A partial rollout must not prevent the kiosk and the original slides from working offline.
   try {
     const missing = await Promise.all(LOOKBOOK_IMAGES.map(async path => await photos.match(path) ? null : path));
@@ -91,7 +99,7 @@ self.addEventListener('fetch', event => {
     event.respondWith(cacheFirst(request, photo ? HD_CACHE : CACHE));
     return;
   }
-  event.respondWith(url.pathname.includes('/assets/hd/') || url.pathname.includes('/assets/lookbook/') ? cacheFirst(request) : networkFirst(request));
+  event.respondWith(/\/assets\/(hd|lookbook|action)\//.test(url.pathname) ? cacheFirst(request) : networkFirst(request));
 });
 
 async function cacheFirst(request, cacheName = HD_CACHE) {

@@ -293,6 +293,27 @@ h1{font-size:18px;font-weight:900;line-height:1.2;letter-spacing:-.03em}
 .reco .reco-pr .tint{font-size:12px}
 .reco .reco-link{font-size:11.5px;font-weight:600;color:var(--ink);margin-top:2px;padding:6px 0 4px 12px}
 .reco .reco-bc{display:inline-flex;align-items:center;justify-content:center;height:30px;padding:0 12px;margin-top:4px;border-radius:99px;background:linear-gradient(180deg,#FF8A45,#FA5400);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 12px rgba(250,84,0,.28)}
+/* An optional action scene uses only the space between the guide copy and the price. */
+#reco.with-scene{position:relative}
+#reco .pose-measure{transform:none!important;transition-property:none}
+#reco .pose-wrap{max-width:var(--copy-width);overflow-wrap:anywhere;text-wrap:balance}
+#reco .pose-wrap b{white-space:normal}
+#reco .pose-wrap.wide p span{white-space:nowrap}
+#reco .pose-wrap:is(:lang(ja),:lang(zh)){word-break:normal}
+.pose-cut{
+  --feather:linear-gradient(90deg,transparent,#0000000a 3%,#00000032 7%,#0009 13%,#000e 19%,#000 25% 74%,#000e 80%,#0009 87%,#00000032 94%,#0000000a 97%,transparent);
+  --rim:linear-gradient(0deg,transparent,#000a 4%,#000 9% 87%,#0009 96%,transparent);
+  position:absolute;pointer-events:none;user-select:none;object-fit:cover;object-position:50% 85%;
+  -webkit-mask-image:var(--feather),var(--rim);-webkit-mask-composite:source-in;
+  mask-image:var(--feather),var(--rim);mask-composite:intersect;
+  animation:pose-in 700ms var(--ease) both
+}
+.pose-cut[src$="FD2722-002.webp"]{object-position:50% 95%}
+.pose-cut:is([src$="HM6803-005.webp"],[src$="HJ4564-100.webp"],[src$="IO8110-600.webp"],[src$="IV5066-001.webp"]){object-position:50% 52%}
+/* The ball sits near an edge in these scenes. */
+.pose-cut:is([data-scene="tennis"],[src$="IO1745-600.webp"]){--feather:linear-gradient(90deg,transparent,#0002 2%,#000a 6%,#000 12% 88%,#000a 94%,#0002 98%,transparent)}
+.pose-cut.full-height{-webkit-mask-image:var(--feather);mask-image:var(--feather)}
+@keyframes pose-in{from{opacity:0;transform:translateX(6px) scale(.992)}to{opacity:1;transform:none}}
 .hint{font-size:12px;color:var(--t2)}
 .pill{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 20px;border-radius:99px;font-size:13px;font-weight:800;white-space:nowrap;transition:transform .4s var(--ease)}
 .pill.w{background:linear-gradient(180deg,#3A3A3C,#111113);border-color:transparent;color:#fff;box-shadow:var(--raise)}
@@ -2272,7 +2293,9 @@ function render(){
     btn.hidden=cat!=='footwear';
     btn.setAttribute('aria-pressed',collection===key);
   }
-  if(collection)$('#scroll').dataset.collection=collection;
+  const guide=$('#reco'),withScene=!collection&&F===SPORT_FINDER[sportTab];
+  guide.classList.toggle('with-scene',withScene);
+  if(collection){$('#scroll').dataset.collection=collection;fill(guide,'')}
   else delete $('#scroll').dataset.collection;
   const ctx=$('.ctx-pill');
   const themes=eventThemes(currentDay).map(key=>local(...THEMES[key].names));
@@ -2319,11 +2342,10 @@ function render(){
   const sp=$('#sport');if(sp){const showSp=cat==='footwear'&&genderFilter!=='kids';sp.hidden=!showSp;if(showSp)press(sp,SPORTS.indexOf(sportTab));}
   $('#chips').style.setProperty('--n',F.moods.length);
   fill($('#chips'),F.moods.map(([m],i)=>`<button class="chip" data-mood="${i}" style="--d:${i}"><span class="lens-label">${esc(trChip(m))}</span></button>`).join(''));press($('#chips'),mood);
-  fill($('#reco'),reco());
+  fill(guide,reco(F,withScene));
 }
 
-function reco(){
-  const F=activeFinder();
+function reco(F,withScene){
   const [label,sku,copy,tag,name,href]=F.moods[mood]||F.moods[0];
   const p=productPool(cat).find(x=>x.sku===sku);
   const spItem=sku&&SPORT_GTINS[sku]?sportProd(sku,label,name,tag,href):null;
@@ -2337,8 +2359,64 @@ function reco(){
   const skuLine=`${sku?`<span>${esc(sku)}</span>`:''}${badge?`<span class="tag">${esc(badge)}</span>`:''}`;
   const prHtml=rp?`${off(rp)?`<span>${pct(rp,'tint')}${was(rp)}</span>`:''}${price(rp)}`:'';
   const linkHtml=spItem||p?`<button class="reco-bc" data-recobc="${esc(sku)}">${T().scan}</button>`:`<a class="reco-link" href="${esc(href||nike(sku))}" target="_blank" rel="noopener">${T().live}</a>`;
-  return `${thumbHtml}<div class="reco-body"><b>${altTxt}</b><span class="sku">${skuLine}</span><p>${esc(trRecoCopy(sku,copy))}</p></div><div class="reco-pr">${prHtml}${linkHtml}</div>`;
+  const scene=withScene?`<img class="pose-cut" data-scene="${sportTab}" src="assets/action/${esc(sku)}.webp" alt="" aria-hidden="true" hidden>`:'';
+  const summary=esc(trRecoCopy(sku,copy));
+  const text=withScene?summary.replace(/[가-힣]+·/g,'<span>$&</span>'):summary;
+  return `${thumbHtml}<div class="reco-body"><b>${altTxt}</b><span class="sku">${skuLine}</span><p>${text}</p></div><div class="reco-pr">${prHtml}${linkHtml}</div>${scene}`;
 }
+function fitPose(){
+  const card=$('#reco'),photo=card.querySelector('.pose-cut');
+  if(!photo)return;
+  const copy=card.querySelector('.reco-body');
+  const reset=()=>{copy.classList.remove('pose-wrap','wide');copy.style.removeProperty('--copy-width')};
+  // Measure the unanimated text, including the badge, before reserving any space.
+  copy.classList.add('pose-measure');
+  try{
+    reset();
+    if(!photo.complete||!photo.naturalWidth||card.clientWidth<530){photo.hidden=true;return}
+    const rect=card.getBoundingClientRect(),price=card.querySelector('.reco-pr').getBoundingClientRect();
+    const room=price.left-copy.getBoundingClientRect().left,wide=rect.width>=900;
+    if(room<270){photo.hidden=true;return}
+    const range=new Range();
+    function gap(){
+      let right=0;
+      for(const line of copy.children){
+        range.selectNodeContents(line);
+        for(const box of range.getClientRects())right=Math.max(right,box.right);
+      }
+      return price.left-right;
+    }
+    // On wide cards keep a single line when the scene already fits at full height.
+    const target=rect.height*2.53;
+    if(gap()<(wide?rect.height*2+16:165)){
+      copy.classList.add('pose-wrap');
+      copy.classList.toggle('wide',wide);
+      // Widen just enough for long names/translations without moving any surrounding content.
+      const max=Math.floor(room-(wide?132:120));
+      const start=wide?Math.max(217,Math.floor(room-target-28)):rect.width<650?184:217;
+      for(let width=Math.min(start,max);;width=Math.min(width+12,max)){
+        copy.style.setProperty('--copy-width',width+'px');
+        if(copy.offsetHeight<=rect.height-8&&card.getBoundingClientRect().height===rect.height&&
+           [...copy.querySelectorAll('b,.sku,.tag,p')].every(el=>el.scrollWidth<=el.clientWidth+1))break;
+        if(width>=max){reset();photo.hidden=true;return}
+      }
+    }
+    const space=gap(),width=Math.min(target,space-(wide?24:space>245?16:12));
+    if(width<108){reset();photo.hidden=true;return}
+    const height=Math.min(rect.height-2,width*(wide?.51:.496));
+    Object.assign(photo.style,{left:(price.left-rect.left-(space+width)/2-card.clientLeft)+'px',
+      top:((rect.height-height)/2-card.clientTop)+'px',width:width+'px',height:height+'px'});
+    photo.classList.toggle('full-height',height===rect.height-2);
+    photo.hidden=false;
+  }finally{copy.classList.remove('pose-measure')}
+}
+$('#reco').addEventListener('load',e=>{if(e.target.matches('.pose-cut'))fitPose()},true);
+$('#reco').addEventListener('error',e=>{if(e.target.matches('.pose-cut')){fitPose();e.target.remove()}},true);
+if(window.ResizeObserver)new ResizeObserver(fitPose).observe($('#reco'));
+else addEventListener('resize',fitPose);
+document.fonts?.addEventListener('loadingdone',fitPose);
+document.fonts?.addEventListener('loadingerror',fitPose);
+
 function setCollection(next,filter='all'){
   collection=next;
   range=filter;
