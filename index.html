@@ -389,12 +389,22 @@ dialog::backdrop{background:rgba(17,17,17,.32)}
 .bc-top strong.sale{color:var(--sale)}
 .bc-top s{margin-left:0;font-size:13px;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 55%/100% 1px no-repeat}
 .bc-top .off{font-size:12px}
+#bccolors{display:flex;align-items:center;gap:8px;min-width:0}
+#bccolorlabel{flex:none;padding:0 6px 0 4px;font-size:14px;font-weight:800;letter-spacing:-.02em;color:#303036}
+#bcswatches{position:relative;display:flex;align-items:center;gap:10px;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;padding:3px;scroll-padding:3px;scrollbar-width:thin;scrollbar-color:#c3cad7 transparent}
+#bcswatches .sw{
+  width:78px;height:52px;padding:0;border:0;border-radius:16px;background:linear-gradient(180deg,#fff,#edf1f6);
+  box-shadow:0 1px 3px rgba(15,23,42,.15),inset 0 1px 0 #fff,0 0 0 .5px rgba(15,23,42,.1)
+}
+#bcswatches .sw img{width:69px;height:47px;border-radius:0;background:none;filter:drop-shadow(0 2px 1px #15182520)}
+#bcswatches .sw[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:0}
+#bcswatches .sw:focus-visible{outline:2px solid #1365cc;outline-offset:-4px}
+#bcselect{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink);font-size:16px;font-weight:700}
+#bccode{min-height:1.2em}
 .scan{position:relative;overflow:hidden;background:linear-gradient(180deg,#FFFFFF,#FBFCFE);color:#000;border:0;border-radius:20px;padding:18px 16px 14px;text-align:center;box-shadow:inset 0 2px 5px rgba(15,23,42,.07),inset 0 0 0 .5px rgba(15,23,42,.06),0 1px 0 #fff}
 .scan svg{display:block;width:100%;max-width:330px;height:auto;margin:0 auto;background:transparent}
 .scan p{font:800 18px/1.2 Inter,Menlo,ui-monospace,monospace;letter-spacing:.18em;margin-top:10px;-webkit-user-select:text;user-select:text;overflow-wrap:anywhere}
 .stat{justify-self:center;display:inline-flex;align-items:center;gap:7px;padding:0 12px;height:30px;border:0;border-radius:99px;background:linear-gradient(180deg,#F1FBF4,#E3F5E9);font-size:13px;font-weight:700;color:#15702F;box-shadow:inset 0 1px 0 #fff,0 0 0 .5px rgba(21,112,47,.25)}
-.stat.upc{color:#15702F}
-.stat.upc::first-letter{color:#15702F}
 .acts{display:grid}
 .acts>*{height:50px;border:0;background:linear-gradient(180deg,#FFFFFF,#F1F3F7);box-shadow:inset 0 1px 0 #fff,0 1px 3px rgba(15,23,42,.12),0 0 0 .5px rgba(15,23,42,.10);font-weight:800}
 /* Barcode sheet: wrap size pills so edges never clip on mobile */
@@ -1158,8 +1168,15 @@ dialog{scrollbar-width:none}
     <span class="box"><img id="bcimg" alt=""></span>
     <div><h3 id="bcname"></h3><p class="sku" id="bcsku"></p><p class="pr" id="bcpr"></p></div>
   </div>
-  <div class="scan"><svg id="bars" role="img" aria-label="스캔 바코드"></svg><p id="bccode"></p></div>
-  <p class="stat" id="bcstat"></p>
+  <div id="bccolors" hidden>
+    <span id="bccolorlabel"></span>
+    <div id="bcswatches" role="group" aria-labelledby="bccolorlabel"></div>
+  </div>
+  <div class="scan">
+    <svg id="bars" role="img" aria-label="스캔 바코드"></svg><p id="bccode"></p>
+    <span id="bcselect" role="status" hidden></span>
+  </div>
+  <p class="stat" id="bcstat" hidden></p>
   <div class="sizes" id="bcsizes" role="group" aria-label="사이즈"></div>
   <p class="hint">매장 주문(DSIS)은 교환이 안 되며, 반품은 나이키 정책에 따라 신청할 수 있어요.</p>
   <div class="acts">
@@ -1340,6 +1357,8 @@ function applyLang(){
   $('#sq').setAttribute('aria-label',t.sqPh);
   $('#sfilters').setAttribute('aria-label',t.selSize);
   $('#bcsizes').setAttribute('aria-label',t.selSize);
+  $('#bccolorlabel').textContent=local('색상','Color','颜色','カラー');
+  $('#bcselect').textContent=local('사이즈를 선택해 주세요','Please select a size','请选择尺码','サイズを選択してください');
   $('#sizes').setAttribute('aria-label',t.selSize);
   $('#bars').setAttribute('aria-label',t.scan);
   const language=local('언어 선택','Language','选择语言','言語選択');
@@ -1916,7 +1935,9 @@ function cur(b=baseCur()){
   if(!b||!varSku||varSku===b.sku)return b;
   if(b.variants)return b.variants.find(p=>p.sku===varSku)||b;
   const sw=colorsFor(b).find(x=>x[0]===varSku);
-  if(!sw)return b;
+  return sw?colorProduct(b,sw):b;
+}
+function colorProduct(b,sw){
   const l=LIVE_EXTRA[sw[0]];
   const pr=l?.price||sw[3]||b.price;
   const orig=l?(l.fullPrice>pr?l.fullPrice:null):(sw[4]||null);
@@ -2234,7 +2255,9 @@ function renderSizeColors(variants,sku){
 }
 
 function revealSizeColor(){
-  const active=$('.size-colors [aria-pressed=true]');
+  revealColor($('.size-colors [aria-pressed=true]'));
+}
+function revealColor(active){
   if(!active)return;
   const strip=active.parentElement;
   const left=active.offsetLeft-strip.scrollLeft;
@@ -2462,7 +2485,7 @@ function select(i,c=cat,m=shelfMode){
   replay($('#home'),'go');
 }
 function card(p,attrs,c=cat,from='',compact=false){
-  const sws=compact?[]:availableColors(p);
+  const sws=compact?[]:from?searchSwatches(p):availableColors(p);
   const dots=sws.length>1?`<span class="cdots" aria-label="${local('색상','Colors','颜色','カラー')} ${sws.length}">${sws.map(([sku,,label])=>`<i class="cdot" data-color-sku="${esc(sku)}" ${sku===p.sku?'data-current':''} title="${esc(trCol(label)+' · '+sku)}">${colorPhoto(sku)}</i>`).join('')}</span>`:'';
   const count=p.variants?.length;
   const varies=count>1&&p.variants.some(v=>v.price!==p.price);
@@ -2498,25 +2521,52 @@ function upcA(svg,s){
   const d=[...s].map(n=>UPC[n]);
   drawBars(svg,'111'+d.slice(0,6).join('')+'11111'+d.slice(6).join('')+'111');
 }
-function barcode(code,label){
+function barcode(code){
   const s=String(code||'').trim(),svg=$('#bars'),stat=$('#bcstat'),upc=/^\d{12}$/.test(s);
-  svg.innerHTML='';svg.removeAttribute('viewBox');$('#bccode').textContent=s;stat.hidden=true;
+  svg.innerHTML='';$('#bccode').textContent=s;stat.hidden=true;stat.textContent='';
+  // Keep the scan area stable but empty while waiting for an explicit size.
+  $('#bcselect').hidden=code!==null;
+  svg.setAttribute('aria-hidden',code===null);
+  if(code===null)return;
+  svg.removeAttribute('viewBox');
   // never draw a barcode that would scan as something else
   if(!/^[\x20-\x7e]+$/.test(s)){$('#bccode').textContent=local('바코드 값 확인 필요','Check barcode','请检查条码','バーコードを確認してください');return}
   if(upc&&!upcOk(s)){$('#bccode').textContent=local('UPC 숫자 확인 필요','Check UPC','请检查 UPC','UPC を確認してください');return}
-  stat.hidden=false;stat.classList.toggle('upc',upc);
-  const bcMsg={ko:`● Nike 앱 바코드 스캔 지원 (UPC-A · ${label})`,en:`● Nike App Barcode Ready (UPC-A · ${label})`,zh:`● 支持 Nike App 扫码下单 (UPC-A · ${label})`,ja:`● Nikeアプリ スキャン対応 (UPC-A · ${label})`};
-  stat.textContent=upc?bcMsg[lang]:local('매장용 스타일코드','In-store style code','门店款号','店頭スタイルコード');
+  if(!upc){
+    stat.textContent=local('매장용 스타일코드','In-store style code','门店款号','店頭スタイルコード');
+    stat.hidden=false;
+  }
   if(window.JsBarcode){try{JsBarcode(svg,s,{format:upc?'UPC':'CODE128',width:3,height:110,displayValue:false,margin:30,lineColor:'#000',background:'#fff'});svg.removeAttribute('width');svg.removeAttribute('height');svg.style.cssText='';return}catch{svg.innerHTML=''}}
   (upc?upcA:code128)(svg,s);
 }
-let bcItem=null,bcSz='';
+let bcItem=null,bcSz='',bcOptions=[];
 function drawCode(){
   const p=bcItem||cur(),activeSz=bcItem?bcSz:sz,S=sizesOf(p);
+  if(bcOptions.length>1&&!activeSz)return barcode(null);
   const found=S.find(s=>s.label===activeSz)||S.find(s=>s.avail)||S[0];
-  barcode(found?.avail&&found.upc||p.sku,found?.label||activeSz);
+  barcode(found?.avail&&found.upc||p.sku);
 }
-function openBarcode(custom=null){
+function barcodeColor(p){
+  return trCol(p.colorLabel||colorsFor(p).find(([sku])=>sku===p.sku)?.[2]);
+}
+function renderBarcode(p){
+  if(bcItem)renderSizes($('#bcsizes'),sizesOf(p),bcSz);
+  if(bcOptions.length>1)press($('#bcswatches'),bcOptions.findIndex(v=>v.sku===p.sku));
+  setProductPhoto($('#bcimg'),p._img||img(p),p._img||thumb(p));
+  $('#bcname').textContent=ko(p);
+  $('#bcsku').textContent=[p.sku,barcodeColor(p),productTag(p.sku,p.tag)].filter(Boolean).join(' · ');
+  $('#bcpr').innerHTML=price(p)+was(p)+pct(p);
+  drawCode();
+}
+function switchBarcodeColor(sku){
+  const next=bcOptions.find(v=>v.sku===sku);
+  if(!next||next===bcItem)return;
+  bcItem=next;
+  if(!next.sizes.some(s=>s.avail&&s.label===bcSz))bcSz='';
+  renderBarcode(next);
+  revealColor($('#bcswatches [aria-pressed=true]'));
+}
+function openBarcode(custom=null,options=[]){
   bcItem=(custom&&custom.sku)?custom:null;
   const p=bcItem||cur();
   if(!p)return;
@@ -2525,16 +2575,18 @@ function openBarcode(custom=null){
   if(bcItem){
     const pref=bcItem._prefSz&&S.find(s=>s.avail&&s.label===bcItem._prefSz);
     bcSz=(pref||S.find(s=>s.avail)||S[0])?.label||'';
-    renderSizes($('#bcsizes'),S,bcSz);
   }
-  const bcSrc=bcItem?(bcItem._img||img(p)):img(p);
-  const bcFb=bcItem?(bcItem._img||thumb(p)):thumb(p);
-  setProductPhoto($('#bcimg'),bcSrc,bcFb);
-  $('#bcname').textContent=ko(p);
-  $('#bcsku').textContent=[p.sku,trCol(colorsFor(p).find(([sku])=>sku===p.sku)?.[2]),productTag(p.sku,p.tag)].filter(Boolean).join(' · ');
-  $('#bcpr').innerHTML=price(p)+was(p)+pct(p);
-  drawCode();
+  bcOptions=options;
+  const strip=$('#bcswatches');
+  $('#bccolors').hidden=options.length<2;
+  fill(strip,options.length<2?'':options.map(v=>{
+    const label=esc([barcodeColor(v),v.sku].filter(Boolean).join(' · '));
+    return `<button type="button" class="sw" data-bc-sku="${esc(v.sku)}" aria-label="${label}" title="${label}">${productPhoto(img(v),thumb(v),'alt=""')}</button>`;
+  }).join(''));
+  renderBarcode(p);
   $('#bc').showModal();
+  strip.scrollLeft=0;
+  revealColor(strip.querySelector('[aria-pressed=true]'));
 }
 
 
@@ -2615,6 +2667,46 @@ function openSearch(mode='all'){
   $('#searchDlg').showModal();
   $('#searchDlg').scrollTop=0;
 }
+const colorNames=new Map(Object.values(PROD_META).flatMap(m=>(m.c||[]).map(([sku,,name])=>[sku,name])));
+const scannable=s=>s.avail&&/^\d{12}$/.test(s.upc)&&upcOk(String(s.upc));
+function searchSwatches(p){
+  return availableColors(p).filter(([sku,,,,,codes])=>{
+    const sizes=sku===p.sku?p.sizes:LIVE_EXTRA[sku]?.sizes||Z(codes);
+    return sizes.some(scannable);
+  });
+}
+// Preserve the search result's size filter even when opening a single-SKU query.
+function searchColors({p,c,mode}){
+  if(!p._prefSz&&!p._af1Title&&colorsFor(p).length>1){
+    const pool=productPool(c);
+    return searchSwatches(p).map(row=>pool.find(v=>v.sku===row[0])||colorProduct(p,row));
+  }
+  if(c!=='footwear')return [];
+  const small=+p._prefSz<=235;
+  const items=p._prefSz?catalogs[small?'small':'big'].items:AF1_CATALOG.items;
+  const ref=items.find(item=>item.sku===p.sku);
+  if(!ref?.name||!ref.sub||!ref.pdp?.endsWith('/'+ref.sku))return [];
+  // Same product page, model and fit. Matching the name alone can mix editions.
+  const base=ref.pdp.slice(0,-ref.sku.length);
+  const sizeMode=mode==='all'?(small?'235-':'295+'):mode;
+  return items.filter(item=>item.name===ref.name&&item.sub===ref.sub&&item.g===ref.g&&item.pdp===base+item.sku)
+    .map(item=>{
+      const v=p._prefSz?sizeProduct(item,sizeMode):af1ItemToProd(item);
+      if(v)v.colorLabel=item.color?.split('/')[0]||colorNames.get(item.sku);
+      return v;
+    }).filter(v=>v&&orderable(v));
+}
+function openSearchBarcode(result,sku){
+  const options=searchColors(result).map(v=>({...v,sizes:v.sizes.map(s=>
+    s.avail&&!scannable(s)?{...s,avail:false}:s
+  )})).filter(orderable);
+  const selected=options.find(v=>v.sku===(sku||result.p.sku));
+  if(!selected){
+    if(!sku||sku===result.p.sku)openBarcode(result.p);
+    return;
+  }
+  openBarcode(selected,options);
+}
 let results=[],resultsKind=new Set();
 function moreResults(){
   const box=$('#sres'),start=box.childElementCount;
@@ -2638,7 +2730,7 @@ function search(){
   function add(p,c,from=''){
     if(!p||seen.has(p.sku)||!matches(p))return;
     seen.add(p.sku);
-    results.push({p,c,from});
+    results.push({p,c,from,mode});
   }
   if(kind==='all'){
     for(const {p,c} of allItems())add(p,c,T().tabs[c]);
@@ -2837,7 +2929,11 @@ addEventListener('message',event=>{
   e.preventDefault();
   attractDialog.close();
 }));
-$('#bc').addEventListener('close',()=>{if(bcItem){bcItem=null;render()}});
+$('#bc').addEventListener('close',()=>{
+  if($('#bc').open)return;
+  bcOptions=[];
+  if(bcItem){bcItem=null;render()}
+});
 attractDialog.addEventListener('close',()=>{
   if(attractDialog.open)return;
   clearTimeout(aT);
@@ -2909,6 +3005,7 @@ document.addEventListener('click',e=>{
   const d=t.dataset;
   if(d.act)ACT[d.act](t);
   else if(d.setlang){lang=d.setlang;applyLang();$('#langDlg').close()}
+  else if(d.bcSku)switchBarcodeColor(d.bcSku);
   else if(d.sz){
     if(t.disabled)return;
     if(bcItem&&$('#bc').open){
@@ -2982,7 +3079,7 @@ document.addEventListener('click',e=>{
   }
   else if(d.hit){
     const result=results[+d.hit];
-    if(result)openBarcode(result.p);
+    if(result)openSearchBarcode(result,e.target.closest('[data-color-sku]')?.dataset.colorSku);
   }
 });
 document.addEventListener('touchstart',()=>{},{passive:true}); // iOS Safari applies :active only when a touch listener exists
