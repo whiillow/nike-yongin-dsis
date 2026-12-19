@@ -1,5 +1,5 @@
 /* Yongin DSIS kiosk shell. Same-origin GET only. Not registered from file://. */
-const CACHE = 'yongin-dsis-v82-shell';
+const CACHE = 'yongin-dsis-v83-shell';
 // own cache: every sync renames CACHE, and the cutouts/lookbooks must survive that.
 const HD_CACHE = 'yongin-dsis-hd-v59';
 const CATALOGS = ['nike_kr_smallsize_catalog.json', 'nike_kr_bigsize_catalog.json', 'nike_kr_af1_catalog.json'];
@@ -11,6 +11,23 @@ const LOOKBOOK_IMAGES = [
   'DD8959-100', 'DD8959-001', 'IX7363-104',
   'IV4311-102', 'IV4311-100', 'HQ0458-202'
 ].flatMap(sku => ['.png', '-1.jpg', '-2.jpg', '-3.jpg', '-4.jpg'].map(suffix => './lookbook/images/' + sku + suffix));
+const CATALOG_CUTOUTS = [
+  './assets/hd/catalog-CT8012-900.webp',
+  './assets/hd/catalog-HJ1102-001.webp',
+  './assets/hd/catalog-HM5737-004.webp',
+  './assets/hd/catalog-IM3072-001.webp',
+  './assets/hd/catalog-IM5546-800.webp',
+  './assets/hd/catalog-IO3696-105.webp',
+  './assets/hd/catalog-IO7854-004.webp',
+  './assets/hd/catalog-IO7855-701.webp',
+  './assets/hd/catalog-IO7933-002.webp',
+  './assets/hd/catalog-IQ5700-900.webp',
+  './assets/hd/catalog-IU1869-002.webp',
+  './assets/hd/catalog-IU1869-003.webp',
+  './assets/hd/catalog-IU1869-101.webp',
+  './assets/hd/catalog-IU7360-002.webp',
+  './assets/hd/catalog-IZ1800-200.webp'
+];
 const CUTOUTS = [
   // Refresh Journey Run in place without discarding other cached cutouts.
   new Request('./assets/hd/FN0228-113.webp', {cache: 'reload'}),
@@ -37,6 +54,8 @@ const CUTOUTS = [
 async function installShell() {
   const [shell, photos] = await Promise.all([caches.open(CACHE), caches.open(HD_CACHE)]);
   await Promise.all([shell.addAll(SHELL), photos.addAll(CUTOUTS)]);
+  // Gallery files can arrive separately. One missing photo must not block activation.
+  await Promise.allSettled(CATALOG_CUTOUTS.map(path => photos.add(path)));
   // A partial rollout must not prevent the kiosk and the original slides from working offline.
   try {
     const missing = await Promise.all(LOOKBOOK_IMAGES.map(async path => await photos.match(path) ? null : path));
