@@ -1,5 +1,5 @@
 /* Yongin DSIS kiosk shell. Same-origin GET only. Not registered from file://. */
-const CACHE = 'yongin-dsis-v89-shell';
+const CACHE = 'yongin-dsis-v90-shell';
 // own cache: every sync renames CACHE, and the cutouts/lookbooks must survive that.
 const HD_CACHE = 'yongin-dsis-hd-v59';
 const CATALOGS = ['nike_kr_smallsize_catalog.json', 'nike_kr_bigsize_catalog.json', 'nike_kr_af1_catalog.json'];
@@ -25,6 +25,16 @@ const ACTION_PHOTOS = [
   'II5121-082-women', 'II5121-082', 'IV4315-010', 'IZ8072-010'
 ].map(sku => './assets/action/' + sku + '.webp');
 const CATALOG_CUTOUTS = [
+  ...['CW2288-111', 'CW2288-001', 'HJ1102-001', 'IB1873-008',
+      'IO4244-500', 'HM6803-005', 'CJ9179-200', 'DR8882-100', 'CZ0270-103',
+      'HM6804-500', 'IF2894-002', 'IM9467-003', 'IO4862-300', 'FV5552-125',
+      'IM5811-102', 'IO4244-201', 'II7406-002']
+    .map(sku => './assets/hd/' + sku + '-1200.webp'),
+  // Remaining sport guides and rotating home shoes available without live stock.
+  ...['IO1485-102', 'HJ4564-100', 'IB4469-102', 'FD6574-121', 'FZ2155-121', 'IF7052-103',
+      'IH7421-100', 'IO1745-600', 'IO8110-600', 'IO8206-300', 'HJ1875-010', 'IV5066-001',
+      'FD2722-002', 'FQ7262-403', 'IX3952-200', 'FN0228-001', 'DV5456-106', 'DH2920-111', 'DH2920-001']
+    .map(sku => './assets/hd/' + sku + '.webp'),
   './assets/hd/IB1873-008.webp',
   './assets/hd/catalog-CT8012-900.webp',
   './assets/hd/catalog-HJ1102-001.webp',
@@ -69,7 +79,12 @@ async function installShell() {
   const [shell, photos] = await Promise.all([caches.open(CACHE), caches.open(HD_CACHE)]);
   await Promise.all([shell.addAll(SHELL), photos.addAll(CUTOUTS)]);
   // Gallery files can arrive separately. One missing photo must not block activation.
-  await Promise.allSettled([...CATALOG_CUTOUTS, ...ACTION_PHOTOS].map(path => photos.add(path)));
+  await Promise.allSettled([
+    ...CATALOG_CUTOUTS.map(async path => {
+      if (!await photos.match(path)) await photos.add(path);
+    }),
+    ...ACTION_PHOTOS.map(path => photos.add(path))
+  ]);
   // A partial rollout must not prevent the kiosk and the original slides from working offline.
   try {
     const missing = await Promise.all(LOOKBOOK_IMAGES.map(async path => await photos.match(path) ? null : path));
