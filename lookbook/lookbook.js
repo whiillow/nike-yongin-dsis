@@ -94,11 +94,6 @@
   const sources = ['live_stock', 'smallsize_catalog', 'bigsize_catalog', 'af1_catalog'];
   const maxAge = 24 * 60 * 60 * 1000;
   const refreshEvery = 10 * 60 * 1000;
-  // Match the other DSIS surfaces regardless of the kiosk's local time zone.
-  function koreanTime(time) {
-    const kst = new Date(time + 9 * 60 * 60 * 1000);
-    return kst.toISOString().slice(5, 16).replace('-', '.').replace('T', ' ');
-  }
 
   async function readStock(source) {
     try {
@@ -128,11 +123,10 @@
       if (!snapshots.some(Boolean)) return { note: '재고 확인 필요' };
       return { note: matches.length ? '갱신 전 · 재고 문의' : '직원에게 재고 문의' };
     }
-    const { source, time, items } = snapshot;
+    const { source, items } = snapshot;
     const item = items.get(sku);
-    const note = '온라인 ' + koreanTime(time) + ' 기준';
     const sizes = new Set();
-    if (item?.active === false) return { sizes, source, note, empty: '현재 온라인 주문이 어려운 색상이에요.' };
+    if (item?.active === false) return { sizes, source, empty: '현재 온라인 주문이 어려운 색상이에요.' };
     if (!Array.isArray(item?.sizes) || !item.sizes.length) return { note: '재고 확인 필요' };
     let unavailable = 0;
     for (const size of item.sizes) {
@@ -145,10 +139,10 @@
       if (available === true && /^\d{12}$/.test(upc)) sizes.add(String(label));
     }
     if (unavailable === item.sizes.length) {
-      return { sizes, source, note, empty: '이 색상은 온라인 재고가 없어요. 다른 색상을 골라주세요.' };
+      return { sizes, source, empty: '이 색상은 온라인 재고가 없어요. 다른 색상을 골라주세요.' };
     }
     if (!sizes.size) return { note: '재고 확인 필요' };
-    return { sizes, source, note };
+    return { sizes, source };
   }
 
   function updateNote(grid, message = '') {
@@ -169,7 +163,9 @@
       grid.dataset.empty = empty || '';
       if (!grid.hidden) updateNote(grid);
       grid.dataset.source = source || 'request';
-      grid.querySelector('.online').textContent = note;
+      const online = grid.querySelector('.online');
+      online.textContent = note || '';
+      online.style.display = note ? '' : 'none';
       for (const input of grid.querySelectorAll('input')) {
         input.disabled = !!sizes && !sizes.has(input.value);
         // If the chosen size is no longer offered, return to the same color
