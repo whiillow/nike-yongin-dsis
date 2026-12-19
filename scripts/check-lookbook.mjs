@@ -52,10 +52,8 @@ function checkStock(feeds, now, sku, inputs, source, note) {
   const soldOut = item?.active === false || (rows.length > 0 && rows.every(([size,,on]) => /^\d{3}$/.test(size) && on === false));
   const known = soldOut || available.size > 0;
   assert.equal(source, known ? current.name : 'request', sku + ' stock source');
-  if (known) {
-    const stamp = new Date(current.time).toLocaleString('sv-SE',{timeZone:'Asia/Seoul'});
-    assert.equal(note, '온라인 ' + stamp.slice(5,16).replace('-', '.') + ' 기준', sku + ' KST');
-  } else assert.doesNotMatch(note, /온라인|기준/);
+  if (known) assert.equal(note, '', sku + ' stock timestamp');
+  else assert.doesNotMatch(note, /온라인|기준/);
   for (const i of inputs) {
     assert.equal(i.disabled, soldOut || (known && !available.has(i.size)), sku + ' ' + i.size);
   }
@@ -160,7 +158,9 @@ async function check(browser, width, height) {
       assert.deepEqual(inputs.map(i => +i.size), Array.from({length:sku.startsWith('DD8959') ? 15 : 9}, (_,n) => 220 + n*5));
       const enabled = inputs.filter(i => !i.disabled).map(i => i.size);
       const source = await el(grid).getAttribute('data-source');
-      const note = await el(grid + ' .online').innerText();
+      const status = el(grid + ' .online');
+      const note = await status.textContent();
+      assert.equal(await status.isVisible(), source === 'request', sku + ' stock notice visibility');
       checkStock(feeds, now, sku, inputs, source, note);
       results.push({sku, source, note, enabled});
       const label = size => grid + ' label[data-size="' + size + '"]';
