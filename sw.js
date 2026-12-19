@@ -1,9 +1,16 @@
 /* Yongin DSIS kiosk shell. Same-origin GET only. Not registered from file://. */
-const CACHE = 'yongin-dsis-v80-shell';
+const CACHE = 'yongin-dsis-v81-shell';
 // own cache: every sync renames CACHE, and the cutouts/lookbooks must survive that.
 const HD_CACHE = 'yongin-dsis-hd-v59';
 const CATALOGS = ['nike_kr_smallsize_catalog.json', 'nike_kr_bigsize_catalog.json', 'nike_kr_af1_catalog.json'];
 const SHELL = ['./index.html', './manifest.json', ...CATALOGS];
+const LOOKBOOK = ['./lookbook/index.html', './lookbook/lookbook.css', './lookbook/lookbook.js'];
+const LOOKBOOK_PATH = new URL('./lookbook/', self.location.href).pathname;
+const LOOKBOOK_IMAGES = [
+  'BV1021-023', 'BV1021-112', 'BV1021-022',
+  'DD8959-100', 'DD8959-001', 'IX7363-104',
+  'IV4311-102', 'IV4311-100', 'HQ0458-202'
+].flatMap(sku => ['.png', '-1.jpg', '-2.jpg', '-3.jpg', '-4.jpg'].map(suffix => './lookbook/images/' + sku + suffix));
 const CUTOUTS = [
   // Refresh Journey Run in place without discarding other cached cutouts.
   new Request('./assets/hd/FN0228-113.webp', {cache: 'reload'}),
@@ -27,12 +34,20 @@ const CUTOUTS = [
   './assets/lookbook/lowthru-HV4696-300.webp'
 ];
 
-self.addEventListener('install', event => {
-  event.waitUntil(Promise.all([
-    caches.open(CACHE).then(cache => cache.addAll(SHELL)),
-    caches.open(HD_CACHE).then(cache => cache.addAll(CUTOUTS))
-  ]).then(() => self.skipWaiting()));
-});
+async function installShell() {
+  const [shell, photos] = await Promise.all([caches.open(CACHE), caches.open(HD_CACHE)]);
+  await Promise.all([shell.addAll(SHELL), photos.addAll(CUTOUTS)]);
+  // A partial rollout must not prevent the kiosk and the original slides from working offline.
+  try {
+    const missing = await Promise.all(LOOKBOOK_IMAGES.map(async path => await photos.match(path) ? null : path));
+    await photos.addAll(missing.filter(Boolean));
+    await shell.addAll(LOOKBOOK.map(path => new Request(path, {cache: 'reload'})));
+  } catch {
+    // Missing lookbook assets retry on demand. The dialog handles a failed load.
+  }
+  await self.skipWaiting();
+}
+self.addEventListener('install', event => event.waitUntil(installShell()));
 
 self.addEventListener('activate', event => {
   event.waitUntil(
@@ -49,11 +64,19 @@ self.addEventListener('fetch', event => {
   try { url = new URL(request.url); } catch { return; }
   if (url.origin !== self.location.origin) return;
   if (url.pathname.endsWith('/sw.js') || url.pathname.endsWith('/api/refresh') || url.pathname.endsWith('/nike_kr_live_stock.json')) return; // network only
+  // The lookbook asks for current availability. Never serve or store a timestamped catalog.
+  if (url.search && CATALOGS.includes(url.pathname.split('/').pop())) return;
+  // Never substitute the main app for a missing iframe. Its scripts and styling ship together.
+  if (url.pathname.startsWith(LOOKBOOK_PATH)) {
+    const photo = url.pathname.startsWith(LOOKBOOK_PATH + 'images/');
+    event.respondWith(cacheFirst(request, photo ? HD_CACHE : CACHE));
+    return;
+  }
   event.respondWith(url.pathname.includes('/assets/hd/') || url.pathname.includes('/assets/lookbook/') ? cacheFirst(request) : networkFirst(request));
 });
 
-async function cacheFirst(request) {
-  const cache = await caches.open(HD_CACHE);
+async function cacheFirst(request, cacheName = HD_CACHE) {
+  const cache = await caches.open(cacheName);
   const cached = await cache.match(request);
   if (cached) return cached;
   const fresh = await fetch(request);
@@ -70,7 +93,7 @@ async function networkFirst(request) {
     }
     return fresh;
   } catch (err) {
-    const cached = await caches.match(request) || (request.mode === 'navigate' ? await caches.match('./index.html') : null);
+    const cached = await cache.match(request) || (request.destination === 'document' ? await cache.match('./index.html') : null);
     if (cached) return cached;
     throw err;
   }

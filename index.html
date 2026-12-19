@@ -418,6 +418,12 @@ dialog::backdrop{background:rgba(17,17,17,.32)}
 #attract[open]{display:block;transition-duration:.42s}
 @starting-style{#attract[open]{opacity:0;transform:none}}
 #attract::backdrop{background:none}
+#attract.has-book>:not(#lookbookFrame,#lookbookWait){display:none}
+#attract.has-book:not([open]){transition:none!important}
+#lookbookWait{position:absolute;inset:0;display:grid;place-content:center;gap:10px;background:#f5f5f5;color:var(--ink)}
+#lookbookFrame{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;outline:0;touch-action:auto;cursor:auto}
+/* Keep the child viewport measurable while the first two photos load. */
+#lookbookFrame[hidden]{display:block!important;visibility:hidden}
 .a-ticker{position:absolute;top:0;left:0;right:0;z-index:5;height:40px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(180deg,#E2FF4A,#CCF500);box-shadow:inset 0 -1px 0 rgba(0,0,0,.12),0 6px 28px rgba(212,255,0,.16);pointer-events:none}
 .a-tick-badge{position:relative;z-index:2;flex:none;height:100%;display:inline-flex;align-items:center;gap:7px;padding:0 16px;background:linear-gradient(180deg,#1E1E20,#0C0C0D);color:#D4FF00;font:800 10.5px/1 var(--mono);letter-spacing:.14em;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),10px 0 18px rgba(204,245,0,.9)}
 .a-tick-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:#D4FF00;box-shadow:0 0 8px #D4FF00;animation:breathe 1.8s ease-in-out infinite}
@@ -1039,6 +1045,7 @@ dialog{scrollbar-width:none}
 </dialog>
 
 <dialog id="attract" aria-label="대기 화면">
+  <div id="lookbookWait" role="status" hidden><strong>룩북을 여는 중입니다</strong>화면을 터치하면 앱으로 돌아갑니다</div>
   <div class="a-ticker" aria-hidden="true">
     <span class="a-tick-badge">ORDER IN STORE</span>
     <div class="a-tick-view">
@@ -2388,13 +2395,11 @@ function toast(txt){
 
 /* attract screen: a modal dialog, so a refresh in progress waits for it like for any other sheet */
 const IDLE_MS=30000;
+const attractDialog=$('#attract');
 let idleT,aT,aLoop=0,aIdx=0,aLc='ko',aSku='';
 function arm(){
   clearTimeout(idleT);
-  if(!$('#attract').open)idleT=setTimeout(()=>{
-    for(const d of $$('dialog[open]'))d.close();
-    ACT.attract();
-  },IDLE_MS);
+  if(!attractDialog.open)idleT=setTimeout(()=>ACT.attract(),IDLE_MS);
 }
 // promo copy is conditional by policy: no price claims, rates or stock words on the screensaver
 const ATTRACT_I18N={
@@ -2450,9 +2455,9 @@ function aGo(){
   aSet(aIdx);
   aT=setTimeout(aGo,A_MS(aIdx%A_N));
 }
-function aRun(){
+function aRun(lc='ko'){
   clearTimeout(aT);
-  aLoop=aIdx=0;aLc=A_LANGS[0];aSku='';
+  aLoop=A_LANGS.indexOf(lc);aIdx=0;aLc=lc;aSku='';
   aText(aLc);aSet(0,true);
   aT=setTimeout(aGo,A_MS(0));
 }
@@ -2475,17 +2480,69 @@ LOW_THRU_5.forEach((p,i)=>{
 });
 $('.a-track').append($('.a-slide').cloneNode(true));
 console.assert($$('.a-slide').length===A_N+1&&$$('.a-dots i').length===A_N,'screensaver: 9 slides + clone, 9 dots');
-// touchend, not just click: swipes and long presses wake it too, and preventDefault keeps the tap from reaching the button underneath
-['click','touchend','keydown'].forEach(t=>$('#attract').addEventListener(t,e=>{e.preventDefault();$('#attract').close()}));
+// Keep the existing multilingual slides available even with a missing or outdated lookbook.
+let bookTimer;
+function removeBook(){
+  clearTimeout(bookTimer);
+  $('#lookbookFrame')?.remove();
+  $('#lookbookWait').hidden=true;
+}
+function showSlides(lc){
+  removeBook();
+  attractDialog.classList.remove('has-book');
+  $$('.a4-thumbs img').forEach((el,i)=>aImg(el,LOW_THRU_5[i%LOW_THRU_5.length]));
+  $$('#attract img[data-src]').forEach(el=>el.src||=el.dataset.src);
+  aRun(lc);
+  attractDialog.focus({preventScroll:true});
+}
+function openBook(){
+  attractDialog.classList.add('has-book');
+  $('#lookbookWait').hidden=false;
+  const frame=document.createElement('iframe');
+  frame.id='lookbookFrame';
+  frame.title='신발 룩북 및 사이즈 상담';
+  frame.hidden=true;
+  frame.src='./lookbook/index.html';
+  const fallback=()=>{
+    if(attractDialog.open&&frame.isConnected)showSlides();
+  };
+  frame.onerror=fallback;
+  // Older workers may answer a failed iframe navigation with the kiosk shell itself.
+  frame.onload=()=>{
+    if(!frame.contentDocument?.querySelector('script[src$="lookbook.js"]'))fallback();
+  };
+  bookTimer=setTimeout(fallback,6000);
+  attractDialog.append(frame);
+}
+addEventListener('message',event=>{
+  const frame=$('#lookbookFrame');
+  if(!attractDialog.open||!frame||event.source!==frame.contentWindow||event.origin!==location.origin)return;
+  const type=event.data?.type;
+  if(type==='dsis:lookbook:ready'&&frame.hidden){
+    clearTimeout(bookTimer);
+    $('#lookbookWait').hidden=true;
+    frame.hidden=false;
+    frame.contentWindow.focus();
+  }else if(type==='dsis:lookbook:error')showSlides();
+  else if(type==='dsis:lookbook:exit')attractDialog.close();
+});
+// Child touches stay in the frame. A swipe or key on the slides still wakes the kiosk.
+['click','touchend','keydown'].forEach(t=>attractDialog.addEventListener(t,e=>{
+  e.preventDefault();
+  attractDialog.close();
+}));
 $('#bc').addEventListener('close',()=>{if(bcItem){bcItem=null;render()}});
-$('#attract').addEventListener('close',()=>{
+attractDialog.addEventListener('close',()=>{
+  if(attractDialog.open)return;
   clearTimeout(aT);
+  removeBook();
   visits.clear();
   lastTap.i=-1;
   setCollection('');
   // land on the LOW THRU shoe on screen (or last seen), if it is in the current shelf
   const i=visibleList().findIndex(p=>p.sku===aSku);
   select(i<0?0:i);
+  if(document.activeElement===document.body)$('#tabs [aria-pressed=true]')?.focus({preventScroll:true});
   arm();
 });
 ['pointerdown','touchstart','keydown','wheel','input','click','close'].forEach(t=>document.addEventListener(t,arm,{capture:true,passive:true}));
@@ -2495,11 +2552,21 @@ let lastTap={i:-1,t:0,sku:''};
 document.addEventListener('pointercancel',()=>{lastTap.i=-1});
 const ACT={
   attract(){
+    clearTimeout(idleT);
+    if(attractDialog.open){
+      const frame=$('#lookbookFrame');
+      if(frame&&!frame.hidden)frame.contentWindow.postMessage({type:'dsis:lookbook:reset'},location.origin);
+      return;
+    }
+    for(const d of $$('dialog[open]'))d.close();
+    clearTimeout(aT);
+    removeBook();
+    aSku='';
+    const lc=lang;
     if(lang!=='ko'){lang='ko';applyLang()}
-    // the screensaver needs no catalog: it shows the fixed LOW_THRU_5 set, so it opens even offline
-    $$('.a4-thumbs img').forEach((el,i)=>aImg(el,LOW_THRU_5[i%LOW_THRU_5.length]));
-    $$('#attract img[data-src]').forEach(el=>el.src||=el.dataset.src);
-    $('#attract').showModal();aRun();
+    attractDialog.showModal();
+    if(lc==='ko'&&location.protocol!=='file:')openBook();
+    else showSlides(lc);
   },
   async refresh(b){
     b.disabled=true;

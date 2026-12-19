@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 사이즈도 있을까? · 용인 DSIS 룩북</title>
+<link rel="stylesheet" href="lookbook.css">
+<script src="lookbook.js" defer></script>
+
+</head>
+<body>
+<input type="radio" id="tall" name="orientation" aria-label="세로" checked>
+<input type="radio" id="wide" name="orientation" aria-label="가로">
+<input id="replay" type="checkbox" aria-label="모션 다시 보기">
+<form class="frame" autocomplete="off" method="dialog">
+<main aria-label="내 사이즈도 있을까?">
+<input type="radio" tabindex="-1" name="view" id="home" checked aria-label="처음 화면">
+<input type="radio" tabindex="-1" name="view" id="p" aria-label="P-6000 보기">
+<input type="radio" tabindex="-1" name="view" id="air" aria-label="에어 포스 1 ’07 보기">
+<input type="radio" tabindex="-1" name="view" id="z" aria-label="줌 보메로 5 보기">
+<input id="show" tabindex="-1" type="checkbox" aria-label="직원에게 보여주기">
+<div class="photo p" aria-label="P-6000 사진">
+  <div class="arrival"><div class="clock"><div class="track">
+    <div class="still first" style="left:0%"><img decoding="sync" data-image="p1" src="images/BV1021-023-1.jpg" fetchpriority="high" alt="P-6000 대표 사진"></div>
+    <div class="still second" style="left:100%"><img decoding="sync" data-image="p2" src="images/BV1021-023-2.jpg" alt="블랙과 실버 측면"></div>
+    <div class="still third" style="left:200%"><img decoding="sync" data-image="p3" src="images/BV1021-023-3.jpg" alt="은색 스우시와 검정 메시"></div>
+    <div class="still fourth" style="left:300%"><img decoding="sync" data-image="p4" src="images/BV1021-023-4.jpg" alt="뒤축과 밑창"></div>
+    <div class="still first" style="left:400%"><img decoding="sync" data-image="p1" src="images/BV1021-023-1.jpg" fetchpriority="high" alt=""></div>
+  </div></div></div>
+  <label tabindex="0" role="button" class="hit" for="p" aria-label="P-6000 사이즈 고르기">
+    <span class="caption"><strong>P-6000</strong><span class="pick">사이즈 고르기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></span></span>
+  </label>
+</div>
+<div class="photo air" aria-label="에어 포스 1 ’07 사진">
+  <div class="arrival"><div class="clock"><div class="track">
+    <div class="still first" style="left:0%"><img decoding="sync" data-image="air1" src="images/DD8959-100-1.jpg" fetchpriority="high" alt="에어 포스 1 대표 사진"></div>
+    <div class="still second" style="left:100%"><img decoding="sync" data-image="air2" src="images/DD8959-100-2.jpg" alt="걸음을 내디딜 때 보이는 옆모습"></div>
+    <div class="still third" style="left:200%"><img decoding="sync" data-image="air3" src="images/DD8959-100-3.jpg" alt="끈 장식과 앞코"></div>
+    <div class="still fourth" style="left:300%"><img decoding="sync" data-image="air4" src="images/DD8959-100-4.jpg" alt="뒤축과 에어 각인"></div>
+    <div class="still first" style="left:400%"><img decoding="sync" data-image="air1" src="images/DD8959-100-1.jpg" fetchpriority="high" alt=""></div>
+  </div></div></div>
+  <label tabindex="0" role="button" class="hit" for="air" aria-label="에어 포스 1 ’07 사이즈 고르기">
+    <span class="caption"><strong>에어 포스 1 ’07</strong><span class="pick">사이즈 고르기 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></span></span>
+  </label>
+</div>
+<div class="photo z" aria-label="줌 보메로 5 사진">
+  <div class="arrival"><div class="clock"><div class="track">
+    <div class="still first" style="left:0%"><img decoding="sync" data-image="z1" src="images/IV4311-102-1.jpg" alt="줌 보메로 5 대표 사진"></div>
+    <div class="still second" style="left:100%"><img decoding="sync" data-image="z2" src="images/IV4311-102-2.jpg" alt="흰 양말과 매치한 옆모습"></div>
+    <div class="still third" style="left:200%"><img decoding="sync" data-image="z3" src="images/IV4311-102-3.jpg" alt="측면 스우시와 소재"></div>
+    <div class="still fourth" style="left:300%"><img decoding="sync" data-image="z4" src="images/IV4311-102-4.jpg" alt="뒤축 격자 무늬"></div>
+  </div></div></div>
+
+</div>
+<button type="button" id="exit-lookbook"><span>앱으로 돌아가기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v16h6m-1-8h12m-6-6 6 6-6 6"/></svg></button>
+<header><h1><span><i>내 사이즈도</i></span><span><i>있을까?</i></span></h1></header>
+<button type="reset" class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg><span>처음으로</span></button>
+<section class="info p" aria-label="P-6000 제품 정보">
+    <div class="tools">
+      <div class="title"><h2>P-6000</h2>
+        <b data-v="p-0">BV1021-023</b>
+        <b data-v="p-1">BV1021-112</b>
+        <b data-v="p-2">BV1021-022</b>
+      </div>
+    <div class="thumbs" role="group" aria-label="P-6000 다른 각도">
+      <input type="radio" name="p-pic" id="p-pic-1" value="1" aria-label="P-6000 대표 사진"><label for="p-pic-1" style="--edge:var(--pick1,transparent)"><img decoding="sync" data-image="p1" src="images/BV1021-023-1.jpg" fetchpriority="high" alt=""></label>
+      <input type="radio" name="p-pic" id="p-pic-2" value="2" aria-label="블랙과 실버 측면"><label for="p-pic-2" style="--edge:var(--pick2,transparent)"><img decoding="sync" data-image="p2" src="images/BV1021-023-2.jpg" alt=""></label>
+      <input type="radio" name="p-pic" id="p-pic-3" value="3" aria-label="은색 스우시와 검정 메시"><label for="p-pic-3" style="--edge:var(--pick3,transparent)"><img decoding="sync" data-image="p3" src="images/BV1021-023-3.jpg" alt=""></label>
+      <input type="radio" name="p-pic" id="p-pic-4" value="4" aria-label="뒤축과 밑창"><label for="p-pic-4" style="--edge:var(--pick4,transparent)"><img decoding="sync" data-image="p4" src="images/BV1021-023-4.jpg" alt=""></label>
+    </div>
+  </div>
+    <div class="colors" role="group" aria-label="P-6000 색상">
+      <h3>색상</h3>
+      <div class="swatches">
+        <input type="radio" id="p-color-0" name="view" data-selected="p-0" aria-label="블랙/메탈릭 실버/스텔스 · BV1021-023" tabindex="-1">
+        <button type="button" class="swatch png" data-sku="BV1021-023" aria-label="블랙/메탈릭 실버/스텔스 · BV1021-023" data-target="p-color-0">
+          <img src="images/BV1021-023.png" alt="">
+        </button>
+        <input type="radio" id="p-color-1" name="view" data-selected="p-1" aria-label="화이트/메탈릭 실버/블랙/미스틱 데이츠 · BV1021-112" tabindex="-1">
+        <button type="button" class="swatch png" data-sku="BV1021-112" aria-label="화이트/메탈릭 실버/블랙/미스틱 데이츠 · BV1021-112" data-target="p-color-1">
+          <img src="images/BV1021-112.png" alt="">
+        </button>
+        <input type="radio" id="p-color-2" name="view" data-selected="p-2" aria-label="울프 그레이/메탈릭 실버/오프 누아르/오프 화이트 · BV1021-022" tabindex="-1">
+        <button type="button" class="swatch png" data-sku="BV1021-022" aria-label="울프 그레이/메탈릭 실버/오프 누아르/오프 화이트 · BV1021-022" data-target="p-color-2">
+          <img src="images/BV1021-022.png" alt="">
+        </button>
+      </div>
+    </div>
+    <div class="sizes" data-v="p-0" data-max="260" role="group" aria-label="P-6000 블랙/메탈릭 실버/스텔스 희망 사이즈">
+      <p>희망 사이즈 <small>(mm)</small></p>
+      <span class="online"></span>
+    </div>
+    <div class="sizes" data-v="p-1" data-max="260" role="group" aria-label="P-6000 화이트/메탈릭 실버/블랙/미스틱 데이츠 희망 사이즈">
+      <p>희망 사이즈 <small>(mm)</small></p>
+      <span class="online"></span>
+    </div>
+    <div class="sizes" data-v="p-2" data-max="260" role="group" aria-label="P-6000 울프 그레이/메탈릭 실버/오프 누아르/오프 화이트 희망 사이즈">
+      <p>희망 사이즈 <small>(mm)</small></p>
+      <span class="online"></span>
+    </div>
+    <div class="assist"><p class="note" role="status">재고 확인과 온라인 주문은 직원이 도와드려요.</p>
+      <label tabindex="0" role="button" class="cta" for="show"><span>직원에게 보여주기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></label></div>
+</section>
+<section class="info air" aria-label="에어 포스 1 ’07 제품 정보">
+    <div class="tools">
+      <div class="title"><h2>에어 포스 1 ’07</h2>
+        <b data-v="air-0">DD8959-100</b>
+        <b data-v="air-1">DD8959-001</b>
+        <b data-v="air-2">IX7363-104</b>
+      </div>
+    <div class="thumbs" role="group" aria-label="에어 포스 1 ’07 다른 각도">
+      <input type="radio" name="air-pic" id="air-pic-1" value="1" aria-label="에어 포스 1 대표 사진"><label for="air-pic-1" style="--edge:var(--pick1,transparent)"><img decoding="sync" data-image="air1" src="images/DD8959-100-1.jpg" fetchpriority="high" alt=""></label>
+      <input type="radio" name="air-pic" id="air-pic-2" value="2" aria-label="걸음을 내디딜 때 보이는 옆모습"><label for="air-pic-2" style="--edge:var(--pick2,transparent)"><img decoding="sync" data-image="air2" src="images/DD8959-100-2.jpg" alt=""></label>
+      <input type="radio" name="air-pic" id="air-pic-3" value="3" aria-label="끈 장식과 앞코"><label for="air-pic-3" style="--edge:var(--pick3,transparent)"><img decoding="sync" data-image="air3" src="images/DD8959-100-3.jpg" alt=""></label>
+      <input type="radio" name="air-pic" id="air-pic-4" value="4" aria-label="뒤축과 에어 각인"><label for="air-pic-4" style="--edge:var(--pick4,transparent)"><img decoding="sync" data-image="air4" src="images/DD8959-100-4.jpg" alt=""></label>
+    </div>
+  </div>
+    <div class="colors" role="group" aria-label="에어 포스 1 ’07 색상">
+      <h3>색상</h3>
+      <div class="swatches">
+        <input type="radio" id="air-color-0" name="view" data-selected="air-0" aria-label="화이트/화이트/화이트/화이트 · DD8959-100" tabindex="-1">
+        <button type="button" class="swatch png" data-sku="DD8959-100" aria-label="화이트/화이트/화이트/화이트 · DD8959-100" data-target="air-color-0">
+          <img src="images/DD8959-100.png" alt="">
+        </button>
+        <input type="radio" id="air-color-1" name="view" data-selected="air-1" aria-label="블랙/블랙/블랙/블랙 · DD8959-001" tabindex="-1">
+        <button type="button" class="swatch png" data-sku="DD8959-001" aria-label="블랙/블랙/블랙/블랙 · DD8959-001" data-target="air-color-1">
+          <img src="images/DD8959-001.png" alt="">
+        </button>
+        <input type="radio" id="air-color-2" name="view" data-selected="air-2" aria-label="라이트 오어우드 브라운/페일 아이보리/샌드드리프트/타투 · IX7363-104" tabindex="-1">
+        <button type="button" class="swatch png" data-sku="IX7363-104" aria-label="라이트 오어우드 브라운/페일 아이보리/샌드드리프트/타투 · IX7363-104" data-target="air-color-2">
+          <img src="images/IX7363-104.png" alt="">
+        </button>
+      </div>
+    </div>
+    <div class="sizes" data-v="air-0" data-max="290" role="group" aria-label="에어 포스 1 ’07 화이트/화이트/화이트/화이트 희망 사이즈">
+      <p>희망 사이즈 <small>(mm)</small></p>
+      <span class="online"></span>
+    </div>
+    <div class="sizes" data-v="air-1" data-max="290" role="group" aria-label="에어 포스 1 ’07 블랙/블랙/블랙/블랙 희망 사이즈">
+      <p>희망 사이즈 <small>(mm)</small></p>
+      <span class="online"></span>
+    </div>
+    <div class="sizes" data-v="air-2" data-max="260" role="group" aria-label="에어 포스 1 ’07 라이트 오어우드 브라운/페일 아이보리/샌드드리프트/타투 희망 사이즈">
+      <p>희망 사이즈 <small>(mm)</small></p>
+      <span class="online"></span>
+    </div>
+    <div class="assist"><p class="note" role="status">재고 확인과 온라인 주문은 직원이 도와드려요.</p>
+      <label tabindex="0" role="button" class="cta" for="show"><span>직원에게 보여주기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></label></div>
+</section>
+<section class="info z" aria-label="줌 보메로 5 제품 정보">
+    <div class="tools">
+      <div class="title"><h2>줌 보메로 5</h2>
+        <b data-v="z-0">IV4311-102</b>
+        <b data-v="z-1">IV4311-100</b>
+        <b data-v="z-2">HQ0458-202</b>
+      </div>
+    <div class="thumbs" role="group" aria-label="줌 보메로 5 다른 각도">
+      <input type="radio" name="z-pic" id="z-pic-1" value="1" aria-label="줌 보메로 5 대표 사진"><label for="z-pic-1" style="--edge:var(--pick1,transparent)"><img decoding="sync" data-image="z1" src="images/IV4311-102-1.jpg" alt=""></label>
+      <input type="radio" name="z-pic" id="z-pic-2" value="2" aria-label="흰 양말과 매치한 옆모습"><label for="z-pic-2" style="--edge:var(--pick2,transparent)"><img decoding="sync" data-image="z2" src="images/IV4311-102-2.jpg" alt=""></label>
+      <input type="radio" name="z-pic" id="z-pic-3" value="3" aria-label="측면 스우시와 소재"><label for="z-pic-3" style="--edge:var(--pick3,transparent)"><img decoding="sync" data-image="z3" src="images/IV4311-102-3.jpg" alt=""></label>
+      <input type="radio" name="z-pic" id="z-pic-4" value="4" aria-label="뒤축 격자 무늬"><label for="z-pic-4" style="--edge:var(--pick4,transparent)"><img decoding="sync" data-image="z4" src="images/IV4311-102-4.jpg" alt=""></label>
+    </div>
+  </div>
+    <div class="colors" role="group" aria-label="줌 보메로 5 색상">
+      <h3>색상</h3>
+      <div class="swatches">
+        <input type="radio" id="z-color-0" name="view" data-selected="z-0" aria-label="화이트/라이트 본/이니그마 스톤/메탈릭 실버 · IV4311-102" tabindex="-1">
+        <button type="button" class="swatch png" data-sku="IV4311-102" aria-label="화이트/라이트 본/이니그마 스톤/메탈릭 실버 · IV4311-102" data-target="z-color-0">
+          <img src="images/IV4311-102.png" alt="">
+        </button>
+        <input type="radio" id="z-color-1" name="view" data-selected="z-1" aria-label="화이트/알루미늄/풋볼 그레이/메탈릭 실버 · IV4311-100" tabindex="-1">
+        <button type="button" class="swatch png" data-sku="IV4311-100" aria-label="화이트/알루미늄/풋볼 그레이/메탈릭 실버 · IV4311-100" data-target="z-color-1">
+          <img src="images/IV4311-100.png" alt="">
+        </button>
+        <input type="radio" id="z-color-2" name="view" data-selected="z-2" aria-label="라이트 카키/카카오 와우/인피니트 세이블/세일 · HQ0458-202" tabindex="-1">
+        <button type="button" class="swatch png" data-sku="HQ0458-202" aria-label="라이트 카키/카카오 와우/인피니트 세이블/세일 · HQ0458-202" data-target="z-color-2">
+          <img src="images/HQ0458-202.png" alt="">
+        </button>
+      </div>
+    </div>
+    <div class="sizes" data-v="z-0" data-max="260" role="group" aria-label="줌 보메로 5 화이트/라이트 본/이니그마 스톤/메탈릭 실버 희망 사이즈">
+      <p>희망 사이즈 <small>(mm)</small></p>
+      <span class="online"></span>
+    </div>
+    <div class="sizes" data-v="z-1" data-max="260" role="group" aria-label="줌 보메로 5 화이트/알루미늄/풋볼 그레이/메탈릭 실버 희망 사이즈">
+      <p>희망 사이즈 <small>(mm)</small></p>
+      <span class="online"></span>
+    </div>
+    <div class="sizes" data-v="z-2" data-max="260" role="group" aria-label="줌 보메로 5 라이트 카키/카카오 와우/인피니트 세이블/세일 희망 사이즈">
+      <p>희망 사이즈 <small>(mm)</small></p>
+      <span class="online"></span>
+    </div>
+    <div class="assist"><p class="note" role="status">재고 확인과 온라인 주문은 직원이 도와드려요.</p>
+      <label tabindex="0" role="button" class="cta" for="show"><span>직원에게 보여주기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></label></div>
+</section>
+<div class="models" role="group" aria-label="다른 신발 보기"><i class="category-lens" aria-hidden="true"></i>
+  <label tabindex="0" role="button" for="p" class="tab-p" aria-label="P-6000 보기"><span><img src="images/BV1021-023-1.jpg" alt=""></span><b>P-6000</b></label>
+  <label tabindex="0" role="button" for="air" class="tab-air" aria-label="에어 포스 1 ’07 보기"><span><img src="images/DD8959-100-1.jpg" alt=""></span><b>에어 포스 1</b></label>
+  <label tabindex="0" role="button" for="z" class="tab-z" aria-label="줌 보메로 5 보기"><span><img src="images/IV4311-102-1.jpg" alt=""></span><b>줌 보메로 5</b></label>
+</div>
+<section class="service" aria-label="직원에게 주문 가능 여부 문의">
+  <div class="proof">
+    <img class="p" data-image="p1" src="images/BV1021-023-1.jpg" fetchpriority="high" alt="P-6000 착용 모습">
+    <img class="air" data-image="air1" src="images/DD8959-100-1.jpg" fetchpriority="high" alt="에어 포스 1 ’07 착용 모습">
+    <img class="z" data-image="z1" src="images/IV4311-102-1.jpg" alt="줌 보메로 5 착용 모습">
+  </div>
+  <div class="ticket">
+    <h2>이 화면을 직원에게 보여주세요</h2>
+    <div class="item p"><p>P-6000</p>
+      <i class="ref" data-v="p-0">BV1021-023</i>
+      <i class="ref" data-v="p-1">BV1021-112</i>
+      <i class="ref" data-v="p-2">BV1021-022</i>
+      <span class="match" data-v="p-0"><img src="images/BV1021-023.png" class="png" alt="블랙/메탈릭 실버/스텔스 측면"></span>
+      <span class="match" data-v="p-1"><img src="images/BV1021-112.png" class="png" alt="화이트/메탈릭 실버/블랙/미스틱 데이츠 측면"></span>
+      <span class="match" data-v="p-2"><img src="images/BV1021-022.png" class="png" alt="울프 그레이/메탈릭 실버/오프 누아르/오프 화이트 측면"></span></div>
+    <div class="item air"><p>에어 포스 1 ’07</p>
+      <i class="ref" data-v="air-0">DD8959-100</i>
+      <i class="ref" data-v="air-1">DD8959-001</i>
+      <i class="ref" data-v="air-2">IX7363-104</i>
+      <span class="match" data-v="air-0"><img src="images/DD8959-100.png" class="png" alt="화이트/화이트/화이트/화이트 측면"></span>
+      <span class="match" data-v="air-1"><img src="images/DD8959-001.png" class="png" alt="블랙/블랙/블랙/블랙 측면"></span>
+      <span class="match" data-v="air-2"><img src="images/IX7363-104.png" class="png" alt="라이트 오어우드 브라운/페일 아이보리/샌드드리프트/타투 측면"></span></div>
+    <div class="item z"><p>줌 보메로 5</p>
+      <i class="ref" data-v="z-0">IV4311-102</i>
+      <i class="ref" data-v="z-1">IV4311-100</i>
+      <i class="ref" data-v="z-2">HQ0458-202</i>
+      <span class="match" data-v="z-0"><img src="images/IV4311-102.png" class="png" alt="화이트/라이트 본/이니그마 스톤/메탈릭 실버 측면"></span>
+      <span class="match" data-v="z-1"><img src="images/IV4311-100.png" class="png" alt="화이트/알루미늄/풋볼 그레이/메탈릭 실버 측면"></span>
+      <span class="match" data-v="z-2"><img src="images/HQ0458-202.png" class="png" alt="라이트 카키/카카오 와우/인피니트 세이블/세일 측면"></span></div>
+    <p class="chosen" aria-live="polite"><b data-size></b><small>mm</small></p>
+    <div class="message"><p>이 신발 <b data-size></b>mm로 온라인 주문할 수 있을까요?</p><span>직원이 멀리 있다면 이 화면을 사진으로 남겨 주세요.</span></div>
+    <div class="actions"><label tabindex="0" role="button" for="show" class="change">사이즈 변경</label><button type="reset" class="reset">처음으로</button></div>
+  </div>
+</section>
+</main>
+</form>
+</body>
+</html>
