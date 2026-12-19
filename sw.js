@@ -1,10 +1,12 @@
 /* Yongin DSIS kiosk shell. Same-origin GET only. Not registered from file://. */
-const CACHE = 'yongin-dsis-v79-shell';
+const CACHE = 'yongin-dsis-v80-shell';
 // own cache: every sync renames CACHE, and the cutouts/lookbooks must survive that.
 const HD_CACHE = 'yongin-dsis-hd-v59';
 const CATALOGS = ['nike_kr_smallsize_catalog.json', 'nike_kr_bigsize_catalog.json', 'nike_kr_af1_catalog.json'];
 const SHELL = ['./index.html', './manifest.json', ...CATALOGS];
 const CUTOUTS = [
+  // Refresh Journey Run in place without discarding other cached cutouts.
+  new Request('./assets/hd/FN0228-113.webp', {cache: 'reload'}),
   './assets/hd/HM6803-021.webp',
   './assets/hd/HF1078-002.webp',
   './assets/hd/378341-013.webp',
