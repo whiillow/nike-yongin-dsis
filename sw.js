@@ -1,5 +1,5 @@
 /* Yongin DSIS kiosk shell. Same-origin GET only. Not registered from file://. */
-const CACHE = 'yongin-dsis-v86-shell';
+const CACHE = 'yongin-dsis-v87-shell';
 // own cache: every sync renames CACHE, and the cutouts/lookbooks must survive that.
 const HD_CACHE = 'yongin-dsis-hd-v59';
 const CATALOGS = ['nike_kr_smallsize_catalog.json', 'nike_kr_bigsize_catalog.json', 'nike_kr_af1_catalog.json'];
@@ -13,7 +13,7 @@ const LOOKBOOK_IMAGES = [
   'IV4311-102', 'IV4311-100', 'HQ0458-202'
 ].flatMap(sku => ['.png', '-1.jpg', '-2.jpg', '-3.jpg', '-4.jpg'].map(suffix => './lookbook/images/' + sku + suffix));
 const ACTION_PHOTOS = [
-  'FD2722-002', 'HM6803-005', 'HJ1102-001', 'IM5546-800',
+  'IB1873-008', 'HM6803-005', 'HJ1102-001', 'IM5546-800',
   'IM5811-102', 'IO1485-102', 'HJ4564-100', 'IB4469-102',
   'FD6574-121', 'FZ2155-121', 'IF7052-103', 'FV5552-125',
   'IH7421-100', 'IO1745-600', 'IO8110-600', 'IO8206-300',
@@ -25,6 +25,7 @@ const ACTION_PHOTOS = [
   'II5121-082-women', 'II5121-082', 'IV4315-010', 'IZ8072-010'
 ].map(sku => './assets/action/' + sku + '.webp');
 const CATALOG_CUTOUTS = [
+  './assets/hd/IB1873-008.webp',
   './assets/hd/catalog-CT8012-900.webp',
   './assets/hd/catalog-HJ1102-001.webp',
   './assets/hd/catalog-HM5737-004.webp',
