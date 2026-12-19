@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 
 // Run inside the real checkout page so the production grouping, selection and barcode paths are exercised.
-function checkSizeColors(sources) {
+async function checkSizeColors(sources) {
   const check = (ok, message) => { if (!ok) throw Error(message); };
   const key = item => item.name && item.sub ? JSON.stringify([item.name, item.sub]) : item.sku;
   const saved = item => item.orig > item.price;
@@ -63,15 +63,30 @@ function checkSizeColors(sources) {
   select(0);
   const groups = visibleList();
   check(groups.length === 3 && groups[0].variants.map(p => p.sku).join() === 'SALE,TIE,BASE,OTHER', 'subtype or tie order');
-  const verify = (sku, price, size, code) => {
+  const verify = (sku, price, size, code, total) => {
     const card = $('#cards [aria-pressed="true"]');
     const amount = el => Number(el.textContent.replace(/\D/g, ''));
     const lead = baseCur();
     const swatches = $$('#spotTxt [data-sw]');
-    const count = lead.variants.length;
-    check(swatches.length === (count > 1 ? count : 0) && (count === 1 ||
-      (parseInt(card.querySelector('.color-count').textContent, 10) === count &&
-       $('#spotTxt [data-sw][aria-pressed="true"]').dataset.sw === sku)), 'wrong color indicator ' + sku);
+    const badge = card.querySelector('.color-count');
+    const chips = [...card.querySelectorAll('.color-chip')];
+    const more = card.querySelectorAll('.color-more');
+    check(lead.variants.length === total && swatches.length === (total > 1 ? total : 0) &&
+      swatches.every((el,i) => el.dataset.sw === lead.variants[i].sku &&
+        el.getAttribute('aria-pressed') === String(el.dataset.sw === sku)), 'wrong detail colors ' + sku);
+    if (total === 1) {
+      check(!badge && !chips.length && !more.length, 'single color badge ' + sku);
+    } else {
+      const label = total + {ko:'색', en:' colors', zh:'色', ja:'色'}[lang];
+      check(badge?.getAttribute('role') === 'img' && badge.getAttribute('aria-label') === label &&
+        !badge.closest('[aria-hidden="true"]'), 'wrong accessible color count ' + label);
+      check(chips.length === Math.min(total,4) && chips.every((el,i) =>
+        badge.contains(el) && el.dataset.sku === lead.variants[i].sku &&
+        el.dataset.src === lead.variants[i].imageUrl), 'wrong card colors ' + label);
+      const overflow = total > 4 ? '+' + (total - 4) : '';
+      check(badge.textContent.trim() === overflow && more.length === (overflow ? 1 : 0) &&
+        (!overflow || more[0].textContent === overflow), 'wrong color overflow ' + label);
+    }
     check(amount(card.querySelector('.pr strong')) === lead.price &&
       card.querySelector('.box img').getAttribute('src') === lead.imageUrl, 'wrong lead card ' + sku);
     check(cur().sku === sku && $('#spotImg img').dataset.photoSku === sku &&
@@ -84,14 +99,28 @@ function checkSizeColors(sources) {
       $('#bccode').textContent === code, 'wrong barcode detail ' + sku);
     $('#bc').close();
   };
-  verify('SALE',100,'220','012345678905');
+  verify('SALE',100,'220','012345678905',4);
   $('#spotTxt [data-sw="OTHER"]').click();
-  verify('OTHER',130,'235','036000291452');
+  verify('OTHER',130,'235','036000291452',4);
   $('#rangeFilter [data-range="220"]').click();
-  verify('SALE',100,'220','012345678905');
+  verify('SALE',100,'220','012345678905',3);
   check(!$('#spotTxt [data-sw="OTHER"]'), 'unavailable color remained selectable');
   $('#rangeFilter [data-range="all"]').click();
-  verify('SALE',100,'220','012345678905');
+  verify('SALE',100,'220','012345678905',4);
+  // A color beyond the fourth dot still selects its own price, stock and UPC.
+  for (const total of [5,6,16]) {
+    const extra = Array.from({length:total-4}, (_,i) => row('EXTRA'+i,140+i,0,'225','036000291452'));
+    catalogs.small.items = [...items, ...extra];
+    catalogs.small.viewMode = null;
+    select(0);
+    const last = extra.at(-1);
+    $('#spotTxt [data-sw="' + last.sku + '"]').click();
+    verify(last.sku,last.price,'225','036000291452',total);
+  }
+  $('#rangeFilter [data-range="225"]').click();
+  verify('EXTRA0',140,'225','036000291452',12);
+  $('#rangeFilter [data-range="220"]').click();
+  verify('SALE',100,'220','012345678905',3);
   catalogs.big.items = [
     {...row('MID',80), small:null, big:['300'], sizes:[['300','012345678905']]},
     {...row('LONG',90), small:null, big:['295','310'], sizes:[['295','012345678905'],['310','036000291452']]}
@@ -99,10 +128,30 @@ function checkSizeColors(sources) {
   catalogs.big.viewMode = null;
   setCollection('big');
   select(0);
+  for (const locale of ['en','zh','ja','ko']) {
+    $('#langDlg [data-setlang="' + locale + '"]').click();
+    check(document.documentElement.lang === locale, 'wrong language ' + locale);
+    verify('MID',80,'300','012345678905',2);
+  }
   $('#rangeFilter [data-range="305+"]').click();
-  verify('LONG',90,'310','036000291452');
+  verify('LONG',90,'310','036000291452',1);
   $('#rangeFilter [data-range="300"]').click();
-  verify('MID',80,'300','012345678905');
+  verify('MID',80,'300','012345678905',1);
+
+  // Exercise image decoding, sampling and the actual dot backgrounds without a CDN.
+  const colors = ['rgb(205, 40, 57)', 'rgb(29, 75, 191)'];
+  catalogs.small.items = colors.map((color,i) => {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="32">' +
+      '<rect width="64" height="32" fill="' + color + '"/></svg>';
+    return {...row('COLOR'+i,100), img:'data:image/svg+xml,' + encodeURIComponent(svg)};
+  });
+  catalogs.small.viewMode = null;
+  setCollection('small');
+  select(0);
+  const chips = $$('#cards .color-chip');
+  await Promise.all(chips.map(paintChip));
+  check(chips.length === colors.length && chips.every((el,i) =>
+    getComputedStyle(el).backgroundColor === colors[i]), 'wrong sampled dot colors');
   return 'PASS ' + count + ' eligible SKU/filter pairs, selection and barcode';
 }
 
@@ -113,8 +162,9 @@ const fixture = mkdtempSync(join(tmpdir(), 'dsis-size-colors-'));
 try {
   const page = join(fixture, 'check.html');
   const script = `<script>
-    try { document.body.dataset.result = (${checkSizeColors})(${JSON.stringify(sources).replaceAll('<', '\\u003c')}); }
-    catch (error) { document.body.dataset.result = encodeURIComponent(error.stack); }
+    (${checkSizeColors})(${JSON.stringify(sources).replaceAll('<', '\\u003c')}).then(
+      result => { document.body.dataset.result = result; },
+      error => { document.body.dataset.result = encodeURIComponent(error.stack); });
   </script>`;
   writeFileSync(page, read('index.html').replace('</body>', () => script + '</body>'));
   const dom = execFileSync(process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
