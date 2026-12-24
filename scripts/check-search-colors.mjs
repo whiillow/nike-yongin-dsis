@@ -34,6 +34,7 @@ function checkSearchColors() {
   render();
   $('[data-act="search"]').click();
   catalogs.big.failed = true; // No unrelated file fetches from the temporary page.
+  catalogs.equip.failed = true;
   function query(text, mode = 'all') {
     $('#sq').value = text;
     $('#sq').dispatchEvent(new Event('input', {bubbles:true}));

@@ -894,6 +894,11 @@ dialog{scrollbar-width:none}
   display:block; min-width:0; flex:1; height:auto; margin:0; text-align:center;
   white-space:nowrap; text-overflow:ellipsis; letter-spacing:-.047em;
 }
+#sres .compact .nm {
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
+  white-space:normal; overflow:hidden; line-height:var(--name-leading);
+}
+#sres .card .sku>span:first-child { display:none; }
 .compact .short-name { display:none; }
 @container (width < 200px) {
   .compact .short-name { display:inline; }
@@ -1187,7 +1192,7 @@ dialog{scrollbar-width:none}
 <dialog id="searchDlg" class="panel" aria-label="검색">
   <form id="sform">
     <button type="button" class="pill nav-back" data-act="back" aria-label="뒤로">←</button>
-    <input class="field" id="sq" type="search" placeholder="모델명 · 품번 · 에어포스 · 220/235/295/300 검색" aria-label="모델명, 품번 또는 사이즈" autocomplete="off" autofocus>
+    <input class="field" id="sq" type="search" placeholder="모델명 · 품번 · 장갑 · 가방 · 220/295 검색" aria-label="모델명, 품번 또는 사이즈" autocomplete="off" autofocus>
     <button type="submit" class="pill">Nike.com ↗</button>
     <button type="button" class="pill" data-act="close">닫기</button>
   </form>
@@ -1204,7 +1209,7 @@ dialog{scrollbar-width:none}
     <button type="button" data-sf="300" aria-pressed="false">300mm</button>
     <button type="button" data-sf="305+" aria-pressed="false">305mm+</button>
   </div>
-  <p id="smeta" class="smeta" hidden></p>
+  <p id="smeta" class="smeta" role="status" hidden></p>
   <div id="snike"></div>
   <div class="sres" id="sres"></div>
   <button type="button" id="moreResults" class="pill" data-act="more" hidden>더 보기</button>
@@ -1587,10 +1592,10 @@ const KO={'CW2288-111':"에어 포스 1 '07",'CJ9179-200':"에어 포스 1 '07 W
   'CW2288-001':"에어 포스 1 '07 (블랙)",'DC4244-010':'헤리티지 백팩','FN4173-010':'유틸리티 엘리트 백팩 37L'};
 let lang='ko';
 const UI_I18N={
-  ko:{code:'KR',heroTitle:'매장에 없는 제품도 <br>주문할 수 있어요.',heroSub:'원하는 모델·사이즈를 고르거나 검색하면 무료배송으로 집 앞까지 보내드려요.',ben1:'전 상품 무료배송',tabs:{footwear:'Footwear',apparel:'Apparel',equipment:'Equipment'},shelf:{top5:'TOP 5',recommended:'이벤트 추천'},gender:{all:'전체',men:'남성',women:'여성',kids:'키즈'},refresh:'새로고침',selSize:'사이즈 선택',oos:'일시품절',live:'실시간 확인 ↗',scan:'바코드 스캔',barHint:'가격·재고는 Nike.com 기준으로 실시간 변동될 수 있으며, 선발매·SNKRS 상품은 매장 주문이 제한됩니다.',sqPh:'모델명 · 품번 · 에어포스 · 220/235/295/300 검색',sfAll:'전체',sfAf1:'AF1 모아보기',sf235:'235- 주문가능',sf295:'295+ 주문가능',close:'닫기',back:'← 뒤로',backSearch:'← 검색 결과',backAria:'뒤로',nikeTip:'Nike.com 안에서 뒤로 가기는 기기 ◁ 버튼 또는 왼쪽 끝 밀기',recentSearch:'최근 검색',bcHint:'매장 주문(DSIS)은 교환이 안 되며, 반품은 나이키 정책에 따라 신청할 수 있어요.',sport:{running:'러닝',football:'축구',tennis:'테니스',basketball:'농구',training:'트레이닝'},guideTitle:{footwear:'종목별 신발 가이드',apparel:'의류 스타일 가이드',equipment:'용품 추천 가이드'},emptyG:'이 카테고리에 선택한 성별 상품이 없어요.',viewAll:'전체 보기'},
-  en:{code:'EN',heroTitle:'Order out-of-stock <br>styles in store.',heroSub:'Pick or search any model & size — free home delivery straight to your door.',ben1:'Free Delivery',tabs:{footwear:'Footwear',apparel:'Apparel',equipment:'Equipment'},shelf:{top5:'TOP 5',recommended:'Event Picks'},gender:{all:'All',men:'Men',women:'Women',kids:'Kids'},refresh:'Refresh',selSize:'Select Size',oos:'Sold Out',live:'Live Stock ↗',scan:'Scan Barcode',barHint:'Prices & stock update live from Nike.com Korea. Launch & SNKRS drops are excluded from in-store ordering.',sqPh:'Search model, AF1, SKU, or 220/235/295/300',sfAll:'All',sfAf1:'AF1 Lineup',sf235:'235- In Stock',sf295:'295+ In Stock',close:'Close',back:'← Back',backSearch:'← Search results',backAria:'Back',nikeTip:'Inside Nike.com, use device ◁ Back or swipe from the left edge',recentSearch:'Recent search',bcHint:'In-store orders (DSIS) cannot be exchanged; returns follow Nike Korea policy.',sport:{running:'Running',football:'Football',tennis:'Tennis',basketball:'Basketball',training:'Training'},guideTitle:{footwear:'Shop by Sport',apparel:'Apparel Guide',equipment:'Equipment Guide'},emptyG:'No items for this gender in this category.',viewAll:'View All'},
-  zh:{code:'中文',heroTitle:'店内缺货商品 <br>也可直接下单。',heroSub:'选择或搜索想要的款式与尺码，全场免费配送直达家中。',ben1:'全场免费配送',tabs:{footwear:'鞋类',apparel:'服装',equipment:'装备'},shelf:{top5:'TOP 5',recommended:'活动推荐'},gender:{all:'全部',men:'男款',women:'女款',kids:'儿童'},refresh:'刷新',selSize:'选择尺码',oos:'暂时缺货',live:'实时库存 ↗',scan:'扫码下单',barHint:'价格与库存以韩国 Nike.com 实时为准，首发限量及 SNKRS 商品不支持店内下单。',sqPh:'搜索款式、AF1、货号或 220/235/295/300',sfAll:'全部',sfAf1:'AF1 精选',sf235:'235- 有货',sf295:'295+ 有货',close:'关闭',back:'← 返回',backSearch:'← 搜索结果',backAria:'返回',nikeTip:'在 Nike.com 内返回请按设备 ◁ 键或从左边缘滑动',recentSearch:'最近搜索',bcHint:'店内订单(DSIS)不支持换货，退货可按耐克官方政策申请。',sport:{running:'跑步',football:'足球',tennis:'网球',basketball:'篮球',training:'训练'},guideTitle:{footwear:'按运动挑选鞋款',apparel:'服装搭配指南',equipment:'装备推荐指南'},emptyG:'该分类暂无所选性别商品。',viewAll:'查看全部'},
-  ja:{code:'日本語',heroTitle:'店頭にない商品も <br>すぐ注文できます。',heroSub:'ご希望のモデル・サイズを選ぶだけで、送料無料でご自宅までお届けします。',ben1:'全品送料無料',tabs:{footwear:'シューズ',apparel:'ウェア',equipment:'ギア'},shelf:{top5:'TOP 5',recommended:'イベント特集'},gender:{all:'すべて',men:'メンズ',women:'ウィメンズ',kids:'キッズ'},refresh:'更新',selSize:'サイズ選択',oos:'在庫切れ',live:'リアルタイム ↗',scan:'バーコード',barHint:'価格・在庫は Nike.com 韓国基準で変動します。先行発売・SNKRS商品は対象外です。',sqPh:'モデル名・AF1・品番・220/235/295/300 検索',sfAll:'すべて',sfAf1:'AF1 特集',sf235:'235- 在庫あり',sf295:'295+ 在庫あり',close:'閉じる',back:'← 戻る',backSearch:'← 検索結果',backAria:'戻る',nikeTip:'Nike.com 内で戻るには端末の ◁ ボタンまたは左端スワイプ',recentSearch:'最近の検索',bcHint:'店頭注文(DSIS)は交換不可となります。返品はナイキ規定に従い申請できます。',sport:{running:'ランニング',football:'サッカー',tennis:'テニス',basketball:'バスケ',training:'トレーニング'},guideTitle:{footwear:'スポーツ別シューズ',apparel:'ウェアガイド',equipment:'ギアガイド'},emptyG:'このカテゴリーに該当商品がありません。',viewAll:'すべて見る'},
+  ko:{code:'KR',heroTitle:'매장에 없는 제품도 <br>주문할 수 있어요.',heroSub:'원하는 모델·사이즈를 고르거나 검색하면 무료배송으로 집 앞까지 보내드려요.',ben1:'전 상품 무료배송',tabs:{footwear:'Footwear',apparel:'Apparel',equipment:'Equipment'},shelf:{top5:'TOP 5',recommended:'이벤트 추천'},gender:{all:'전체',men:'남성',women:'여성',kids:'키즈'},refresh:'새로고침',selSize:'사이즈 선택',oos:'일시품절',live:'실시간 확인 ↗',scan:'바코드 스캔',barHint:'가격·재고는 Nike.com 기준으로 실시간 변동될 수 있으며, 선발매·SNKRS 상품은 매장 주문이 제한됩니다.',sqPh:'모델명 · 품번 · 장갑 · 가방 · 220/295 검색',sfAll:'전체',sfAf1:'AF1 모아보기',sf235:'235- 주문가능',sf295:'295+ 주문가능',close:'닫기',back:'← 뒤로',backSearch:'← 검색 결과',backAria:'뒤로',nikeTip:'Nike.com 안에서 뒤로 가기는 기기 ◁ 버튼 또는 왼쪽 끝 밀기',recentSearch:'최근 검색',noRes:'검색 결과가 없어요. Nike.com에서 찾아보세요.',searchAll:'전체에서 찾기',bcHint:'매장 주문(DSIS)은 교환이 안 되며, 반품은 나이키 정책에 따라 신청할 수 있어요.',sport:{running:'러닝',football:'축구',tennis:'테니스',basketball:'농구',training:'트레이닝'},guideTitle:{footwear:'종목별 신발 가이드',apparel:'의류 스타일 가이드',equipment:'용품 추천 가이드'},emptyG:'이 카테고리에 선택한 성별 상품이 없어요.',viewAll:'전체 보기'},
+  en:{code:'EN',heroTitle:'Order out-of-stock <br>styles in store.',heroSub:'Pick or search any model & size — free home delivery straight to your door.',ben1:'Free Delivery',tabs:{footwear:'Footwear',apparel:'Apparel',equipment:'Equipment'},shelf:{top5:'TOP 5',recommended:'Event Picks'},gender:{all:'All',men:'Men',women:'Women',kids:'Kids'},refresh:'Refresh',selSize:'Select Size',oos:'Sold Out',live:'Live Stock ↗',scan:'Scan Barcode',barHint:'Prices & stock update live from Nike.com Korea. Launch & SNKRS drops are excluded from in-store ordering.',sqPh:'Search model, SKU, gloves, bags, or 220/295',sfAll:'All',sfAf1:'AF1 Lineup',sf235:'235- In Stock',sf295:'295+ In Stock',close:'Close',back:'← Back',backSearch:'← Search results',backAria:'Back',nikeTip:'Inside Nike.com, use device ◁ Back or swipe from the left edge',recentSearch:'Recent search',noRes:'No results here. Try Nike.com.',searchAll:'Search All',bcHint:'In-store orders (DSIS) cannot be exchanged; returns follow Nike Korea policy.',sport:{running:'Running',football:'Football',tennis:'Tennis',basketball:'Basketball',training:'Training'},guideTitle:{footwear:'Shop by Sport',apparel:'Apparel Guide',equipment:'Equipment Guide'},emptyG:'No items for this gender in this category.',viewAll:'View All'},
+  zh:{code:'中文',heroTitle:'店内缺货商品 <br>也可直接下单。',heroSub:'选择或搜索想要的款式与尺码，全场免费配送直达家中。',ben1:'全场免费配送',tabs:{footwear:'鞋类',apparel:'服装',equipment:'装备'},shelf:{top5:'TOP 5',recommended:'活动推荐'},gender:{all:'全部',men:'男款',women:'女款',kids:'儿童'},refresh:'刷新',selSize:'选择尺码',oos:'暂时缺货',live:'实时库存 ↗',scan:'扫码下单',barHint:'价格与库存以韩国 Nike.com 实时为准，首发限量及 SNKRS 商品不支持店内下单。',sqPh:'搜索款式、货号、手套、包袋或 220/295',sfAll:'全部',sfAf1:'AF1 精选',sf235:'235- 有货',sf295:'295+ 有货',close:'关闭',back:'← 返回',backSearch:'← 搜索结果',backAria:'返回',nikeTip:'在 Nike.com 内返回请按设备 ◁ 键或从左边缘滑动',recentSearch:'最近搜索',noRes:'没有找到相关商品，请前往 Nike.com 查找。',searchAll:'在全部中查找',bcHint:'店内订单(DSIS)不支持换货，退货可按耐克官方政策申请。',sport:{running:'跑步',football:'足球',tennis:'网球',basketball:'篮球',training:'训练'},guideTitle:{footwear:'按运动挑选鞋款',apparel:'服装搭配指南',equipment:'装备推荐指南'},emptyG:'该分类暂无所选性别商品。',viewAll:'查看全部'},
+  ja:{code:'日本語',heroTitle:'店頭にない商品も <br>すぐ注文できます。',heroSub:'ご希望のモデル・サイズを選ぶだけで、送料無料でご自宅までお届けします。',ben1:'全品送料無料',tabs:{footwear:'シューズ',apparel:'ウェア',equipment:'ギア'},shelf:{top5:'TOP 5',recommended:'イベント特集'},gender:{all:'すべて',men:'メンズ',women:'ウィメンズ',kids:'キッズ'},refresh:'更新',selSize:'サイズ選択',oos:'在庫切れ',live:'リアルタイム ↗',scan:'バーコード',barHint:'価格・在庫は Nike.com 韓国基準で変動します。先行発売・SNKRS商品は対象外です。',sqPh:'モデル名・品番・手袋・バッグ・220/295 検索',sfAll:'すべて',sfAf1:'AF1 特集',sf235:'235- 在庫あり',sf295:'295+ 在庫あり',close:'閉じる',back:'← 戻る',backSearch:'← 検索結果',backAria:'戻る',nikeTip:'Nike.com 内で戻るには端末の ◁ ボタンまたは左端スワイプ',recentSearch:'最近の検索',noRes:'該当商品がありません。Nike.com でお探しください。',searchAll:'すべてから探す',bcHint:'店頭注文(DSIS)は交換不可となります。返品はナイキ規定に従い申請できます。',sport:{running:'ランニング',football:'サッカー',tennis:'テニス',basketball:'バスケ',training:'トレーニング'},guideTitle:{footwear:'スポーツ別シューズ',apparel:'ウェアガイド',equipment:'ギアガイド'},emptyG:'このカテゴリーに該当商品がありません。',viewAll:'すべて見る'},
 
 };
 const T=()=>UI_I18N[lang]||UI_I18N.ko;
@@ -1655,7 +1660,7 @@ function applyLang(){
   if($('#searchDlg').open)search();
   for(const lens of selectionLenses.values())lens?.measure();
 }
-const productTitle=p=>lang==='ko'?(p._af1Title||KO[p.model||p.sku]||p.ko||p.name):trName(p,lang);
+const productTitle=p=>lang==='ko'?(p._af1Title||p._equipTitle||KO[p.model||p.sku]||p.ko||p.name):trName(p,lang);
 const LI={en:0,zh:1,ja:2};
 const colorsFor=p=>PROD_META[p.model||p.sku]?.c||[];
 function withoutColorSuffix(name,colors){
@@ -1970,11 +1975,32 @@ const ranges={small:['all','220','225','230','235'],big:['all','295','300','305+
 const catalogs={
   small:{file:'nike_kr_smallsize_catalog.json',items:[]},
   big:{file:'nike_kr_bigsize_catalog.json',items:[]},
-  af1:{file:'nike_kr_af1_catalog.json',items:[]}
+  af1:{file:'nike_kr_af1_catalog.json',items:[]},
+  equip:{file:'nike_kr_equipment_catalog.json',items:[]}
 };
 const AF1_CATALOG=catalogs.af1;
 const orderable=p=>p.active!==false&&p.sizes?.some(s=>s.avail&&s.upc);
 const genderOf=p=>p.gender||PROD_META[p.sku]?.g||(/남성/.test(p.subtitle)?'men':/여성/.test(p.subtitle)?'women':'unisex');
+
+function equipItemToProd(item){
+  const live=LIVE_EXTRA[item.sku];
+  if(live?.active===false)return null;
+  const rawSizes=live?.sizes??(item.sizes||[]).map(([label,upc,avail])=>({label,upc,avail:avail!==false}));
+  const sizes=rawSizes.filter(s=>s?.label&&/^\d{12}$/.test(String(s.upc||''))&&upcOk(String(s.upc)));
+  if(!sizes.some(s=>s.avail))return null;
+  const price=live?.price??item.price;
+  const orig=live?.fullPrice??live?.originalPrice??item.orig;
+  const base=String(item.name||'').replace(/^나이키\s+(?!x\s)/i,'').trim()||item.name||'';
+  const sub=String(item.sub||'').replace(/\(1켤레\)/g,'').trim();
+  const title=sub&&!base.includes(sub)?`${base} ${sub}`:base;
+  const modelName=(item.img||'').split('/').pop().replace(/\.[^.]+$/,'').replace(/\++/g,' ').replace(/%27/g,"'");
+  return {
+    sku:item.sku,name:item.name,ko:title,_equip:true,_equipTitle:title,
+    modelName,subtitle:item.sub,colorLabel:item.color?.split('/')[0]||'',
+    price,originalPrice:orig>price?orig:null,active:live?.active,
+    nikeUrl:live?.pdpUrl||live?.nikeUrl||item.pdp,imageUrl:item.img,kw:item.kw,sizes,tag:''
+  };
+}
 
 function af1ItemToProd(a){
   const live=LIVE_EXTRA[a.sku]||[...data.footwear,...data.recommended.footwear].find(p=>p.sku===a.sku);
@@ -2769,7 +2795,7 @@ function card(p,attrs,c=cat,from='',compact=false){
   const colors=count>1?cardColors(p.variants):'';
   const badges=pct(p,'tint')+colors+(from&&!compact?`<em class="from" title="${esc(from)}">${esc(from)}</em>`:'');
   const meta=compact?'':`<span class="tag">${esc(productTag(p.sku,p.tag))}</span><span class="sku"><span>${esc(p.sku)}</span>${dots}</span>`;
-  const title=compact?ko(p).replace(/^나이키\s+/,''):ko(p);
+  const title=compact?ko(p).replace(/^나이키\s+(?!x\s)/i,''):ko(p);
   // Only the compact label changes; details, assistive text, and search keep the full title.
   const shortTitle=compact&&lang==='ko'?title.replace(/^에어 포스 1\b/, 'AF1').replace(/^포스 1 로우 이지온/, 'AF1 이지온')
     .replace(/^에어맥스 모토 2K CORDURA®/, '모토 2K CORDURA').replace(/ · /g,' '):title;
@@ -2894,6 +2920,18 @@ const SEARCH_ALIAS=[
   ['러닝','런닝','running'],
   ['블랙','black','검정'],
   ['화이트','white','흰색'],
+  ['장갑','글러브','미튼','glove','gloves','mitten','mittens','手套','手袋','グローブ'],
+  ['비니','beanie','针织帽','ビーニー'],
+  ['모자','캡','cap','hat','帽子','キャップ'],
+  ['버킷햇','버킷','bucket'],
+  ['바이저','visor'],
+  ['양말','삭스','sock','socks','袜子','靴下','ソックス'],
+  ['가방','bag','包','バッグ'],
+  ['백팩','backpack','双肩包','バックパック'],
+  ['더플백','더플','duffel','duffle'],
+  ['힙색','웨이스트팩','hip pack','waistpack'],
+  ['크로스백','크로스바디','crossbody'],
+  ['파우치','pouch'],
 ];
 const sNorm=s=>String(s||'').toLowerCase().normalize('NFC').replace(/[\s\-_.'’‘`®™·()\[\]]/g,'');
 const SEARCH_GROUPS=SEARCH_ALIAS.map(g=>g.map(sNorm));
@@ -2980,9 +3018,17 @@ function searchSwatches(p){
 }
 // Preserve the search result's size filter even when opening a single-SKU query.
 function searchColors({p,c,mode}){
-  if(!p._prefSz&&!p._af1Title&&colorsFor(p).length>1){
+  if(!p._prefSz&&!p._af1Title&&!p._equip&&colorsFor(p).length>1){
     const pool=productPool(c);
     return searchSwatches(p).map(row=>pool.find(v=>v.sku===row[0])||colorProduct(p,row));
+  }
+  if(p._equip){
+    const items=catalogs.equip.items;
+    const ref=items.find(item=>item.sku===p.sku);
+    if(!ref?.name||!ref.sub||!ref.pdp?.endsWith('/'+ref.sku))return [];
+    const base=ref.pdp.slice(0,-ref.sku.length);
+    return items.filter(item=>item.name===ref.name&&item.sub===ref.sub&&item.pdp===base+item.sku)
+      .map(equipItemToProd).filter(v=>v&&orderable(v));
   }
   if(c!=='footwear')return [];
   const small=+p._prefSz<=235;
@@ -2999,7 +3045,9 @@ function searchColors({p,c,mode}){
       return v;
     }).filter(v=>v&&orderable(v));
 }
+let searchScrollTop=0;
 function openSearchBarcode(result,sku){
+  if($('#searchDlg').open)searchScrollTop=$('#searchDlg').scrollTop;
   const options=searchColors(result).map(v=>({...v,sizes:v.sizes.map(s=>
     s.avail&&!scannable(s)?{...s,avail:false}:s
   )})).filter(orderable);
@@ -3011,15 +3059,18 @@ function openSearchBarcode(result,sku){
   openBarcode(selected,options);
 }
 let results=[],resultsKind=new Set();
-function moreResults(){
+function moreResults(targetCount=0){
   const box=$('#sres'),start=box.childElementCount;
-  const chunk=results.slice(start,start+60);
+  const take=targetCount>start?targetCount-start:60;
+  const chunk=results.slice(start,start+take);
   box.insertAdjacentHTML('beforeend',chunk.map(({p,c,from},i)=>
-    card(p,`data-hit="${start+i}"`,c,from,!!(p._af1Title||p._prefSz))).join(''));
+    card(p,`data-hit="${start+i}"`,c,from,!!(p._af1Title||p._prefSz||p._equip))).join(''));
   $('#moreResults').hidden=start+chunk.length>=results.length;
   $('#moreResults').textContent=local('더 보기','Show more','加载更多','もっと見る');
 }
-function search(){
+function search(preserveView=false){
+  const prevScroll=preserveView?$('#searchDlg').scrollTop:0;
+  const prevRendered=preserveView?$('#sres').childElementCount:0;
   const q=$('#sq').value.trim();
   const size=q.match(SIZE_QUERY);
   const mode=sFilter==='af1'?'af1':size?.[1]||(/빅사이즈/.test(q)?'295+':sFilter);
@@ -3038,7 +3089,7 @@ function search(){
   if(kind==='all'){
     for(const {p,c} of allItems())add(p,c,T().tabs[c]);
   }
-  const kinds=kind==='all'?(tokens.length?['af1','small','big']:[]):[kind];
+  const kinds=kind==='all'?(tokens.length?['af1','small','big','equip']:[]):[kind];
   resultsKind=new Set(kinds);
   for(const k of kinds){
     const catalog=catalogs[k];
@@ -3047,6 +3098,9 @@ function search(){
       if(k==='af1'){
         const p=af1ItemToProd(item);
         if(orderable(p))add(p,'footwear');
+      }else if(k==='equip'){
+        const p=equipItemToProd(item);
+        if(p)add(p,'equipment');
       }else{
         const p=sizeProduct(item,kind==='all'?(k==='small'?'235-':'295+'):mode);
         if(p)add(p,'footwear');
@@ -3054,18 +3108,24 @@ function search(){
     }
   }
   const meta=$('#smeta'),catalog=catalogs[kind];
+  const loadingAny=kinds.some(k=>catalogs[k]?.pending&&!catalogs[k].items.length);
+  const failedAny=kinds.some(k=>catalogs[k]?.failed&&!catalogs[k].items.length);
   const title=kind==='all'?T().sfAll:kind==='af1'?T().sfAf1:sizeTitle(small);
   const count=results.length;
   meta.hidden=false;
   meta.textContent=[title,local(count+'종',count+' styles',count+' 款',count+' 件'),catalog?.stamp].filter(Boolean).join(' · ');
-  if(catalog&&!catalog.items.length)meta.textContent=catalog.failed?
+  if((catalog&&!catalog.items.length)||(kind==='all'&&!count&&(loadingAny||failedAny)))meta.textContent=
+    (catalog?.failed||(failedAny&&!loadingAny))?
     local('목록을 불러오지 못했습니다. 다시 열어 주세요.','Couldn’t load styles. Reopen to retry.','加载失败，请重新打开。','読み込めませんでした。もう一度開いてください。'):
     local('불러오는 중…','Loading…','加载中…','読み込み中…');
   $('#snike').innerHTML=q
-    ?`<a class="cta" href="${esc(nike(q))}" target="_blank" rel="noopener">Nike.com · ${esc(q)} ↗</a><p class="snike-tip">${esc(T().nikeTip)}</p>`
+    ?(!count&&!loadingAny
+      ?`<p>${esc(T().noRes)}</p>${mode!=='all'?`<button type="button" class="pill snike-recent" data-act="searchAll">${esc(T().searchAll)}</button>`:''}<a class="cta" href="${esc(nike(q))}" target="_blank" rel="noopener">Nike.com · ${esc(q)} ↗</a><p class="snike-tip">${esc(T().nikeTip)}</p>`
+      :'')
     :(lastSearch?.q?`<button type="button" class="pill snike-recent" data-act="restoreSearch">${esc(T().recentSearch)} · ${esc(lastSearch.q)}</button>`:'');
   $('#sres').replaceChildren();
-  moreResults();
+  moreResults(prevRendered>60?prevRendered:0);
+  if(preserveView)$('#searchDlg').scrollTop=prevScroll;
 }
 
 async function liveTop5(){
@@ -3283,6 +3343,7 @@ $('#bc').addEventListener('close',()=>{
   bcOptions=[];
   if(bcItem){bcItem=null;render()}
   onLayerClose($('#bc'));
+  if($('#searchDlg').open)$('#searchDlg').scrollTop=searchScrollTop;
 });
 attractDialog.addEventListener('close',()=>{
   if(attractDialog.open)return;
@@ -3348,6 +3409,7 @@ const ACT={
   },
   lang(){if(!$('#langDlg').open){$('#langDlg').showModal();pushLayer($('#langDlg'))}},
   search(){openSearch()},
+  searchAll(){$('#sq').value=$('#sq').value.replace(SIZE_QUERY,' ').replace('빅사이즈','').trim();setFilter('all')},
   restoreSearch(){if(lastSearch?.q){$('#sq').value=lastSearch.q;setFilter(lastSearch.filter||'all');$('#sq').focus()}},
   more:moreResults,
   scan:openBarcode,
@@ -3890,7 +3952,7 @@ async function loadCatalog(kind,force=false){
     catalog.pending=false;
     if(collection===kind||(kind==='af1'&&cat==='footwear'&&!collection&&!$('#bc').open))render();
     else if(!collection&&cat==='footwear'&&activeFinder()===SPORT_FINDER[sportTab])fill($('#reco'),reco(activeFinder(),true));
-    if($('#searchDlg').open&&!$('#bc').open&&resultsKind.has(kind))search();
+    if($('#searchDlg').open&&!$('#bc').open&&resultsKind.has(kind))search(true);
   }
 }
 
@@ -3900,6 +3962,7 @@ async function silentSync(){
   if(Date.now()-lastAutoSync<60000)return;
   lastAutoSync=Date.now();
   loadCatalog('big',true);
+  loadCatalog('equip',true);
   if(catalogs.small.items.length)loadCatalog('small',true);
   try{
     const [live]=await Promise.all([liveTop5(),loadCatalog('af1',true)]);
