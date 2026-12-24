@@ -419,6 +419,7 @@ dialog::backdrop{background:rgba(17,17,17,.32)}
 /* Barcode sheet: wrap size pills so edges never clip on mobile */
 #bc .sizes{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:8px;width:100%;height:auto;max-height:none;overflow:visible;padding:2px 0}
 #bc .sizes button{min-width:52px;height:42px;border-radius:14px;flex:0 0 auto}
+.bc-back{justify-self:start;height:34px;padding:0 14px;margin-bottom:-4px;font-size:12.5px}
 
 .panel{width:min(672px,calc(100% - 48px - env(safe-area-inset-left) - env(safe-area-inset-right)));max-height:min(88%,900px);margin:auto;border-radius:28px;padding:24px max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));background:linear-gradient(180deg,#FFFFFF,#F7F9FC);box-shadow:var(--ios-card);border:1px solid var(--line)}
 #searchDlg{background:linear-gradient(180deg,#F8FAFD,#EEF2F8)}
@@ -426,11 +427,14 @@ dialog::backdrop{background:rgba(17,17,17,.32)}
 .field{width:100%;background:#fff;border:1px solid rgba(15,23,42,.10);border-radius:12px;padding:12px 14px;font-size:16px;margin-top:4px;box-shadow:inset 0 1px 2px rgba(15,23,42,.04)}
 .field::placeholder{color:var(--t2)}
 #sform{display:flex;gap:8px;margin-bottom:16px}
+#sform .nav-back{flex:none;width:48px;padding:0;font-size:18px;line-height:1}
 #sform .field{flex:1;min-width:0;margin:0;border-radius:99px;height:48px;padding:0 20px}
 #sfilters button{background:linear-gradient(180deg,#fff,#F1F3F7);border:0;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(15,23,42,.08),0 0 0 .5px rgba(15,23,42,.08)}
 #sfilters button[aria-pressed=true]{background:linear-gradient(180deg,#3A3A3C,#111113);color:#fff;box-shadow:var(--raise)}
 #snike p{margin:4px 0 12px;text-align:center;font-size:13px;color:var(--t2)}
 #snike a{display:block;margin-bottom:16px;line-height:51px;text-align:center;text-overflow:ellipsis;background:linear-gradient(180deg,#3A3A3C,#111113);box-shadow:var(--raise);border-radius:99px;color:#fff;font-weight:800}
+#snike .snike-tip{margin:-8px 0 14px;text-align:center;font-size:12px;line-height:1.35;color:var(--t2)}
+#snike .snike-recent{display:inline-flex;height:36px;padding:0 14px;margin:0 0 12px;font-size:12.5px;color:var(--ink)}
 
 
 /* v17 motion. select() re-adds .go on #home, which restarts every .go animation; only transforms, so card geometry never changes */
@@ -1182,7 +1186,8 @@ dialog{scrollbar-width:none}
 
 <dialog id="searchDlg" class="panel" aria-label="검색">
   <form id="sform">
-    <input class="field" id="sq" type="search" placeholder="모델명 · 품번 · 에어포스 · 220/235/295/300 검색" aria-label="모델명, 품번 또는 사이즈" autocomplete="off">
+    <button type="button" class="pill nav-back" data-act="back" aria-label="뒤로">←</button>
+    <input class="field" id="sq" type="search" placeholder="모델명 · 품번 · 에어포스 · 220/235/295/300 검색" aria-label="모델명, 품번 또는 사이즈" autocomplete="off" autofocus>
     <button type="submit" class="pill">Nike.com ↗</button>
     <button type="button" class="pill" data-act="close">닫기</button>
   </form>
@@ -1206,6 +1211,7 @@ dialog{scrollbar-width:none}
 </dialog>
 
 <dialog id="bc" aria-labelledby="bcname">
+  <button type="button" class="pill bc-back" id="bcBack" data-act="back">← 뒤로</button>
   <div class="bc-top">
     <span class="box"><img id="bcimg" alt=""></span>
     <div><h3 id="bcname"></h3><p class="sku" id="bcsku"></p><p class="pr" id="bcpr"></p></div>
@@ -1581,10 +1587,10 @@ const KO={'CW2288-111':"에어 포스 1 '07",'CJ9179-200':"에어 포스 1 '07 W
   'CW2288-001':"에어 포스 1 '07 (블랙)",'DC4244-010':'헤리티지 백팩','FN4173-010':'유틸리티 엘리트 백팩 37L'};
 let lang='ko';
 const UI_I18N={
-  ko:{code:'KR',heroTitle:'매장에 없는 제품도 <br>주문할 수 있어요.',heroSub:'원하는 모델·사이즈를 고르거나 검색하면 무료배송으로 집 앞까지 보내드려요.',ben1:'전 상품 무료배송',tabs:{footwear:'Footwear',apparel:'Apparel',equipment:'Equipment'},shelf:{top5:'TOP 5',recommended:'이벤트 추천'},gender:{all:'전체',men:'남성',women:'여성',kids:'키즈'},refresh:'새로고침',selSize:'사이즈 선택',oos:'일시품절',live:'실시간 확인 ↗',scan:'바코드 스캔',barHint:'가격·재고는 Nike.com 기준으로 실시간 변동될 수 있으며, 선발매·SNKRS 상품은 매장 주문이 제한됩니다.',sqPh:'모델명 · 품번 · 에어포스 · 220/235/295/300 검색',sfAll:'전체',sfAf1:'AF1 모아보기',sf235:'235- 주문가능',sf295:'295+ 주문가능',close:'닫기',bcHint:'매장 주문(DSIS)은 교환이 안 되며, 반품은 나이키 정책에 따라 신청할 수 있어요.',sport:{running:'러닝',football:'축구',tennis:'테니스',basketball:'농구',training:'트레이닝'},guideTitle:{footwear:'종목별 신발 가이드',apparel:'의류 스타일 가이드',equipment:'용품 추천 가이드'},emptyG:'이 카테고리에 선택한 성별 상품이 없어요.',viewAll:'전체 보기'},
-  en:{code:'EN',heroTitle:'Order out-of-stock <br>styles in store.',heroSub:'Pick or search any model & size — free home delivery straight to your door.',ben1:'Free Delivery',tabs:{footwear:'Footwear',apparel:'Apparel',equipment:'Equipment'},shelf:{top5:'TOP 5',recommended:'Event Picks'},gender:{all:'All',men:'Men',women:'Women',kids:'Kids'},refresh:'Refresh',selSize:'Select Size',oos:'Sold Out',live:'Live Stock ↗',scan:'Scan Barcode',barHint:'Prices & stock update live from Nike.com Korea. Launch & SNKRS drops are excluded from in-store ordering.',sqPh:'Search model, AF1, SKU, or 220/235/295/300',sfAll:'All',sfAf1:'AF1 Lineup',sf235:'235- In Stock',sf295:'295+ In Stock',close:'Close',bcHint:'In-store orders (DSIS) cannot be exchanged; returns follow Nike Korea policy.',sport:{running:'Running',football:'Football',tennis:'Tennis',basketball:'Basketball',training:'Training'},guideTitle:{footwear:'Shop by Sport',apparel:'Apparel Guide',equipment:'Equipment Guide'},emptyG:'No items for this gender in this category.',viewAll:'View All'},
-  zh:{code:'中文',heroTitle:'店内缺货商品 <br>也可直接下单。',heroSub:'选择或搜索想要的款式与尺码，全场免费配送直达家中。',ben1:'全场免费配送',tabs:{footwear:'鞋类',apparel:'服装',equipment:'装备'},shelf:{top5:'TOP 5',recommended:'活动推荐'},gender:{all:'全部',men:'男款',women:'女款',kids:'儿童'},refresh:'刷新',selSize:'选择尺码',oos:'暂时缺货',live:'实时库存 ↗',scan:'扫码下单',barHint:'价格与库存以韩国 Nike.com 实时为准，首发限量及 SNKRS 商品不支持店内下单。',sqPh:'搜索款式、AF1、货号或 220/235/295/300',sfAll:'全部',sfAf1:'AF1 精选',sf235:'235- 有货',sf295:'295+ 有货',close:'关闭',bcHint:'店内订单(DSIS)不支持换货，退货可按耐克官方政策申请。',sport:{running:'跑步',football:'足球',tennis:'网球',basketball:'篮球',training:'训练'},guideTitle:{footwear:'按运动挑选鞋款',apparel:'服装搭配指南',equipment:'装备推荐指南'},emptyG:'该分类暂无所选性别商品。',viewAll:'查看全部'},
-  ja:{code:'日本語',heroTitle:'店頭にない商品も <br>すぐ注文できます。',heroSub:'ご希望のモデル・サイズを選ぶだけで、送料無料でご自宅までお届けします。',ben1:'全品送料無料',tabs:{footwear:'シューズ',apparel:'ウェア',equipment:'ギア'},shelf:{top5:'TOP 5',recommended:'イベント特集'},gender:{all:'すべて',men:'メンズ',women:'ウィメンズ',kids:'キッズ'},refresh:'更新',selSize:'サイズ選択',oos:'在庫切れ',live:'リアルタイム ↗',scan:'バーコード',barHint:'価格・在庫は Nike.com 韓国基準で変動します。先行発売・SNKRS商品は対象外です。',sqPh:'モデル名・AF1・品番・220/235/295/300 検索',sfAll:'すべて',sfAf1:'AF1 特集',sf235:'235- 在庫あり',sf295:'295+ 在庫あり',close:'閉じる',bcHint:'店頭注文(DSIS)は交換不可となります。返品はナイキ規定に従い申請できます。',sport:{running:'ランニング',football:'サッカー',tennis:'テニス',basketball:'バスケ',training:'トレーニング'},guideTitle:{footwear:'スポーツ別シューズ',apparel:'ウェアガイド',equipment:'ギアガイド'},emptyG:'このカテゴリーに該当商品がありません。',viewAll:'すべて見る'},
+  ko:{code:'KR',heroTitle:'매장에 없는 제품도 <br>주문할 수 있어요.',heroSub:'원하는 모델·사이즈를 고르거나 검색하면 무료배송으로 집 앞까지 보내드려요.',ben1:'전 상품 무료배송',tabs:{footwear:'Footwear',apparel:'Apparel',equipment:'Equipment'},shelf:{top5:'TOP 5',recommended:'이벤트 추천'},gender:{all:'전체',men:'남성',women:'여성',kids:'키즈'},refresh:'새로고침',selSize:'사이즈 선택',oos:'일시품절',live:'실시간 확인 ↗',scan:'바코드 스캔',barHint:'가격·재고는 Nike.com 기준으로 실시간 변동될 수 있으며, 선발매·SNKRS 상품은 매장 주문이 제한됩니다.',sqPh:'모델명 · 품번 · 에어포스 · 220/235/295/300 검색',sfAll:'전체',sfAf1:'AF1 모아보기',sf235:'235- 주문가능',sf295:'295+ 주문가능',close:'닫기',back:'← 뒤로',backSearch:'← 검색 결과',backAria:'뒤로',nikeTip:'Nike.com 안에서 뒤로 가기는 기기 ◁ 버튼 또는 왼쪽 끝 밀기',recentSearch:'최근 검색',bcHint:'매장 주문(DSIS)은 교환이 안 되며, 반품은 나이키 정책에 따라 신청할 수 있어요.',sport:{running:'러닝',football:'축구',tennis:'테니스',basketball:'농구',training:'트레이닝'},guideTitle:{footwear:'종목별 신발 가이드',apparel:'의류 스타일 가이드',equipment:'용품 추천 가이드'},emptyG:'이 카테고리에 선택한 성별 상품이 없어요.',viewAll:'전체 보기'},
+  en:{code:'EN',heroTitle:'Order out-of-stock <br>styles in store.',heroSub:'Pick or search any model & size — free home delivery straight to your door.',ben1:'Free Delivery',tabs:{footwear:'Footwear',apparel:'Apparel',equipment:'Equipment'},shelf:{top5:'TOP 5',recommended:'Event Picks'},gender:{all:'All',men:'Men',women:'Women',kids:'Kids'},refresh:'Refresh',selSize:'Select Size',oos:'Sold Out',live:'Live Stock ↗',scan:'Scan Barcode',barHint:'Prices & stock update live from Nike.com Korea. Launch & SNKRS drops are excluded from in-store ordering.',sqPh:'Search model, AF1, SKU, or 220/235/295/300',sfAll:'All',sfAf1:'AF1 Lineup',sf235:'235- In Stock',sf295:'295+ In Stock',close:'Close',back:'← Back',backSearch:'← Search results',backAria:'Back',nikeTip:'Inside Nike.com, use device ◁ Back or swipe from the left edge',recentSearch:'Recent search',bcHint:'In-store orders (DSIS) cannot be exchanged; returns follow Nike Korea policy.',sport:{running:'Running',football:'Football',tennis:'Tennis',basketball:'Basketball',training:'Training'},guideTitle:{footwear:'Shop by Sport',apparel:'Apparel Guide',equipment:'Equipment Guide'},emptyG:'No items for this gender in this category.',viewAll:'View All'},
+  zh:{code:'中文',heroTitle:'店内缺货商品 <br>也可直接下单。',heroSub:'选择或搜索想要的款式与尺码，全场免费配送直达家中。',ben1:'全场免费配送',tabs:{footwear:'鞋类',apparel:'服装',equipment:'装备'},shelf:{top5:'TOP 5',recommended:'活动推荐'},gender:{all:'全部',men:'男款',women:'女款',kids:'儿童'},refresh:'刷新',selSize:'选择尺码',oos:'暂时缺货',live:'实时库存 ↗',scan:'扫码下单',barHint:'价格与库存以韩国 Nike.com 实时为准，首发限量及 SNKRS 商品不支持店内下单。',sqPh:'搜索款式、AF1、货号或 220/235/295/300',sfAll:'全部',sfAf1:'AF1 精选',sf235:'235- 有货',sf295:'295+ 有货',close:'关闭',back:'← 返回',backSearch:'← 搜索结果',backAria:'返回',nikeTip:'在 Nike.com 内返回请按设备 ◁ 键或从左边缘滑动',recentSearch:'最近搜索',bcHint:'店内订单(DSIS)不支持换货，退货可按耐克官方政策申请。',sport:{running:'跑步',football:'足球',tennis:'网球',basketball:'篮球',training:'训练'},guideTitle:{footwear:'按运动挑选鞋款',apparel:'服装搭配指南',equipment:'装备推荐指南'},emptyG:'该分类暂无所选性别商品。',viewAll:'查看全部'},
+  ja:{code:'日本語',heroTitle:'店頭にない商品も <br>すぐ注文できます。',heroSub:'ご希望のモデル・サイズを選ぶだけで、送料無料でご自宅までお届けします。',ben1:'全品送料無料',tabs:{footwear:'シューズ',apparel:'ウェア',equipment:'ギア'},shelf:{top5:'TOP 5',recommended:'イベント特集'},gender:{all:'すべて',men:'メンズ',women:'ウィメンズ',kids:'キッズ'},refresh:'更新',selSize:'サイズ選択',oos:'在庫切れ',live:'リアルタイム ↗',scan:'バーコード',barHint:'価格・在庫は Nike.com 韓国基準で変動します。先行発売・SNKRS商品は対象外です。',sqPh:'モデル名・AF1・品番・220/235/295/300 検索',sfAll:'すべて',sfAf1:'AF1 特集',sf235:'235- 在庫あり',sf295:'295+ 在庫あり',close:'閉じる',back:'← 戻る',backSearch:'← 検索結果',backAria:'戻る',nikeTip:'Nike.com 内で戻るには端末の ◁ ボタンまたは左端スワイプ',recentSearch:'最近の検索',bcHint:'店頭注文(DSIS)は交換不可となります。返品はナイキ規定に従い申請できます。',sport:{running:'ランニング',football:'サッカー',tennis:'テニス',basketball:'バスケ',training:'トレーニング'},guideTitle:{footwear:'スポーツ別シューズ',apparel:'ウェアガイド',equipment:'ギアガイド'},emptyG:'このカテゴリーに該当商品がありません。',viewAll:'すべて見る'},
 
 };
 const T=()=>UI_I18N[lang]||UI_I18N.ko;
@@ -1641,9 +1647,12 @@ function applyLang(){
   $('#rail').setAttribute('aria-label',local('상품 순번','Product number','商品序号','商品番号'));
   $('#af1Btn').setAttribute('aria-label',t.sfAf1);
   $$('#searchDlg [data-act="close"],#bc [data-act="close"],#langDlg [data-act="close"]').forEach(b=>b.textContent=t.close);
+  $('#searchDlg .nav-back')?.setAttribute('aria-label',t.backAria);
+  $('#bcBack').textContent=$('#searchDlg').open?t.backSearch:t.back;
   $('#bc .hint').textContent=t.bcHint;
   $$('#sport button').forEach(b=>{if(t.sport[b.dataset.sport])b.textContent=t.sport[b.dataset.sport]});
   render();
+  if($('#searchDlg').open)search();
   for(const lens of selectionLenses.values())lens?.measure();
 }
 const productTitle=p=>lang==='ko'?(p._af1Title||KO[p.model||p.sku]||p.ko||p.name):trName(p,lang);
@@ -2855,7 +2864,9 @@ function openBarcode(custom=null,options=[]){
     return `<button type="button" class="sw" data-bc-sku="${esc(v.sku)}" aria-label="${label}" title="${label}">${productPhoto(img(v),thumb(v),'alt=""')}</button>`;
   }).join(''));
   renderBarcode(p);
-  $('#bc').showModal();
+  $('#bcBack').textContent=$('#searchDlg').open?T().backSearch:T().back;
+  const wasOpen=$('#bc').open;
+  if(!wasOpen){$('#bc').showModal();pushLayer($('#bc'))}
   strip.scrollLeft=0;
   revealColor(strip.querySelector('[aria-pressed=true]'));
 }
@@ -2931,11 +2942,32 @@ function setFilter(mode){
   sFilter=mode;
   search();
 }
-function openSearch(mode='all'){
+const SEARCH_STATE_KEY='dsis.search.v1';
+let lastSearch=null;
+function readSearchState(){
+  try{return JSON.parse(sessionStorage.getItem(SEARCH_STATE_KEY)||'null')}catch{return null}
+}
+function writeSearchState(next){
+  try{
+    if(next&&next.q)sessionStorage.setItem(SEARCH_STATE_KEY,JSON.stringify(next));
+    else sessionStorage.removeItem(SEARCH_STATE_KEY);
+  }catch{}
+}
+function rememberSearch(external=false){
+  const q=$('#sq').value.trim();
+  if(!q){if(external)writeSearchState(null);return}
+  lastSearch={q,filter:sFilter};
+  writeSearchState({q,filter:sFilter,externalAt:external?Date.now():0});
+}
+function clearSearchMemory(){
+  lastSearch=null;
+  writeSearchState(null);
+}
+function openSearch(mode='all',initialQuery=''){
   for(const c of Object.values(catalogs))c.failed=false;
-  $('#sq').value='';
+  $('#sq').value=initialQuery;
   setFilter(mode);
-  $('#searchDlg').showModal();
+  if(!$('#searchDlg').open){$('#searchDlg').showModal();pushLayer($('#searchDlg'))}
   $('#searchDlg').scrollTop=0;
 }
 const colorNames=new Map(Object.values(PROD_META).flatMap(m=>(m.c||[]).map(([sku,,name])=>[sku,name])));
@@ -3029,7 +3061,9 @@ function search(){
   if(catalog&&!catalog.items.length)meta.textContent=catalog.failed?
     local('목록을 불러오지 못했습니다. 다시 열어 주세요.','Couldn’t load styles. Reopen to retry.','加载失败，请重新打开。','読み込めませんでした。もう一度開いてください。'):
     local('불러오는 중…','Loading…','加载中…','読み込み中…');
-  $('#snike').innerHTML=q?`<a class="cta" href="${esc(nike(q))}" target="_blank" rel="noopener">Nike.com · ${esc(q)} ↗</a>`:'';
+  $('#snike').innerHTML=q
+    ?`<a class="cta" href="${esc(nike(q))}" target="_blank" rel="noopener">Nike.com · ${esc(q)} ↗</a><p class="snike-tip">${esc(T().nikeTip)}</p>`
+    :(lastSearch?.q?`<button type="button" class="pill snike-recent" data-act="restoreSearch">${esc(T().recentSearch)} · ${esc(lastSearch.q)}</button>`:'');
   $('#sres').replaceChildren();
   moreResults();
 }
@@ -3068,7 +3102,7 @@ const attractDialog=$('#attract');
 let idleT,aT,aLoop=0,aIdx=0,aLc='ko',aSku='';
 function arm(){
   clearTimeout(idleT);
-  if(!attractDialog.open)idleT=setTimeout(()=>ACT.attract(),IDLE_MS);
+  if(!attractDialog.open&&!document.hidden)idleT=setTimeout(()=>ACT.attract(),IDLE_MS);
 }
 // promo copy is conditional by policy: no price claims, rates or stock words on the screensaver
 const ATTRACT_I18N={
@@ -3200,10 +3234,55 @@ addEventListener('message',event=>{
   e.preventDefault();
   attractDialog.close();
 }));
+let navSeq=Math.max(0,Number(history.state?.dsisSeq||0)),ignorePop=0,fromPopstate=false;
+const navStack=[];
+function pushLayer(dlg){
+  if(!dlg||!dlg.open)return;
+  const existing=navStack.findIndex(x=>x.id===dlg.id);
+  if(existing>=0)navStack.splice(existing,1);
+  const seq=++navSeq;
+  dlg.dataset.navSeq=String(seq);
+  navStack.push({id:dlg.id,seq});
+  try{history.pushState({dsisLayer:dlg.id,dsisSeq:seq},'')}catch{}
+}
+function onLayerClose(dlg){
+  const closedSeq=Number(dlg.dataset.navSeq||0);
+  delete dlg.dataset.navSeq;
+  const i=navStack.findIndex(x=>x.seq===closedSeq||x.id===dlg.id);
+  if(i>=0)navStack.splice(i,1);
+  if(!fromPopstate&&closedSeq){
+    queueMicrotask(()=>{
+      try{
+        if(history.state?.dsisSeq===closedSeq){ignorePop++;history.back()}
+      }catch{}
+    });
+  }
+}
+addEventListener('popstate',()=>{
+  if(ignorePop>0){ignorePop--;return}
+  const curSeq=Number(history.state?.dsisSeq||0);
+  fromPopstate=true;
+  try{
+    while(navStack.length&&navStack[navStack.length-1].seq>curSeq){
+      const top=navStack.pop();
+      const dlg=document.getElementById(top.id);
+      if(dlg?.open)dlg.close();
+    }
+  }finally{fromPopstate=false}
+});
+$('#searchDlg').addEventListener('close',()=>{
+  if($('#searchDlg').open)return;
+  if(!attractDialog.open&&$('#sq').value.trim())rememberSearch(false);
+  onLayerClose($('#searchDlg'));
+});
+$('#langDlg').addEventListener('close',()=>{
+  if(!$('#langDlg').open)onLayerClose($('#langDlg'));
+});
 $('#bc').addEventListener('close',()=>{
   if($('#bc').open)return;
   bcOptions=[];
   if(bcItem){bcItem=null;render()}
+  onLayerClose($('#bc'));
 });
 attractDialog.addEventListener('close',()=>{
   if(attractDialog.open)return;
@@ -3216,6 +3295,12 @@ attractDialog.addEventListener('close',()=>{
   const i=visibleList().findIndex(p=>p.sku===aSku);
   select(i<0?0:i);
   if(document.activeElement===document.body)$('#tabs [aria-pressed=true]')?.focus({preventScroll:true});
+  onLayerClose(attractDialog);
+  arm();
+});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){clearTimeout(idleT);return}
+  if($('#searchDlg').open&&$('#sq').value.trim())rememberSearch(false);
   arm();
 });
 ['pointerdown','touchstart','keydown','wheel','input','click','close'].forEach(t=>document.addEventListener(t,arm,{capture:true,passive:true}));
@@ -3231,6 +3316,8 @@ const ACT={
       if(frame&&!frame.hidden)frame.contentWindow.postMessage({type:'dsis:lookbook:reset'},location.origin);
       return;
     }
+    clearSearchMemory();
+    $('#sq').value='';
     for(const d of $$('dialog[open]'))d.close();
     clearTimeout(aT);
     removeBook();
@@ -3238,6 +3325,7 @@ const ACT={
     const lc=lang;
     if(lang!=='ko'){lang='ko';applyLang()}
     attractDialog.showModal();
+    pushLayer(attractDialog);
     if(lc==='ko'&&location.protocol!=='file:')openBook();
     else showSlides(lc);
   },
@@ -3258,10 +3346,12 @@ const ACT={
         local('연결 실패 · 기존 정보 표시','Offline · showing previous data','连接失败，显示原有信息','接続できません。前回の情報を表示します'));
     }finally{$('#home').classList.remove('skel-load');b.disabled=false}
   },
-  lang(){$('#langDlg').showModal()},
+  lang(){if(!$('#langDlg').open){$('#langDlg').showModal();pushLayer($('#langDlg'))}},
   search(){openSearch()},
+  restoreSearch(){if(lastSearch?.q){$('#sq').value=lastSearch.q;setFilter(lastSearch.filter||'all');$('#sq').focus()}},
   more:moreResults,
   scan:openBarcode,
+  back(el){el.closest('dialog')?.close()},
   close(el){el.closest('dialog').close()}
 };
 document.addEventListener('click',e=>{
@@ -3360,7 +3450,8 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('touchstart',()=>{},{passive:true}); // iOS Safari applies :active only when a touch listener exists
 $('#sq').addEventListener('input',search);
-$('#sform').addEventListener('submit',e=>{e.preventDefault();const v=$('#sq').value.trim();window.open(v?nike(v):'https://www.nike.com/kr/','_blank','noopener')});
+$('#snike').addEventListener('click',e=>{if(e.target.closest('a'))rememberSearch(true)});
+$('#sform').addEventListener('submit',e=>{e.preventDefault();const v=$('#sq').value.trim();if(v)rememberSearch(true);window.open(v?nike(v):'https://www.nike.com/kr/','_blank','noopener')});
 
 function fitViewport(){
   const root=document.documentElement;
@@ -3754,7 +3845,18 @@ const selectionLenses=new Map([
   [$('#sport'),{}],[$('#chips'),{scrollable:true}],[$('#sfilters'),{draggable:false}],
   [colorStrip,{scrollable:true}]
 ].map(([group,options])=>[group,createSelectionLens(group,options)]));
-applyLang();document.body.dataset.ready='1';
+applyLang();
+{
+  const saved=readSearchState();
+  if(saved?.q){
+    lastSearch={q:saved.q,filter:saved.filter||'all'};
+    if(saved.externalAt&&Date.now()-saved.externalAt<600000){
+      writeSearchState({q:saved.q,filter:lastSearch.filter,externalAt:0});
+      openSearch(lastSearch.filter,saved.q);
+    }
+  }
+}
+document.body.dataset.ready='1';
 let lastAutoSync=0;
 async function loadCatalog(kind,force=false){
   const catalog=catalogs[kind];
