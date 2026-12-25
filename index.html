@@ -137,6 +137,9 @@ h2{font-size:18px;font-weight:700;line-height:1.25;letter-spacing:-.02em;margin-
 h2 span{display:block;animation:rise .6s var(--ease)}
 #catTitle{position:relative;display:flex;flex-wrap:wrap;row-gap:12px;align-items:center;gap:10px;min-height:23px;margin-bottom:10px}
 #catName{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#eventTheme{flex:1 1 0;min-width:0;font-size:11.5px;font-weight:600;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#eventTheme:empty{display:none}
+@media(max-width:750px),(min-width:1100px) and (max-width:1249px) and (orientation:landscape){#eventTheme{display:none}}
 #refreshBtn{margin-left:auto}
 .ctx-pill{padding:0;background:transparent;color:#6E6E73;font-size:12px;font-weight:600;line-height:16px;letter-spacing:-.01em;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .ctx-pill::before{content:"";display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:var(--or);vertical-align:1px}
@@ -1156,40 +1159,6 @@ dialog{scrollbar-width:none}
     position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px)
   }
 }
-/* The guide shares the banner's grid cell so the shelf and sizes stay in place. */
-#waveToggle{flex:none;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:0 10px;height:42px;margin-left:auto;padding:4px 14px 4px 6px;text-align:left;line-height:1.2;letter-spacing:-.02em}
-#waveToggle:not([hidden])+.tools{margin-left:0}
-#waveToggle b{grid-row:1/3;min-width:34px;padding:7px 6px;border-radius:99px;background:linear-gradient(#38383d,#111);color:#fff;font-size:12px;text-align:center}
-#waveToggle small{font-size:10.5px;font-weight:700;color:var(--t2);letter-spacing:.02em}
-#waveToggle strong{font-size:13px}
-#waveToggle::after{content:"";grid-area:1/3/3/4;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .25s var(--ease)}
-#waveToggle[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
-#waveToggle[aria-expanded=true]{background:var(--selection-glass);box-shadow:var(--selection-glass-compact)}
-.hero-banner{display:grid;grid-template-columns:minmax(0,1fr) auto}
-.hero-copy,.hero-benefits{grid-area:1/1;transition:opacity .2s var(--ease)}
-.hero-benefits{grid-column:2}
-.hero-banner:has(#waveBody:not([inert])) :is(.hero-copy,.hero-benefits){opacity:0;visibility:hidden}
-#waveBody{grid-area:1/1/2/-1;display:grid;grid-template-rows:1fr;transition:grid-template-rows .28s var(--ease),opacity .22s var(--ease),transform .28s var(--ease)}
-#waveBody[inert]{grid-template-rows:0fr;opacity:0;transform:translateY(-5px)}
-#waveBody>div{min-height:0;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;gap:3px 16px}
-#waveLine{font-size:16px;letter-spacing:-.025em;overflow-wrap:anywhere}
-#waveNote{color:#ffac78;font-size:13px;font-weight:700}
-#waveChips{display:flex;flex-wrap:wrap;gap:6px 7px;width:100%;padding-block:3px}
-#waveChips button{position:relative;min-width:44px;height:36px;padding:2px 13px 0;font-size:13px;font-weight:750;color:var(--ink)}
-#waveChips button::after{content:"";position:absolute;inset:-3px 0}
-#waveChips button:focus-visible{outline:2px solid #ffac78;outline-offset:-2px}
-#waveChips button:disabled{opacity:.55;cursor:default}
-#waveChips small{margin-left:6px;color:var(--t2);font-weight:600}
-#waveBody p{font-size:12px;color:#d1d1d6}
-@media(max-width:699px){
-  .top:has(#waveToggle:not([hidden])){height:auto;flex-wrap:wrap;row-gap:5px;padding-bottom:6px}
-  #waveToggle{order:4;width:100%}
-  #waveToggle:not([hidden])+.tools{margin-left:auto}
-  .hero-banner{column-gap:0}
-  #waveBody>div{row-gap:6px}
-  #waveLine{font-size:15px}
-  #waveChips button{height:40px;padding-inline:10px}
-}
 </style>
 </head>
 <body>
@@ -1199,7 +1168,6 @@ dialog{scrollbar-width:none}
       <div class="lockup"><svg viewBox="0 7.800 24 8.400" aria-hidden="true"><path d="M24 7.8L6.442 15.276c-1.456.616-2.679.925-3.668.925-1.12 0-1.933-.392-2.437-1.177-.317-.504-.41-1.143-.28-1.918.13-.775.476-1.6 1.036-2.478.467-.71 1.232-1.643 2.297-2.8a6.122 6.122 0 00-.784 1.848c-.28 1.195-.028 2.072.756 2.632.373.261.886.392 1.54.392.522 0 1.11-.084 1.764-.252L24 7.8z"/></svg>NIKE YONGIN</div>
       <span class="ctx-pill"></span>
       <time id="clock"></time>
-      <button type="button" class="pill" id="waveToggle" data-act="wave" aria-expanded="false" aria-controls="waveBody" hidden><b></b><small></small><strong></strong></button>
       <div class="tools">
         <button type="button" class="pill home-btn" data-act="home"></button>
         <button class="pill lang-btn" id="langBtn" data-act="lang" aria-label="언어 변경 Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a14.5 14.5 0 010 19M12 2.5a14.5 14.5 0 000 19"/></svg><span id="langCode">KR</span></button>
@@ -1219,17 +1187,9 @@ dialog{scrollbar-width:none}
           <span class="ben-chip ben-chip-free-lg">전 상품 무료배송</span>
 
         </div>
-        <div id="waveBody" role="region" aria-labelledby="waveToggle" inert>
-          <div>
-            <strong id="waveLine"></strong>
-            <span id="waveNote" lang="ko"></span>
-            <div id="waveChips"></div>
-            <p lang="ko">화면에 보이는 가격으로 주문 · 무료배송 · 추가 할인·쿠폰은 NSO 사용 불가 · 교환 불가 · 반품은 정책에 따라 신청</p>
-          </div>
-        </div>
       </div>
       <div class="seg tabs" id="tabs" role="group" aria-label="카테고리"></div>
-      <div class="shelf-sec"><h2 id="catTitle"><span id="catName"></span><span class="seg" id="shelf" role="group" aria-label="추천 목록"><button data-shelf="top5">TOP 5</button><button data-shelf="recommended">이벤트 추천</button></span><span class="seg" id="gender" role="group" aria-label="성별 필터"><button data-gender="all">전체</button><button data-gender="men">남성</button><button data-gender="women">여성</button><button data-gender="kids">키즈</button></span><span class="seg" id="rangeFilter" role="group" hidden></span><button type="button" id="big295Btn" data-big295="1" aria-pressed="false" aria-label="295mm 이상 빅사이즈 필터">295+</button><button type="button" id="small235Btn" data-small235="1" aria-pressed="false" aria-label="여성 220–235mm 신발">235-</button><button type="button" id="af1Btn" data-af1="1" aria-pressed="false" aria-label="에어포스 1 인기 라인업 필터">AF1</button><button id="refreshBtn" data-act="refresh"><i aria-hidden="true">↻</i>새로고침</button></h2><div class="cards" id="cards"></div><div class="rail" id="rail" role="group" aria-label="상품 순번"></div></div>
+      <div class="shelf-sec"><h2 id="catTitle"><span id="catName"></span><span class="seg" id="shelf" role="group" aria-label="추천 목록"><button data-shelf="top5">TOP 5</button><button data-shelf="recommended">이벤트 추천</button></span><span class="seg" id="gender" role="group" aria-label="성별 필터"><button data-gender="all">전체</button><button data-gender="men">남성</button><button data-gender="women">여성</button><button data-gender="kids">키즈</button></span><span class="seg" id="rangeFilter" role="group" hidden></span><button type="button" id="big295Btn" data-big295="1" aria-pressed="false" aria-label="295mm 이상 빅사이즈 필터">295+</button><button type="button" id="small235Btn" data-small235="1" aria-pressed="false" aria-label="여성 220–235mm 신발">235-</button><button type="button" id="af1Btn" data-af1="1" aria-pressed="false" aria-label="에어포스 1 인기 라인업 필터">AF1</button><small id="eventTheme"></small><button id="refreshBtn" data-act="refresh"><i aria-hidden="true">↻</i>새로고침</button></h2><div class="cards" id="cards"></div><div class="rail" id="rail" role="group" aria-label="상품 순번"></div></div>
       <div class="spot">
         <span class="box" id="spotImg"></span>
         <div id="spotTxt" aria-live="polite"></div>
@@ -2048,9 +2008,9 @@ const AF1_CATALOG=catalogs.af1;
 const orderable=p=>p.active!==false&&p.sizes?.some(s=>s.avail&&s.upc);
 const genderOf=p=>p.gender||PROD_META[p.sku]?.g||(/남성/.test(p.subtitle)?'men':/여성/.test(p.subtitle)?'women':'unisex');
 
-function equipItemToProd(item){
+function catalogItemToProd(item){
   const live=LIVE_EXTRA[item.sku];
-  if(live?.active===false)return null;
+  if(item.active===false||live?.active===false)return null;
   const rawSizes=live?.sizes??(item.sizes||[]).map(([label,upc,avail])=>({label,upc,avail:avail!==false}));
   const sizes=rawSizes.filter(s=>s?.label&&/^\d{12}$/.test(String(s.upc||''))&&upcOk(String(s.upc)));
   if(!sizes.some(s=>s.avail))return null;
@@ -2060,12 +2020,15 @@ function equipItemToProd(item){
   const sub=String(item.sub||'').replace(/\(1켤레\)/g,'').trim();
   const title=sub&&!base.includes(sub)?`${base} ${sub}`:base;
   const modelName=(item.img||'').split('/').pop().replace(/\.[^.]+$/,'').replace(/\++/g,' ').replace(/%27/g,"'");
-  return {
-    sku:item.sku,name:item.name,ko:title,_equip:true,_equipTitle:title,
-    modelName,subtitle:item.sub,colorLabel:item.color?.split('/')[0]||'',
-    price,originalPrice:orig>price?orig:null,active:live?.active,
-    nikeUrl:live?.pdpUrl||live?.nikeUrl||item.pdp,imageUrl:item.img,kw:item.kw,sizes,tag:''
-  };
+  const product={sku:item.sku,name:item.name,modelName,subtitle:item.sub,
+    colorLabel:item.color?.split('/')[0]||'',price,originalPrice:orig>price?orig:null,active:live?.active,
+    nikeUrl:live?.pdpUrl||live?.nikeUrl||item.pdp,imageUrl:item.img,kw:item.kw,sizes};
+  // Event cards show the whole size run, even when sourced from a size collection.
+  if(item.small||item.big){
+    const preferred=sizes.find(s=>s.avail&&(item.small||item.big).includes(s.label));
+    return {...product,ko:base,_prefSz:preferred?.label,tag:preferred?(item.small?'≤235 mm':'295+ mm'):''};
+  }
+  return {...product,ko:title,_equip:true,_equipTitle:title,tag:''};
 }
 
 function af1ItemToProd(a){
@@ -2130,93 +2093,39 @@ const THEMES={
   winter:{names:['겨울','Winter','冬季','冬'],match:/방한|기모|겨울|보온|패딩|쿠션|삭스|포스|백팩/}
 };
 const koreaDate=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'});
-const WAVE_PLAN=[
-  {id:'W1',start:'2026-12-26',end:'2027-01-08',chips:['295+','235-','af1'],
-    goal:['DSIS 제안 5회 연습','Practice 5 DSIS offers','练习 5 次 DSIS 推荐','DSISのご提案を5回練習'],
-    note:'품절 사이즈 복구 · 295+ · 235− · AF1',
-    line:['이 사이즈는 지금 매장에 없어요. 무료배송 되는지 확인해 드릴까요?','This size is out of stock here. May I check free delivery for you?','店内暂时没有这个尺码。需要帮您查看能否免费配送吗？','こちらのサイズは店頭にございません。送料無料でお届けできるか確認いたしましょうか。']},
-  {id:'W2',start:'2027-01-09',end:'2027-01-22',chips:['top5','recommended','footwear','apparel','equipment','kids'],
-    goal:['PAD 선제안 2회','Offer the tablet twice','主动推荐平板选购 2 次','タブレットでのご案内を2回'],
-    note:'오늘의 추천 · TOP 5 · 대기 2팀이면 60초 내 우회 · 결제 직전 재조회',
-    line:['오늘의 추천 상품을 패드로 보여 드릴까요?','May I show you today’s picks on the tablet?','可以用平板为您展示今天的推荐吗？','本日のおすすめをタブレットでご覧になりますか。']},
-  {id:'W3',start:'2027-01-23',end:'2027-02-05',chips:['장갑','비니','양말','러닝','equipment','apparel','footwear'],
-    goal:['계절 스포츠 · 장비·의류·신발','Winter sports essentials','冬季运动装备、服装与鞋款','冬のスポーツ用品・ウェア・シューズ'],
-    note:'겨울 방한용품 · 러닝 의류와 신발 안내',
-    line:['겨울 러닝에 필요한 장갑과 비니도 함께 보여 드릴까요?','May I show you gloves and beanies for winter runs?','需要看看冬季跑步用的手套和针织帽吗？','冬のランニング用の手袋やビーニーもご覧になりますか。']},
-  {id:'LUN',start:'2027-02-06',end:'2027-02-09',chips:['kids','recommended','footwear','apparel','equipment','양말'],
-    goal:['설날 연휴 · 목표 미부여','Seollal · No targets','春节假期 · 不设目标','旧正月休み・目標設定なし'],
-    note:'설 선물 · 가족과 키즈 인기 컬러 무료배송 안내 · 혼잡 시 60초 우회',
-    line:['설 선물도 원하시는 색상으로 무료배송이 가능한지 확인해 드릴까요?','May I check free delivery for your family’s gift in the color you prefer?','需要帮您查询新春礼物喜欢的颜色能否免费配送吗？','ご家族への贈り物をご希望の色で無料配送できるか確認いたしましょうか。']},
-  {id:'W4',start:'2027-02-10',end:'2027-02-19',chips:['양말','장갑·비니','recommended','235-','295+','af1','RUNNING','ACG','GORE-TEX'],
-    goal:['4인 1조 키워드 미션','Keyword teams of four','四人一组关键词任务','4人1組のキーワードミッション'],
-    note:'조별 키워드로 상품 확인 · 숫자는 현재 목록의 상품 수',
-    line:['찾으시는 용도에 맞는 상품을 함께 확인해 드릴까요?','May I help you find something for your activity?','需要帮您查找适合您运动的商品吗？','用途に合う商品を一緒にお探ししましょうか。']},
-  {id:'W5',start:'2027-02-20',end:'2027-03-05',chips:['top5','recommended','footwear','apparel','equipment','kids'],
-    goal:['내 루틴 1개 유지','Keep one routine','保持一个习惯','習慣を一つ継続'],
-    note:'습관 유지 · 3/1 삼일절 직후 점검',
-    line:['원하시는 사이즈와 색상으로 주문할 수 있는지 확인해 드릴까요?','May I check whether we can order your size and color?','需要帮您查询喜欢的尺码和颜色能否订购吗？','ご希望のサイズと色で注文できるか確認いたしましょうか。']}
+// Ordered editorial preferences only. Stock, price and barcodes come from the current feeds.
+const EVENT_WAVES=[
+  {id:'W1',start:'2026-12-26',end:'2027-01-08',names:['사이즈 추천','Size picks','尺码推荐','サイズ別'],
+    footwear:['CW2288-111','DD8959-100','FQ7262-403','IO4862-300','DV5456-106','HM6803-116','IF2894-002'],
+    apparel:['FN3860-010','IZ4051-015','FD3004-010','IX1935-063','HJ2253-010','FD3008-010'],
+    equipment:['SX7664-100','DD0559-010','IZ7440-480','SX7676-100','II5121-082']},
+  // W2 follows the live TOP list and the first available styles for each audience.
+  {id:'W2',start:'2027-01-09',end:'2027-01-22',names:['인기 추천','Top picks','热门推荐','人気商品']},
+  {id:'W3',start:'2027-01-23',end:'2027-02-05',names:['겨울 스포츠','Winter sport','冬季运动','冬のスポーツ'],
+    footwear:['DR8882-100','IO1877-200','HQ7002-005','CJ9179-200','FQ7262-403','IQ0456-100','HM6804-500','IM9467-003'],
+    apparel:['FZ0635-010','IR2247-010','IZ8072-010','IF5888-100','IZ7619-010','FN3732-010','FD3004-010'],
+    equipment:['HM6831-082','HV7024-633','SX7664-010','DX7066-091','HA2829-023','II5122-012','HF0547-011']},
+  {id:'LUN',start:'2027-02-06',end:'2027-02-09',names:['설 선물 추천','Seollal gifts','新春好礼','旧正月ギフト'],
+    footwear:['DH2920-111','IO4244-500','CJ9179-200','IF2894-002','HM6804-500','CW2288-111','BQ5485-700'],
+    apparel:['FD3004-010','IF5888-100','FN3860-010','FD3008-010','IX1935-063','IZ4051-015'],
+    equipment:['IV4315-010','II5121-529','HV9435-101','IB4376-320','SX7664-964','HJ4186-010']},
+  {id:'W4',start:'2027-02-10',end:'2027-02-19',names:['테마별 추천','Style picks','主题推荐','テーマ別'],
+    footwear:['IQ1394-001','CJ9179-200','FQ7262-403','IO4244-500','IO7932-002','DD8959-100','DH2920-111'],
+    apparel:['IR2247-010','IZ7619-010','HJ2253-010'],
+    equipment:['FB3341-017','FZ6793-236','JA1041-012','IZ2744-300','JA3424-010','SX7664-010','HF0547-011']},
+  {id:'W5',start:'2027-02-20',end:'2027-03-05',names:['데일리 추천','Everyday','日常精选','定番商品'],
+    footwear:['HM6803-005','CW2288-111','CZ0270-103','FN0228-001','IM9467-003','DV5456-106'],
+    apparel:['FN3860-010','FN3732-010','IZ4051-015','FD3008-010','HV4099-010','HJ2253-010'],
+    equipment:['DD0559-010','SX7664-010','IB4376-320','HJ4186-010','IB4394-010']}
 ];
-const waveParam=new URLSearchParams(location.search).get('wave');
-const wavePreview=WAVE_PLAN.find(w=>w.id===waveParam);
-function waveFilter(key){
-  if(CATS.includes(key)||['kids','recommended','top5'].includes(key))return null;
-  return ['295+','235-','af1'].includes(key)?[key,'']:['all',key];
-}
-let waveSource;
-function setWaveOpen(open){
-  $('#waveToggle').setAttribute('aria-expanded',open);
-  $('#waveBody').inert=!open;
-  waveSource=null;
-  if(open){
-    $('#scroll').scrollTop=0;
-    renderWave(true);
-  }
-}
-function renderWave(retry=false){
-  const toggle=$('#waveToggle'),body=$('#waveBody');
-  const prep=!wavePreview&&currentDay<WAVE_PLAN[0].start;
-  const wave=wavePreview||(prep?WAVE_PLAN[0]:WAVE_PLAN.find(w=>w.start<=currentDay&&currentDay<=w.end));
-  toggle.hidden=!wave||!!collection;
-  if(toggle.hidden){if(!body.inert)setWaveOpen(false);return}
-  const {id,start,end,goal,line,note,chips}=wave;
-  const tomorrow=prep&&currentDay==='2026-12-25';
-  const teams=id==='W3'&&(wavePreview||currentDay>='2027-02-03');
-  const md=date=>date.slice(5).replace('-','/');
-  fill(toggle.querySelector('b'),tomorrow?'D-1':id);
-  const alert=teams?' · '+local('W4 준비','W4 prep','W4 准备','W4 準備'):'';
-  fill(toggle.querySelector('small'),(tomorrow?'W1 · ':'')+md(start)+' – '+md(end)+alert);
-  fill(toggle.querySelector('strong'),prep?local(tomorrow?'내일 · DSIS 제안 5회 연습':'DSIS 제안 준비','DSIS practice preview','DSIS 推荐预习','DSISのご提案の準備'):local(...goal));
-  if(body.inert)return;
-  // Size and color selections reuse the same search results until the stock snapshot changes.
-  const source=[currentDay,lang,cat,data,...Object.values(catalogs).map(c=>c.items)];
-  if(waveSource?.every((v,i)=>v===source[i]))return;
-  waveSource=source;
-  $('#waveLine').textContent=local(...line);
-  $('#waveNote').textContent=teams?'겨울 방한용품 · 2/3~2/5 W4 사전 조 편성 및 키워드 뽑기':note;
-  const t=T();
-  const names={...t.tabs,...t.shelf,kids:t.gender.kids,'235-':'235−',af1:'AF1',러닝:t.sport.running,
-    장갑:local('장갑','Gloves','手套','手袋'),비니:local('비니','Beanies','针织帽','ビーニー'),
-    양말:local('양말','Socks','袜子','靴下'),'장갑·비니':local('장갑·비니','Gloves & beanies','手套和针织帽','手袋・ビーニー')};
-  fill($('#waveChips'),chips.map(key=>{
-    const filter=waveFilter(key);
-    let count,loading=false;
-    if(key==='recommended')count=eventPicks(productPool(cat),'all',eventThemes(currentDay)).length;
-    else if(filter){
-      const {items,kinds}=findProducts(...filter);
-      for(const k of kinds)if(!catalogs[k].items.length&&(retry||!catalogs[k].failed))loadCatalog(k);
-      loading=kinds.some(k=>catalogs[k].pending&&!catalogs[k].items.length);
-      if(loading)waveSource=null;
-      count=items.length;
-    }
-    const badge=loading?'<small>…</small>':id==='W4'||count===0?'<small>'+count+'</small>':'';
-    return `<button class="pill" type="button" data-wave="${key}" ${count===0?'disabled':''}>${esc(names[key]||key)}${badge}</button>`;
-  }).join(''));
-}
-function openWaveChip(key){
-  const filter=waveFilter(key);
-  if(filter)return openSearch(...filter);
-  setWaveOpen(false);
-  select(0,CATS.includes(key)?key:cat,key==='recommended'?key:'top5',{reset:true,gender:key==='kids'?'kids':'all'});
+const previewId=new URLSearchParams(location.search).get('wave');
+const eventPreview=EVENT_WAVES.find(w=>w.id===previewId);
+const eventWave=day=>eventPreview||EVENT_WAVES.find(w=>w.start<=day&&day<=w.end);
+function eventCatalogs(wave,c){
+  if(!wave)return [];
+  if(c==='footwear'&&['W3','W4'].includes(wave.id))return ['big','small'];
+  if(c==='equipment')return ['equip'];
+  return [];
 }
 function eventThemes(day=koreaDate.format(new Date()),weather=data.weather||{}){
   const md=Number(day.slice(5).replace('-',''));
@@ -2241,7 +2150,7 @@ const interests={
   women:/트렌드|스웨이드|레깅스|힙색|슬림|프리미엄/,
   kids:/등교|활동|주니어|미니|후디/
 };
-function eventPicks(pool,g,keys){
+function eventPicks(pool,g,keys,preferred=[]){
   const guide=GENDER_FINDER.equipment[g]?.moods;
   function score(p){
     const text=[p.name,p.ko,p.tag,p.subtitle,p.colorLabel].join(' ');
@@ -2250,7 +2159,8 @@ function eventPicks(pool,g,keys){
     const bonus=featured>=0?guide.length-featured:0;
     return keys.reduce((n,key,i)=>n+(THEMES[key].match.test(text)?5-i:0),fit+bonus);
   }
-  const sorted=pool.map(p=>({p,score:score(p)})).sort((a,b)=>b.score-a.score).map(x=>x.p);
+  const defaults=pool.map(p=>({p,score:score(p)})).sort((a,b)=>b.score-a.score).map(x=>x.p);
+  const sorted=[...new Map([...preferred,...defaults].map(p=>[p.sku,p])).values()];
   // Show different styles before offering another color of the same style.
   const models=new Set();
   const styles=sorted.filter(p=>{
@@ -2259,7 +2169,46 @@ function eventPicks(pool,g,keys){
     models.add(model);
     return true;
   });
-  return [...styles,...sorted.filter(p=>!styles.includes(p))].slice(0,5);
+  const picks=[...styles,...sorted.filter(p=>!styles.includes(p))].slice(0,5);
+  // If only a few styles remain, a second color may already have its own card.
+  return picks.map(p=>eventProduct({...p,_eventPeers:picks.filter(x=>x!==p).map(x=>x.sku)}));
+}
+
+const matchesGender=(p,c,g)=>g==='all'||genderOf(p)===g||
+  (c==='equipment'&&g!=='kids'&&genderOf(p)==='unisex');
+const eventStock=p=>p?.price>0&&p.active!==false&&(!p.status||p.status==='ACTIVE')&&p.sizes?.some(scannable);
+const eventProduct=p=>({...p,sizes:p.sizes.map(s=>({...s,avail:scannable(s)}))});
+const eventColor=(p,sku)=>!p._eventPeers.includes(sku)&&eventStock(LIVE_EXTRA[sku]);
+function eventShelf(c,pool,g){
+  if(!data.extra)return [];
+  const wave=eventWave(currentDay),keys=eventThemes(currentDay);
+  // Embedded examples can predate a sell-out. Use only confirmed, scannable styles.
+  const live=pool.filter(p=>eventStock(LIVE_EXTRA[p.sku])&&
+    !(wave?.id==='W4'&&/skims|스킴스/i.test([p.name,p.ko,p.subtitle].join(' '))));
+  if(!wave)return eventPicks(live,g,keys);
+  const bySku=new Map(live.map(p=>[p.sku,p]));
+  for(const kind of eventCatalogs(wave,c)){
+    for(const item of catalogs[kind].items){
+      // The kids equipment pool can have only four styles. Fill from everyday kids essentials.
+      const kids=/키즈|주니어/.test(item.sub);
+      const pad=kind==='equip'&&g==='kids'&&kids&&live.length<5&&['bag','socks'].includes(item.cat);
+      if((!pad&&!wave[c]?.includes(item.sku))||bySku.has(item.sku))continue;
+      if(LIVE_EXTRA[item.sku]&&!eventStock(LIVE_EXTRA[item.sku]))continue;
+      const p=catalogItemToProd(item);
+      if(!eventStock(p))continue;
+      if(kids)p.gender='kids';
+      if(!matchesGender(p,c,g))continue;
+      bySku.set(p.sku,p);
+      if(pad)live.push(p);
+    }
+  }
+  let preferred;
+  if(wave.id==='W2'){
+    const top=data[c].map(p=>bySku.get(p.sku)).filter(Boolean);
+    const audience=['men','women','kids'].map(group=>live.find(p=>genderOf(p)===group));
+    preferred=[top[0],...audience,...top].filter(Boolean);
+  }else preferred=wave[c].map(sku=>bySku.get(sku)).filter(Boolean);
+  return eventPicks(live,g,keys,preferred);
 }
 
 // One history entry per displayed category and gender per visit. Renders never shift history.
@@ -2318,9 +2267,8 @@ function visibleList(c=cat){
     return AF1_CATALOG.items.filter(a=>genderFilter==='all'||a.g===genderFilter).map(af1ItemToProd).filter(orderable);
   }
   const g=genderFilter;
-  const pool=productPool(c).filter(p=>g==='all'||genderOf(p)===g||
-    (c==='equipment'&&g!=='kids'&&genderOf(p)==='unisex'));
-  if(shelfMode==='recommended')return eventPicks(pool,g,eventThemes(currentDay));
+  const pool=productPool(c).filter(p=>matchesGender(p,c,g));
+  if(shelfMode==='recommended')return eventShelf(c,pool,g);
   if(g==='kids'){
     const rank=new Map(KIDS_DATA[c].map((p,i)=>[p.sku,i]));
     pool.sort((a,b)=>(rank.get(a.sku)??Infinity)-(rank.get(b.sku)??Infinity));
@@ -2332,8 +2280,11 @@ const baseCur=()=>{const list=visibleList();return list[idx]||list[0]};
 function cur(b=baseCur()){
   if(!b||!varSku||varSku===b.sku)return b;
   if(b.variants)return b.variants.find(p=>p.sku===varSku)||b;
+  if(b._eventPeers&&!eventColor(b,varSku))return b;
   const sw=colorsFor(b).find(x=>x[0]===varSku);
-  return sw?colorProduct(b,sw):b;
+  if(!sw)return b;
+  const selected=colorProduct(b,sw);
+  return b._eventPeers?eventProduct(selected):selected;
 }
 function colorProduct(b,sw){
   const l=LIVE_EXTRA[sw[0]];
@@ -2361,6 +2312,7 @@ function availableColors(p,list){
   return colorsFor(p).filter(([sku,,,,,sizes])=>{
     if(sku===p.sku)return true;
     const live=LIVE_EXTRA[sku];
+    if(p._eventPeers)return eventColor(p,sku);
     return live?orderable(live):!!sizes&&orderable({sizes:Z(sizes)});
   });
 }
@@ -2689,7 +2641,11 @@ if(window.ResizeObserver)new ResizeObserver(revealSizeColor).observe(colorStrip)
 
 function render(){
   currentDay=koreaDate.format(new Date());
-  renderWave();
+  const wave=!collection&&shelfMode==='recommended'&&eventWave(currentDay);
+  $('#eventTheme').textContent=wave?local(...wave.names):'';
+  if(wave&&location.protocol!=='file:'){
+    for(const kind of eventCatalogs(wave,cat))if(!catalogs[kind].failed)loadCatalog(kind);
+  }
   const list=visibleList();
   if(!$('#attract').open)recordExposure(list);
   if(idx>=list.length)idx=0;
@@ -2789,7 +2745,11 @@ function render(){
   }else{
     cards._list=null;
     const source=catalogs[collection];
-    if(source&&!source.items.length){
+    if(!collection&&shelfMode==='recommended'&&!data.extra){
+      const message=local('재고를 확인하려면 새로고침해 주세요.','Refresh to check stock.','请刷新以查看库存。','再読み込みして在庫をご確認ください。');
+      fill($('.dock .cta'),`<span class="cta-label">${message}</span>`);
+      fill(cards,`<div class="empty-g" role="status">${message}</div>`);
+    }else if(source&&!source.items.length){
       const retry=!source.pending;
       const message=retry?local('목록을 불러오지 못했습니다.','Couldn’t load styles.','加载失败。','読み込めませんでした。'):
         local('불러오는 중…','Loading…','加载中…','読み込み中…');
@@ -2929,12 +2889,12 @@ function setCollection(next,filter='all'){
   szOf=null;
   $('#cards').scrollTop=$('#scroll').scrollTop=0;
 }
-function select(i,c=cat,m=shelfMode,{reset=false,gender='all'}={}){
+function select(i,c=cat,m=shelfMode,{reset=false}={}){
   sizePress?.cancel();
   // across categories or shelves, follow the thumb
   const dir=(c!==cat?CATS.indexOf(c)-CATS.indexOf(cat):m!==shelfMode?(m==='recommended'?1:-1):i-idx)>=0?1:-1;
   if(c!==cat||m!==shelfMode)lastTap.i=-1; // a tap there is not half of a double tap here
-  if(reset||c!==cat){cat=c;genderFilter=gender;setCollection('');sportTab='running'}
+  if(reset||c!==cat){cat=c;genderFilter='all';setCollection('');sportTab='running'}
   shelfMode=m;idx=i;varSku=null;
   if(!reset){
     const g=activeFinder().moods.findIndex(x=>x[1]===baseCur()?.sku);
@@ -3094,7 +3054,6 @@ const sNorm=s=>String(s||'').toLowerCase().normalize('NFC').replace(/[\s\-_.'’
 const SEARCH_GROUPS=SEARCH_ALIAS.map(g=>g.map(sNorm));
 const searchVariants=tok=>{const out=new Set([tok]);SEARCH_GROUPS.forEach(g=>g.forEach(k=>{if(tok.includes(k))g.forEach(a=>out.add(tok.split(k).join(a)))}));return[...out]};
 function searchTokens(q){
-  if(q?.trim()==='장갑·비니')return [[...searchVariants('장갑'),...searchVariants('비니')]];
   const raw=String(q||'').toLowerCase().split(/\s+/).filter(Boolean),out=[];
   for(let i=0;i<raw.length;i++){
     const pair=i+1<raw.length?sNorm(raw[i]+raw[i+1]):'';
@@ -3186,7 +3145,7 @@ function searchColors({p,c,mode}){
     if(!ref?.name||!ref.sub||!ref.pdp?.endsWith('/'+ref.sku))return [];
     const base=ref.pdp.slice(0,-ref.sku.length);
     return items.filter(item=>item.name===ref.name&&item.sub===ref.sub&&item.pdp===base+item.sku)
-      .map(equipItemToProd).filter(v=>v&&orderable(v));
+      .map(catalogItemToProd).filter(v=>v&&orderable(v));
   }
   if(c!=='footwear')return [];
   const small=+p._prefSz<=235;
@@ -3226,33 +3185,38 @@ function moreResults(targetCount=0){
   $('#moreResults').hidden=start+chunk.length>=results.length;
   $('#moreResults').textContent=local('더 보기','Show more','加载更多','もっと見る');
 }
-// The wave counts use the same aliases, availability rules and SKU deduplication as Search.
-function findProducts(filter,q){
+function search(preserveView=false){
+  const prevScroll=preserveView?$('#searchDlg').scrollTop:0;
+  const prevRendered=preserveView?$('#sres').childElementCount:0;
+  const q=$('#sq').value.trim();
   const size=q.match(SIZE_QUERY);
-  const mode=filter==='af1'?'af1':size?.[1]||(/빅사이즈/.test(q)?'295+':filter);
+  const mode=sFilter==='af1'?'af1':size?.[1]||(/빅사이즈/.test(q)?'295+':sFilter);
+  press($('#sfilters'),$$('#sfilters button').findIndex(b=>b.dataset.sf===mode));
   const small=['235-','220','225','230','235'].includes(mode);
   const kind=mode==='all'||mode==='af1'?mode:small?'small':'big';
   const tokens=searchTokens(mode==='af1'?q:q.replace(size?.[0]||'',' ').replace('빅사이즈',''));
   const matches=p=>textMatch([ko(p),p.name,p.modelName,p.subtitle,p.sku,p.tag,p.kw].join(' '),tokens);
   const seen=new Set();
-  const items=[];
+  results=[];
   function add(p,c,from=''){
     if(!p||seen.has(p.sku)||!matches(p))return;
     seen.add(p.sku);
-    items.push({p,c,from,mode});
+    results.push({p,c,from,mode});
   }
   if(kind==='all'){
     for(const {p,c} of allItems())add(p,c,T().tabs[c]);
   }
   const kinds=kind==='all'?(tokens.length?['af1','small','big','equip']:[]):[kind];
+  resultsKind=new Set(kinds);
   for(const k of kinds){
     const catalog=catalogs[k];
+    if(!catalog.items.length&&!catalog.pending&&!catalog.failed)loadCatalog(k);
     for(const item of catalog.items){
       if(k==='af1'){
         const p=af1ItemToProd(item);
         if(orderable(p))add(p,'footwear');
       }else if(k==='equip'){
-        const p=equipItemToProd(item);
+        const p=catalogItemToProd(item);
         if(p)add(p,'equipment');
       }else{
         const p=sizeProduct(item,kind==='all'?(k==='small'?'235-':'295+'):mode);
@@ -3260,17 +3224,6 @@ function findProducts(filter,q){
       }
     }
   }
-  return {items,mode,kind,kinds,small};
-}
-function search(preserveView=false){
-  const prevScroll=preserveView?$('#searchDlg').scrollTop:0;
-  const prevRendered=preserveView?$('#sres').childElementCount:0;
-  const q=$('#sq').value.trim();
-  const {items,mode,kind,kinds,small}=findProducts(sFilter,q);
-  press($('#sfilters'),$$('#sfilters button').findIndex(b=>b.dataset.sf===mode));
-  results=items;
-  resultsKind=new Set(kinds);
-  for(const k of kinds)if(!catalogs[k].failed)loadCatalog(k);
   const meta=$('#smeta'),catalog=catalogs[kind];
   const loadingAny=kinds.some(k=>catalogs[k]?.pending&&!catalogs[k].items.length);
   const failedAny=kinds.some(k=>catalogs[k]?.failed&&!catalogs[k].items.length);
@@ -3477,7 +3430,6 @@ function rewindLayers(){
   if(returningHome&&!ignorePop)history.go(-depth);
 }
 function goHome(){
-  setWaveOpen(false);
   // Close topmost first. Detach queued close events before traversing all our entries at once.
   navStack.length=0;
   for(const dlg of $$('dialog[open],dialog[data-nav-seq]').reverse()){
@@ -3568,7 +3520,6 @@ document.addEventListener('pointercancel',()=>{lastTap.i=-1});
 const ACT={
   attract(){
     clearTimeout(idleT);
-    setWaveOpen(false);
     if(attractDialog.open){
       const frame=$('#lookbookFrame');
       if(frame&&!frame.hidden)frame.contentWindow.postMessage({type:'dsis:lookbook:reset'},location.origin);
@@ -3606,7 +3557,6 @@ const ACT={
   },
   lang(){if(!$('#langDlg').open){$('#langDlg').showModal();pushLayer($('#langDlg'))}},
   home:goHome,
-  wave(){setWaveOpen($('#waveBody').inert)},
   search(){openSearch()},
   searchAll(){$('#sq').value=$('#sq').value.replace(SIZE_QUERY,' ').replace('빅사이즈','').trim();setFilter('all')},
   restoreSearch(){if(lastSearch?.q){$('#sq').value=lastSearch.q;setFilter(lastSearch.filter||'all');$('#sq').focus()}},
@@ -3626,7 +3576,6 @@ document.addEventListener('click',e=>{
   }
   const d=t.dataset;
   if(d.act)ACT[d.act](t);
-  else if(d.wave)openWaveChip(d.wave);
   else if(d.setlang){lang=d.setlang;applyLang();$('#langDlg').close()}
   else if(d.bcSku)switchBarcodeColor(d.bcSku);
   else if(d.sz){
@@ -4150,9 +4099,9 @@ async function loadCatalog(kind,force=false){
   }catch{catalog.failed=true}
   finally{
     catalog.pending=false;
-    if(collection===kind||(kind==='af1'&&cat==='footwear'&&!collection&&!$('#bc').open))render();
+    const eventUpdate=shelfMode==='recommended'&&eventCatalogs(eventWave(currentDay),cat).includes(kind);
+    if(collection===kind||(!collection&&!$('#bc').open&&(eventUpdate||(kind==='af1'&&cat==='footwear'))))render();
     else if(!collection&&cat==='footwear'&&activeFinder()===SPORT_FINDER[sportTab])fill($('#reco'),reco(activeFinder(),true));
-    if(!$('#waveBody').inert)renderWave();
     if($('#searchDlg').open&&!$('#bc').open&&resultsKind.has(kind))search(true);
   }
 }
@@ -4164,7 +4113,7 @@ async function silentSync(){
   lastAutoSync=Date.now();
   loadCatalog('big',true);
   loadCatalog('equip',true);
-  if(catalogs.small.items.length)loadCatalog('small',true);
+  if(catalogs.small.items.length||eventCatalogs(eventWave(currentDay),'footwear').includes('small'))loadCatalog('small',true);
   try{
     const [live]=await Promise.all([liveTop5(),loadCatalog('af1',true)]);
     if(!live)return;
