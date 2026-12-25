@@ -1,5 +1,5 @@
 /* Yongin DSIS kiosk shell. Same-origin GET only. Not registered from file://. */
-const CACHE = 'yongin-dsis-v96-shell';
+const CACHE = 'yongin-dsis-v97-shell';
 // own cache: every sync renames CACHE, and the cutouts/lookbooks must survive that.
 const HD_CACHE = 'yongin-dsis-hd-v59';
 const CATALOGS = ['nike_kr_smallsize_catalog.json', 'nike_kr_bigsize_catalog.json', 'nike_kr_af1_catalog.json', 'nike_kr_equipment_catalog.json'];
@@ -28,12 +28,19 @@ const CATALOG_CUTOUTS = [
   ...['CW2288-111', 'CW2288-001', 'HJ1102-001', 'IB1873-008',
       'IO4244-500', 'HM6803-005', 'CJ9179-200', 'DR8882-100', 'CZ0270-103',
       'HM6804-500', 'IF2894-002', 'IM9467-003', 'IO4862-300', 'FV5552-125',
-      'IM5811-102', 'IO4244-201', 'II7406-002']
+      'IM5811-102', 'IO4244-201', 'II7406-002',
+      'IO1877-200', 'HQ7002-005', 'IQ0456-100', 'IQ1394-001', 'IO7932-002']
     .map(sku => './assets/hd/' + sku + '-1200.webp'),
   // Remaining sport guides and rotating home shoes available without live stock.
   ...['IO1485-102', 'HJ4564-100', 'IB4469-102', 'FD6574-121', 'FZ2155-121', 'IF7052-103',
       'IH7421-100', 'IO1745-600', 'IO8110-600', 'IO8206-300', 'HJ1875-010', 'IV5066-001',
-      'FD2722-002', 'FQ7262-403', 'IX3952-200', 'FN0228-001', 'DV5456-106', 'DH2920-111', 'DH2920-001']
+      'FD2722-002', 'FQ7262-403', 'IX3952-200', 'FN0228-001', 'DV5456-106', 'DH2920-111', 'DH2920-001',
+      // Event Picks, including filtered and default shelves.
+      'HM6803-116', 'DD8959-100', 'FZ7372-200', 'BQ5485-700', 'IH4498-101', 'IH4491-101',
+      'II5121-082', 'IB4376-320', 'FN4173-010', 'SX7676-100', 'SX7664-010', 'DD0559-010',
+      'SX6910-010', 'IZ7440-480', 'II5121-529', 'SX7664-964', 'SX7664-100',
+      'CT3011-100', 'HM6831-082', 'HV7024-633', 'DX7066-091', 'HA2829-023', 'II5122-012',
+      'HF0547-011', 'HV9435-101', 'FB3341-017', 'FZ6793-236', 'JA1041-012', 'IZ2744-300', 'JA3424-010']
     .map(sku => './assets/hd/' + sku + '.webp'),
   './assets/hd/IB1873-008.webp',
   './assets/hd/catalog-CT8012-900.webp',
@@ -52,6 +59,13 @@ const CATALOG_CUTOUTS = [
   './assets/hd/catalog-IU7360-002.webp',
   './assets/hd/catalog-IZ1800-200.webp'
 ];
+// These paths previously served models. Revalidate them in the persistent HD cache on upgrade.
+const REVISED_CUTOUTS = [
+  'IZ8072-010', 'IF5888-100', 'FN3860-010', 'HV4099-010', 'FB7933-010', 'FN3732-010',
+  'FZ0635-010', 'IX1935-063', 'IZ4051-015', 'IR2247-010', 'IM8162-010', 'HJ2253-010',
+  'FD3000-010', 'FD3004-010', 'FD3008-010', 'FD3006-010', 'IZ7619-010', 'HV4099-100',
+  'FN3732-063', 'IX1935-001', 'IB4394-010', 'FD7544-010', 'DN2555-010', 'IV4315-010', 'HJ4186-010'
+].map(sku => './assets/hd/' + sku + '.webp');
 const CUTOUTS = [
   // Refresh Journey Run in place without discarding other cached cutouts.
   new Request('./assets/hd/FN0228-113.webp', {cache: 'reload'}),
@@ -80,6 +94,7 @@ async function installShell() {
   await Promise.all([shell.addAll(SHELL), photos.addAll(CUTOUTS)]);
   // Gallery files can arrive separately. One missing photo must not block activation.
   await Promise.allSettled([
+    ...REVISED_CUTOUTS.map(path => photos.add(new Request(path, {cache: 'no-cache'}))),
     ...CATALOG_CUTOUTS.map(async path => {
       if (!await photos.match(path)) await photos.add(path);
     }),
