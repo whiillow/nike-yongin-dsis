@@ -1156,6 +1156,40 @@ dialog{scrollbar-width:none}
     position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px)
   }
 }
+/* The guide shares the banner's grid cell so the shelf and sizes stay in place. */
+#waveToggle{flex:none;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:0 10px;height:42px;margin-left:auto;padding:4px 14px 4px 6px;text-align:left;line-height:1.2;letter-spacing:-.02em}
+#waveToggle:not([hidden])+.tools{margin-left:0}
+#waveToggle b{grid-row:1/3;min-width:34px;padding:7px 6px;border-radius:99px;background:linear-gradient(#38383d,#111);color:#fff;font-size:12px;text-align:center}
+#waveToggle small{font-size:10.5px;font-weight:700;color:var(--t2);letter-spacing:.02em}
+#waveToggle strong{font-size:13px}
+#waveToggle::after{content:"";grid-area:1/3/3/4;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .25s var(--ease)}
+#waveToggle[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+#waveToggle[aria-expanded=true]{background:var(--selection-glass);box-shadow:var(--selection-glass-compact)}
+.hero-banner{display:grid;grid-template-columns:minmax(0,1fr) auto}
+.hero-copy,.hero-benefits{grid-area:1/1;transition:opacity .2s var(--ease)}
+.hero-benefits{grid-column:2}
+.hero-banner:has(#waveBody:not([inert])) :is(.hero-copy,.hero-benefits){opacity:0;visibility:hidden}
+#waveBody{grid-area:1/1/2/-1;display:grid;grid-template-rows:1fr;transition:grid-template-rows .28s var(--ease),opacity .22s var(--ease),transform .28s var(--ease)}
+#waveBody[inert]{grid-template-rows:0fr;opacity:0;transform:translateY(-5px)}
+#waveBody>div{min-height:0;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;gap:3px 16px}
+#waveLine{font-size:16px;letter-spacing:-.025em;overflow-wrap:anywhere}
+#waveNote{color:#ffac78;font-size:13px;font-weight:700}
+#waveChips{display:flex;flex-wrap:wrap;gap:6px 7px;width:100%;padding-block:3px}
+#waveChips button{position:relative;min-width:44px;height:36px;padding:2px 13px 0;font-size:13px;font-weight:750;color:var(--ink)}
+#waveChips button::after{content:"";position:absolute;inset:-3px 0}
+#waveChips button:focus-visible{outline:2px solid #ffac78;outline-offset:-2px}
+#waveChips button:disabled{opacity:.55;cursor:default}
+#waveChips small{margin-left:6px;color:var(--t2);font-weight:600}
+#waveBody p{font-size:12px;color:#d1d1d6}
+@media(max-width:699px){
+  .top:has(#waveToggle:not([hidden])){height:auto;flex-wrap:wrap;row-gap:5px;padding-bottom:6px}
+  #waveToggle{order:4;width:100%}
+  #waveToggle:not([hidden])+.tools{margin-left:auto}
+  .hero-banner{column-gap:0}
+  #waveBody>div{row-gap:6px}
+  #waveLine{font-size:15px}
+  #waveChips button{height:40px;padding-inline:10px}
+}
 </style>
 </head>
 <body>
@@ -1165,6 +1199,7 @@ dialog{scrollbar-width:none}
       <div class="lockup"><svg viewBox="0 7.800 24 8.400" aria-hidden="true"><path d="M24 7.8L6.442 15.276c-1.456.616-2.679.925-3.668.925-1.12 0-1.933-.392-2.437-1.177-.317-.504-.41-1.143-.28-1.918.13-.775.476-1.6 1.036-2.478.467-.71 1.232-1.643 2.297-2.8a6.122 6.122 0 00-.784 1.848c-.28 1.195-.028 2.072.756 2.632.373.261.886.392 1.54.392.522 0 1.11-.084 1.764-.252L24 7.8z"/></svg>NIKE YONGIN</div>
       <span class="ctx-pill"></span>
       <time id="clock"></time>
+      <button type="button" class="pill" id="waveToggle" data-act="wave" aria-expanded="false" aria-controls="waveBody" hidden><b></b><small></small><strong></strong></button>
       <div class="tools">
         <button type="button" class="pill home-btn" data-act="home"></button>
         <button class="pill lang-btn" id="langBtn" data-act="lang" aria-label="언어 변경 Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a14.5 14.5 0 010 19M12 2.5a14.5 14.5 0 000 19"/></svg><span id="langCode">KR</span></button>
@@ -1183,6 +1218,14 @@ dialog{scrollbar-width:none}
         <div class="hero-benefits" aria-label="매장 주문 혜택">
           <span class="ben-chip ben-chip-free-lg">전 상품 무료배송</span>
 
+        </div>
+        <div id="waveBody" role="region" aria-labelledby="waveToggle" inert>
+          <div>
+            <strong id="waveLine"></strong>
+            <span id="waveNote" lang="ko"></span>
+            <div id="waveChips"></div>
+            <p lang="ko">화면에 보이는 가격으로 주문 · 무료배송 · 추가 할인·쿠폰은 NSO 사용 불가 · 교환 불가 · 반품은 정책에 따라 신청</p>
+          </div>
         </div>
       </div>
       <div class="seg tabs" id="tabs" role="group" aria-label="카테고리"></div>
@@ -2087,6 +2130,94 @@ const THEMES={
   winter:{names:['겨울','Winter','冬季','冬'],match:/방한|기모|겨울|보온|패딩|쿠션|삭스|포스|백팩/}
 };
 const koreaDate=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'});
+const WAVE_PLAN=[
+  {id:'W1',start:'2026-12-26',end:'2027-01-08',chips:['295+','235-','af1'],
+    goal:['DSIS 제안 5회 연습','Practice 5 DSIS offers','练习 5 次 DSIS 推荐','DSISのご提案を5回練習'],
+    note:'품절 사이즈 복구 · 295+ · 235− · AF1',
+    line:['이 사이즈는 지금 매장에 없어요. 무료배송 되는지 확인해 드릴까요?','This size is out of stock here. May I check free delivery for you?','店内暂时没有这个尺码。需要帮您查看能否免费配送吗？','こちらのサイズは店頭にございません。送料無料でお届けできるか確認いたしましょうか。']},
+  {id:'W2',start:'2027-01-09',end:'2027-01-22',chips:['top5','recommended','footwear','apparel','equipment','kids'],
+    goal:['PAD 선제안 2회','Offer the tablet twice','主动推荐平板选购 2 次','タブレットでのご案内を2回'],
+    note:'오늘의 추천 · TOP 5 · 대기 2팀이면 60초 내 우회 · 결제 직전 재조회',
+    line:['오늘의 추천 상품을 패드로 보여 드릴까요?','May I show you today’s picks on the tablet?','可以用平板为您展示今天的推荐吗？','本日のおすすめをタブレットでご覧になりますか。']},
+  {id:'W3',start:'2027-01-23',end:'2027-02-05',chips:['장갑','비니','양말','러닝','equipment','apparel','footwear'],
+    goal:['계절 스포츠 · 장비·의류·신발','Winter sports essentials','冬季运动装备、服装与鞋款','冬のスポーツ用品・ウェア・シューズ'],
+    note:'겨울 방한용품 · 러닝 의류와 신발 안내',
+    line:['겨울 러닝에 필요한 장갑과 비니도 함께 보여 드릴까요?','May I show you gloves and beanies for winter runs?','需要看看冬季跑步用的手套和针织帽吗？','冬のランニング用の手袋やビーニーもご覧になりますか。']},
+  {id:'LUN',start:'2027-02-06',end:'2027-02-09',chips:['kids','recommended','footwear','apparel','equipment','양말'],
+    goal:['설날 연휴 · 목표 미부여','Seollal · No targets','春节假期 · 不设目标','旧正月休み・目標設定なし'],
+    note:'설 선물 · 가족과 키즈 인기 컬러 무료배송 안내 · 혼잡 시 60초 우회',
+    line:['설 선물도 원하시는 색상으로 무료배송이 가능한지 확인해 드릴까요?','May I check free delivery for your family’s gift in the color you prefer?','需要帮您查询新春礼物喜欢的颜色能否免费配送吗？','ご家族への贈り物をご希望の色で無料配送できるか確認いたしましょうか。']},
+  {id:'W4',start:'2027-02-10',end:'2027-02-19',chips:['양말','장갑·비니','recommended','235-','295+','af1','RUNNING','ACG','GORE-TEX'],
+    goal:['4인 1조 키워드 미션','Keyword teams of four','四人一组关键词任务','4人1組のキーワードミッション'],
+    note:'조별 키워드로 상품 확인 · 숫자는 현재 목록의 상품 수',
+    line:['찾으시는 용도에 맞는 상품을 함께 확인해 드릴까요?','May I help you find something for your activity?','需要帮您查找适合您运动的商品吗？','用途に合う商品を一緒にお探ししましょうか。']},
+  {id:'W5',start:'2027-02-20',end:'2027-03-05',chips:['top5','recommended','footwear','apparel','equipment','kids'],
+    goal:['내 루틴 1개 유지','Keep one routine','保持一个习惯','習慣を一つ継続'],
+    note:'습관 유지 · 3/1 삼일절 직후 점검',
+    line:['원하시는 사이즈와 색상으로 주문할 수 있는지 확인해 드릴까요?','May I check whether we can order your size and color?','需要帮您查询喜欢的尺码和颜色能否订购吗？','ご希望のサイズと色で注文できるか確認いたしましょうか。']}
+];
+const waveParam=new URLSearchParams(location.search).get('wave');
+const wavePreview=WAVE_PLAN.find(w=>w.id===waveParam);
+function waveFilter(key){
+  if(CATS.includes(key)||['kids','recommended','top5'].includes(key))return null;
+  return ['295+','235-','af1'].includes(key)?[key,'']:['all',key];
+}
+let waveSource;
+function setWaveOpen(open){
+  $('#waveToggle').setAttribute('aria-expanded',open);
+  $('#waveBody').inert=!open;
+  waveSource=null;
+  if(open){
+    $('#scroll').scrollTop=0;
+    renderWave(true);
+  }
+}
+function renderWave(retry=false){
+  const toggle=$('#waveToggle'),body=$('#waveBody');
+  const prep=!wavePreview&&currentDay<WAVE_PLAN[0].start;
+  const wave=wavePreview||(prep?WAVE_PLAN[0]:WAVE_PLAN.find(w=>w.start<=currentDay&&currentDay<=w.end));
+  toggle.hidden=!wave||!!collection;
+  if(toggle.hidden){if(!body.inert)setWaveOpen(false);return}
+  const {id,start,end,goal,line,note,chips}=wave;
+  const tomorrow=prep&&currentDay==='2026-12-25';
+  const teams=id==='W3'&&(wavePreview||currentDay>='2027-02-03');
+  const md=date=>date.slice(5).replace('-','/');
+  fill(toggle.querySelector('b'),tomorrow?'D-1':id);
+  const alert=teams?' · '+local('W4 준비','W4 prep','W4 准备','W4 準備'):'';
+  fill(toggle.querySelector('small'),(tomorrow?'W1 · ':'')+md(start)+' – '+md(end)+alert);
+  fill(toggle.querySelector('strong'),prep?local(tomorrow?'내일 · DSIS 제안 5회 연습':'DSIS 제안 준비','DSIS practice preview','DSIS 推荐预习','DSISのご提案の準備'):local(...goal));
+  if(body.inert)return;
+  // Size and color selections reuse the same search results until the stock snapshot changes.
+  const source=[currentDay,lang,cat,data,...Object.values(catalogs).map(c=>c.items)];
+  if(waveSource?.every((v,i)=>v===source[i]))return;
+  waveSource=source;
+  $('#waveLine').textContent=local(...line);
+  $('#waveNote').textContent=teams?'겨울 방한용품 · 2/3~2/5 W4 사전 조 편성 및 키워드 뽑기':note;
+  const t=T();
+  const names={...t.tabs,...t.shelf,kids:t.gender.kids,'235-':'235−',af1:'AF1',러닝:t.sport.running,
+    장갑:local('장갑','Gloves','手套','手袋'),비니:local('비니','Beanies','针织帽','ビーニー'),
+    양말:local('양말','Socks','袜子','靴下'),'장갑·비니':local('장갑·비니','Gloves & beanies','手套和针织帽','手袋・ビーニー')};
+  fill($('#waveChips'),chips.map(key=>{
+    const filter=waveFilter(key);
+    let count,loading=false;
+    if(key==='recommended')count=eventPicks(productPool(cat),'all',eventThemes(currentDay)).length;
+    else if(filter){
+      const {items,kinds}=findProducts(...filter);
+      for(const k of kinds)if(!catalogs[k].items.length&&(retry||!catalogs[k].failed))loadCatalog(k);
+      loading=kinds.some(k=>catalogs[k].pending&&!catalogs[k].items.length);
+      if(loading)waveSource=null;
+      count=items.length;
+    }
+    const badge=loading?'<small>…</small>':id==='W4'||count===0?'<small>'+count+'</small>':'';
+    return `<button class="pill" type="button" data-wave="${key}" ${count===0?'disabled':''}>${esc(names[key]||key)}${badge}</button>`;
+  }).join(''));
+}
+function openWaveChip(key){
+  const filter=waveFilter(key);
+  if(filter)return openSearch(...filter);
+  setWaveOpen(false);
+  select(0,CATS.includes(key)?key:cat,key==='recommended'?key:'top5',{reset:true,gender:key==='kids'?'kids':'all'});
+}
 function eventThemes(day=koreaDate.format(new Date()),weather=data.weather||{}){
   const md=Number(day.slice(5).replace('-',''));
   const near=date=>{
@@ -2558,6 +2689,7 @@ if(window.ResizeObserver)new ResizeObserver(revealSizeColor).observe(colorStrip)
 
 function render(){
   currentDay=koreaDate.format(new Date());
+  renderWave();
   const list=visibleList();
   if(!$('#attract').open)recordExposure(list);
   if(idx>=list.length)idx=0;
@@ -2797,12 +2929,12 @@ function setCollection(next,filter='all'){
   szOf=null;
   $('#cards').scrollTop=$('#scroll').scrollTop=0;
 }
-function select(i,c=cat,m=shelfMode,{reset=false}={}){
+function select(i,c=cat,m=shelfMode,{reset=false,gender='all'}={}){
   sizePress?.cancel();
   // across categories or shelves, follow the thumb
   const dir=(c!==cat?CATS.indexOf(c)-CATS.indexOf(cat):m!==shelfMode?(m==='recommended'?1:-1):i-idx)>=0?1:-1;
   if(c!==cat||m!==shelfMode)lastTap.i=-1; // a tap there is not half of a double tap here
-  if(reset||c!==cat){cat=c;genderFilter='all';setCollection('');sportTab='running'}
+  if(reset||c!==cat){cat=c;genderFilter=gender;setCollection('');sportTab='running'}
   shelfMode=m;idx=i;varSku=null;
   if(!reset){
     const g=activeFinder().moods.findIndex(x=>x[1]===baseCur()?.sku);
@@ -2962,6 +3094,7 @@ const sNorm=s=>String(s||'').toLowerCase().normalize('NFC').replace(/[\s\-_.'’
 const SEARCH_GROUPS=SEARCH_ALIAS.map(g=>g.map(sNorm));
 const searchVariants=tok=>{const out=new Set([tok]);SEARCH_GROUPS.forEach(g=>g.forEach(k=>{if(tok.includes(k))g.forEach(a=>out.add(tok.split(k).join(a)))}));return[...out]};
 function searchTokens(q){
+  if(q?.trim()==='장갑·비니')return [[...searchVariants('장갑'),...searchVariants('비니')]];
   const raw=String(q||'').toLowerCase().split(/\s+/).filter(Boolean),out=[];
   for(let i=0;i<raw.length;i++){
     const pair=i+1<raw.length?sNorm(raw[i]+raw[i+1]):'';
@@ -3093,32 +3226,27 @@ function moreResults(targetCount=0){
   $('#moreResults').hidden=start+chunk.length>=results.length;
   $('#moreResults').textContent=local('더 보기','Show more','加载更多','もっと見る');
 }
-function search(preserveView=false){
-  const prevScroll=preserveView?$('#searchDlg').scrollTop:0;
-  const prevRendered=preserveView?$('#sres').childElementCount:0;
-  const q=$('#sq').value.trim();
+// The wave counts use the same aliases, availability rules and SKU deduplication as Search.
+function findProducts(filter,q){
   const size=q.match(SIZE_QUERY);
-  const mode=sFilter==='af1'?'af1':size?.[1]||(/빅사이즈/.test(q)?'295+':sFilter);
-  press($('#sfilters'),$$('#sfilters button').findIndex(b=>b.dataset.sf===mode));
+  const mode=filter==='af1'?'af1':size?.[1]||(/빅사이즈/.test(q)?'295+':filter);
   const small=['235-','220','225','230','235'].includes(mode);
   const kind=mode==='all'||mode==='af1'?mode:small?'small':'big';
   const tokens=searchTokens(mode==='af1'?q:q.replace(size?.[0]||'',' ').replace('빅사이즈',''));
   const matches=p=>textMatch([ko(p),p.name,p.modelName,p.subtitle,p.sku,p.tag,p.kw].join(' '),tokens);
   const seen=new Set();
-  results=[];
+  const items=[];
   function add(p,c,from=''){
     if(!p||seen.has(p.sku)||!matches(p))return;
     seen.add(p.sku);
-    results.push({p,c,from,mode});
+    items.push({p,c,from,mode});
   }
   if(kind==='all'){
     for(const {p,c} of allItems())add(p,c,T().tabs[c]);
   }
   const kinds=kind==='all'?(tokens.length?['af1','small','big','equip']:[]):[kind];
-  resultsKind=new Set(kinds);
   for(const k of kinds){
     const catalog=catalogs[k];
-    if(!catalog.items.length&&!catalog.pending&&!catalog.failed)loadCatalog(k);
     for(const item of catalog.items){
       if(k==='af1'){
         const p=af1ItemToProd(item);
@@ -3132,6 +3260,17 @@ function search(preserveView=false){
       }
     }
   }
+  return {items,mode,kind,kinds,small};
+}
+function search(preserveView=false){
+  const prevScroll=preserveView?$('#searchDlg').scrollTop:0;
+  const prevRendered=preserveView?$('#sres').childElementCount:0;
+  const q=$('#sq').value.trim();
+  const {items,mode,kind,kinds,small}=findProducts(sFilter,q);
+  press($('#sfilters'),$$('#sfilters button').findIndex(b=>b.dataset.sf===mode));
+  results=items;
+  resultsKind=new Set(kinds);
+  for(const k of kinds)if(!catalogs[k].failed)loadCatalog(k);
   const meta=$('#smeta'),catalog=catalogs[kind];
   const loadingAny=kinds.some(k=>catalogs[k]?.pending&&!catalogs[k].items.length);
   const failedAny=kinds.some(k=>catalogs[k]?.failed&&!catalogs[k].items.length);
@@ -3338,6 +3477,7 @@ function rewindLayers(){
   if(returningHome&&!ignorePop)history.go(-depth);
 }
 function goHome(){
+  setWaveOpen(false);
   // Close topmost first. Detach queued close events before traversing all our entries at once.
   navStack.length=0;
   for(const dlg of $$('dialog[open],dialog[data-nav-seq]').reverse()){
@@ -3428,6 +3568,7 @@ document.addEventListener('pointercancel',()=>{lastTap.i=-1});
 const ACT={
   attract(){
     clearTimeout(idleT);
+    setWaveOpen(false);
     if(attractDialog.open){
       const frame=$('#lookbookFrame');
       if(frame&&!frame.hidden)frame.contentWindow.postMessage({type:'dsis:lookbook:reset'},location.origin);
@@ -3465,6 +3606,7 @@ const ACT={
   },
   lang(){if(!$('#langDlg').open){$('#langDlg').showModal();pushLayer($('#langDlg'))}},
   home:goHome,
+  wave(){setWaveOpen($('#waveBody').inert)},
   search(){openSearch()},
   searchAll(){$('#sq').value=$('#sq').value.replace(SIZE_QUERY,' ').replace('빅사이즈','').trim();setFilter('all')},
   restoreSearch(){if(lastSearch?.q){$('#sq').value=lastSearch.q;setFilter(lastSearch.filter||'all');$('#sq').focus()}},
@@ -3484,6 +3626,7 @@ document.addEventListener('click',e=>{
   }
   const d=t.dataset;
   if(d.act)ACT[d.act](t);
+  else if(d.wave)openWaveChip(d.wave);
   else if(d.setlang){lang=d.setlang;applyLang();$('#langDlg').close()}
   else if(d.bcSku)switchBarcodeColor(d.bcSku);
   else if(d.sz){
@@ -4009,6 +4152,7 @@ async function loadCatalog(kind,force=false){
     catalog.pending=false;
     if(collection===kind||(kind==='af1'&&cat==='footwear'&&!collection&&!$('#bc').open))render();
     else if(!collection&&cat==='footwear'&&activeFinder()===SPORT_FINDER[sportTab])fill($('#reco'),reco(activeFinder(),true));
+    if(!$('#waveBody').inert)renderWave();
     if($('#searchDlg').open&&!$('#bc').open&&resultsKind.has(kind))search(true);
   }
 }
