@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdirSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {join} from 'node:path';
+import {checkCutouts} from './check-cutouts.mjs';
 const {chromium} = createRequire(import.meta.url)('playwright-core');
 const [, , url, output] = process.argv;
 assert.match(url || '', /^https?:\/\//);
@@ -144,6 +145,7 @@ async function check(width,height) {
 }
 const browser = await chromium.launch(process.env.CHROME_BIN ? {executablePath:process.env.CHROME_BIN} : {channel:'chrome'});
 try {
+  await checkCutouts(browser);
   await Promise.all([check(800,1280),check(1280,800)]);
 } finally {
   await browser.close();

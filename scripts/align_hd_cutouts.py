@@ -93,6 +93,11 @@ def main() -> int:
 
     done = skipped = 0
     for path in files:
+        # Preserve the 2.5x apparel and equipment masters even with --force.
+        with Image.open(path) as source:
+            if source.size == (2000, 1150):
+                skipped += 1
+                continue
         if not args.force and already_aligned(path):
             skipped += 1
             continue
