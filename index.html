@@ -1273,6 +1273,7 @@ dialog{scrollbar-width:none}
              radial-gradient(ellipse at 50% 42%,transparent 46%,#171e2c33)
 }
 /* Both official transparent shoe files have their contact shadow at 72% of the canvas. */
+/* The additional side and pair views share that baseline with the two heroes. */
 .winter-shoe .winter-photo{
   --sole:56%;--studio:#8b95a2;
   background:radial-gradient(ellipse 72% 36% at 50% 65%,#fff,#ffffff80 52%,transparent),
@@ -1280,11 +1281,14 @@ dialog{scrollbar-width:none}
              linear-gradient(var(--studio),#c7cdd3 44%,#eeefef 58%,#efefef 74%,#d2d6da);
 }
 .winter-shoe .winter-photo[data-sku="HQ0458-004"]{--studio:#a49f99}
-.winter-shoe .winter-photo::before{
+.winter-shoe .winter-photo:has(img:is([data-view="front"],[data-view="side"],[data-view="pair"]))::before{
   content:"";position:absolute;z-index:-2;top:var(--sole);left:4%;width:92%;height:8%;transform:translateY(-40%);
   background:radial-gradient(ellipse closest-side,#10131b40,transparent)
 }
 .winter-shoe img{top:var(--sole);width:min(96vw,54vh);transform:translate(-50%,-72%)}
+/* Keep Nike's own shadows for the heel, sole and overhead pair. */
+.winter-shoe img[data-view="outsole"]{top:53%}
+.winter-shoe img[data-view="top"]{top:32%;width:min(100%,25.5vh);transform:translate(-50%,-50%)}
 .winter-copy{
   position:absolute;z-index:1;inset:auto 4% 6%;display:grid;gap:.37em;text-wrap:balance;word-break:keep-all;
   font-size:min(5.9vw,2.75vh);line-height:1.2;letter-spacing:-.045em
@@ -1302,6 +1306,7 @@ dialog{scrollbar-width:none}
   .winter-coat .winter-photo:not(.detail) img{height:min(100%,78vw);bottom:0}
   .winter-coat .winter-photo[data-sku="IO9125-507"]:has(img[data-view="back"]) img{bottom:auto;top:0;height:min(150%,110vw);mask-image:linear-gradient(90deg,transparent,#000 11% 89%,transparent)}
   .winter-shoe img{width:min(100%,96vh)}
+  .winter-shoe img[data-view="top"]{top:34%;width:min(100%,66vh)}
   .winter-pair .winter-copy{bottom:10%;font-size:min(2.9vw,5vh)}
   .winter-cue{right:0;width:50%;bottom:max(3vh,env(safe-area-inset-bottom));font-size:clamp(12px,1.9vh,18px)}
 }
@@ -3737,8 +3742,8 @@ console.assert($$('.a-slide').length===A_N+1&&$$('.a-dots i').length===A_N,'scre
 const winterProducts=[
   {kind:'coat',sku:'IO9004-010',views:['back','hood','hem','packable'],line:'ACG 라바 플로우 울트라라이트',name:'남성 써마 핏 ADV 1000필 거위 솜털 재킷',price:463200,originalPrice:579000},
   {kind:'coat',sku:'IO9125-507',views:['back','baffle','hood','packable'],line:'ACG 라바 플로우 울트라라이트',name:'여성 써마 핏 ADV 1000필 거위 솜털 재킷',price:463200,originalPrice:579000},
-  {kind:'shoe',sku:'CW2288-111',line:'남성 신발',name:"나이키 에어 포스 1 '07",price:149000},
-  {kind:'shoe',sku:'HQ0458-004',line:'여성 신발',name:'나이키 줌 보메로 5',price:199000}
+  {kind:'shoe',sku:'CW2288-111',views:['pair','top','heel','outsole'],line:'남성 신발',name:"나이키 에어 포스 1 '07",price:149000},
+  {kind:'shoe',sku:'HQ0458-004',views:['side','top','heel','outsole'],line:'여성 신발',name:'나이키 줌 보메로 5',price:199000}
 ];
 const winterPhotos=winterProducts.flatMap(product=>
   ['',...(product.views||[])].map(view=>{
@@ -3764,8 +3769,9 @@ const WINTER_FX=[
     photo:{opacity:[0,1]},img:{translate:['1.2% 0','0 0'],scale:[1.03,1]}}
 ];
 const winterPanels=[
-  {kind:'coat',firstMs:4200,periodMs:6400,queue:[],fxQueue:[]},
-  {kind:'shoe',firstMs:7400,periodMs:7200,queue:[],fxQueue:[]}
+  {kind:'coat',firstMs:4200,periodMs:6400,galleries:[{queue:[]}],fxQueue:[]},
+  {kind:'shoe',firstMs:7400,periodMs:7200,fxQueue:[],
+    galleries:winterProducts.filter(p=>p.kind==='shoe').map(product=>({product,queue:[]}))}
 ];
 let bookTimer,guardUntil,resumeBook;
 function shuffled(list,last){
@@ -3782,19 +3788,22 @@ function shuffled(list,last){
 }
 function advanceWinter(panel,section){
   // Exhaust each panel's own shuffle bag, including across launches. Open on a full fit.
-  if(!panel.queue.length){
-    panel.queue=shuffled(panel.available,panel.last);
-    if(!panel.last){
-      const front=panel.queue.findIndex(({image})=>image.dataset.view==='front');
-      if(front>0)panel.queue.unshift(...panel.queue.splice(front,1));
+  // Shoes alternate between two independent bags, even when one has fewer usable views.
+  const gallery=panel.galleries.find(g=>g.available.length&&g!==panel.lastGallery)||panel.lastGallery;
+  panel.lastGallery=gallery;
+  if(!gallery.queue.length){
+    gallery.queue=shuffled(gallery.available,gallery.last);
+    if(!gallery.last){
+      const front=gallery.queue.findIndex(({image})=>image.dataset.view==='front');
+      if(front>0)gallery.queue.unshift(...gallery.queue.splice(front,1));
     }
   }
-  const {product,image}=panel.last=panel.queue.shift();
+  const {product,image}=gallery.last=gallery.queue.shift();
   const previous=section.querySelector('.winter-photo');
   const photo=document.createElement('div');
   photo.className='winter-photo';
   section.dataset.sku=photo.dataset.sku=product.sku;
-  if(!['front','back'].includes(image.dataset.view))photo.classList.add('detail');
+  if(product.kind==='coat'&&!['front','back'].includes(image.dataset.view))photo.classList.add('detail');
   photo.append(image);
   section.append(photo);
   const discount=off(product);
@@ -3846,7 +3855,10 @@ async function openWinter(lc){
   for(const panel of winterPanels){
     panel.available=decoded.filter(({product})=>product.kind===panel.kind);
     if(!panel.available.length)return fallback();
-    panel.queue=panel.queue.filter(shot=>panel.available.includes(shot));
+    for(const gallery of panel.galleries){
+      gallery.available=panel.available.filter(shot=>!gallery.product||shot.product===gallery.product);
+      gallery.queue=gallery.queue.filter(shot=>gallery.available.includes(shot));
+    }
   }
   $('#lookbookWait').hidden=true;
   book.hidden=false;
