@@ -10,15 +10,34 @@ async function check(width,height) {
   const page = await browser.newPage({viewport:{width,height}, hasTouch:true, locale:'ko-KR', timezoneId:'Asia/Seoul'});
   const errors = [];
   page.on('pageerror',e=>errors.push(e.message));
+  page.on('console',m=>{if(m.type()==='error') errors.push(m.text())});
   await page.goto(url);
   await page.waitForFunction(()=>data.extra && $('#brandRail img').complete);
   const tap = selector=>page.locator(selector).tap();
   const active = '#brandRail [aria-pressed=true]';
   const counts = {};
+  const tints = new Set();
   for (const key of ['acg','skims','gore','af1','run']) {
     await tap('[data-brand="'+key+'"]');
     await page.waitForFunction(()=>!$('#brandCount').hidden);
     assert.equal(await page.locator(active).getAttribute('data-brand'),key);
+    tints.add(await page.evaluate(async()=>{
+      const lens = $('#brandRail .category-lens'), count = $('#brandCount');
+      for (const el of [lens,count]) {
+        const cue = getComputedStyle(el,'::before');
+        if (cue.animationName==='none' || cue.animationIterationCount!=='1') throw Error('Missing one-shot cue');
+      }
+      await Promise.all([lens,count].flatMap(el=>el.getAnimations({subtree:true}).map(a=>a.finished)));
+      const {color,backgroundColor} = getComputedStyle(count);
+      if (getComputedStyle(lens).backgroundColor!==backgroundColor) throw Error('Lens and count mismatch');
+      const luminance = rgb=>rgb.match(/\d+/g).reduce((sum,n,i)=>{
+        const c = n/255;
+        return sum+[.2126,.7152,.0722][i]*(c<=.04045?c/12.92:((c+.055)/1.055)**2.4);
+      },0);
+      if (!backgroundColor.startsWith('rgb(') || (luminance(backgroundColor)+.05)/(luminance(color)+.05)<4.5)
+        throw Error('Low count contrast');
+      return backgroundColor;
+    }));
     counts[key] = await page.evaluate(key=>{
       const list = visibleList(), buttons = $$('#brandRail button');
       if (new Set(list.map(p=>p.sku)).size!==list.length || list.some(p=>!eventStock(p))) throw Error('Duplicate or unavailable SKU');
@@ -39,8 +58,17 @@ async function check(width,height) {
       await tap(reset);
       assert.equal(await page.locator(active).count(),0);
       assert.equal(await page.evaluate(()=>collection),'');
+      assert.equal(await page.evaluate(()=>getComputedStyle($('#scroll')).getPropertyValue('--brand-tint').trim()),'transparent');
     }
   }
+  assert.equal(tints.size,5);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.locator('[data-brand=acg]').press('ArrowRight');
+  assert.equal(await page.locator(active).getAttribute('data-brand'),'skims');
+  await page.locator(active).dragTo(page.locator('[data-brand=af1]'));
+  assert.equal(await page.locator(active).getAttribute('data-brand'),'af1');
+  assert.equal(await page.evaluate(()=>[$('#brandRail'),$('#brandCount')].flatMap(el=>el.getAnimations({subtree:true})).length),0);
+  await tap(active);
   await page.evaluate(()=>{
     for (const [name,expected] of [
       ['ACG 페가수스 트레일 고어텍스',['acg','gore','run']], ['나이키스킴스',['skims']],
@@ -58,7 +86,7 @@ async function check(width,height) {
     return cached.length===5 && cached.every(r=>r?.ok);
   }));
   assert.deepEqual(errors,[]);
-  console.log('PASS',width+'x'+height,counts,'resets, fit, aliases, offline logos');
+  console.log('PASS',width+'x'+height,counts,'tints, contrast, cues, reduced motion, keyboard, drag, resets, fit, aliases, offline logos');
   await page.close();
 }
 try {
