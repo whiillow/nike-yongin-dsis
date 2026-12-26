@@ -1262,10 +1262,11 @@ dialog{scrollbar-width:none}
 .winter-coat{color:white}
 .winter-coat .winter-photo{background:linear-gradient(#efefef 45%,#e9e9e9)}
 .winter-coat img{height:100%;mask-image:linear-gradient(90deg,transparent,#000 11% 89%,transparent)}
-.winter-coat .winter-photo[data-sku="IF5906-010"]{background:linear-gradient(#eeefeb,#ebece9)}
-.winter-coat .winter-photo[data-sku="IF5906-010"]:not(.detail) img{height:162%;left:47%}
-.winter-coat .winter-photo.detail img{width:100%;object-fit:cover;mask-image:none}
-.winter-coat .winter-photo.detail img[data-view="collar"]{bottom:0;height:109%;object-position:50% 15%}
+.winter-coat .winter-photo[data-sku="IO9125-507"]:has(img[data-view="back"]){background:linear-gradient(#e9e9e6,#e4e4e1)}
+.winter-coat .winter-photo[data-sku="IO9125-507"]:has(img[data-view="back"]) img{height:150%;top:-2%}
+.winter-coat .winter-photo.detail img{width:100%;height:100%;object-fit:cover;mask-image:none}
+.winter-coat .winter-photo.detail img[data-view="hood"]{object-position:50% 18%}
+.winter-coat .winter-photo.detail img:is([data-view="baffle"],[data-view="hem"],[data-view="packable"]){object-position:50% 45%}
 .winter-coat::before{
   content:"";position:absolute;inset:0;
   background:radial-gradient(ellipse 86% 47% at 50% 97%,#05070ac9,#080b10ac 47%,#10141b40 78%,transparent),
@@ -1288,9 +1289,9 @@ dialog{scrollbar-width:none}
   position:absolute;z-index:1;inset:auto 4% 6%;display:grid;gap:.37em;text-wrap:balance;word-break:keep-all;
   font-size:min(5.9vw,2.75vh);line-height:1.2;letter-spacing:-.045em
 }
-.winter-copy small{display:flex;align-items:center;justify-content:center;gap:.7em;font-size:max(13px,.49em);font-weight:650;letter-spacing:-.01em}
+.winter-copy small{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.25em .7em;max-width:100%;font-size:max(13px,.49em);font-weight:650;letter-spacing:-.01em}
 .winter-copy b{border-left:1px solid currentColor;padding-left:.7em;font:700 1em/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.055em}
-.winter-copy h2{margin:0;font-size:1em;font-weight:900;line-height:inherit;letter-spacing:inherit}
+.winter-copy h2{margin:0;font-size:1em;font-weight:900;line-height:inherit;letter-spacing:inherit;overflow-wrap:anywhere}
 .winter-copy p{font-size:.76em;font-weight:800;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
 .winter-copy strong{font-size:.86em}
 .winter-shoe .winter-copy{bottom:14%}
@@ -1299,7 +1300,7 @@ dialog{scrollbar-width:none}
 @media(orientation:landscape){
   .winter-pair{grid-template:100% / repeat(2,minmax(0,1fr))}
   .winter-coat .winter-photo:not(.detail) img{height:min(100%,78vw);bottom:0}
-  .winter-coat .winter-photo[data-sku="IF5906-010"]:not(.detail) img{height:min(162%,116vw);top:0}
+  .winter-coat .winter-photo[data-sku="IO9125-507"]:has(img[data-view="back"]) img{bottom:auto;top:0;height:min(150%,110vw);mask-image:linear-gradient(90deg,transparent,#000 11% 89%,transparent)}
   .winter-shoe img{width:min(100%,96vh)}
   .winter-pair .winter-copy{bottom:10%;font-size:min(2.9vw,5vh)}
   .winter-cue{right:0;width:50%;bottom:max(3vh,env(safe-area-inset-bottom));font-size:clamp(12px,1.9vh,18px)}
@@ -3734,8 +3735,8 @@ $('.a-track').append($('.a-slide').cloneNode(true));
 console.assert($$('.a-slide').length===A_N+1&&$$('.a-dots i').length===A_N,'screensaver: 9 slides + clone, 9 dots');
 // Nike KR online prices. Preload the original studio views independently of stock feeds.
 const winterProducts=[
-  {kind:'coat',sku:'IB2976-010',views:['back','collar','pocket'],line:'나이키 스포츠웨어 클럽',name:'남성 써마 핏 다운 패딩 재킷',price:215200,originalPrice:269000},
-  {kind:'coat',sku:'IF5906-010',views:['back','hem','lining'],line:'나이키 스포츠웨어',name:'여성 스톰 핏 후드 다운 패딩 재킷',price:239200,originalPrice:299000},
+  {kind:'coat',sku:'IO9004-010',views:['back','hood','hem','packable'],line:'ACG 라바 플로우 울트라라이트',name:'남성 써마 핏 ADV 1000필 거위 솜털 재킷',price:463200,originalPrice:579000},
+  {kind:'coat',sku:'IO9125-507',views:['back','baffle','hood','packable'],line:'ACG 라바 플로우 울트라라이트',name:'여성 써마 핏 ADV 1000필 거위 솜털 재킷',price:463200,originalPrice:579000},
   {kind:'shoe',sku:'CW2288-111',line:'남성 신발',name:"나이키 에어 포스 1 '07",price:149000},
   {kind:'shoe',sku:'HQ0458-004',line:'여성 신발',name:'나이키 줌 보메로 5',price:199000}
 ];
@@ -3748,9 +3749,23 @@ const winterPhotos=winterProducts.flatMap(product=>
     return {product,image};
   })
 );
+const WINTER_FX=[
+  {id:'editorial-scale',duration:720,easing:'cubic-bezier(0.22, 1, 0.36, 1)',
+    photo:{opacity:[0,1]},img:{translate:['0 0.8%','0 0'],scale:[1.02,1]}},
+  {id:'curtain-h',duration:780,easing:'cubic-bezier(0.25, 1, 0.35, 1)',
+    photo:{clipPath:['inset(0 100% 0 0)','inset(0 0 0 0)'],opacity:[0.92,1]},img:{translate:['-1.5% 0','0 0'],scale:[1.01,1]}},
+  {id:'curtain-v',duration:780,easing:'cubic-bezier(0.25, 1, 0.35, 1)',
+    photo:{clipPath:['inset(100% 0 0 0)','inset(0 0 0 0)'],opacity:[0.92,1]},img:{translate:['0 1.5%','0 0'],scale:[1.01,1]}},
+  {id:'ios-slide',duration:720,easing:'cubic-bezier(0.22, 1, 0.36, 1)',
+    photo:{transform:['translate3d(100%, 0, 0)','translate3d(0, 0, 0)']},img:{scale:[1.01,1]}},
+  {id:'diagonal-reveal',duration:800,easing:'cubic-bezier(0.22, 1, 0.36, 1)',
+    photo:{clipPath:['polygon(0 0, 0 0, -28% 100%, -28% 100%)','polygon(0 0, 128% 0, 100% 100%, 0 100%)'],opacity:[0.88,1]},img:{scale:[1.016,1]}},
+  {id:'parallax-drift',duration:760,easing:'cubic-bezier(0.22, 1, 0.36, 1)',
+    photo:{opacity:[0,1]},img:{translate:['1.2% 0','0 0'],scale:[1.03,1]}}
+];
 const winterPanels=[
-  {kind:'coat',firstMs:4200,periodMs:6400,duration:680,queue:[]},
-  {kind:'shoe',firstMs:7400,periodMs:7200,duration:760,queue:[]}
+  {kind:'coat',firstMs:4200,periodMs:6400,queue:[],fxQueue:[]},
+  {kind:'shoe',firstMs:7400,periodMs:7200,queue:[],fxQueue:[]}
 ];
 let bookTimer,guardUntil,resumeBook;
 function shuffled(list,last){
@@ -3789,15 +3804,15 @@ function advanceWinter(panel,section){
     <p>${product.price.toLocaleString('ko-KR')}원${discount?` <strong>· -${discount}%</strong>`:''}</p>`;
   if(!previous)return;
   if(!sizeMotion.matches){previous.remove();return}
-  // Fade an opaque studio over the prior shot. The single caption never blends or moves.
-  const {kind,duration}=panel;
-  photo.animate({opacity:[0,1]},{duration,easing:'cubic-bezier(0.3, 1, 0.3, 1.1)'})
-    .finished.then(()=>previous.remove());
-  if(kind==='coat'){
-    image.animate({translate:['0 0.6%','0 0'],scale:[1.016,1]},{duration,easing:'ease-out'});
-  }else{
-    image.animate({translate:['4% 0','0 0']},{duration,easing:'cubic-bezier(0.22, 1, 0.36, 1)'});
-  }
+  // Cycle 6 GPU-accelerated editorial transitions without consecutive repeats per panel.
+  if(!panel.fxQueue.length)panel.fxQueue=shuffled(WINTER_FX,panel.lastFx);
+  const fx=panel.lastFx=panel.fxQueue.shift();
+  photo.dataset.transition=fx.id;
+  const timing={duration:fx.duration,easing:fx.easing};
+  const photoAnim=photo.animate(fx.photo,timing);
+  const imgAnim=image.animate(fx.img,timing);
+  photoAnim.finished.then(()=>previous.remove(),()=>previous.remove());
+  imgAnim.finished.then(()=>{},()=>{});
 }
 function pauseBook(){
   clearTimeout(bookTimer);

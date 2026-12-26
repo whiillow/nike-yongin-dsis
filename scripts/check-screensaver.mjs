@@ -4,12 +4,12 @@ import {createRequire} from 'node:module';
 const {chromium} = createRequire(import.meta.url)('playwright-core');
 const url = process.argv[2];
 assert.match(url || '', /^https?:\/\//);
-const coats = ['IB2976-010','IF5906-010'], shoes = ['CW2288-111','HQ0458-004'];
+const coats = ['IO9004-010','IO9125-507'], shoes = ['CW2288-111','HQ0458-004'];
 const views = [
-  ['IB2976-010','IB2976-010-back','IB2976-010-collar','IB2976-010-pocket'],
-  ['IF5906-010','IF5906-010-back','IF5906-010-hem','IF5906-010-lining']
+  ['IO9004-010','IO9004-010-back','IO9004-010-hood','IO9004-010-hem','IO9004-010-packable'],
+  ['IO9125-507','IO9125-507-back','IO9125-507-baffle','IO9125-507-hood','IO9125-507-packable']
 ];
-const prices = ['215,200원 · -20%','239,200원 · -20%','149,000원','199,000원'];
+const prices = ['463,200원 · -20%','463,200원 · -20%','149,000원','199,000원'];
 const browser = await chromium.launch(process.env.CHROME_BIN ? {executablePath:process.env.CHROME_BIN} : {channel:'chrome'});
 const errors = [];
 async function kiosk(options = {}) {
@@ -26,9 +26,9 @@ async function gestures() {
   await page.waitForFunction(() => navigator.serviceWorker.controller);
   await page.context().setOffline(true);
   await page.evaluate(async ({jackets,shoes}) => {
-    const shell = 'yongin-dsis-v102-shell';
+    const shell = 'yongin-dsis-v103-shell';
     if (!await caches.has(shell) || !await caches.match('./index.html',{cacheName:shell}) ||
-        !(await fetch('./index.html',{cache:'no-store'})).ok) throw Error('Missing offline v102 shell');
+        !(await fetch('./index.html',{cache:'no-store'})).ok) throw Error('Missing offline v103 shell');
     for (const sku of jackets.concat(shoes)) {
       const photo = await fetch('./lookbook/images/' + sku + '.webp',{cache:'no-store'});
       if (!photo?.ok) throw Error('Missing precached photo ' + sku);
@@ -43,7 +43,7 @@ async function gestures() {
       bitmap.close();
     }
   }, {jackets:views.flat(),shoes});
-  console.log('PASS v102 offline shell, 10 offline studio photos, 2048px or wider, transparent shoe corners');
+  console.log('PASS v103 offline shell, 12 offline studio photos, 2048px or wider, transparent shoe corners');
   await page.context().setOffline(false);
   for (const [width,height] of [[390,844],[1280,800],[1920,1080],[800,1280]]) {
     await page.setViewportSize({width,height});
@@ -88,21 +88,30 @@ async function gestures() {
   const idle = Math.round(await page.evaluate(() => performance.now()) - start);
   assert.ok(idle >= 29800 && idle < 32000,'Idle after dismissal ' + idle);
   console.log('PASS instant open, early touch ignored at',Math.round(early),'ms, no click-through, idle',idle,'ms');
-  for (const [kind,duration] of [['coat',680],['shoe',760]]) {
+  for (const kind of ['coat','shoe']) {
     await page.waitForFunction(kind => document.querySelector('.winter-'+kind)
-      .getAnimations({subtree:true}).length,kind,{timeout:9000});
+      .getAnimations({subtree:true}).length >= 2,kind,{timeout:9000});
     const motion = await page.evaluate(kind => {
       const panel = document.querySelector('.winter-'+kind);
       const animations = panel.getAnimations({subtree:true});
-      const frame = animations.find(a => a.effect.target.tagName === 'IMG').effect.getKeyframes()[0];
-      const fade = animations.find(a => a.effect.target.matches('.winter-photo')).effect;
-      return [document.querySelector('.winter-track').getAnimations({subtree:true}).length,
-        panel.querySelectorAll('.winter-copy').length,fade.getTiming().duration,
-        fade.getKeyframes().map(f => f.opacity),frame.translate,frame.scale];
+      const photoAnim = animations.find(a => a.effect.target.matches('.winter-photo'));
+      const imgAnim = animations.find(a => a.effect.target.tagName === 'IMG');
+      return {
+        trackCount: document.querySelector('.winter-track').getAnimations({subtree:true}).length,
+        copyCount: panel.querySelectorAll('.winter-copy').length,
+        transition: photoAnim?.effect.target.dataset.transition || '',
+        hasPhotoAnim: Boolean(photoAnim),
+        hasImgAnim: Boolean(imgAnim),
+        duration: photoAnim?.effect.getTiming().duration || 0
+      };
     },kind);
-    assert.deepEqual(motion,[2,1,duration,['0','1'],kind==='coat'?'0px 0.6%':'4%',kind==='coat'?'1.016':undefined]);
+    assert.equal(motion.trackCount,2);
+    assert.equal(motion.copyCount,1);
+    assert.ok(motion.hasPhotoAnim && motion.hasImgAnim,'Missing WAAPI photo/img animation for '+kind);
+    assert.ok(motion.transition,'Missing dataset.transition on '+kind);
+    assert.ok(motion.duration >= 720 && motion.duration <= 800,'Unexpected duration '+motion.duration);
     await page.waitForFunction(() => document.querySelectorAll('.winter-photo').length === 2);
-    console.log('PASS',kind,duration,'ms, independent crossfade and motion');
+    console.log('PASS',kind,motion.transition,motion.duration+'ms, independent GPU transition');
   }
   await layout(page);
   await page.waitForFunction(() => document.querySelector('.winter-coat').getAnimations({subtree:true}).length);
@@ -131,6 +140,9 @@ async function layout(page) {
       const [line,name,price] = [...stack.children].map(el => el.getBoundingClientRect());
       if (Math.abs((name.top - line.bottom) - (price.top - name.bottom)) > 1)
         throw Error('Uneven caption spacing');
+      for (const el of panel.querySelectorAll('.winter-copy small, .winter-copy h2')) {
+        if (el.scrollWidth > el.clientWidth) throw Error('Horizontal overflow in ' + el.tagName);
+      }
       return [panel.className.split(' ')[0],...[x,y,width,height].map(Math.round)];
     }));
     const split = Math.round(height * .58);
@@ -227,7 +239,7 @@ async function cycles() {
       if ((j+1)%pool.length === 0) {
         const bag = shots.slice(j+1-pool.length,j+1).map(s => s.file);
         orders.add(bag.join());
-        assert.deepEqual(bag.sort(),pool);
+        assert.deepEqual(bag.sort(),[...pool].sort());
       }
     }
     if (!i) assert.ok(orders.size > 1);
@@ -278,14 +290,82 @@ async function cycles() {
   await page.clock.runFor(100000);
   const remaining = await events();
   assert.deepEqual(new Set(remaining.map(s=>s.file)),new Set([...views.flat().slice(1),...shoes]));
-  console.log('PASS bad image skipped, seven remaining jacket views and both shoes');
+  console.log('PASS bad image skipped, nine remaining jacket views and both shoes');
+  await page.context().close();
+}
+
+async function transitions() {
+  const page = await kiosk({viewport:{width:1280,height:800},serviceWorkers:'block'});
+  const now = Date.now();
+  await page.clock.install({time:now});
+  await page.clock.pauseAt(now + 1000);
+  await page.goto(url);
+  await page.evaluate(() => {
+    window.fxSwaps = [];
+    window.detailDriftChecks = 0;
+    window.fxError = '';
+    new MutationObserver(records => {
+      for (const record of records) for (const photo of record.addedNodes) {
+        if (!photo.matches?.('.winter-photo') || !photo.dataset.transition) continue;
+        const panel = record.target;
+        if (photo.matches('.winter-photo.detail') && photo.dataset.transition === 'parallax-drift') {
+          const img = photo.querySelector('img');
+          const anim = img.getAnimations()[0];
+          const duration = anim?.effect.getTiming().duration || 0;
+          const checkBounds = label => {
+            const pr = photo.getBoundingClientRect(), ir = img.getBoundingClientRect();
+            if (ir.left > pr.left + 0.5 || ir.right < pr.right - 0.5) {
+              window.fxError = `parallax-drift ${label} edge gap: img=[${ir.left.toFixed(2)},${ir.right.toFixed(2)}] photo=[${pr.left.toFixed(2)},${pr.right.toFixed(2)}]`;
+            }
+          };
+          checkBounds('start');
+          if (anim && duration) {
+            const prev = anim.currentTime;
+            anim.pause();
+            anim.currentTime = duration * 0.25;
+            checkBounds('mid');
+            anim.currentTime = prev;
+            anim.play();
+          }
+          window.detailDriftChecks++;
+        }
+        fxSwaps.push({
+          kind: panel.className,
+          fx: photo.dataset.transition,
+          copies: panel.querySelectorAll('.winter-copy').length
+        });
+      }
+    }).observe(document.querySelector('#attract'),{childList:true,subtree:true});
+  });
+  await page.evaluate(() => document.querySelector('.saver-btn').click());
+  await page.waitForSelector('.winter-pair',{state:'attached',timeout:5000});
+  await page.clock.runFor(7200 * 14);
+  for (let i = 0; i < 24 && !await page.evaluate(() => window.detailDriftChecks > 0); i++) {
+    await page.clock.runFor(6400);
+  }
+  assert.equal(await page.evaluate(() => window.fxError), '');
+  const driftChecks = await page.evaluate(() => window.detailDriftChecks);
+  assert.ok(driftChecks > 0, 'Expected parallax-drift transition on .winter-photo.detail');
+  const swaps = await page.evaluate(() => fxSwaps.splice(0));
+  for (const kind of ['winter-coat','winter-shoe']) {
+    const items = swaps.filter(s => s.kind === kind);
+    assert.ok(items.length >= 12, kind + ' transition count ' + items.length);
+    for (const [i, item] of items.entries()) {
+      assert.equal(item.copies, 1);
+      assert.notEqual(item.fx, items[i - 1]?.fx, 'Consecutive repeat ' + item.fx + ' on ' + kind);
+    }
+    const distinct = new Set(items.map(s => s.fx));
+    assert.ok(distinct.size >= 5, kind + ' distinct transitions ' + distinct.size);
+    console.log('PASS', kind, items.length, 'swaps,', distinct.size, 'distinct presets, zero repeats');
+  }
+  console.log('PASS parallax-drift detail edge coverage verified across', driftChecks, 'runs');
   await page.context().close();
 }
 
 try {
-  await Promise.all([gestures(),cycles()]);
+  await Promise.all([gestures(),cycles(),transitions()]);
   assert.deepEqual(errors,[]);
-  console.log('PASS ten offline photos, four header sizes, zero JS and console errors');
+  console.log('PASS twelve offline photos, four header sizes, zero JS and console errors');
 } finally {
   await browser.close();
 }
