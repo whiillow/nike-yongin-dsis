@@ -66,6 +66,15 @@ async function check(browser, width, height) {
   page.setDefaultTimeout(8000);
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
+  // An unavailable winter category must still open the original interactive lookbook.
+  await page.addInitScript(() => {
+    const decode = HTMLImageElement.prototype.decode;
+    HTMLImageElement.prototype.decode = function() {
+      if (/\/lookbook\/images\/(IB2976|IF5906)-010\.webp$/.test(this.src))
+        return Promise.reject(new Error('Simulated missing jacket'));
+      return decode.call(this);
+    };
+  });
   await page.context().route('**/*', r => {
     if (r.request().method() === 'GET') return r.continue();
     errors.push('Blocked ' + r.request().method() + ' ' + r.request().url());

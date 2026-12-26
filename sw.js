@@ -1,5 +1,5 @@
 /* Yongin DSIS kiosk shell. Same-origin GET only. Not registered from file://. */
-const CACHE = 'yongin-dsis-v99-shell';
+const CACHE = 'yongin-dsis-v100-shell';
 // own cache: every sync renames CACHE, and the cutouts/lookbooks must survive that.
 const HD_CACHE = 'yongin-dsis-hd-v59';
 const CATALOGS = ['nike_kr_smallsize_catalog.json', 'nike_kr_bigsize_catalog.json', 'nike_kr_af1_catalog.json', 'nike_kr_equipment_catalog.json'];
@@ -14,6 +14,8 @@ const BRAND_LOGOS = [
 const SHELL = [new Request('./index.html', {cache: 'reload'}), './manifest.json', ...CATALOGS, ...BRAND_LOGOS];
 const LOOKBOOK = ['./lookbook/index.html', './lookbook/lookbook.css', './lookbook/lookbook.js'];
 const LOOKBOOK_PATH = new URL('./lookbook/', self.location.href).pathname;
+const WINTER_IMAGES = ['IB2976-010', 'IF5906-010', 'CW2288-111', 'HQ0458-004']
+  .map(sku => './lookbook/images/' + sku + '.webp');
 const LOOKBOOK_IMAGES = [
   'BV1021-023', 'BV1021-112', 'BV1021-022',
   'DD8959-100', 'DD8959-001', 'IX7363-104',
@@ -101,6 +103,7 @@ async function installShell() {
   await Promise.all([shell.addAll(SHELL), photos.addAll(CUTOUTS)]);
   // Gallery files can arrive separately. One missing photo must not block activation.
   await Promise.allSettled([
+    ...WINTER_IMAGES.map(path => photos.add(path)),
     ...REVISED_CUTOUTS.map(path => photos.add(new Request(path, {cache: 'no-cache'}))),
     ...CATALOG_CUTOUTS.map(async path => {
       if (!await photos.match(path)) await photos.add(path);
