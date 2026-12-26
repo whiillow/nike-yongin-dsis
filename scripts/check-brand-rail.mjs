@@ -6,19 +6,52 @@ const url = process.argv[2];
 assert.match(url || '', /^https?:\/\//);
 const browser = await chromium.launch(process.env.CHROME_BIN ? {executablePath:process.env.CHROME_BIN} : {channel:'chrome'});
 
+const palette = {
+  acg:['#FFE3D1','#EA580C'], skims:['#F0E2DC','#A67B70'], gore:['#DCECF9','#31475F'],
+  af1:['#FAFBFC','#94A3B8'], run:['#F0FBC8','#B8E600']
+};
+const rgb = hex=>'rgb('+hex.slice(1).match(/../g).map(c=>parseInt(c,16)).join(', ')+')';
+
+// Compare the surrounding surfaces, including any overlays, with the unselected home screen.
+function surroundings() {
+  return $$('#brandRail,.hero-banner,#brandCount,#brandRail button').map(el=>
+    [null,'::before','::after'].map(pseudo=>{
+      const s = getComputedStyle(el,pseudo);
+      return [s.content,s.color,s.backgroundColor,s.backgroundImage,s.borderColor,s.boxShadow,s.animationName];
+    })
+  );
+}
+
 async function check(width,height) {
   const page = await browser.newPage({viewport:{width,height}, hasTouch:true, locale:'ko-KR', timezoneId:'Asia/Seoul'});
   const errors = [];
   page.on('pageerror',e=>errors.push(e.message));
+  page.on('console',m=>{if(m.type()==='error') errors.push(m.text())});
   await page.goto(url);
   await page.waitForFunction(()=>data.extra && $('#brandRail img').complete);
   const tap = selector=>page.locator(selector).tap();
   const active = '#brandRail [aria-pressed=true]';
   const counts = {};
-  for (const key of ['acg','skims','gore','af1','run']) {
+  const neutral = await page.evaluate(surroundings);
+  for (const [key,[tint,rim]] of Object.entries(palette)) {
     await tap('[data-brand="'+key+'"]');
     await page.waitForFunction(()=>!$('#brandCount').hidden);
     assert.equal(await page.locator(active).getAttribute('data-brand'),key);
+    assert.deepEqual(await page.evaluate(surroundings),neutral,key+' tinted a surrounding surface');
+    const lens = await page.evaluate(async()=>{
+      const el = $('#brandRail .category-lens'), cue = getComputedStyle(el,'::before');
+      if (cue.animationName!=='brandSheen' || cue.animationIterationCount!=='1' || cue.animationDuration!=='0.58s')
+        throw Error('Missing one-shot lens sheen');
+      await Promise.all(el.getAnimations({subtree:true}).map(a=>a.finished));
+      const selected = $('#brandRail [aria-pressed=true]').getBoundingClientRect(), rect = el.getBoundingClientRect();
+      if (Math.abs(rect.left+rect.width/2-selected.left-selected.width/2)>1) throw Error('Lens off selection');
+      const {backgroundColor,boxShadow,opacity} = getComputedStyle(el);
+      return {backgroundColor,boxShadow,opacity};
+    });
+    assert.equal(lens.opacity,'1');
+    assert.equal(lens.backgroundColor,rgb(tint));
+    assert.ok(lens.boxShadow.includes(rgb(rim)),key+' rim');
+    assert.deepEqual(await page.evaluate(surroundings),neutral,key+' changed a surrounding surface');
     counts[key] = await page.evaluate(key=>{
       const list = visibleList(), buttons = $$('#brandRail button');
       if (new Set(list.map(p=>p.sku)).size!==list.length || list.some(p=>!eventStock(p))) throw Error('Duplicate or unavailable SKU');
@@ -28,6 +61,8 @@ async function check(width,height) {
       let right = 0;
       for (const button of buttons) {
         const box = button.getBoundingClientRect(), logo = button.querySelector('img'), r = logo.getBoundingClientRect();
+        if (button.dataset.brand!==key && !getComputedStyle(logo).filter.includes('grayscale(1)'))
+          throw Error('Inactive logo retained color '+button.dataset.brand);
         if (!logo.naturalWidth || box.left<=right || box.right>innerWidth || r.left<box.left || r.right>box.right ||
             r.top<box.top || r.bottom>box.bottom) throw Error('Logo fit '+key);
         right = box.right;
@@ -39,8 +74,16 @@ async function check(width,height) {
       await tap(reset);
       assert.equal(await page.locator(active).count(),0);
       assert.equal(await page.evaluate(()=>collection),'');
+      assert.equal(await page.locator('#brandRail .category-lens.is-clear').count(),1);
     }
   }
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.locator('[data-brand=acg]').press('ArrowRight');
+  assert.equal(await page.locator(active).getAttribute('data-brand'),'skims');
+  await page.locator(active).dragTo(page.locator('[data-brand=af1]'));
+  assert.equal(await page.locator(active).getAttribute('data-brand'),'af1');
+  assert.equal(await page.evaluate(()=>[$('#brandRail'),$('#brandCount')].flatMap(el=>el.getAnimations({subtree:true})).length),0);
+  await tap(active);
   await page.evaluate(()=>{
     for (const [name,expected] of [
       ['ACG 페가수스 트레일 고어텍스',['acg','gore','run']], ['나이키스킴스',['skims']],
@@ -58,7 +101,7 @@ async function check(width,height) {
     return cached.length===5 && cached.every(r=>r?.ok);
   }));
   assert.deepEqual(errors,[]);
-  console.log('PASS',width+'x'+height,counts,'resets, fit, aliases, offline logos');
+  console.log('PASS',width+'x'+height,counts,'lens tints and rims, neutral surroundings, sheen, reduced motion, keyboard, drag, resets, fit, aliases, offline logos');
   await page.close();
 }
 try {
