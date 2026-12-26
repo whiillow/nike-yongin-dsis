@@ -106,7 +106,7 @@ async function installShell() {
   await Promise.all([shell.addAll(SHELL), photos.addAll(CUTOUTS)]);
   // Gallery files can arrive separately. One missing photo must not block activation.
   await Promise.allSettled([
-    ...WINTER_IMAGES.map(path => photos.add(path)),
+    ...WINTER_IMAGES.map(path => photos.add(new Request(path, {cache: 'no-cache'}))),
     ...REVISED_CUTOUTS.map(path => photos.add(new Request(path, {cache: 'no-cache'}))),
     ...CATALOG_CUTOUTS.map(async path => {
       if (!await photos.match(path)) await photos.add(path);

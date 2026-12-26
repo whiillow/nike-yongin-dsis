@@ -163,7 +163,7 @@ time{display:none}
 :is(#gender,#rangeFilter)::before{top:2px;bottom:2px;left:2px;width:calc((100% - 4px)/var(--n));background:linear-gradient(180deg,#FFFFFF,#F3F5F9);box-shadow:0 1px 3px rgba(15,23,42,.16),0 0 0 .5px rgba(15,23,42,.08),inset 0 1px 0 #fff}
 :is(#gender,#rangeFilter) button[aria-pressed=true]{color:var(--ink)}
 /* 235- · 295+ · AF1: equal-width 3D capsules on the same 28px row, so the trio reads symmetric */
-:is(#big295Btn,#small235Btn,#af1Btn){position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:28px;margin:-3px 0;padding:1px 12px 0;border:0;border-radius:99px;background:linear-gradient(180deg,#fff,#F1F3F7);color:var(--ink);font-size:11.5px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(15,23,42,.10),0 0 0 .5px rgba(15,23,42,.08);transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s var(--ease),color .2s var(--ease)}
+:is(#big295Btn,#small235Btn,#af1Btn){position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:56px;height:28px;margin:-3px 0;padding:0 12px;border:0;border-radius:99px;background:linear-gradient(180deg,#fff,#F1F3F7);color:var(--ink);font-size:11.5px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(15,23,42,.10),0 0 0 .5px rgba(15,23,42,.08);transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s var(--ease),color .2s var(--ease)}
 :is(#big295Btn,#small235Btn,#af1Btn)::after{content:"";position:absolute;inset:-10px 0}
 :is(#big295Btn,#small235Btn,#af1Btn)[aria-pressed=true]{background:linear-gradient(180deg,#3A3A3C,#111);color:#fff;box-shadow:var(--raise)}
 @media(forced-colors:none){
@@ -245,14 +245,17 @@ h1{font-size:18px;font-weight:900;line-height:1.2;letter-spacing:-.03em}
 .box{position:relative;display:block;width:100%;aspect-ratio:800/460;border-radius:16px;background:transparent;box-shadow:none;overflow:hidden}
 .box img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom}
 /* every row has a fixed height, so all cards share the same baselines */
-.card .box{height:var(--media-height);aspect-ratio:auto;flex:none}
-.card-badges{position:absolute;inset:4px 4px auto;z-index:1;display:flex;align-items:center;gap:6px}
+/* Reserve the same badge lane on every card, including cards without a discount. */
+.card .box{--badge-space:26px;margin-block:var(--badge-space) 4px;height:calc(var(--media-height) - var(--badge-space) - 4px);aspect-ratio:auto;flex:none;overflow:visible}
+.card .box img{object-position:center}
+.card-badges{position:absolute;inset:calc(4px - var(--badge-space)) 4px auto;z-index:1;display:flex;align-items:center;gap:6px}
 .card .tint{flex:none;height:22px;padding:0 7px;display:inline-flex;align-items:center;border-radius:8px;background:linear-gradient(180deg,#C4440A,#B33A00);color:#fff;font-size:12px;font-weight:800;line-height:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 2px 5px rgba(179,58,0,.30)}
 .card .from{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 5px;border:1px solid var(--edge);border-radius:99px;background:#fff;color:#55555C;font-size:10px;font-style:normal;font-weight:700;line-height:12px}
-.card .nm{flex:none;height:calc(2 * var(--name-leading));margin:6px 4px 0;font-size:13.5px;font-weight:800;line-height:var(--name-leading);letter-spacing:-.025em;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.card .name-slot{display:flex;flex:none;align-items:center;justify-content:center;height:calc(2 * var(--name-leading));margin:6px 4px 0}
+.card .nm{min-width:0;text-wrap:balance;font-size:13.5px;font-weight:800;line-height:var(--name-leading);letter-spacing:-.025em;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .card .tag,.card .sku{flex:none;height:14px;margin:0 4px;color:var(--t2);font-size:11px;font-weight:600;line-height:14px;letter-spacing:0}
 .card .tag,.card .sku>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.card .sku{display:flex;align-items:center;gap:4px}
+.card .sku{display:flex;align-items:center;justify-content:center;gap:4px}
 .card .sku>span:first-child{flex:none}
 .card .cdots{gap:2px;flex:0 1 auto;min-width:0}
 .card .cdot{width:14px;height:14px;min-width:0}
@@ -263,7 +266,7 @@ h1{font-size:18px;font-weight:900;line-height:1.2;letter-spacing:-.03em}
 .pr s{font-size:11px;line-height:14px;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 55%/100% 1px no-repeat}
 .pr .off{margin-left:4px;font-size:10.5px;line-height:1}
 .card .pr{display:grid;grid-template-rows:14px 20px;min-height:39px;margin:3px 4px 0;padding-top:4px;border-top:1px solid rgba(15,23,42,.06)}
-.card .pr-top{display:flex;align-items:baseline;justify-content:flex-start;gap:6px;min-height:14px}
+.card .pr-top{display:flex;align-items:baseline;justify-content:center;gap:6px;min-height:14px}
 .card .pr>span:last-child{grid-row:2}
 .card .pr strong{display:block;line-height:20px}
 .card .pr s{color:#6C6C74}
@@ -380,7 +383,7 @@ h1{font-size:18px;font-weight:900;line-height:1.2;letter-spacing:-.03em}
 }
 @media(max-width:520px){
   .top{height:auto;flex-wrap:wrap;gap:4px;padding-bottom:6px}.ctx-pill{order:3;width:100%}
-  #catTitle{column-gap:6px}#shelf{width:154px}#catTitle :is(#big295Btn,#small235Btn,#af1Btn){min-width:44px;padding:1px 7px 0}
+  #catTitle{column-gap:6px}#shelf{width:154px}#catTitle :is(#big295Btn,#small235Btn,#af1Btn){min-width:44px;padding:0 7px}
   #refreshBtn{width:28px;padding:0;gap:0;justify-content:center;font-size:0}#refreshBtn i{font-size:12px}
 }
 
@@ -466,7 +469,7 @@ dialog::backdrop{background:rgba(17,17,17,.32)}
 
 /* v5 iOS 3D cards: soft elevation on white; cutouts sit directly on the card (no grey well) */
 :root{--shadow-3d:var(--ios-card);--shadow-3d-press:inset 0 1px 0 rgba(255,255,255,.95),0 1px 1px rgba(17,17,17,.06),0 2px 6px -2px rgba(17,17,17,.10)}
-.card{--media-height:104px;--name-leading:17px;--card-shade:#F7F9FC;position:relative;display:flex;flex-direction:column;overflow:hidden;min-width:0;height:100%;padding:8px;border:1px solid var(--line);border-radius:24px;text-align:left;background:linear-gradient(180deg,#fff 47%,var(--card-shade));box-shadow:var(--ios-card);transition:transform .5s var(--ease),box-shadow .5s var(--ease),background .5s var(--ease),border-color .5s var(--ease)}
+.card{--media-height:104px;--name-leading:17px;--card-shade:#F7F9FC;position:relative;display:flex;flex-direction:column;overflow:hidden;min-width:0;height:100%;padding:8px;border:1px solid var(--line);border-radius:24px;text-align:center;background:linear-gradient(180deg,#fff 47%,var(--card-shade));box-shadow:var(--ios-card);transition:transform .5s var(--ease),box-shadow .5s var(--ease),background .5s var(--ease),border-color .5s var(--ease)}
 .card[aria-pressed=true]{--card-shade:#EDF1F8;border-color:transparent;box-shadow:var(--ios-sel)}
 .card:active{transform:scale(.97);box-shadow:var(--shadow-3d-press);transition-duration:.12s}
 @media(max-width:699px){.card{--media-height:102px}}
@@ -598,7 +601,9 @@ dialog::backdrop{background:rgba(17,17,17,.32)}
   #attract[open]{transition-duration:.42s!important}}
 @keyframes fadeIn{from{opacity:0}}
 /* Apple SD Gothic Neo sits high in its line box */
-.cta,.pill,.chip,.seg button{padding-top:3px}
+.cta,.pill{padding-top:3px}
+.seg button,.chip{line-height:1;padding-block:0}
+.chip{display:inline-flex;align-items:center;justify-content:center}
 #bc .hint{text-align:center}
 :root{color-scheme:light}
 dialog{scrollbar-width:none}
@@ -724,7 +729,8 @@ dialog{scrollbar-width:none}
   #shelf, :is(#gender,#rangeFilter), :is(#big295Btn,#small235Btn,#af1Btn), #refreshBtn { height:34px; }
   #shelf button,:is(#gender,#rangeFilter) button,:is(#big295Btn,#small235Btn,#af1Btn),#refreshBtn { font-size:12.5px; }
   #cards .card { --media-height:clamp(92px,calc(24vh - 77px),149px); --name-leading:19px; padding:8px 10px; }
-  #cards .nm { margin-top:5px; font-size:15px; }
+  #cards .card:not(.compact) .name-slot { margin-top:5px; }
+  #cards .nm { font-size:15px; }
   #cards .tag,#cards .sku { height:16px; line-height:16px; font-size:12px; }
   #cards .pr strong { font-size:18px; }
   .spot { grid-row:4; grid-column:1/7; grid-template:"img txt price" auto "img size size" auto / clamp(112px,13vw,188px) minmax(0,1fr) auto; padding:12px 15px; align-self:stretch; align-content:center; gap:6px 12px; }
@@ -791,8 +797,12 @@ dialog{scrollbar-width:none}
   #spotTxt .sw-name { font-size:12px; }
   .reco .reco-thumb { position:relative; }
 
-  @supports (width:1cqw) {
-    #cards .box, #spotImg, #reco .reco-thumb, #sres .box.shoe, #bc .box.shoe { container-type:size; }
+  #spotImg, #reco .reco-thumb, #bc .box.shoe { container-type:size; }
+  #spotImg.shoe img:not([data-cutout-shape]), #bc .shoe #bcimg:not([data-cutout-shape]),
+  #scroll[data-category=footwear] #reco .reco-thumb img:not([data-cutout-shape]) { object-position:center; }
+}
+@supports (width:1cqw) {
+    .card .box { container-type:size; }
     /* Match the visible cutout to its slot. Keep room for the contact shadow. */
     img[data-cutout-shape][src^="assets/hd/"] {
       --shoe-shadow:drop-shadow(0 3px 2.2px rgba(15,23,42,.18)) drop-shadow(0 1px 1px rgba(15,23,42,.08));
@@ -811,23 +821,12 @@ dialog{scrollbar-width:none}
       left:calc((100cqw - (var(--cutout-left) + var(--cutout-right)) * var(--cutout-scale)) / 2);
       top:calc((100cqh - (var(--cutout-top-edge) + var(--cutout-bottom-edge)) * var(--cutout-scale)) / 2);
     }
-    :is(#cards,#sres) img[data-cutout-shape][src^="assets/hd/"] {
-      --cutout-top:29px;
-      --cutout-bottom:12px;
-      top:calc(100cqh - var(--cutout-bottom) - var(--cutout-bottom-edge) * var(--cutout-scale));
+    .card .box img[data-cutout-shape][src^="assets/hd/"] {
+      --cutout-inset:4px;
+      --cutout-top:0px;
+      --cutout-bottom:0px;
     }
     #reco img[data-cutout-shape][src^="assets/hd/"] { --cutout-width:min(144px,calc(100cqw - 20px)); }
-  }
-}
-@media (min-width:700px) and (orientation:portrait) {
-  #cards img[data-cutout-shape][src^="assets/hd/"] { --cutout-inset:6px; }
-}
-@media (min-width:1100px) and (max-height:755px) and (orientation:landscape) {
-  #scroll:not([data-category="footwear"]) #cards img[data-cutout-shape="tall"][src^="assets/hd/"] {
-    /* The center stays clear of the discount and selection badges. */
-    --cutout-top:8px;
-    --cutout-width:calc(100cqw - 120px);
-  }
 }
 /* Keep every size in the visible kiosk layout. Let the metadata use the full width below the price. */
 @media (min-width:700px) and (orientation:portrait), (min-width:1100px) and (max-height:960px) and (orientation:landscape) {
@@ -989,19 +988,14 @@ dialog{scrollbar-width:none}
 #cards .compact:nth-child(n+11) { animation:none; }
 #cards .compact { box-shadow:0 1px 2px #0f172a1c,0 4px 8px #0f172a0c,0 0 0 .5px #d6dbe4; }
 #cards .compact[aria-pressed=true] { box-shadow:0 0 0 2px #111,0 4px 10px #0f172a30; }
-#scroll[data-collection] #cards .card, #sres .compact { --media-height:94px; height:auto; min-height:max-content; }
-.compact .box img:not([data-cutout-shape]) { inset:26px 0 4px; height:calc(100% - 30px); }
-#scroll[data-brand] .compact .nm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;white-space:normal;overflow-wrap:anywhere;line-height:17px}
+#scroll[data-collection] #cards .card, #sres .card { --media-height:94px; height:auto; min-height:max-content; }
+#scroll[data-brand] .compact .nm{ -webkit-line-clamp:3; line-height:17px; }
 #scroll[data-brand] .compact .name-slot{height:51px}
-.card.compact .name-slot { container-type:inline-size; display:flex; flex:none; align-items:center; height:calc(2 * var(--name-leading) + 10px); }
-.card.compact .nm {
-  display:block; min-width:0; flex:1; height:auto; margin:0; text-align:center;
-  white-space:nowrap; text-overflow:ellipsis; letter-spacing:-.047em;
-}
-#sres .compact .nm {
-  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
-  white-space:normal; overflow:hidden; line-height:var(--name-leading);
-}
+.card.compact .name-slot { container-type:inline-size; }
+#cards .compact .name-slot { margin:0; height:calc(2 * var(--name-leading) + 10px); }
+.card.compact .nm { flex:1; letter-spacing:-.047em; }
+/* Search can mix compact catalog cards and regular cards in the same row. */
+#sres .card .pr { margin-top:auto; }
 #sres .card .sku>span:first-child { display:none; }
 .compact .short-name { display:none; }
 @container (width < 200px) {
@@ -1011,8 +1005,8 @@ dialog{scrollbar-width:none}
 @container (width < 145px) {
   :is(#cards,#sres) .compact .nm { font-size:clamp(12px,9.9cqi,13px); letter-spacing:-.05em; word-spacing:-.03em; }
 }
-.card.compact .pr { display:flex; container-type:inline-size; gap:3px; align-items:baseline; padding:5px 0 1px; margin:0 3px; min-height:27px; flex:none; }
-.compact .pr-top { order:1; }
+#cards .compact .pr { display:flex; justify-content:center; container-type:inline-size; gap:3px; align-items:baseline; padding:5px 0 1px; margin:0 3px; min-height:27px; flex:none; }
+#cards .compact .pr-top { order:1; }
 /* Size shelves share the filter lens. Keep the photo plane and chip centers clear. */
 :is([data-collection="big"],[data-collection="small"]) #cards .compact{
   --rim:linear-gradient(130deg,#92a3bc,#f6faff 28%,#9daec5 68%,#e1e9f6);
@@ -1077,8 +1071,8 @@ dialog{scrollbar-width:none}
 @media (prefers-reduced-motion:reduce){
   :is([data-collection="big"],[data-collection="small"]) #cards .compact:active{transform:none}
 }
-:is(#cards,#sres) .compact .pr s { font-size:clamp(9px,8.1cqi,10px); }
-:is(#cards,#sres) .compact .pr strong { font-size:clamp(13px,12.4cqi,16px); }
+#cards .compact .pr s { font-size:clamp(9px,8.1cqi,10px); }
+#cards .compact .pr strong { font-size:clamp(13px,12.4cqi,16px); }
 #rangeFilter { width:226px; }
 @container (width < 145px) {
   #scroll[data-collection] .compact .pr strong.sale { font-size:clamp(12px,11.2cqi,16px); letter-spacing:-.04em; }
@@ -1150,8 +1144,6 @@ dialog{scrollbar-width:none}
   #cards .compact .name-slot { height:38px; }
   #cards .compact .nm { margin:0 4px; line-height:16.5px; }
   #cards .compact .pr { min-height:23px; padding:3px 0 1px; }
-  #cards .compact .box img:not([data-cutout-shape]) { inset:17px 16px 4px; width:calc(100% - 32px); height:calc(100% - 21px); }
-  #cards .compact .box:has(.color-count) img:not([data-cutout-shape]) { top:26px; height:calc(100% - 30px); }
   #cards .compact .pr strong { font-size:18px; }
   #cards .compact .pr s { font-size:12px; }
 }
@@ -1213,34 +1205,10 @@ dialog{scrollbar-width:none}
 @media (max-width:699px) and (max-height:750px) {
   #scroll:is([data-collection="big"],[data-collection="small"]) #cards .card { --media-height:70px; padding-block:3px; }
   #scroll:is([data-collection="big"],[data-collection="small"]) .compact .name-slot { height:24px; }
+  #scroll:is([data-collection="big"],[data-collection="small"]) .compact .nm { -webkit-line-clamp:1; }
   #scroll:is([data-collection="big"],[data-collection="small"])+.bar { padding:5px 14px max(10px,env(safe-area-inset-bottom)); }
 }
-/* Trimmed shoes fill their slot without cropping the sole or moving the controls. */
-.card .box.shoe img[src$="-1200.webp"]{
-  inset:27px 4px 5px;width:calc(100% - 8px);height:calc(100% - 32px)
-}
-#spotImg.shoe img:not([data-cutout-shape]), #bc .shoe #bcimg:not([data-cutout-shape]),
-#scroll[data-category=footwear] #reco .reco-thumb img:not([data-cutout-shape]){
-  object-position:center
-}
 @media (min-width:700px) and (orientation:portrait), (min-width:1100px) and (max-height:960px) and (orientation:landscape){
-  :is(#cards,#sres) .box.shoe{
-    width:calc(100% + 8px);margin-inline:-4px;border-radius:8px;
-    --shoe-top:18px;--shoe-bottom:8px
-  }
-  :is(#cards,#sres) .box.shoe .card-badges{margin-inline:4px}
-  #cards .card[aria-pressed=true] .box.shoe{--shoe-top:22px}
-  #cards .compact .box.shoe{--shoe-top:8px;--shoe-bottom:5px}
-  #cards .compact[aria-pressed=true] .box.shoe{--shoe-top:19px}
-  #cards .compact .box.shoe:has(.tint){--shoe-top:16px}
-  #cards .compact .box.shoe:has(.color-count){--shoe-top:26px}
-  #sres .card .box.shoe{--shoe-top:28px;--shoe-bottom:5px}
-  :is(#cards,#sres) .box.shoe img[data-cutout-shape]{
-    --cutout-width:calc(100cqw - 10px);--cutout-top:var(--shoe-top);--cutout-bottom:var(--shoe-bottom)
-  }
-  :is(#cards,#sres) .box.shoe img:not([data-cutout-shape]){
-    inset:var(--shoe-top) 5px var(--shoe-bottom);width:calc(100% - 10px);height:calc(100% - var(--shoe-top) - var(--shoe-bottom))
-  }
   @media (orientation:landscape) and (min-resolution:2dppx){
     #cards .box.shoe img[src^="https://static.nike.com/"][src*="/t_default/"]{max-width:200px;margin-inline:auto}
   }
@@ -1255,14 +1223,18 @@ dialog{scrollbar-width:none}
   }
 }
 /* Keep the header's original row height, including its separate mobile context line. */
-.top .tools{margin-left:0}
+.top .tools{margin-left:0;align-items:center}
+.top .pill{line-height:1;gap:5px;padding-block:0}
+.top .tools .pill{height:48px;min-width:48px}
+.top .pill svg{width:16px;height:16px;flex:none}
 .top .saver-btn{
-  flex:none;margin-left:auto;gap:5px;height:48px;padding:1px 12px 0;font-size:12px;font-weight:700;
+  flex:none;margin-left:auto;height:48px;padding:0 12px;font-size:12px;font-weight:700;
   color:#424a56;background:#ffffff59;border:1px solid #33415531;box-shadow:none
 }
-.saver-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.saver-btn svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
 @media(max-width:699px){
-  .top .saver-btn{height:44px;margin-block:-2px;padding-inline:7px;gap:3px}
+  .top .tools .pill,.top .saver-btn{min-width:40px;height:44px;margin-block:-2px}
+  .top .saver-btn{padding-inline:6px}
   .top .tools{gap:5px}
 }
 @media(max-width:520px){
@@ -1276,59 +1248,59 @@ dialog{scrollbar-width:none}
   .top .lockup{font-size:0;gap:0}
 }
 
-/* Two studio scenes travel together. Only the empty edges of the backgrounds fade. */
-#winterBook{position:absolute;inset:0;background:#fafafa;color:var(--ink);text-align:left}
+/* Keep the studio light and grain behind the type. Never tint the product pixels. */
+#winterBook{position:absolute;inset:0;background:#ececee;color:var(--ink);text-align:center}
 .winter-track{display:flex;height:100%}
 .winter-pair{flex:0 0 100%;display:grid;grid-template-rows:58% 42%;overflow:hidden}
 .winter-pair section{position:relative;overflow:hidden;isolation:isolate}
-.winter-pair img{position:absolute;z-index:-1;object-fit:contain;left:73%;transform:translateX(-50%);height:100%;mask-image:linear-gradient(90deg,transparent,#000 10% 90%,transparent)}
-.winter-coat{background:linear-gradient(#efefef 45%,#e9e9e9)}
+.winter-pair section::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.022;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h150v150H0z'/%3E%3C/svg%3E")
+}
+.winter-pair img{position:absolute;z-index:-1;left:50%;transform:translateX(-50%);object-fit:contain}
+.winter-coat{background:linear-gradient(#efefef 45%,#e9e9e9);color:white}
+.winter-coat img{height:100%;mask-image:linear-gradient(90deg,transparent,#000 11% 89%,transparent)}
 .winter-coat[data-sku="IF5906-010"]{background:linear-gradient(#eeefeb,#ebece9)}
-.winter-coat[data-sku="IF5906-010"] img{height:162%}
-.winter-copy{position:absolute;left:6%;top:50%;transform:translateY(-50%);font-size:min(4.8vw,5vh);letter-spacing:-.045em}
-.winter-copy h2{font-size:1em;font-weight:900;line-height:1.16}
-.winter-copy small{display:block;font-size:.52em;font-weight:700;letter-spacing:-.02em;margin-bottom:.45em}
-.winter-copy b{display:block;font:700 max(13px,.44em)/1.2 "Helvetica Neue",Arial,sans-serif;letter-spacing:.021em;color:#504f49;margin-top:.65em}
-.winter-copy p{margin-top:.8em;font-size:.72em;font-weight:800;letter-spacing:-.025em}
-.winter-copy strong{color:var(--sale);font-size:.88em}
-.winter-shoe img{width:min(96vw,56vh);height:68%;object-fit:cover;object-position:50% 61%;left:50%;
-  mask-image:linear-gradient(90deg,transparent,#000 5% 95%,transparent),linear-gradient(#000 95%,transparent);mask-composite:intersect}
-.winter-shoe .winter-copy{top:71%;right:6%;transform:none;display:grid;grid-template-columns:1fr auto;align-items:center}
-.winter-shoe p{grid-area:1/2;margin:0}
-.winter-cue{position:absolute;bottom:max(2vh,env(safe-area-inset-bottom));width:100%;text-align:center;color:#525252;font-size:clamp(12px,1.8vw,17px);font-weight:600}
-@media(orientation:portrait){
-  .winter-coat img{left:68%}
-  .winter-coat[data-sku="IF5906-010"] img{left:67%}
+.winter-coat[data-sku="IF5906-010"]:not(.detail) img{height:162%;left:47%}
+.winter-coat.detail img{width:100%;object-fit:cover;mask-image:none}
+.winter-coat.detail img[data-view="collar"]{bottom:0;height:109%;object-position:50% 15%}
+.winter-coat::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse 86% 47% at 50% 97%,#05070ac9,#080b10ac 47%,#10141b40 78%,transparent),
+             radial-gradient(ellipse at 50% 42%,transparent 46%,#171e2c33)
 }
-@media(max-aspect-ratio:3/5){
-  .winter-pair .winter-coat img{left:50%}
-  .winter-coat{background:#efefef}
-  .winter-coat .winter-copy{inset:auto 0 0;transform:none;padding:15vh 6% 4vh;color:#fff;background:linear-gradient(transparent,#0009 46%,#000c);font-size:6.5vw}
-  .winter-coat :is(b,strong){color:inherit}
-  .winter-coat h2 br{display:none}
-  .winter-coat p{margin-top:.35em}
-  .winter-shoe .winter-copy{font-size:5.6vw}
+/* Both official transparent shoe files have their contact shadow at 72% of the canvas. */
+.winter-shoe{
+  --sole:56%;--studio:#8b95a2;
+  background:radial-gradient(ellipse 72% 36% at 50% 65%,#fff,#ffffff80 52%,transparent),
+             linear-gradient(133deg,#ffffff40,#ffffff87 22%,transparent 48%),
+             linear-gradient(var(--studio),#c7cdd3 44%,#eeefef 58%,#efefef 74%,#d2d6da);
 }
+.winter-shoe[data-sku="HQ0458-004"]{--studio:#a49f99}
+.winter-shoe::before{
+  content:"";position:absolute;z-index:-2;top:var(--sole);left:4%;width:92%;height:8%;transform:translateY(-40%);
+  background:radial-gradient(ellipse closest-side,#10131b40,transparent)
+}
+.winter-shoe img{top:var(--sole);width:min(96vw,54vh);transform:translate(-50%,-72%)}
+.winter-copy{
+  position:absolute;z-index:1;inset:auto 4% 6%;display:grid;gap:.37em;text-wrap:balance;word-break:keep-all;
+  font-size:min(5.9vw,2.75vh);line-height:1.2;letter-spacing:-.045em
+}
+.winter-copy small{display:flex;align-items:center;justify-content:center;gap:.7em;font-size:max(13px,.49em);font-weight:650;letter-spacing:-.01em}
+.winter-copy b{border-left:1px solid currentColor;padding-left:.7em;font:700 1em/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:.055em}
+.winter-copy h2{margin:0;font-size:1em;font-weight:900;line-height:inherit;letter-spacing:inherit}
+.winter-copy p{font-size:.76em;font-weight:800;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.winter-copy strong{font-size:.86em}
+.winter-shoe .winter-copy{bottom:14%}
+.winter-shoe small,.winter-cue{color:#43474c}
+.winter-cue{position:absolute;bottom:max(1.8vh,env(safe-area-inset-bottom));width:100%;font-size:clamp(12px,1.8vw,17px);line-height:1.3;font-weight:600}
 @media(orientation:landscape){
   .winter-pair{grid-template:100% / repeat(2,minmax(0,1fr))}
-  .winter-coat img{left:50%;height:min(100%,78vw)}
-  .winter-coat[data-sku="IF5906-010"] img{left:45%;height:min(162%,116vw)}
-  .winter-coat::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 48%,#0009 71%,#000d)}
-  .winter-coat,.winter-coat :is(b,strong){color:#fff}
-  .winter-coat h2 br{display:none}
-  .winter-shoe img{width:min(100%,96vh);height:68%;object-position:50% 57%;
-    mask-image:linear-gradient(90deg,transparent,#000 5% 95%,transparent),linear-gradient(transparent,#000 18% 84%,transparent)}
-  .winter-pair .winter-copy{inset:auto 7% 10%;transform:none;display:block;font-size:min(3vw,5.2vh)}
-  .winter-copy p{margin-top:.55em}
-  .winter-cue{right:0;width:50%;bottom:max(3vh,env(safe-area-inset-bottom));font-size:clamp(11px,1.9vh,18px)}
-}
-.winter-pair .winter-coat.detail img{width:100%;height:100%;left:50%;object-fit:cover;mask-image:none}
-.winter-pair .winter-coat.detail img[data-view="collar"]{bottom:0;height:109%;object-position:50% 15%}
-@media(orientation:portrait) and (min-aspect-ratio:3/5){
-  .winter-coat[data-sku="IF5906-010"] img[data-view="back"]{left:71%;height:147%}
-  .winter-coat.detail .winter-copy{inset:auto 0 0;transform:none;padding:14vh 6% 4vh;background:linear-gradient(transparent,#000a 55%,#000c);color:white}
-  .winter-coat.detail :is(b,strong){color:inherit}
-  .winter-coat.detail h2 br{display:none}
+  .winter-coat:not(.detail) img{height:min(100%,78vw);bottom:0}
+  .winter-coat[data-sku="IF5906-010"]:not(.detail) img{height:min(162%,116vw);top:0}
+  .winter-shoe img{width:min(100%,96vh)}
+  .winter-pair .winter-copy{bottom:10%;font-size:min(2.9vw,5vh)}
+  .winter-cue{right:0;width:50%;bottom:max(3vh,env(safe-area-inset-bottom));font-size:clamp(12px,1.9vh,18px)}
 }
 </style>
 </head>
@@ -1340,7 +1312,7 @@ dialog{scrollbar-width:none}
       <span class="ctx-pill"></span>
       <time id="clock"></time>
       <button type="button" class="pill saver-btn" data-act="attract" aria-haspopup="dialog" aria-controls="attract">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></svg>화면보호기
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3Z" fill="currentColor"/></svg><span>화면보호기</span>
       </button>
       <div class="tools">
         <button type="button" class="pill home-btn" data-act="home"></button>
@@ -2700,7 +2672,7 @@ const pct=(p,cls='')=>off(p)?`<em class="off ${cls}">-${off(p)}%</em>`:'';
 const was=p=>off(p)?`<s>${won(p.originalPrice)}</s>`:'';
 const price=(p,from=false)=>`<strong${off(p)?' class="sale"':''}>${won(p.price)}${from?'~':''}</strong>`;
 // Aligned RGBA cutouts use an 800×460 layout at 1× or 2.5×. A single-file copy has only IMGS/VAR_IMGS.
-const KIOSK_CUTOUTS=':is(#cards,#spotImg,#reco,#sres .shoe,#bc .shoe) img[src^="assets/hd/"]';
+const KIOSK_CUTOUTS=':is(#cards,#spotImg,#reco,#sres,#bc .shoe) img[src^="assets/hd/"]';
 const kioskLayout=matchMedia('(min-width:700px) and (orientation:portrait), (min-width:1100px) and (max-height:960px) and (orientation:landscape)');
 const cutoutBounds=new Map();
 function readCutoutBounds(el){
@@ -2747,10 +2719,12 @@ function fitKioskCutout(el){
 }
 if(CSS.supports('width','1cqw')){
   document.addEventListener('load',event=>{
-    if(kioskLayout.matches&&event.target instanceof HTMLImageElement&&event.target.matches(KIOSK_CUTOUTS))fitKioskCutout(event.target);
+    const el=event.target;
+    if(el instanceof HTMLImageElement&&el.matches(KIOSK_CUTOUTS)&&(kioskLayout.matches||el.closest('.card')))fitKioskCutout(el);
   },true);
   kioskLayout.addEventListener('change',event=>{
     if(event.matches)$$(KIOSK_CUTOUTS).forEach(fitKioskCutout);
+    else $$('#spotImg img,#reco img,#bc .shoe img').forEach(el=>delete el.dataset.cutoutShape);
   });
 }
 // touch the DOM only when markup changes, so thumbs slide and focus survives
@@ -3170,7 +3144,7 @@ function card(p,attrs,c=cat,from='',compact=false){
   const alias=shortTitle===title?'':shortTitle;
   const label=alias?`<span class="full-name">${esc(title)}</span><span class="short-name" aria-hidden="true">${esc(alias)}</span>`:esc(title);
   const name=`<span class="nm"${compact?` title="${esc(title)}"`:''}>${label}</span>`;
-  return `<button class="card${compact?' compact':''}" ${attrs}><span class="box${c==='footwear'?' shoe':''}">${productPhoto(img(p),thumb(p),'alt="" loading="lazy"')}${badges?`<span class="card-badges">${badges}</span>`:''}</span>${compact?`<span class="name-slot">${name}</span>`:name}${meta}<span class="pr">${off(p)?`<span class="pr-top">${was(p)}${compact?'':pct(p)}</span>`:''}<span>${price(p,varies)}</span></span></button>`;
+  return `<button class="card${compact?' compact':''}" ${attrs}><span class="box${c==='footwear'?' shoe':''}">${productPhoto(img(p),thumb(p),'alt="" loading="lazy"')}${badges?`<span class="card-badges">${badges}</span>`:''}</span><span class="name-slot">${name}</span>${meta}<span class="pr">${off(p)?`<span class="pr-top">${was(p)}${compact?'':pct(p)}</span>`:''}<span>${price(p,varies)}</span></span></button>`;
 }
 
 /* barcode: JsBarcode when the CDN is reachable, built-in UPC-A / Code128-B otherwise */
@@ -3613,10 +3587,10 @@ $('.a-track').append($('.a-slide').cloneNode(true));
 console.assert($$('.a-slide').length===A_N+1&&$$('.a-dots i').length===A_N,'screensaver: 9 slides + clone, 9 dots');
 // Nike KR online prices. Preload the original studio views independently of stock feeds.
 const winterProducts=[
-  {kind:'coat',sku:'IB2976-010',views:['back','collar','pocket'],line:'나이키 스포츠웨어 클럽',name:'남성 써마 핏 <br>다운 패딩 재킷',price:215200,originalPrice:269000},
-  {kind:'coat',sku:'IF5906-010',views:['back','hem','lining'],line:'나이키 스포츠웨어',name:'여성 스톰 핏 <br>후드 다운 패딩 재킷',price:239200,originalPrice:299000},
-  {kind:'shoe',sku:'CW2288-111',name:"나이키 에어 포스 1 '07",price:149000},
-  {kind:'shoe',sku:'HQ0458-004',name:'나이키 줌 보메로 5',price:199000}
+  {kind:'coat',sku:'IB2976-010',views:['back','collar','pocket'],line:'나이키 스포츠웨어 클럽',name:'남성 써마 핏 다운 패딩 재킷',price:215200,originalPrice:269000},
+  {kind:'coat',sku:'IF5906-010',views:['back','hem','lining'],line:'나이키 스포츠웨어',name:'여성 스톰 핏 후드 다운 패딩 재킷',price:239200,originalPrice:299000},
+  {kind:'shoe',sku:'CW2288-111',line:'남성 신발',name:"나이키 에어 포스 1 '07",price:149000},
+  {kind:'shoe',sku:'HQ0458-004',line:'여성 신발',name:'나이키 줌 보메로 5',price:199000}
 ];
 for(const product of winterProducts){
   product.photos=['',...(product.views||[])].map(view=>{
@@ -3660,8 +3634,8 @@ function winterPanel(product){
   if(!['front','back'].includes(image.dataset.view))panel.classList.add('detail');
   const discount=off(product);
   panel.innerHTML=`<div class="winter-copy">
-    ${product.line?`<small>${product.line}</small>`:''}
-    <h2>${product.name}</h2><b>${product.sku}</b>
+    <small>${product.line}<b>${product.sku}</b></small>
+    <h2>${product.name}</h2>
     <p>${product.price.toLocaleString('ko-KR')}원${discount?` <strong>· -${discount}%</strong>`:''}</p>
   </div>`;
   panel.prepend(image.cloneNode());

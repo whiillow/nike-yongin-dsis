@@ -26,17 +26,24 @@ async function gestures() {
   await page.waitForSelector('body[data-ready="1"]');
   await page.waitForFunction(() => navigator.serviceWorker.controller);
   await page.context().setOffline(true);
-  await page.evaluate(async skus => {
-    for (const sku of skus) {
+  await page.evaluate(async ({jackets,shoes}) => {
+    for (const sku of jackets.concat(shoes)) {
       const photo = await fetch('./lookbook/images/' + sku + '.webp',{cache:'no-store'});
       if (!photo?.ok) throw Error('Missing precached photo ' + sku);
       const bitmap = await createImageBitmap(await photo.blob());
-      if (bitmap.width < 1200) throw Error('Low resolution ' + sku);
+      if (bitmap.width < 2048 || bitmap.width * 5 !== bitmap.height * 4) throw Error('Unexpected photo size ' + sku);
+      if (shoes.includes(sku)) {
+        const ctx = document.createElement('canvas').getContext('2d');
+        ctx.drawImage(bitmap,0,0,8,10);
+        const rgba = ctx.getImageData(0,0,8,10).data;
+        if ([0,7,72,79].some(i => rgba[i*4+3])) throw Error('Opaque shoe background ' + sku);
+      }
       bitmap.close();
     }
-  }, views.flat().concat(shoes));
+  }, {jackets:views.flat(),shoes});
+  console.log('PASS 10 offline studio photos, 2048px or wider, transparent shoe corners');
   await page.context().setOffline(false);
-  for (const [width,height] of [[390,844],[1280,800],[800,1280]]) {
+  for (const [width,height] of [[390,844],[1280,800],[1920,1080],[800,1280]]) {
     await page.setViewportSize({width,height});
     const button = page.locator('.saver-btn');
     assert.equal((await button.innerText()).trim(),'화면보호기');
@@ -45,6 +52,15 @@ async function gestures() {
     const gap = home.x - box.x - box.width;
     assert.ok(box.x >= 0 && gap >= 6 && gap <= 12, width + ' button gap ' + gap);
     assert.ok(Math.abs(box.y + box.height/2 - home.y - home.height/2) < 1);
+    await page.locator('.top button').evaluateAll((buttons,h) => {
+      for (const button of buttons) {
+        const r = button.getBoundingClientRect();
+        const items = [...button.children].map(el => el.getBoundingClientRect()).filter(r => r.width);
+        if (r.height !== h || Math.abs(items[0].left + items.at(-1).right - r.left - r.right) > 2 ||
+            items.some(i => Math.abs(i.top + i.bottom - r.top - r.bottom) > 2))
+          throw Error('Header alignment ' + button.dataset.act);
+      }
+    },box.height);
     assert.ok(await page.locator('.top').evaluate(el => el.scrollWidth <= el.clientWidth));
   }
   const box = await page.locator('.saver-btn').boundingBox();
@@ -89,9 +105,14 @@ async function layout(page) {
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     const actual = await page.locator('.winter-pair section').evaluateAll(panels => panels.map(panel => {
       const {x,y,width,height} = panel.getBoundingClientRect();
-      const copy = panel.querySelector('.winter-copy').getBoundingClientRect();
+      const stack = panel.querySelector('.winter-copy');
+      const copy = stack.getBoundingClientRect();
       if (copy.x < x || copy.y < y || copy.right > x+width || copy.bottom > y+height)
         throw Error('Caption outside panel');
+      if (Math.abs(copy.x + copy.width/2 - x - width/2) > 1) throw Error('Off-center caption');
+      const [line,name,price] = [...stack.children].map(el => el.getBoundingClientRect());
+      if (Math.abs((name.top - line.bottom) - (price.top - name.bottom)) > 1)
+        throw Error('Uneven caption spacing');
       return [panel.className.split(' ')[0],...[x,y,width,height].map(Math.round)];
     }));
     const split = Math.round(height * .58);
@@ -201,7 +222,7 @@ async function cycles() {
 try {
   await Promise.all([gestures(),cycles()]);
   assert.deepEqual(errors,[]);
-  console.log('PASS ten offline photos, three header sizes, zero JS and console errors');
+  console.log('PASS ten offline photos, four header sizes, zero JS and console errors');
 } finally {
   await browser.close();
 }
