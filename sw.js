@@ -14,8 +14,11 @@ const BRAND_LOGOS = [
 const SHELL = [new Request('./index.html', {cache: 'reload'}), './manifest.json', ...CATALOGS, ...BRAND_LOGOS];
 const LOOKBOOK = ['./lookbook/index.html', './lookbook/lookbook.css', './lookbook/lookbook.js'];
 const LOOKBOOK_PATH = new URL('./lookbook/', self.location.href).pathname;
-const WINTER_IMAGES = ['IB2976-010', 'IF5906-010', 'CW2288-111', 'HQ0458-004']
-  .map(sku => './lookbook/images/' + sku + '.webp');
+const WINTER_IMAGES = [
+  'IB2976-010', 'IB2976-010-back', 'IB2976-010-collar', 'IB2976-010-pocket',
+  'IF5906-010', 'IF5906-010-back', 'IF5906-010-hem', 'IF5906-010-lining',
+  'CW2288-111', 'HQ0458-004'
+].map(view => './lookbook/images/' + view + '.webp');
 const LOOKBOOK_IMAGES = [
   'BV1021-023', 'BV1021-112', 'BV1021-022',
   'DD8959-100', 'DD8959-001', 'IX7363-104',

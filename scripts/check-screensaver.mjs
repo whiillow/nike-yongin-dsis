@@ -5,6 +5,10 @@ const {chromium} = createRequire(import.meta.url)('playwright-core');
 const url = process.argv[2];
 assert.match(url || '', /^https?:\/\//);
 const coats = ['IB2976-010','IF5906-010'], shoes = ['CW2288-111','HQ0458-004'];
+const views = [
+  ['IB2976-010','IB2976-010-back','IB2976-010-collar','IB2976-010-pocket'],
+  ['IF5906-010','IF5906-010-back','IF5906-010-hem','IF5906-010-lining']
+];
 const prices = ['215,200원 · -20%','239,200원 · -20%','149,000원','199,000원'];
 const expected = coats.flatMap(c => shoes.map(s => c + '/' + s));
 const browser = await chromium.launch(process.env.CHROME_BIN ? {executablePath:process.env.CHROME_BIN} : {channel:'chrome'});
@@ -30,7 +34,7 @@ async function gestures() {
       if (bitmap.width < 1200) throw Error('Low resolution ' + sku);
       bitmap.close();
     }
-  }, coats.concat(shoes));
+  }, views.flat().concat(shoes));
   await page.context().setOffline(false);
   for (const [width,height] of [[390,844],[1280,800],[800,1280]]) {
     await page.setViewportSize({width,height});
@@ -38,7 +42,8 @@ async function gestures() {
     assert.equal((await button.innerText()).trim(),'화면보호기');
     const box = await button.boundingBox(), home = await page.locator('.tools .home-btn').boundingBox();
     assert.ok(box.height >= (width < 700 ? 44 : 48));
-    assert.ok(box.x >= 0 && box.x + box.width <= home.x && home.x - box.x - box.width <= 12);
+    const gap = home.x - box.x - box.width;
+    assert.ok(box.x >= 0 && gap >= 6 && gap <= 12, width + ' button gap ' + gap);
     assert.ok(Math.abs(box.y + box.height/2 - home.y - home.height/2) < 1);
     assert.ok(await page.locator('.top').evaluate(el => el.scrollWidth <= el.clientWidth));
   }
@@ -73,7 +78,28 @@ async function gestures() {
   });
   assert.deepEqual(motion,[600,'cubic-bezier(0.22, 1, 0.36, 1)','translateX(-100%)']);
   console.log('PASS horizontal transition',motion);
+  await page.waitForFunction(() => document.querySelectorAll('.winter-pair').length === 1);
+  await layout(page);
   await page.context().close();
+}
+
+async function layout(page) {
+  for (const [width,height] of [[390,844],[800,1280],[1024,768],[1280,800],[1920,1080]]) {
+    await page.setViewportSize({width,height});
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    const actual = await page.locator('.winter-pair section').evaluateAll(panels => panels.map(panel => {
+      const {x,y,width,height} = panel.getBoundingClientRect();
+      const copy = panel.querySelector('.winter-copy').getBoundingClientRect();
+      if (copy.x < x || copy.y < y || copy.right > x+width || copy.bottom > y+height)
+        throw Error('Caption outside panel');
+      return [panel.className.split(' ')[0],...[x,y,width,height].map(Math.round)];
+    }));
+    const split = Math.round(height * .58);
+    assert.deepEqual(actual,width > height
+      ? [['winter-coat',0,0,width/2,height],['winter-shoe',width/2,0,width/2,height]]
+      : [['winter-coat',0,0,width,split],['winter-shoe',0,split,width,height-split]]);
+    console.log('PASS',width+'x'+height,width>height ? '50/50 left coat, right shoe' : '58/42 top coat, bottom shoe');
+  }
 }
 
 // Advance the browser clock between real renders. Inspect the DOM, including cycle boundaries.
@@ -88,7 +114,8 @@ async function cycles() {
     if (track.children.length !== 1 || track.getAnimations().length) throw Error('Reduced motion');
     return [...track.querySelectorAll('section')].map(el => {
       if (!el.querySelector('img').naturalWidth) throw Error('Missing photo');
-      return [el.dataset.sku,el.querySelector('p').innerText];
+      const file = el.querySelector('img').src.split('/').pop().replace(/\.webp$/,'');
+      return [el.dataset.sku,el.querySelector('p').innerText,file];
     });
   });
   async function launch() {
@@ -101,6 +128,18 @@ async function cycles() {
     document.querySelector('#attract').click();
   }));
   await launch();
+  const galleries = [[],[]];
+  function record(panels) {
+    const [[sku,,photo],[shoe,,shoePhoto]] = panels;
+    const index = coats.indexOf(sku);
+    assert.equal(shoePhoto,shoe);
+    const gallery = galleries[index];
+    gallery.push(photo);
+    if (gallery.length === 4) {
+      assert.deepEqual(gallery.splice(0).sort(),views[index]);
+    }
+  }
+  record(await current());
   await page.clock.fastForward(399);
   await page.evaluate(() => document.querySelector('#attract').click());
   assert.equal(await page.locator('#attract[open]').count(),1);
@@ -108,7 +147,7 @@ async function cycles() {
   await dismiss();
   assert.equal(await page.locator('#attract[open]').count(),0);
   console.log('PASS ignored click at 399 ms, dismissed at 400 ms');
-  let previous, repeats = 0;
+  let previous, previousPhoto, previousShoe, repeats = 0;
   const orders = new Set();
   for (let i=0;i<50;i++) {
     await launch();
@@ -117,7 +156,12 @@ async function cycles() {
       for (let j=0;j<4;j++) {
         if (j || lap) await page.clock.fastForward(6500);
         const panels = await current();
+        record(panels);
         const key = panels.map(([sku]) => sku).join('/');
+        assert.notEqual(panels[0][2],previousPhoto,'Repeated jacket photo');
+        assert.notEqual(panels[1][2],previousShoe,'Repeated shoe photo');
+        previousPhoto = panels[0][2];
+        previousShoe = panels[1][2];
         for (const [sku,price] of panels) assert.equal(price,prices[coats.concat(shoes).indexOf(sku)]);
         if (key === previous) repeats++;
         previous = key;
@@ -130,8 +174,8 @@ async function cycles() {
   }
   assert.equal(repeats,0);
   assert.ok(orders.size > 1);
-  console.log('PASS 50 launches, 100 complete cycles, 400 slides,',orders.size,'orders, 0/399 repeats (0%), reduced motion');
-  // A corrupt file should remove just that product, leaving both shoes in rotation.
+  console.log('PASS 50 launches, 100 complete cycles, 400 slides,',orders.size,'orders, 0/399 pair or photo repeats, 4 views per coat, reduced motion');
+  // A corrupt file should remove just that view, leaving the jacket and both shoes in rotation.
   await page.evaluate(sku => {
     const decode = HTMLImageElement.prototype.decode;
     HTMLImageElement.prototype.decode = function() {
@@ -143,18 +187,21 @@ async function cycles() {
   await page.clock.fastForward(6499);
   assert.deepEqual(await current(),first);
   await page.clock.fastForward(1);
-  const second = await current();
-  assert.equal(first[0][0],coats[1]);
-  assert.equal(second[0][0],coats[1]);
-  assert.notEqual(first[1][0],second[1][0]);
-  console.log('PASS bad image skipped, two remaining pairs, 6500 ms interval');
+  const remaining = [first,await current()];
+  assert.notEqual(remaining[0][1][0],remaining[1][1][0]);
+  for (let i=2;i<16;i++) {
+    await page.clock.fastForward(6500);
+    remaining.push(await current());
+  }
+  assert.deepEqual(new Set(remaining.map(([coat])=>coat[2])),new Set(views.flat().slice(1)));
+  console.log('PASS bad image skipped, seven remaining jacket views, 6500 ms interval');
   await page.context().close();
 }
 
 try {
   await Promise.all([gestures(),cycles()]);
   assert.deepEqual(errors,[]);
-  console.log('PASS four offline photos, three header sizes, zero JS and console errors');
+  console.log('PASS ten offline photos, three header sizes, zero JS and console errors');
 } finally {
   await browser.close();
 }
