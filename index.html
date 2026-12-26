@@ -1258,26 +1258,28 @@ dialog{scrollbar-width:none}
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' d='M0 0h150v150H0z'/%3E%3C/svg%3E")
 }
 .winter-pair img{position:absolute;z-index:-1;left:50%;transform:translateX(-50%);object-fit:contain}
-.winter-coat{background:linear-gradient(#efefef 45%,#e9e9e9);color:white}
+.winter-photo{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.winter-coat{color:white}
+.winter-coat .winter-photo{background:linear-gradient(#efefef 45%,#e9e9e9)}
 .winter-coat img{height:100%;mask-image:linear-gradient(90deg,transparent,#000 11% 89%,transparent)}
-.winter-coat[data-sku="IF5906-010"]{background:linear-gradient(#eeefeb,#ebece9)}
-.winter-coat[data-sku="IF5906-010"]:not(.detail) img{height:162%;left:47%}
-.winter-coat.detail img{width:100%;object-fit:cover;mask-image:none}
-.winter-coat.detail img[data-view="collar"]{bottom:0;height:109%;object-position:50% 15%}
+.winter-coat .winter-photo[data-sku="IF5906-010"]{background:linear-gradient(#eeefeb,#ebece9)}
+.winter-coat .winter-photo[data-sku="IF5906-010"]:not(.detail) img{height:162%;left:47%}
+.winter-coat .winter-photo.detail img{width:100%;object-fit:cover;mask-image:none}
+.winter-coat .winter-photo.detail img[data-view="collar"]{bottom:0;height:109%;object-position:50% 15%}
 .winter-coat::before{
   content:"";position:absolute;inset:0;
   background:radial-gradient(ellipse 86% 47% at 50% 97%,#05070ac9,#080b10ac 47%,#10141b40 78%,transparent),
              radial-gradient(ellipse at 50% 42%,transparent 46%,#171e2c33)
 }
 /* Both official transparent shoe files have their contact shadow at 72% of the canvas. */
-.winter-shoe{
+.winter-shoe .winter-photo{
   --sole:56%;--studio:#8b95a2;
   background:radial-gradient(ellipse 72% 36% at 50% 65%,#fff,#ffffff80 52%,transparent),
              linear-gradient(133deg,#ffffff40,#ffffff87 22%,transparent 48%),
              linear-gradient(var(--studio),#c7cdd3 44%,#eeefef 58%,#efefef 74%,#d2d6da);
 }
-.winter-shoe[data-sku="HQ0458-004"]{--studio:#a49f99}
-.winter-shoe::before{
+.winter-shoe .winter-photo[data-sku="HQ0458-004"]{--studio:#a49f99}
+.winter-shoe .winter-photo::before{
   content:"";position:absolute;z-index:-2;top:var(--sole);left:4%;width:92%;height:8%;transform:translateY(-40%);
   background:radial-gradient(ellipse closest-side,#10131b40,transparent)
 }
@@ -1296,8 +1298,8 @@ dialog{scrollbar-width:none}
 .winter-cue{position:absolute;bottom:max(1.8vh,env(safe-area-inset-bottom));width:100%;font-size:clamp(12px,1.8vw,17px);line-height:1.3;font-weight:600}
 @media(orientation:landscape){
   .winter-pair{grid-template:100% / repeat(2,minmax(0,1fr))}
-  .winter-coat:not(.detail) img{height:min(100%,78vw);bottom:0}
-  .winter-coat[data-sku="IF5906-010"]:not(.detail) img{height:min(162%,116vw);top:0}
+  .winter-coat .winter-photo:not(.detail) img{height:min(100%,78vw);bottom:0}
+  .winter-coat .winter-photo[data-sku="IF5906-010"]:not(.detail) img{height:min(162%,116vw);top:0}
   .winter-shoe img{width:min(100%,96vh)}
   .winter-pair .winter-copy{bottom:10%;font-size:min(2.9vw,5vh)}
   .winter-cue{right:0;width:50%;bottom:max(3vh,env(safe-area-inset-bottom));font-size:clamp(12px,1.9vh,18px)}
@@ -3708,7 +3710,8 @@ function aRun(lc='ko'){
   clearTimeout(aT);
   aLoop=A_LANGS.indexOf(lc);aIdx=0;aLc=lc;aSku='';
   aText(aLc);aSet(0,true);
-  aT=setTimeout(aGo,A_MS(0));
+  resumeBook=()=>{aT=setTimeout(aGo,A_MS(aIdx%A_N))};
+  if(!document.hidden)resumeBook();
 }
 $('#aBrand').prepend($('.lockup svg').cloneNode(true));
 // one slide per LOW_THRU_5 entry (a missing studio shot falls back to the cutout), then the clone of slide 1 for the forward wrap
@@ -3736,17 +3739,20 @@ const winterProducts=[
   {kind:'shoe',sku:'CW2288-111',line:'남성 신발',name:"나이키 에어 포스 1 '07",price:149000},
   {kind:'shoe',sku:'HQ0458-004',line:'여성 신발',name:'나이키 줌 보메로 5',price:199000}
 ];
-for(const product of winterProducts){
-  product.photos=['',...(product.views||[])].map(view=>{
+const winterPhotos=winterProducts.flatMap(product=>
+  ['',...(product.views||[])].map(view=>{
     const image=new Image();
     image.alt='';
     image.dataset.view=view||'front';
     image.src='./lookbook/images/'+product.sku+(view?'-'+view:'')+'.webp';
-    return image;
-  });
-  product.queue=[];
-}
-let bookTimer,guardUntil,lastCoat,lastShoe;
+    return {product,image};
+  })
+);
+const winterPanels=[
+  {kind:'coat',firstMs:4200,periodMs:6400,duration:680,queue:[]},
+  {kind:'shoe',firstMs:7400,periodMs:7200,duration:760,queue:[]}
+];
+let bookTimer,guardUntil,resumeBook;
 function shuffled(list,last){
   const result=[...list];
   for(let i=result.length-1;i>0;i--){
@@ -3759,37 +3765,54 @@ function shuffled(list,last){
   }
   return result;
 }
-// Interleave shoes so their single views never repeat. Each shoe gets both coats once.
-function winterPairs(coats,shoes){
-  const order=shuffled(shoes,lastShoe);
-  const jackets=order.map(()=>shuffled(coats,order.length===1?lastCoat:null));
-  return coats.flatMap((_,i)=>order.map((shoe,j)=>({coat:jackets[j][i],shoe})));
-}
-function winterPanel(product){
-  // Start with the fit, then exhaust each gallery before reusing any view, even across launches.
-  if(!product.queue.length){
-    const [first,...rest]=product.available;
-    product.queue=product.last?shuffled(product.available,product.last):[first,...shuffled(rest)];
+function advanceWinter(panel,section){
+  // Exhaust each panel's own shuffle bag, including across launches. Open on a full fit.
+  if(!panel.queue.length){
+    panel.queue=shuffled(panel.available,panel.last);
+    if(!panel.last){
+      const front=panel.queue.findIndex(({image})=>image.dataset.view==='front');
+      if(front>0)panel.queue.unshift(...panel.queue.splice(front,1));
+    }
   }
-  const image=product.last=product.queue.shift();
-  const panel=document.createElement('section');
-  panel.className='winter-'+product.kind;
-  panel.dataset.sku=product.sku;
-  if(!['front','back'].includes(image.dataset.view))panel.classList.add('detail');
+  const {product,image}=panel.last=panel.queue.shift();
+  const previous=section.querySelector('.winter-photo');
+  const photo=document.createElement('div');
+  photo.className='winter-photo';
+  section.dataset.sku=photo.dataset.sku=product.sku;
+  if(!['front','back'].includes(image.dataset.view))photo.classList.add('detail');
+  photo.append(image);
+  section.append(photo);
   const discount=off(product);
-  panel.innerHTML=`<div class="winter-copy">
+  section.querySelector('.winter-copy').innerHTML=`
     <small>${product.line}<b>${product.sku}</b></small>
     <h2>${product.name}</h2>
-    <p>${product.price.toLocaleString('ko-KR')}원${discount?` <strong>· -${discount}%</strong>`:''}</p>
-  </div>`;
-  panel.prepend(image.cloneNode());
-  return panel;
+    <p>${product.price.toLocaleString('ko-KR')}원${discount?` <strong>· -${discount}%</strong>`:''}</p>`;
+  if(!previous)return;
+  if(!sizeMotion.matches){previous.remove();return}
+  // Fade an opaque studio over the prior shot. The single caption never blends or moves.
+  const {kind,duration}=panel;
+  photo.animate({opacity:[0,1]},{duration,easing:'cubic-bezier(0.3, 1, 0.3, 1.1)'})
+    .finished.then(()=>previous.remove());
+  if(kind==='coat'){
+    image.animate({translate:['0 0.6%','0 0'],scale:[1.016,1]},{duration,easing:'ease-out'});
+  }else{
+    image.animate({translate:['4% 0','0 0']},{duration,easing:'cubic-bezier(0.22, 1, 0.36, 1)'});
+  }
+}
+function pauseBook(){
+  clearTimeout(bookTimer);
+  clearTimeout(aT);
+  for(const panel of winterPanels)clearTimeout(panel.timer);
+  $('#winterBook')?.getAnimations({subtree:true}).forEach(animation=>animation.finish());
+}
+function waitForBook(fallback){
+  resumeBook=()=>{bookTimer=setTimeout(fallback,6000)};
+  if(!document.hidden)resumeBook();
 }
 async function openWinter(lc){
   const book=document.createElement('div');
   book.id='winterBook';
   book.innerHTML='<div class="winter-track"></div><p class="winter-cue">온라인 기준 · 화면을 터치하면 앱으로 돌아갑니다</p>';
-  const track=book.firstElementChild;
   attractDialog.classList.add('has-book');
   $('#lookbookWait').hidden=false;
   book.hidden=true;
@@ -3800,46 +3823,56 @@ async function openWinter(lc){
     if(lc==='ko'&&location.protocol!=='file:')openBook();
     else showSlides(lc);
   }
-  bookTimer=setTimeout(fallback,6000);
-  const photos=winterProducts.flatMap(p=>p.photos);
-  const ready=await Promise.allSettled(photos.map(image=>image.decode()));
+  waitForBook(fallback);
+  const ready=await Promise.allSettled(winterPhotos.map(({image})=>image.decode()));
   if(!book.isConnected||!attractDialog.open)return;
   clearTimeout(bookTimer);
-  const decoded=new Set(photos.filter((_,i)=>ready[i].status==='fulfilled'));
-  for(const product of winterProducts){
-    product.available=product.photos.filter(image=>decoded.has(image));
-    product.queue=product.queue.filter(image=>decoded.has(image));
+  const decoded=winterPhotos.filter((_,i)=>ready[i].status==='fulfilled');
+  for(const panel of winterPanels){
+    panel.available=decoded.filter(({product})=>product.kind===panel.kind);
+    if(!panel.available.length)return fallback();
+    panel.queue=panel.queue.filter(shot=>panel.available.includes(shot));
   }
-  const available=winterProducts.filter(p=>p.available.length);
-  const shoes=available.filter(p=>p.kind==='shoe');
-  const coats=available.filter(p=>p.kind==='coat');
-  if(!coats.length||!shoes.length)return fallback();
   $('#lookbookWait').hidden=true;
   book.hidden=false;
-  let pairs=[];
-  function advance(){
-    if(!pairs.length)pairs=winterPairs(coats,shoes);
-    const {coat,shoe}=pairs.shift();
-    lastCoat=coat;
-    lastShoe=shoe;
-    const pair=document.createElement('div');
-    pair.className='winter-pair';
-    pair.append(winterPanel(coat),winterPanel(shoe));
-    const previous=track.lastElementChild;
-    track.append(pair);
-    if(previous&&sizeMotion.matches&&!document.hidden){
-      previous.setAttribute('aria-hidden','true');
-      const slide=track.animate([{transform:'translateX(0)'},{transform:'translateX(-100%)'}],
-        {duration:600,easing:'cubic-bezier(0.22, 1, 0.36, 1)'});
-      slide.finished.then(()=>previous.remove());
-    }else previous?.remove();
-    if(coats.length*shoes.length>1||coat.available.length>1)aT=setTimeout(advance,6500);
+  const pair=document.createElement('div');
+  pair.className='winter-pair';
+  book.firstElementChild.append(pair);
+  for(const panel of winterPanels){
+    const section=document.createElement('section');
+    section.className='winter-'+panel.kind;
+    section.innerHTML='<div class="winter-copy"></div>';
+    pair.append(section);
+    advanceWinter(panel,section);
   }
-  advance();
+  const minGapMs=2000;
+  let lastSwap=-Infinity;
+  function start(panel){
+    if(panel.available.length<2)return;
+    const section=pair.querySelector('.winter-'+panel.kind);
+    let due=performance.now()+panel.firstMs;
+    panel.timer=setTimeout(advance,panel.firstMs);
+    function advance(){
+      if(!attractDialog.open||!book.isConnected||document.hidden)return;
+      const remaining=lastSwap+minGapMs-performance.now();
+      if(remaining>0){
+        panel.timer=setTimeout(advance,Math.ceil(remaining));
+        return;
+      }
+      advanceWinter(panel,section);
+      lastSwap=performance.now();
+      // Stay on this panel's cadence after a collision. Never rush to catch up after a stall.
+      due=Math.max(due+panel.periodMs,lastSwap+panel.periodMs-minGapMs);
+      panel.timer=setTimeout(advance,Math.ceil(due-lastSwap));
+    }
+  }
+  resumeBook=()=>winterPanels.forEach(start);
+  if(!document.hidden)resumeBook();
 }
 // Keep the existing multilingual slides available even with a missing or outdated lookbook.
 function removeBook(){
-  clearTimeout(bookTimer);
+  pauseBook();
+  resumeBook=null;
   $('#winterBook')?.remove();
   $('#lookbookFrame')?.remove();
   $('#lookbookWait').hidden=true;
@@ -3868,7 +3901,7 @@ function openBook(){
   frame.onload=()=>{
     if(!frame.contentDocument?.querySelector('script[src$="lookbook.js"]'))fallback();
   };
-  bookTimer=setTimeout(fallback,6000);
+  waitForBook(fallback);
   attractDialog.append(frame);
 }
 addEventListener('message',event=>{
@@ -3877,6 +3910,7 @@ addEventListener('message',event=>{
   const type=event.data?.type;
   if(type==='dsis:lookbook:ready'&&frame.hidden){
     clearTimeout(bookTimer);
+    resumeBook=null;
     $('#lookbookWait').hidden=true;
     frame.hidden=false;
     frame.contentWindow.focus();
@@ -3974,7 +4008,6 @@ $('#bc').addEventListener('close',()=>{
 });
 attractDialog.addEventListener('close',()=>{
   if(attractDialog.open)return;
-  clearTimeout(aT);
   removeBook();
   visits.clear();
   lastTap.i=-1;
@@ -3986,8 +4019,11 @@ attractDialog.addEventListener('close',()=>{
   onLayerClose(attractDialog);
   arm();
 });
+addEventListener('pagehide',pauseBook);
 document.addEventListener('visibilitychange',()=>{
+  pauseBook();
   if(document.hidden){clearTimeout(idleT);return}
+  if(attractDialog.open)resumeBook?.();
   if($('#searchDlg').open&&$('#sq').value.trim())rememberSearch(false);
   arm();
 });
@@ -4007,7 +4043,6 @@ const ACT={
     clearSearchMemory();
     $('#sq').value='';
     for(const d of $$('dialog[open]'))d.close();
-    clearTimeout(aT);
     removeBook();
     aSku='';
     const lc=lang;
