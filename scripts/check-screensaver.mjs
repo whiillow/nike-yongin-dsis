@@ -4,47 +4,89 @@ import {createRequire} from 'node:module';
 const {chromium} = createRequire(import.meta.url)('playwright-core');
 const url = process.argv[2];
 assert.match(url || '', /^https?:\/\//);
-const coats = ['IB2976-010','IF5906-010'], shoes = ['CW2288-111','HQ0458-004'];
+const coats = ['IO9004-010','IO9125-507'], shoes = ['CW2288-111','HQ0458-004'];
 const views = [
-  ['IB2976-010','IB2976-010-back','IB2976-010-collar','IB2976-010-pocket'],
-  ['IF5906-010','IF5906-010-back','IF5906-010-hem','IF5906-010-lining']
+  ['IO9004-010','IO9004-010-back','IO9004-010-hood','IO9004-010-hem','IO9004-010-packable'],
+  ['IO9125-507','IO9125-507-back','IO9125-507-baffle','IO9125-507-hood','IO9125-507-packable']
 ];
-const prices = ['215,200원 · -20%','239,200원 · -20%','149,000원','199,000원'];
+const shoeViews = [
+  'CW2288-111','CW2288-111-pair','CW2288-111-top','CW2288-111-heel','CW2288-111-outsole',
+  'HQ0458-004','HQ0458-004-side','HQ0458-004-top','HQ0458-004-heel','HQ0458-004-outsole'
+];
+const prices = ['463,200원 · -20%','463,200원 · -20%','149,000원','199,000원'];
 const browser = await chromium.launch(process.env.CHROME_BIN ? {executablePath:process.env.CHROME_BIN} : {channel:'chrome'});
 const errors = [];
-async function kiosk(options = {}) {
+async function kiosk({offlineReload=false,...options} = {}) {
   const page = await browser.newPage({viewport:{width:800,height:1280},hasTouch:true,locale:'ko-KR',...options});
   page.on('pageerror', e => errors.push(e.message));
-  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('console', m => {
+    if (m.type() !== 'error') return;
+    // The live stock request is deliberately network-only even on offline startup.
+    if (offlineReload && m.text().includes('ERR_INTERNET_DISCONNECTED') &&
+        m.location().url.startsWith(new URL('nike_kr_live_stock.json?',url).href))
+      return console.log('Offline reload: live stock unavailable as expected');
+    errors.push(m.text());
+  });
   return page;
 }
 
-async function gestures() {
-  const page = await kiosk();
+async function offline() {
+  const page = await kiosk({reducedMotion:'reduce',offlineReload:true});
+  const now = Date.now();
+  await page.clock.install({time:now});
+  await page.clock.pauseAt(now + 1000);
   await page.goto(url);
-  await page.waitForSelector('body[data-ready="1"]');
   await page.waitForFunction(() => navigator.serviceWorker.controller);
   await page.context().setOffline(true);
+  const reload = await page.reload();
+  assert.ok(reload.ok() && reload.fromServiceWorker());
   await page.evaluate(async ({jackets,shoes}) => {
-    const shell = 'yongin-dsis-v102-shell';
-    if (!await caches.has(shell) || !await caches.match('./index.html',{cacheName:shell}) ||
-        !(await fetch('./index.html',{cache:'no-store'})).ok) throw Error('Missing offline v102 shell');
+    const shell = 'yongin-dsis-v104-shell';
+    if (navigator.onLine || !await caches.match('./index.html',{cacheName:shell}) ||
+        !(await fetch('./index.html',{cache:'no-store'})).ok) throw Error('Missing offline v104 shell');
+    window.shoeBounds = {};
     for (const sku of jackets.concat(shoes)) {
       const photo = await fetch('./lookbook/images/' + sku + '.webp',{cache:'no-store'});
       if (!photo?.ok) throw Error('Missing precached photo ' + sku);
       const bitmap = await createImageBitmap(await photo.blob());
       if (bitmap.width < 2048 || bitmap.width * 5 !== bitmap.height * 4) throw Error('Unexpected photo size ' + sku);
       if (shoes.includes(sku)) {
-        const ctx = document.createElement('canvas').getContext('2d');
-        ctx.drawImage(bitmap,0,0,8,10);
-        const rgba = ctx.getImageData(0,0,8,10).data;
-        if ([0,7,72,79].some(i => rgba[i*4+3])) throw Error('Opaque shoe background ' + sku);
+        const ctx = new OffscreenCanvas(256,320).getContext('2d');
+        ctx.drawImage(bitmap,0,0,256,320);
+        const rgba = ctx.getImageData(0,0,256,320).data;
+        let left=256, right=0, top=320, bottom=0;
+        for (let i=0; i<256*320; i++) {
+          if (!rgba[i*4+3]) continue;
+          const x=i%256, y=Math.floor(i/256);
+          left=Math.min(left,x); right=Math.max(right,x+1);
+          top=Math.min(top,y); bottom=Math.max(bottom,y+1);
+        }
+        if (!left || !top || right===256 || bottom===320 || right<=left || bottom<=top)
+          throw Error('Empty or non-transparent shoe border ' + sku);
+        shoeBounds[sku] = [left/256,top/320,right/256,bottom/320];
       }
       bitmap.close();
     }
-  }, {jackets:views.flat(),shoes});
-  console.log('PASS v102 offline shell, 10 offline studio photos, 2048px or wider, transparent shoe corners');
-  await page.context().setOffline(false);
+    document.querySelector('.saver-btn').click();
+  }, {jackets:views.flat(),shoes:shoeViews});
+  await page.waitForSelector('.winter-pair',{state:'attached'});
+  const seen = new Set();
+  for (let i=0;i<shoeViews.length;i++) {
+    // Sample after the scheduled swap and its possible two-second stagger.
+    if (i) await page.clock.runFor(i===1 ? 9400 : 7200);
+    const file = await page.locator('.winter-shoe img').evaluate(img => img.src.split('/').pop().slice(0,-5));
+    seen.add(file);
+    await layout(page);
+  }
+  assert.deepEqual(seen,new Set(shoeViews));
+  console.log('PASS v104 offline reload, 20 studio photos, 2048px or wider, transparent shoe borders, 10 shoe views × 5 viewports');
+  await page.context().close();
+}
+
+async function gestures() {
+  const page = await kiosk();
+  await page.goto(url);
+  await page.waitForSelector('body[data-ready="1"]');
   for (const [width,height] of [[390,844],[1280,800],[1920,1080],[800,1280]]) {
     await page.setViewportSize({width,height});
     const button = page.locator('.saver-btn');
@@ -88,23 +130,31 @@ async function gestures() {
   const idle = Math.round(await page.evaluate(() => performance.now()) - start);
   assert.ok(idle >= 29800 && idle < 32000,'Idle after dismissal ' + idle);
   console.log('PASS instant open, early touch ignored at',Math.round(early),'ms, no click-through, idle',idle,'ms');
-  for (const [kind,duration] of [['coat',680],['shoe',760]]) {
+  for (const kind of ['coat','shoe']) {
     await page.waitForFunction(kind => document.querySelector('.winter-'+kind)
-      .getAnimations({subtree:true}).length,kind,{timeout:9000});
+      .getAnimations({subtree:true}).length >= 2,kind,{timeout:9000});
     const motion = await page.evaluate(kind => {
       const panel = document.querySelector('.winter-'+kind);
       const animations = panel.getAnimations({subtree:true});
-      const frame = animations.find(a => a.effect.target.tagName === 'IMG').effect.getKeyframes()[0];
-      const fade = animations.find(a => a.effect.target.matches('.winter-photo')).effect;
-      return [document.querySelector('.winter-track').getAnimations({subtree:true}).length,
-        panel.querySelectorAll('.winter-copy').length,fade.getTiming().duration,
-        fade.getKeyframes().map(f => f.opacity),frame.translate,frame.scale];
+      const photoAnim = animations.find(a => a.effect.target.matches('.winter-photo'));
+      const imgAnim = animations.find(a => a.effect.target.tagName === 'IMG');
+      return {
+        trackCount: document.querySelector('.winter-track').getAnimations({subtree:true}).length,
+        copyCount: panel.querySelectorAll('.winter-copy').length,
+        transition: photoAnim?.effect.target.dataset.transition || '',
+        hasPhotoAnim: Boolean(photoAnim),
+        hasImgAnim: Boolean(imgAnim),
+        duration: photoAnim?.effect.getTiming().duration || 0
+      };
     },kind);
-    assert.deepEqual(motion,[2,1,duration,['0','1'],kind==='coat'?'0px 0.6%':'4%',kind==='coat'?'1.016':undefined]);
+    assert.equal(motion.trackCount,2);
+    assert.equal(motion.copyCount,1);
+    assert.ok(motion.hasPhotoAnim && motion.hasImgAnim,'Missing WAAPI photo/img animation for '+kind);
+    assert.ok(motion.transition,'Missing dataset.transition on '+kind);
+    assert.ok(motion.duration >= 720 && motion.duration <= 800,'Unexpected duration '+motion.duration);
     await page.waitForFunction(() => document.querySelectorAll('.winter-photo').length === 2);
-    console.log('PASS',kind,duration,'ms, independent crossfade and motion');
+    console.log('PASS',kind,motion.transition,motion.duration+'ms, independent GPU transition');
   }
-  await layout(page);
   await page.waitForFunction(() => document.querySelector('.winter-coat').getAnimations({subtree:true}).length);
   await visibility(page,true);
   assert.equal(await page.locator('.winter-photo').count(),2);
@@ -120,24 +170,38 @@ async function gestures() {
 async function layout(page) {
   for (const [width,height] of [[390,844],[800,1280],[1024,768],[1280,800],[1920,1080]]) {
     await page.setViewportSize({width,height});
-    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    // The reduced-motion stylesheet still gives resized elements a .01ms transition.
+    await page.locator('.winter-pair').evaluate(async pair => {
+      for (let active; (active=pair.getAnimations({subtree:true})).length;)
+        await Promise.allSettled(active.map(animation => animation.finished));
+    });
     const actual = await page.locator('.winter-pair section').evaluateAll(panels => panels.map(panel => {
       const {x,y,width,height} = panel.getBoundingClientRect();
       const stack = panel.querySelector('.winter-copy');
       const copy = stack.getBoundingClientRect();
+      if (panel.matches('.winter-shoe')) {
+        const img = panel.querySelector('img'), rect = img.getBoundingClientRect();
+        const file = img.src.split('/').pop().slice(0,-5);
+        const [l,t,r,b] = shoeBounds[file];
+        if (rect.left+l*rect.width < x || rect.right-(1-r)*rect.width > x+width ||
+            rect.top+t*rect.height < y || rect.top+b*rect.height > copy.top)
+          throw Error('Clipped shoe or caption overlap ' + file + ' at ' + innerWidth+'x'+innerHeight);
+      }
       if (copy.x < x || copy.y < y || copy.right > x+width || copy.bottom > y+height)
         throw Error('Caption outside panel');
       if (Math.abs(copy.x + copy.width/2 - x - width/2) > 1) throw Error('Off-center caption');
       const [line,name,price] = [...stack.children].map(el => el.getBoundingClientRect());
       if (Math.abs((name.top - line.bottom) - (price.top - name.bottom)) > 1)
         throw Error('Uneven caption spacing');
+      for (const el of panel.querySelectorAll('.winter-copy small, .winter-copy h2')) {
+        if (el.scrollWidth > el.clientWidth) throw Error('Horizontal overflow in ' + el.tagName);
+      }
       return [panel.className.split(' ')[0],...[x,y,width,height].map(Math.round)];
     }));
     const split = Math.round(height * .58);
     assert.deepEqual(actual,width > height
       ? [['winter-coat',0,0,width/2,height],['winter-shoe',width/2,0,width/2,height]]
       : [['winter-coat',0,0,width,split],['winter-shoe',0,split,width,height-split]]);
-    console.log('PASS',width+'x'+height,width>height ? '50/50 left coat, right shoe' : '58/42 top coat, bottom shoe');
   }
 }
 
@@ -218,19 +282,24 @@ async function cycles() {
     const swaps = changes.filter(item => item.kind === kind);
     assert.ok(swaps.length >= 400);
     const shots = [...opening.filter(item => item.kind === kind),...swaps];
-    const pool = i ? shoes : views.flat();
+    const pool = i ? shoeViews : views.flat();
+    if (i) assert.deepEqual(shots.slice(0,2).map(s => s.file),shoes);
     const orders = new Set();
     for (const [j,{file,sku,price}] of shots.entries()) {
       assert.notEqual(file,shots[j-1]?.file,'Consecutive repeat '+file);
+      if (i) {
+        assert.equal(sku,shoes[j%2],'Shoes must alternate across launches');
+        assert.notEqual(file,shots[j-2]?.file,'Repeated angle for '+sku);
+      }
       assert.ok(file === sku || file.startsWith(sku+'-'));
       assert.equal(price,prices[coats.concat(shoes).indexOf(sku)]);
       if ((j+1)%pool.length === 0) {
         const bag = shots.slice(j+1-pool.length,j+1).map(s => s.file);
         orders.add(bag.join());
-        assert.deepEqual(bag.sort(),pool);
+        assert.deepEqual(bag.sort(),[...pool].sort());
       }
     }
-    if (!i) assert.ok(orders.size > 1);
+    assert.ok(orders.size > 1);
     return swaps.map(s => s.time-opening[2].time);
   });
   assert.deepEqual(apparel.slice(0,5),[4200,10600,17000,23800,31000]);
@@ -259,33 +328,112 @@ async function cycles() {
   assert.notEqual(delayed[0].kind,next[0].kind);
   assert.equal(next[0].time-delayed[0].time,2000);
   await dismiss();
+  const history = [...opening,...changes,...delayed,...next];
   for (let i=0;i<5;i++) {
     await launch();
     await page.clock.runFor(7400);
-    assert.deepEqual((await events()).map(s => s.kind),['winter-coat','winter-shoe','winter-coat','winter-shoe']);
+    const resumed = await events();
+    assert.deepEqual(resumed.map(s => s.kind),['winter-coat','winter-shoe','winter-coat','winter-shoe']);
+    history.push(...resumed);
     await dismiss();
   }
-  console.log('PASS hidden pause, overdue timers, clean dismissal and five re-entries');
+  const played = history.filter(s => s.kind==='winter-shoe');
+  for (let i=0;i<played.length;i+=shoeViews.length) {
+    const bag = played.slice(i,i+shoeViews.length);
+    assert.equal(new Set(bag.map(s=>s.file)).size,bag.length,'Shoe queue reset on re-entry');
+    for (const [j,shot] of bag.entries()) assert.equal(shot.sku,shoes[j%2]);
+  }
+  console.log('PASS hidden pause, overdue timers, clean dismissal and shoe queues across five re-entries');
 
   // A corrupt file should remove just that view, leaving the jacket and both shoes in rotation.
-  await page.evaluate(sku => {
+  await page.evaluate(files => {
     const decode = HTMLImageElement.prototype.decode;
     HTMLImageElement.prototype.decode = function() {
-      return this.src.endsWith(sku+'.webp') ? Promise.reject(new Error('Corrupt image')) : decode.call(this);
+      return files.some(file=>this.src.endsWith(file+'.webp')) ? Promise.reject(new Error('Corrupt image')) : decode.call(this);
     };
-  },coats[0]);
+  },[coats[0],shoeViews[0]]);
   await launch();
-  await page.clock.runFor(100000);
+  await page.clock.runFor(140000);
   const remaining = await events();
-  assert.deepEqual(new Set(remaining.map(s=>s.file)),new Set([...views.flat().slice(1),...shoes]));
-  console.log('PASS bad image skipped, seven remaining jacket views and both shoes');
+  assert.deepEqual(new Set(remaining.map(s=>s.file)),new Set([...views.flat().slice(1),...shoeViews.slice(1)]));
+  const working = remaining.filter(s=>s.kind==='winter-shoe');
+  for (let i=1;i<working.length;i++) assert.notEqual(working[i].sku,working[i-1].sku);
+  console.log('PASS corrupt views skipped, nine jacket views and nine shoe views, alternating unequal galleries');
+  await page.context().close();
+}
+
+async function transitions() {
+  const page = await kiosk({viewport:{width:1280,height:800},serviceWorkers:'block'});
+  const now = Date.now();
+  await page.clock.install({time:now});
+  await page.clock.pauseAt(now + 1000);
+  await page.goto(url);
+  await page.evaluate(() => {
+    window.fxSwaps = [];
+    window.detailDriftChecks = 0;
+    window.fxError = '';
+    new MutationObserver(records => {
+      for (const record of records) for (const photo of record.addedNodes) {
+        if (!photo.matches?.('.winter-photo') || !photo.dataset.transition) continue;
+        const panel = record.target;
+        if (photo.matches('.winter-photo.detail') && photo.dataset.transition === 'parallax-drift') {
+          const img = photo.querySelector('img');
+          const anim = img.getAnimations()[0];
+          const duration = anim?.effect.getTiming().duration || 0;
+          const checkBounds = label => {
+            const pr = photo.getBoundingClientRect(), ir = img.getBoundingClientRect();
+            if (ir.left > pr.left + 0.5 || ir.right < pr.right - 0.5) {
+              window.fxError = `parallax-drift ${label} edge gap: img=[${ir.left.toFixed(2)},${ir.right.toFixed(2)}] photo=[${pr.left.toFixed(2)},${pr.right.toFixed(2)}]`;
+            }
+          };
+          checkBounds('start');
+          if (anim && duration) {
+            const prev = anim.currentTime;
+            anim.pause();
+            anim.currentTime = duration * 0.25;
+            checkBounds('mid');
+            anim.currentTime = prev;
+            anim.play();
+          }
+          window.detailDriftChecks++;
+        }
+        fxSwaps.push({
+          kind: panel.className,
+          fx: photo.dataset.transition,
+          copies: panel.querySelectorAll('.winter-copy').length
+        });
+      }
+    }).observe(document.querySelector('#attract'),{childList:true,subtree:true});
+  });
+  await page.evaluate(() => document.querySelector('.saver-btn').click());
+  await page.waitForSelector('.winter-pair',{state:'attached',timeout:5000});
+  await page.clock.runFor(7200 * 14);
+  for (let i = 0; i < 24 && !await page.evaluate(() => window.detailDriftChecks > 0); i++) {
+    await page.clock.runFor(6400);
+  }
+  assert.equal(await page.evaluate(() => window.fxError), '');
+  const driftChecks = await page.evaluate(() => window.detailDriftChecks);
+  assert.ok(driftChecks > 0, 'Expected parallax-drift transition on .winter-photo.detail');
+  const swaps = await page.evaluate(() => fxSwaps.splice(0));
+  for (const kind of ['winter-coat','winter-shoe']) {
+    const items = swaps.filter(s => s.kind === kind);
+    assert.ok(items.length >= 12, kind + ' transition count ' + items.length);
+    for (const [i, item] of items.entries()) {
+      assert.equal(item.copies, 1);
+      assert.notEqual(item.fx, items[i - 1]?.fx, 'Consecutive repeat ' + item.fx + ' on ' + kind);
+    }
+    const distinct = new Set(items.map(s => s.fx));
+    assert.deepEqual(distinct,new Set(['editorial-scale','curtain-h','curtain-v','ios-slide','diagonal-reveal','parallax-drift']));
+    console.log('PASS', kind, items.length, 'swaps,', distinct.size, 'distinct presets, zero repeats');
+  }
+  console.log('PASS parallax-drift detail edge coverage verified across', driftChecks, 'runs');
   await page.context().close();
 }
 
 try {
-  await Promise.all([gestures(),cycles()]);
+  await Promise.all([offline(),gestures(),cycles(),transitions()]);
   assert.deepEqual(errors,[]);
-  console.log('PASS ten offline photos, four header sizes, zero JS and console errors');
+  console.log('PASS twenty offline photos, four header sizes, zero JS or unexpected console errors');
 } finally {
   await browser.close();
 }

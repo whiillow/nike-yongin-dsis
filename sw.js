@@ -1,5 +1,5 @@
 /* Yongin DSIS kiosk shell. Same-origin GET only. Not registered from file://. */
-const CACHE = 'yongin-dsis-v102-shell';
+const CACHE = 'yongin-dsis-v104-shell';
 // own cache: every sync renames CACHE, and the cutouts/lookbooks must survive that.
 const HD_CACHE = 'yongin-dsis-hd-v59';
 const CATALOGS = ['nike_kr_smallsize_catalog.json', 'nike_kr_bigsize_catalog.json', 'nike_kr_af1_catalog.json', 'nike_kr_equipment_catalog.json'];
@@ -15,9 +15,10 @@ const SHELL = [new Request('./index.html', {cache: 'reload'}), './manifest.json'
 const LOOKBOOK = ['./lookbook/index.html', './lookbook/lookbook.css', './lookbook/lookbook.js'];
 const LOOKBOOK_PATH = new URL('./lookbook/', self.location.href).pathname;
 const WINTER_IMAGES = [
-  'IB2976-010', 'IB2976-010-back', 'IB2976-010-collar', 'IB2976-010-pocket',
-  'IF5906-010', 'IF5906-010-back', 'IF5906-010-hem', 'IF5906-010-lining',
-  'CW2288-111', 'HQ0458-004'
+  'IO9004-010', 'IO9004-010-back', 'IO9004-010-hood', 'IO9004-010-hem', 'IO9004-010-packable',
+  'IO9125-507', 'IO9125-507-back', 'IO9125-507-baffle', 'IO9125-507-hood', 'IO9125-507-packable',
+  'CW2288-111', 'CW2288-111-pair', 'CW2288-111-top', 'CW2288-111-heel', 'CW2288-111-outsole',
+  'HQ0458-004', 'HQ0458-004-side', 'HQ0458-004-top', 'HQ0458-004-heel', 'HQ0458-004-outsole'
 ].map(view => './lookbook/images/' + view + '.webp');
 const LOOKBOOK_IMAGES = [
   'BV1021-023', 'BV1021-112', 'BV1021-022',

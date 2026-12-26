@@ -70,7 +70,7 @@ async function check(browser, width, height) {
   await page.addInitScript(() => {
     const decode = HTMLImageElement.prototype.decode;
     HTMLImageElement.prototype.decode = function() {
-      if (/\/lookbook\/images\/(IB2976|IF5906)-010(-\w+)?\.webp$/.test(this.src))
+      if (/\/lookbook\/images\/(IO9004-010|IO9125-507)(-\w+)?\.webp$/.test(this.src))
         return Promise.reject(new Error('Simulated missing jacket'));
       return decode.call(this);
     };
