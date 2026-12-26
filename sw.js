@@ -1,10 +1,17 @@
 /* Yongin DSIS kiosk shell. Same-origin GET only. Not registered from file://. */
-const CACHE = 'yongin-dsis-v97-shell';
+const CACHE = 'yongin-dsis-v98-shell';
 // own cache: every sync renames CACHE, and the cutouts/lookbooks must survive that.
 const HD_CACHE = 'yongin-dsis-hd-v59';
 const CATALOGS = ['nike_kr_smallsize_catalog.json', 'nike_kr_bigsize_catalog.json', 'nike_kr_af1_catalog.json', 'nike_kr_equipment_catalog.json'];
+const BRAND_LOGOS = [
+  './assets/brands/sculpt-acg.png',
+  './assets/brands/official-nikeskims-tight.png',
+  './assets/brands/sculpt-goretex.png',
+  './assets/brands/sculpt-af1-v28-stack2.png',
+  './assets/brands/sculpt-run-v19-volt.png'
+];
 // A newly installed worker must not seed its offline shell with the previous page from HTTP cache.
-const SHELL = [new Request('./index.html', {cache: 'reload'}), './manifest.json', ...CATALOGS];
+const SHELL = [new Request('./index.html', {cache: 'reload'}), './manifest.json', ...CATALOGS, ...BRAND_LOGOS];
 const LOOKBOOK = ['./lookbook/index.html', './lookbook/lookbook.css', './lookbook/lookbook.js'];
 const LOOKBOOK_PATH = new URL('./lookbook/', self.location.href).pathname;
 const LOOKBOOK_IMAGES = [
@@ -129,6 +136,10 @@ self.addEventListener('fetch', event => {
   if (url.pathname.endsWith('/sw.js') || url.pathname.endsWith('/api/refresh') || url.pathname.endsWith('/nike_kr_live_stock.json')) return; // network only
   // The lookbook asks for current availability. Never serve or store a timestamped catalog.
   if (url.search && CATALOGS.includes(url.pathname.split('/').pop())) return;
+  if (url.pathname.includes('/assets/brands/')) {
+    event.respondWith(cacheFirst(request, CACHE));
+    return;
+  }
   // Never substitute the main app for a missing iframe. Its scripts and styling ship together.
   if (url.pathname.startsWith(LOOKBOOK_PATH)) {
     const photo = url.pathname.startsWith(LOOKBOOK_PATH + 'images/');

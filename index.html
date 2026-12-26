@@ -880,6 +880,66 @@ dialog{scrollbar-width:none}
   .reco .reco-thumb { height:67px; }
 }
 
+/* The v28 lens moves beneath the logos without stretching them. */
+.feature-head{grid-column:1/-1;display:grid;gap:12px;min-width:0}
+#brandRail{
+  position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;height:80px;
+  touch-action:pan-y pinch-zoom;--logo-scale:1
+}
+#brandRail button{
+  position:relative;z-index:2;display:flex;align-items:center;justify-content:center;min-width:0;
+  padding:0 12px;border:1px solid rgba(15,23,42,.09);border-radius:999px;
+  background:linear-gradient(180deg,#E2E7F0,#ECEFF5);
+  box-shadow:inset 0 2px 4px rgba(15,23,42,.09),0 1px 0 rgba(255,255,255,.75);
+  touch-action:pan-y pinch-zoom;transition:transform .24s cubic-bezier(.22,1.25,.36,1),border-color .24s var(--ease)
+}
+#brandRail button:active{transform:scale(.96)}
+#brandRail button[aria-pressed=true]{border-color:transparent;background:transparent;box-shadow:none}
+#brandRail [data-brand=acg]{--logo-height:66px;--logo-top:-2px}
+#brandRail [data-brand=skims]{--logo-height:28px;--logo-top:1px}
+#brandRail [data-brand=gore]{--logo-height:42px;--logo-top:2px}
+#brandRail [data-brand=af1]{--logo-height:52px;--logo-top:1px}
+#brandRail [data-brand=run]{--logo-height:50px;--logo-top:2px}
+#brandRail img{
+  pointer-events:none;position:relative;top:var(--logo-top);height:calc(var(--logo-height) * var(--logo-scale));
+  min-width:0;max-width:min(100%,176px);object-fit:contain;transition:filter .24s var(--ease)
+}
+#brandRail [aria-pressed=false] img{filter:grayscale(1) brightness(.92)}
+#brandRail [data-brand=run][aria-pressed=false] img{filter:grayscale(1) brightness(.94)}
+#brandRail .category-lens{will-change:transform}
+#brandCount{font-size:13px;font-weight:800;white-space:nowrap}
+#scroll[data-brand] #tabs::before{visibility:hidden}
+#scroll[data-brand] .empty-g{height:auto;min-height:156px;flex-direction:column;text-align:center}
+@media(max-width:900px){
+  #brandRail{--logo-scale:.86}
+  #brandRail img{max-width:min(100%,130px)}
+}
+@media(max-width:699px){
+  #brandRail{--logo-scale:.57;gap:clamp(4px,1.5vw,9px);height:48px}
+  #brandRail button{padding:0 4px}
+  #scroll[data-brand] #gender{flex:1 0 55%;min-width:0}
+  #brandCount{order:11;margin-left:4px}
+}
+@media(min-width:1100px) and (max-height:960px) and (orientation:landscape){
+  .feature-head{gap:9px}
+  #scroll:not([data-collection]) .hero-copy{flex-direction:row;align-items:center;justify-content:flex-start;gap:24px}
+  #scroll:not([data-collection]) .hero-sub{margin:0;max-width:280px}
+  #scroll:not([data-collection]) #cards .card{--media-height:clamp(80px,calc(35vh - 193px),142px)}
+  #scroll:not([data-collection]){row-gap:7px}
+  .seg.tabs{height:42px}
+  .dock .cta{height:48px}
+  .bar{padding-block:4px max(8px,env(safe-area-inset-bottom))}
+  #scroll .hero-banner{min-height:68px;padding-block:6px}
+  .hero-title{font-size:31px}
+  .ben-chip{height:46px}
+}
+@media(min-width:700px) and (orientation:portrait){
+  #scroll:not([data-collection]){gap:12px}
+  #scroll:not([data-collection]) .hero-banner{min-height:128px;padding-block:8px}
+  #scroll:not([data-collection]) .hero-title{font-size:36px}
+  #scroll:not([data-collection]) .reco .reco-thumb{height:104px}
+}
+
 /* Home collections share one scrollable shelf. Keep the selected sizes and barcode in view. */
 #scroll[data-collection] {
   display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto auto minmax(168px,1fr) auto;
@@ -902,6 +962,8 @@ dialog{scrollbar-width:none}
 #cards .compact[aria-pressed=true] { box-shadow:0 0 0 2px #111,0 4px 10px #0f172a30; }
 #scroll[data-collection] #cards .card, #sres .compact { --media-height:94px; height:auto; min-height:max-content; }
 .compact .box img:not([data-cutout-shape]) { inset:26px 0 4px; height:calc(100% - 30px); }
+#scroll[data-brand] .compact .nm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;white-space:normal;overflow-wrap:anywhere;line-height:17px}
+#scroll[data-brand] .compact .name-slot{height:51px}
 .card.compact .name-slot { container-type:inline-size; display:flex; flex:none; align-items:center; height:calc(2 * var(--name-leading) + 10px); }
 .card.compact .nm {
   display:block; min-width:0; flex:1; height:auto; margin:0; text-align:center;
@@ -990,9 +1052,9 @@ dialog{scrollbar-width:none}
 :is(#cards,#sres) .compact .pr strong { font-size:clamp(13px,12.4cqi,16px); }
 #rangeFilter { width:226px; }
 @container (width < 145px) {
-  #scroll:is([data-collection="big"],[data-collection="small"]) .compact .pr strong.sale { font-size:clamp(12px,11.2cqi,16px); letter-spacing:-.04em; }
-  #scroll:is([data-collection="big"],[data-collection="small"]) .compact .pr s { font-size:clamp(8px,7.15cqi,10px); letter-spacing:-.025em; }
-  #scroll:is([data-collection="big"],[data-collection="small"]) .compact .pr s .w { display:none; }
+  #scroll[data-collection] .compact .pr strong.sale { font-size:clamp(12px,11.2cqi,16px); letter-spacing:-.04em; }
+  #scroll[data-collection] .compact .pr s { font-size:clamp(8px,7.15cqi,10px); letter-spacing:-.025em; }
+  #scroll[data-collection] .compact .pr s .w { display:none; }
 }
 /* Keep the same clearance for the check before and after a card is selected. */
 #cards .compact .card-badges:has(.color-count){container-type:inline-size;right:29px;gap:clamp(3px,100% - 116px,6px)}
@@ -1079,7 +1141,7 @@ dialog{scrollbar-width:none}
   #spotTxt:has(.size-colors) h1{grid-area:title}
   #spotTxt:has(.size-colors) .en{grid-area:sub}
   #spotTxt .sku:has(.size-colors){grid-area:info;margin:0}
-  #scroll[data-collection] { grid-template-rows:auto auto minmax(176px,1fr) auto; padding-inline:16px; }
+  #scroll[data-collection] { grid-template-rows:auto auto auto minmax(116px,1fr) auto; gap:8px; padding-inline:16px; }
   #scroll[data-collection] .hero-banner { display:none; }
   #scroll[data-collection] #tabs { height:42px; }
   #scroll[data-collection] #catTitle { min-height:60px; }
@@ -1090,7 +1152,11 @@ dialog{scrollbar-width:none}
   #scroll[data-collection] #spotPr strong { font-size:18px; }
   #scroll[data-collection] #spotTxt h1 { white-space:normal; overflow-wrap:anywhere; }
   #scroll[data-collection] #sizes { gap:4px; }
-  #scroll[data-collection] #sizes button { min-width:44px; height:36px; padding-inline:4px; }
+  #scroll[data-collection] #sizes button { min-width:38px; height:34px; padding-inline:4px; }
+  #scroll[data-collection]+.bar { padding:6px 16px max(12px,env(safe-area-inset-bottom)); }
+  #scroll[data-brand] #spotTxt .sw { width:35px; height:35px; }
+  #scroll[data-brand] #spotTxt .swatches { gap:4px; }
+  #scroll[data-brand] .sw-name { flex:auto; }
 }
 @media (max-width:385px) {
   #scroll[data-collection] #shelf { width:140px; }
@@ -1113,7 +1179,7 @@ dialog{scrollbar-width:none}
   #scroll:is([data-collection="big"],[data-collection="small"]) #spotPr .tint { font-size:10px; padding-inline:4px; }
 }
 @media (max-width:699px) and (max-height:795px) {
-  #scroll:is([data-collection="big"],[data-collection="small"]) { grid-template-rows:auto auto minmax(88px,1fr) auto; gap:8px; }
+  #scroll:is([data-collection="big"],[data-collection="small"]) { grid-template-rows:auto auto auto minmax(88px,1fr) auto; gap:8px; }
 }
 @media (max-width:699px) and (max-height:750px) {
   #scroll:is([data-collection="big"],[data-collection="small"]) #cards .card { --media-height:70px; padding-block:3px; }
@@ -1175,6 +1241,7 @@ dialog{scrollbar-width:none}
       </div>
     </header>
     <div class="scroll" id="scroll">
+      <div class="feature-head">
       <div class="hero-banner" role="region" aria-label="매장 주문 안내">
         <div class="hero-copy">
           <div class="hero-top">
@@ -1188,8 +1255,16 @@ dialog{scrollbar-width:none}
 
         </div>
       </div>
+      <div id="brandRail" role="group" aria-label="브랜드 및 라인">
+        <button type="button" data-brand="acg" aria-controls="cards"><img src="assets/brands/sculpt-acg.png" alt="ACG"></button>
+        <button type="button" data-brand="skims" aria-controls="cards"><img src="assets/brands/official-nikeskims-tight.png" alt="NikeSKIMS"></button>
+        <button type="button" data-brand="gore" aria-controls="cards"><img src="assets/brands/sculpt-goretex.png" alt="GORE-TEX"></button>
+        <button type="button" data-brand="af1" aria-controls="cards"><img src="assets/brands/sculpt-af1-v28-stack2.png" alt="AF1"></button>
+        <button type="button" data-brand="run" aria-controls="cards"><img src="assets/brands/sculpt-run-v19-volt.png" alt="RUN"></button>
+      </div>
+      </div>
       <div class="seg tabs" id="tabs" role="group" aria-label="카테고리"></div>
-      <div class="shelf-sec"><h2 id="catTitle"><span id="catName"></span><span class="seg" id="shelf" role="group" aria-label="추천 목록"><button data-shelf="top5">TOP 5</button><button data-shelf="recommended">이벤트 추천</button></span><span class="seg" id="gender" role="group" aria-label="성별 필터"><button data-gender="all">전체</button><button data-gender="men">남성</button><button data-gender="women">여성</button><button data-gender="kids">키즈</button></span><span class="seg" id="rangeFilter" role="group" hidden></span><button type="button" id="big295Btn" data-big295="1" aria-pressed="false" aria-label="295mm 이상 빅사이즈 필터">295+</button><button type="button" id="small235Btn" data-small235="1" aria-pressed="false" aria-label="여성 220–235mm 신발">235-</button><button type="button" id="af1Btn" data-af1="1" aria-pressed="false" aria-label="에어포스 1 인기 라인업 필터">AF1</button><small id="eventTheme"></small><button id="refreshBtn" data-act="refresh"><i aria-hidden="true">↻</i>새로고침</button></h2><div class="cards" id="cards"></div><div class="rail" id="rail" role="group" aria-label="상품 순번"></div></div>
+      <div class="shelf-sec"><h2 id="catTitle"><span id="catName"></span><span class="seg" id="shelf" role="group" aria-label="추천 목록"><button data-shelf="top5">TOP 5</button><button data-shelf="recommended">이벤트 추천</button></span><span class="seg" id="gender" role="group" aria-label="성별 필터"><button data-gender="all">전체</button><button data-gender="men">남성</button><button data-gender="women">여성</button><button data-gender="kids">키즈</button></span><span class="seg" id="rangeFilter" role="group" hidden></span><button type="button" id="big295Btn" data-big295="1" aria-pressed="false" aria-label="295mm 이상 빅사이즈 필터">295+</button><button type="button" id="small235Btn" data-small235="1" aria-pressed="false" aria-label="여성 220–235mm 신발">235-</button><button type="button" id="af1Btn" data-af1="1" aria-pressed="false" aria-label="에어포스 1 인기 라인업 필터">AF1</button><small id="eventTheme"></small><output id="brandCount" hidden></output><button id="refreshBtn" data-act="refresh"><i aria-hidden="true">↻</i>새로고침</button></h2><div class="cards" id="cards"></div><div class="rail" id="rail" role="group" aria-label="상품 순번"></div></div>
       <div class="spot">
         <span class="box" id="spotImg"></span>
         <div id="spotTxt" aria-live="polite"></div>
@@ -1670,6 +1745,7 @@ function applyLang(){
   for(const el of [$('#langBtn'),$('#langDlg')])el.setAttribute('aria-label',language);
   $('#gender').setAttribute('aria-label',local('성별 필터','Gender','性别','性別'));
   $('#shelf').setAttribute('aria-label',local('추천 목록','Collections','推荐列表','おすすめ一覧'));
+  $('#brandRail').setAttribute('aria-label',local('브랜드 및 라인','Brands and collections','品牌与系列','ブランドとシリーズ'));
   $('#tabs').setAttribute('aria-label',local('카테고리','Category','分类','カテゴリー'));
   $('#sport').setAttribute('aria-label',t.guideTitle.footwear);
   $('#home').setAttribute('aria-label',local('추천 상품','Recommendations','推荐商品','おすすめ商品'));
@@ -2252,7 +2328,50 @@ function recordExposure(list){
   visit.last=row;
   try{localStorage.setItem(historyKey(key),JSON.stringify([row,...visit.recent.slice(0,1)]))}catch{}
 }
+const brandRail=$('#brandRail');
+const brandKeys=$$('#brandRail button').map(b=>b.dataset.brand);
+const brandRules={
+  acg:/\bacg\b|에이씨지|\ball conditions gear\b/i,
+  skims:/\b(?:nike[ -]?)?skims\b|스킴스/i,
+  gore:/\bgore[ -]?tex\b|\bgtx\b|고어\s*텍스/i,
+  af1:/\baf[ -]?1\b|\bair[ -]?force[ -]?1\b|에어\s*포스(?:\s*1(?!\d)|(?!\s*\d))/i,
+  run:/\brun(?:ning)?\b|러닝|런닝|(?:^|[ -])런(?=[ -]|$)|(?:로드|트레일)\s*레이싱화|\b(?:pegasus|vomero)\b|페가수스|보메로/i
+};
+function matchesBrand(key,p,source=p){
+  const text=[p.sku,p.name,p.ko,p.modelName,p.subtitle,p.category,p.tag,p.tags,p.badge,p.kw,p.nikeUrl,
+    source.cat,source.tag,source.tags,source.badge,LIVE_EXTRA[p.sku]?.title].join(' ');
+  // Golf editions and the lifestyle Vomero 5 share names with road shoes.
+  if(key==='run'&&/골프|\bgolf\b|(?:보메로|vomero)[ -]?5\b/i.test(text))return false;
+  return brandRules[key].test(text);
+}
+function brandShelf(){
+  if(!data.extra||Object.values(catalogs).some(c=>!c.items.length))return [];
+  const cached=pools.get('brand');
+  if(cached?.key===collection&&cached.gender===genderFilter)return cached.list;
+  const bySku=new Map();
+  function add(p,c,source){
+    if(!p||bySku.has(p.sku)||!matchesBrand(collection,p,source))return;
+    const live=LIVE_EXTRA[p.sku];
+    if(!eventStock(p)||(live&&!eventStock(live)))return;
+    if(/주니어|키즈|베이비/.test(p.subtitle))p={...p,gender:'kids'};
+    if(matchesGender(p,c,genderFilter))bySku.set(p.sku,{...eventProduct(p),department:c});
+  }
+  // Start with the curated colorways, then include every matching SKU from the wider feeds.
+  if(collection==='af1')for(const item of AF1_CATALOG.items)add(af1ItemToProd(item),'footwear');
+  for(const {p,c} of allItems())if(LIVE_EXTRA[p.sku])add(p,c);
+  // A live color can outlast its parent on the rotating recommendation shelf.
+  for(const c of CATS)for(const base of RECOMMENDED[c]){
+    for(const sw of colorsFor(base))if(LIVE_EXTRA[sw[0]])add(colorProduct(base,sw),c);
+  }
+  for(const kind of ['big','small','equip']){
+    for(const item of catalogs[kind].items)add(catalogItemToProd(item),kind==='equip'?'equipment':'footwear',item);
+  }
+  const list=[...bySku.values()];
+  pools.set('brand',{key:collection,gender:genderFilter,list});
+  return list;
+}
 function visibleList(c=cat){
+  if(brandRules[collection])return brandShelf();
   if(c==='footwear'&&ranges[collection]){
     const catalog=catalogs[collection];
     const mode=range==='all'?(collection==='small'?'235-':'295+'):range;
@@ -2262,9 +2381,6 @@ function visibleList(c=cat){
       catalog.viewMode=mode;
     }
     return catalog.view;
-  }
-  if(c==='footwear'&&collection==='af1'){
-    return AF1_CATALOG.items.filter(a=>genderFilter==='all'||a.g===genderFilter).map(af1ItemToProd).filter(orderable);
   }
   const g=genderFilter;
   const pool=productPool(c).filter(p=>matchesGender(p,c,g));
@@ -2378,7 +2494,7 @@ const colorPhoto=sku=>{
 };
 const productMatteSelector='.box img,.reco-thumb img,.sw img,.cdot img,.a4-thumbs img';
 const productMattes=new Map();
-function removePhotoMatte(img){
+function removePhotoMatte(img,studio=false){
   const scale=Math.min(1,480/Math.max(img.naturalWidth,img.naturalHeight));
   const width=Math.max(1,Math.round(img.naturalWidth*scale));
   const height=Math.max(1,Math.round(img.naturalHeight*scale));
@@ -2390,8 +2506,10 @@ function removePhotoMatte(img){
   corners.forEach(([x,y],i)=>ctx.drawImage(img,x,y,1,1,i,0,1,1));
   const edge=ctx.getImageData(0,0,4,1).data;
   const matte=[0,1,2].map(c=>Math.round((edge[c]+edge[4+c]+edge[8+c]+edge[12+c])/4));
-  if(Math.min(...matte)<225||Math.max(...matte)-Math.min(...matte)>12||
-     corners.some((_,i)=>edge[i*4+3]<250||matte.some((v,c)=>Math.abs(edge[i*4+c]-v)>6)))return '';
+  if(corners.some((_,i)=>edge[i*4+3]<250))return '';
+  // Some catalog photos have a graded studio backdrop and a model touching two edges.
+  if(!studio&&(Math.min(...matte)<225||Math.max(...matte)-Math.min(...matte)>12||
+     corners.some((_,i)=>matte.some((v,c)=>Math.abs(edge[i*4+c]-v)>6))))return '';
 
   canvas.width=width;canvas.height=height;
   ctx.drawImage(img,0,0,width,height);
@@ -2399,6 +2517,7 @@ function removePhotoMatte(img){
   const [mr,mg,mb]=matte;
   function isMatte(i,tolerance){
     const j=i*4,r=pixels[j],g=pixels[j+1],b=pixels[j+2];
+    if(studio)return pixels[j+3]>=250&&Math.min(r,g,b)>=223&&Math.max(r,g,b)-Math.min(r,g,b)<=12;
     return pixels[j+3]>=250&&r>=mr-tolerance&&r<=mr+3&&g>=mg-tolerance&&g<=mg+3&&b>=mb-tolerance&&b<=mb+3&&
       Math.max(r,g,b)-Math.min(r,g,b)<=15;
   }
@@ -2407,7 +2526,7 @@ function removePhotoMatte(img){
   for(let x=0;x<width;x++)border.push(x,(height-1)*width+x);
   for(let y=1;y<height-1;y++)border.push(y*width,(y+1)*width-1);
   for(const i of border)if(isMatte(i,7))flat++;
-  if(flat<border.length*.9)return '';
+  if(flat<border.length*(studio ? .25 : .9))return '';
 
   // Keep foreground pixels. Remove the connected studio matte and retain its soft contact shadow as alpha.
   const queue=new Int32Array(width*height),seen=new Uint8Array(width*height);
@@ -2419,7 +2538,7 @@ function removePhotoMatte(img){
     seen[i]=1;
     queue[end++]=i;
   }
-  for(const i of border)add(i,mr);
+  for(const i of border)add(i,studio?pixels[i*4]:mr);
   for(let n=0;n<end;n++){
     const i=queue[n],j=i*4,x=i%width;
     const red=pixels[j];
@@ -2431,16 +2550,17 @@ function removePhotoMatte(img){
   for(let n=0;n<end;n++){
     const j=queue[n]*4,shade=Math.max(mr-pixels[j],mg-pixels[j+1],mb-pixels[j+2]);
     pixels[j]=pixels[j+1]=pixels[j+2]=0;
-    pixels[j+3]=shade<=5?0:Math.round(shade*255/mr);
+    pixels[j+3]=studio||shade<=5?0:Math.round(shade*255/mr);
   }
   ctx.putImageData(frame,0,0);
   return canvas.toDataURL();
 }
 function showProductMatte(img){
-  const src=img.currentSrc;
+  const studio=nikeCDN(img.currentSrc)&&!!img.closest('#scroll[data-brand]');
+  const src=(studio?'brand:':'')+img.currentSrc;
   if(!productMattes.has(src)){
     let matte='';
-    try{matte=removePhotoMatte(img)}catch{} // a foreign source can still be displayed by the browser
+    try{matte=removePhotoMatte(img,studio)}catch{} // a foreign source can still be displayed by the browser
     if(productMattes.size>=64)productMattes.delete(productMattes.keys().next().value);
     productMattes.set(src,matte);
   }
@@ -2645,6 +2765,10 @@ if(window.ResizeObserver)new ResizeObserver(revealSizeColor).observe(colorStrip)
 
 function render(){
   currentDay=koreaDate.format(new Date());
+  const brand=!!brandRules[collection];
+  const missing=brand&&Object.values(catalogs).filter(c=>!c.items.length);
+  const loading=brand&&missing.some(c=>c.pending);
+  const incomplete=brand&&(missing.length||!data.extra);
   const wave=!collection&&shelfMode==='recommended'&&eventWave(currentDay);
   $('#eventTheme').textContent=wave?local(...wave.names):'';
   if(wave&&location.protocol!=='file:'){
@@ -2664,7 +2788,7 @@ function render(){
       sz=(S.find(s=>s.avail&&s.label===p._prefSz)||S.find(s=>s.avail)||S[0])?.label||'';
     }
     fill($('#spotImg'),`<i class="aura"></i>${productPhoto(img(p,true),thumb(p),`alt="" data-photo-sku="${esc(p.sku)}"`)}`);
-    $('#spotImg').classList.toggle('shoe',cat==='footwear');
+    $('#spotImg').classList.toggle('shoe',(p.department||cat)==='footwear');
     const sws=b.variants?[]:availableColors(b,collection&&list);
     const swHtml=sws.length>1?`<span class="swatches" role="group" aria-label="${local('구매 가능 색상','Available colors','可选颜色','選べるカラー')}">${sws.map(([sku,,label])=>{
       const text=`${trCol(label)} · ${sku}`;
@@ -2693,8 +2817,17 @@ function render(){
     fill($('.dock .cta'),`<span class="cta-label">${T().scan} · ${esc(sz)} · ${won(p.price)}</span>`);
     $('.dock .cta').disabled=!S.some(s=>s.avail);
   }
-  press(categoryTabs,CATS.indexOf(cat));
-  fill($('#catName'),`<span>${T().tabs[cat]}</span>`);
+  press(brandRail,brandKeys.indexOf(collection));
+  press(categoryTabs,brand?-1:CATS.indexOf(cat));
+  $('#scroll').toggleAttribute('data-brand',brand);
+  const brandName=brand&&$('#brandRail [aria-pressed=true] img').alt;
+  fill($('#catName'),`<span>${brandName||T().tabs[cat]}</span>`);
+  const count=$('#brandCount');
+  count.hidden=!brand||!!incomplete;
+  if(brand){
+    const n=list.length;
+    count.textContent=local(n+'종',n+' SKUs',n+' 款',n+' 件');
+  }
   const topButton=$('#shelf [data-shelf="top5"]');
   const topLabel=!collection&&list.length>0&&list.length<5?`TOP ${list.length}`:T().shelf.top5;
   if(topButton.textContent!==topLabel)topButton.textContent=topLabel;
@@ -2711,7 +2844,7 @@ function render(){
   }
   for(const [key,id] of [['small','#small235Btn'],['big','#big295Btn'],['af1','#af1Btn']]){
     const btn=$(id);
-    btn.hidden=cat!=='footwear';
+    btn.hidden=!brand&&cat!=='footwear';
     btn.setAttribute('aria-pressed',collection===key);
   }
   const guide=$('#reco'),withScene=!collection&&(F===SPORT_FINDER[sportTab]||cat==='apparel'||cat==='equipment');
@@ -2736,8 +2869,8 @@ function render(){
   }
   if(list.length){
     if(cards._list!==list||cards.langKey!==lang){
-      fill(cards,list.map((x,i)=>card(!opts&&i===idx?cur(x):x,`data-card="${i}" aria-pressed="false" style="--d:${Math.min(i,9)}"`,cat,'',!!collection)).join(''));
-      cards._list=opts?list:null;
+      fill(cards,list.map((x,i)=>card(!opts&&i===idx?cur(x):x,`data-card="${i}" aria-pressed="false" style="--d:${Math.min(i,9)}"`,x.department||cat,'',!!collection)).join(''));
+      cards._list=opts||brand?list:null;
       cards.langKey=lang;
       if(opts)cards.querySelectorAll('.color-count').forEach(el=>chipObserver.observe(el));
     }
@@ -2749,7 +2882,13 @@ function render(){
   }else{
     cards._list=null;
     const source=catalogs[collection];
-    if(!collection&&shelfMode==='recommended'&&!data.extra){
+    if(brand){
+      const message=loading?local('불러오는 중…','Loading…','加载中…','読み込み中…'):
+        incomplete?local('재고를 확인하려면 새로고침해 주세요.','Refresh to check stock.','请刷新以查看库存。','再読み込みして在庫をご確認ください。'):
+        local('지금 주문 가능한 상품이 없어요.','No styles available to order right now.','暂无可订购的商品。','現在注文できる商品はありません。');
+      fill($('.dock .cta'),`<span class="cta-label">${message}</span>`);
+      fill(cards,`<div class="empty-g" role="status"><span>${brandName} · ${message}</span><button class="pill" data-gender="all">${T().viewAll}</button></div>`);
+    }else if(!collection&&shelfMode==='recommended'&&!data.extra){
       const message=local('재고를 확인하려면 새로고침해 주세요.','Refresh to check stock.','请刷新以查看库存。','再読み込みして在庫をご確認ください。');
       fill($('.dock .cta'),`<span class="cta-label">${message}</span>`);
       fill(cards,`<div class="empty-g" role="status">${message}</div>`);
@@ -3599,11 +3738,20 @@ document.addEventListener('click',e=>{
       {transform:'scale(1)'}
     ],{duration:160,easing:'ease-out'});
   }
-  else if(d.cat&&d.cat!==cat)select(0,d.cat);
+  else if(d.brand||d.af1){
+    const key=d.brand||'af1';
+    genderFilter='all';
+    setCollection(collection===key?'':key);
+    if(collection)for(const kind of Object.keys(catalogs))loadCatalog(kind);
+    select(0);
+  }
+  else if(d.cat&&(d.cat!==cat||brandRules[collection]))select(0,d.cat,shelfMode,{reset:!!brandRules[collection]});
   else if(d.shelf&&(d.shelf!==shelfMode||collection)){setCollection('');select(0,cat,d.shelf)}
+  else if(d.gender==='all'&&brandRules[collection]){genderFilter='all';setCollection('');select(0)}
   else if(d.gender&&d.gender!==genderFilter){genderFilter=d.gender;setCollection(collection);select(0)}
-  else if(d.big295||d.small235||d.af1){
-    const key=d.small235?'small':d.big295?'big':'af1';
+  else if(d.big295||d.small235){
+    const key=d.small235?'small':'big';
+    cat='footwear';
     setCollection(collection===key?'':key);
     if(collection)loadCatalog(collection);
     select(0);
@@ -3686,7 +3834,7 @@ let currentDay;
 setInterval(()=>{
   if(currentDay!==koreaDate.format(new Date())&&!$('dialog[open]'))render();
 },15000);
-function createSelectionLens(tabs,{category=false,draggable=true,scrollable=false}={}){
+function createSelectionLens(tabs,{category=false,brand=false,draggable=true,scrollable=false}={}){
   let buttons=[];
   const buttonIndex=target=>buttons.indexOf(target.closest('button'));
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -3725,7 +3873,7 @@ function createSelectionLens(tabs,{category=false,draggable=true,scrollable=fals
     if(ctx&&sourceCtx)lens.append(canvas);
   }
   const graphics=!!(ctx&&sourceCtx&&window.Path2D&&sourceCtx.roundRect);
-  lens.className=category?'category-lens':'category-lens compact-lens';
+  lens.className=category||brand?'category-lens':'category-lens compact-lens';
   lens.setAttribute('aria-hidden','true');
   lens.hidden=true;
   tabs.append(lens);
@@ -3811,9 +3959,15 @@ function createSelectionLens(tabs,{category=false,draggable=true,scrollable=fals
   }
 
   function draw(){
-    lens.hidden=active<0;
+    lens.hidden=active<0&&!gesture?.drag;
     if(lens.hidden)return;
     const expansion=clamp(bulge,0,1.1);
+    if(brand){
+      const index=clamp(position,0,buttons.length-1);
+      lens.style.transform=`translate3d(${firstCenter+index*step-width/2}px,-50%,0) scale(${1+.035*expansion},${1+.06*expansion})`;
+      lens.style.setProperty('--glint',(24+index*13)+'%');
+      return;
+    }
     if(!category){
       // Keep compact labels in the DOM above the lens at their original size.
       const index=clamp(position,0,geometry.length-1),left=Math.floor(index),mix=index-left;
@@ -3863,7 +4017,7 @@ function createSelectionLens(tabs,{category=false,draggable=true,scrollable=fals
     previousTime=now;
     const target=gesture?.drag?gesture.at:active;
     const expanded=gesture||Math.abs(active-position)>.05?1:0;
-    const stiffness=gesture?.drag?62:category?21:29;
+    const stiffness=gesture?.drag?62:category||brand?21:29;
     for(let n=0;n<5;n++){
       speed+=(stiffness**2*(target-position)-1.69*stiffness*speed)*dt;
       position=clamp(position+speed*dt,-.016,buttons.length-1+.016);
@@ -3878,7 +4032,8 @@ function createSelectionLens(tabs,{category=false,draggable=true,scrollable=fals
   }
 
   function run(){
-    if(!ready||active<0)return;
+    if(!ready)return;
+    if(active<0&&!gesture?.drag){snap();return}
     if(reduced.matches||document.hidden){snap();return}
     if(!frame){previousTime=performance.now();frame=requestAnimationFrame(tick)}
   }
@@ -3940,6 +4095,14 @@ function createSelectionLens(tabs,{category=false,draggable=true,scrollable=fals
     geometry=readGeometry();
     firstCenter=geometry[0].x;
     step=geometry[1].x-firstCenter;
+    if(brand){
+      const gap=parseFloat(getComputedStyle(tabs).columnGap);
+      width=(tabWidth-gap*(buttons.length-1))/buttons.length+2;
+      step=width-2+gap;
+      firstCenter=(width-2)/2;
+      lens.style.width=width+'px';
+      lens.style.height=(tabHeight+2)+'px';
+    }
     if(category){
       width=geometry[0].width+3;
       height=tabHeight+3;
@@ -3966,7 +4129,7 @@ function createSelectionLens(tabs,{category=false,draggable=true,scrollable=fals
     if(!event.isPrimary||event.button!==0||gesture)return;
     blockedPointer=null;
     const i=buttonIndex(event.target);
-    if(!ready||i<0||active<0)return;
+    if(!ready||i<0||(active<0&&!brand))return;
     gesture={id:event.pointerId,x:event.clientX,y:event.clientY,i,at:position,drag:false,
       scale:tabWidth/tabs.getBoundingClientRect().width};
     run();
@@ -3979,6 +4142,7 @@ function createSelectionLens(tabs,{category=false,draggable=true,scrollable=fals
       if(Math.abs(dy)>6&&Math.abs(dy)>Math.abs(dx)){cancelPress(false);return}
       if(Math.abs(dx)<4||Math.abs(dx)<Math.abs(dy))return;
       if(!draggable||(scrollable&&tabs.scrollWidth>tabs.clientWidth)){cancelPress(false);return}
+      if(active<0)position=gesture.i;
       gesture.drag=true;
       tabs.classList.add('is-dragging');
       tabs.setPointerCapture(event.pointerId);
@@ -4056,7 +4220,7 @@ const categoryTabs=$('#tabs');
 categoryTabs.innerHTML=CATS.map(c=>`<button type="button" data-cat="${c}" aria-controls="cards">${TAB_SVG[c]}<span></span></button>`).join('');
 const categoryButtons=[...categoryTabs.children];
 const selectionLenses=new Map([
-  [categoryTabs,{category:true}],[$('#shelf'),{}],[$('#gender'),{}],[$('#rangeFilter'),{}],
+  [brandRail,{brand:true}],[categoryTabs,{category:true}],[$('#shelf'),{}],[$('#gender'),{}],[$('#rangeFilter'),{}],
   [$('#sport'),{}],[$('#chips'),{scrollable:true}],[$('#sfilters'),{draggable:false}],
   [colorStrip,{scrollable:true}]
 ].map(([group,options])=>[group,createSelectionLens(group,options)]));
@@ -4086,14 +4250,15 @@ async function loadCatalog(kind,force=false){
     // A barcode can reference the current grid index. Keep that snapshot until it closes.
     if($('#bc').open)await new Promise(resolve=>$('#bc').addEventListener('close',resolve,{once:true}));
     if(force&&catalog.items.length&&$('#searchDlg').open)await new Promise(resolve=>$('#searchDlg').addEventListener('close',resolve,{once:true}));
-    const selected=collection===kind&&cur();
+    const selected=(collection===kind||brandRules[collection])&&cur();
     catalog.items=j.items;
     catalog.viewMode=null;
     catalog.stamp=j.stamp;
+    pools.delete('brand');
     if(kind==='af1')pools.delete('footwear');
     if(selected){
       const list=visibleList();
-      if(ranges[kind]){
+      if(ranges[collection]){
         // Keep the displayed color even when a different one becomes the cheapest.
         const i=list.findIndex(p=>p.variants.some(v=>v.sku===selected.sku));
         idx=i>=0?i:Math.max(0,list.findIndex(p=>p.name===selected.name&&p.subtitle===selected.subtitle));
@@ -4104,7 +4269,7 @@ async function loadCatalog(kind,force=false){
   finally{
     catalog.pending=false;
     const eventUpdate=shelfMode==='recommended'&&eventCatalogs(eventWave(currentDay),cat).includes(kind);
-    if(collection===kind||(!collection&&!$('#bc').open&&(eventUpdate||(kind==='af1'&&cat==='footwear'))))render();
+    if(brandRules[collection]||collection===kind||(!collection&&!$('#bc').open&&(eventUpdate||(kind==='af1'&&cat==='footwear'))))render();
     else if(!collection&&cat==='footwear'&&activeFinder()===SPORT_FINDER[sportTab])fill($('#reco'),reco(activeFinder(),true));
     if($('#searchDlg').open&&!$('#bc').open&&resultsKind.has(kind))search(true);
   }
