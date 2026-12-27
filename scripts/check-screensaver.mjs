@@ -41,9 +41,9 @@ async function offline() {
   const reload = await page.reload();
   assert.ok(reload.ok() && reload.fromServiceWorker());
   await page.evaluate(async ({jackets,shoes}) => {
-    const shell = 'yongin-dsis-v106-shell';
+    const shell = 'yongin-dsis-v107-shell';
     if (navigator.onLine || !await caches.match('./index.html',{cacheName:shell}) ||
-        !(await fetch('./index.html',{cache:'no-store'})).ok) throw Error('Missing offline v106 shell');
+        !(await fetch('./index.html',{cache:'no-store'})).ok) throw Error('Missing offline v107 shell');
     window.shoeBounds = {};
     for (const sku of jackets.concat(shoes)) {
       const photo = await fetch('./lookbook/images/' + sku + '.webp',{cache:'no-store'});
@@ -79,7 +79,7 @@ async function offline() {
     await layout(page);
   }
   assert.deepEqual(seen,new Set(shoeViews));
-  console.log('PASS v106 offline reload, 20 studio photos, 2048px or wider, transparent shoe borders, 10 shoe views × 5 viewports');
+  console.log('PASS v107 offline reload, 20 studio photos, 2048px or wider, transparent shoe borders, 10 shoe views × 5 viewports');
   await page.context().close();
 }
 
