@@ -9,22 +9,23 @@ import {pathToFileURL} from 'node:url';
 // Runs in the kiosk page's Chrome context.
 async function checkBackgrounds() {
   const transparent = 'rgba(0, 0, 0, 0)';
-  function checkSurface(element, name, hasGradient = false) {
+  const white = 'rgb(255, 255, 255)';
+  function checkSurface(element, name, expectedColor = transparent) {
     if (!element) throw new Error(`Missing ${name}`);
     const {backgroundColor, backgroundImage} = getComputedStyle(element);
-    if (backgroundColor !== transparent) throw new Error(`${name}: solid background ${backgroundColor}`);
-    if (hasGradient ? !backgroundImage.includes('gradient(') : backgroundImage !== 'none') {
+    if (backgroundColor !== expectedColor) throw new Error(`${name}: expected ${expectedColor}, got ${backgroundColor}`);
+    if (backgroundImage !== 'none') {
       throw new Error(`${name}: unexpected background layer ${backgroundImage}`);
     }
   }
 
   if (document.body.dataset.ready !== '1') throw new Error('The kiosk did not initialize');
-  checkSurface(document.body, 'Page canvas', true);
+  checkSurface(document.body, 'Page canvas', white);
   checkSurface(document.querySelector('.app'), 'App shell');
-  checkSurface(document.querySelector('.spot'), 'Spotlight panel', true);
+  checkSurface(document.querySelector('.spot'), 'Spotlight panel');
   const guidePanel = matchMedia('(min-width: 1100px) and (max-height: 960px) and (orientation: landscape)').matches;
-  checkSurface(document.querySelector('.reco'), 'Recommendation panel', !guidePanel);
-  if (guidePanel) checkSurface(document.querySelector('.find-sec'), 'Guide panel', true);
+  checkSurface(document.querySelector('.reco'), 'Recommendation panel');
+  if (guidePanel) checkSurface(document.querySelector('.find-sec'), 'Guide panel');
 
   const cards = [...document.querySelectorAll('#cards .card')];
   if (cards.length !== 5 || cards.filter(card => card.getAttribute('aria-pressed') === 'true').length !== 1) {
@@ -48,7 +49,7 @@ async function checkBackgrounds() {
   await Promise.all([
     ...cards.map((card, index) => {
       const name = `Card ${index + 1} (${card.getAttribute('aria-pressed') === 'true' ? 'selected' : 'unselected'})`;
-      checkSurface(card, name, true);
+      checkSurface(card, name, card.getAttribute('aria-pressed') === 'true' ? white : transparent);
       return checkPhoto(card.querySelector('.box'), name);
     }),
     checkPhoto(document.querySelector('#spotImg'), 'Spotlight'),
