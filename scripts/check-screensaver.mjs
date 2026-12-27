@@ -41,9 +41,9 @@ async function offline() {
   const reload = await page.reload();
   assert.ok(reload.ok() && reload.fromServiceWorker());
   await page.evaluate(async ({jackets,shoes}) => {
-    const shell = 'yongin-dsis-v105-shell';
+    const shell = 'yongin-dsis-v106-shell';
     if (navigator.onLine || !await caches.match('./index.html',{cacheName:shell}) ||
-        !(await fetch('./index.html',{cache:'no-store'})).ok) throw Error('Missing offline v105 shell');
+        !(await fetch('./index.html',{cache:'no-store'})).ok) throw Error('Missing offline v106 shell');
     window.shoeBounds = {};
     for (const sku of jackets.concat(shoes)) {
       const photo = await fetch('./lookbook/images/' + sku + '.webp',{cache:'no-store'});
@@ -79,7 +79,7 @@ async function offline() {
     await layout(page);
   }
   assert.deepEqual(seen,new Set(shoeViews));
-  console.log('PASS v105 offline reload, 20 studio photos, 2048px or wider, transparent shoe borders, 10 shoe views × 5 viewports');
+  console.log('PASS v106 offline reload, 20 studio photos, 2048px or wider, transparent shoe borders, 10 shoe views × 5 viewports');
   await page.context().close();
 }
 
@@ -87,11 +87,13 @@ async function gestures() {
   const page = await kiosk();
   await page.goto(url);
   await page.waitForSelector('body[data-ready="1"]');
+  const saverBoxes = {};
   for (const [width,height] of [[390,844],[1280,800],[1920,1080],[800,1280]]) {
     await page.setViewportSize({width,height});
     const button = page.locator('.saver-btn');
     assert.equal((await button.innerText()).trim(),'화면보호기');
     const box = await button.boundingBox(), home = await page.locator('.tools .home-btn').boundingBox();
+    saverBoxes[`${width}x${height}`] = box;
     assert.ok(box.height >= (width < 700 ? 44 : 48));
     const gap = home.x - box.x - box.width;
     assert.ok(box.x >= 0 && gap >= 6 && gap <= 12, width + ' button gap ' + gap);
@@ -107,6 +109,23 @@ async function gestures() {
     },box.height);
     assert.ok(await page.locator('.top').evaluate(el => el.scrollWidth <= el.clientWidth));
   }
+  // Verify #winterLang never overlaps .saver-btn across viewports, and 390x844 double-tap on .saver-btn center dismisses #attract.
+  const noOverlap = (a, b) => a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y;
+  const smallBox = saverBoxes['390x844'];
+  await page.setViewportSize({width:390, height:844});
+  await page.touchscreen.tap(smallBox.x + smallBox.width/2, smallBox.y + smallBox.height/2);
+  await page.waitForSelector('#attract[open] #winterBook .winter-pair');
+  for (const [vp, sb] of Object.entries(saverBoxes)) {
+    const [w, h] = vp.split('x').map(Number);
+    await page.setViewportSize({width:w, height:h});
+    const langBox = await page.locator('#winterLang').boundingBox();
+    assert.ok(noOverlap(langBox, sb), `#winterLang overlaps .saver-btn at ${vp}: ${JSON.stringify({langBox, sb})}`);
+  }
+  await page.setViewportSize({width:390, height:844});
+  await page.waitForTimeout(450);
+  await page.touchscreen.tap(smallBox.x + smallBox.width/2, smallBox.y + smallBox.height/2);
+  await page.waitForFunction(() => !document.querySelector('#attract')?.open);
+  await page.setViewportSize({width:800, height:1280});
   const box = await page.locator('.saver-btn').boundingBox();
   const tap = () => page.touchscreen.tap(box.x + box.width/2,box.y + box.height/2);
   await page.evaluate(() => {
@@ -430,8 +449,244 @@ async function transitions() {
   await page.context().close();
 }
 
+async function interactive() {
+  const page = await kiosk({viewport:{width:1280,height:800}});
+  const nonGet = [];
+  page.on('request', req => { if (req.method() !== 'GET') nonGet.push(`${req.method()} ${req.url()}`); });
+  await page.goto(url);
+  await page.waitForSelector('body[data-ready="1"]');
+  await page.waitForFunction(() => Boolean(LIVE_EXTRA['CW2288-111']));
+
+  const forbiddenRe = /\uBC18\uB9D0|\uC0C1\uD488\s*\uD0DC\uADF8|\uD0DC\uADF8|\uC911\uBCF5\s*\uBD88\uAC00|30\uBD84\s*\uC774\uB0B4/;
+  const checkForbidden = async label => {
+    const txt = await page.evaluate(() => document.querySelector('#winterBook')?.innerText || '');
+    assert.ok(!forbiddenRe.test(txt), `Forbidden phrase in ${label}: ${txt.match(forbiddenRe)?.[0]}`);
+  };
+
+  // Verify 107 SHOE_CHARTS rows across ko/en/zh/ja via live page helpers.
+  const chartSummary = await page.evaluate(() => {
+    const saved = lang;
+    let rows = 0;
+    try {
+      for (const [gender, list] of Object.entries(SHOE_CHARTS)) {
+        for (const [kr, n, jp, eu] of list) {
+          rows++;
+          const p = {department:'footwear', gender};
+          const s = {label:String(kr), usSize:String(n)};
+          const prefix = gender === 'women' ? 'W' : gender === 'kids' ? '' : 'M';
+          const expected = {
+            ko: String(kr),
+            en: `${['US', prefix, n].filter(Boolean).join(' ')} (KR ${kr})`,
+            zh: `EU ${eu} (KR ${kr})`,
+            ja: `${jp.toFixed(1)}cm (KR ${kr})`
+          };
+          for (const [lc, exp] of Object.entries(expected)) {
+            lang = lc;
+            const actual = sizeText(p, s);
+            if (actual !== exp) throw Error(`Chart mismatch ${gender} ${lc} ${kr}: ${actual} !== ${exp}`);
+          }
+        }
+      }
+    } finally {
+      lang = saved;
+    }
+    return rows;
+  });
+  assert.equal(chartSummary, 107);
+
+  // Open screensaver manually and test KR/EN/ZH/JA switching & main app sync.
+  await page.locator('.saver-btn').click();
+  await page.waitForSelector('#winterBook .winter-pair');
+  const langChecks = [
+    {lc:'en', explore:'Explore', shoeLine:"Men's Shoes", cue:/Online reference/},
+    {lc:'zh', explore:'\u67E5\u770B\u8BE6\u60C5', shoeLine:'\u7537\u6B3E\u978B\u7C7B', cue:/\u7EBF\u4E0A\u53C2\u8003/},
+    {lc:'ja', explore:'\u8A73\u3057\u304F\u898B\u308B', shoeLine:'\u30E1\u30F3\u30BA\u30B7\u30E5\u30FC\u30BA', cue:/\u30AA\u30F3\u30E9\u30A4\u30F3\u57FA\u6E96/},
+    {lc:'ko', explore:'\uC790\uC138\uD788 \uBCF4\uAE30', shoeLine:'\uB0A8\uC131 \uC2E0\uBC1C', cue:/\uC628\uB77C\uC778 \uAE30\uC900/}
+  ];
+  for (const c of langChecks) {
+    await page.locator(`#winterLang button[data-winter-lang="${c.lc}"]`).click();
+    assert.equal(await page.locator('#attract[open]').count(), 1);
+    assert.equal(await page.locator(`#winterLang button[data-winter-lang="${c.lc}"]`).getAttribute('aria-pressed'), 'true');
+    assert.equal((await page.locator('.winter-shoe .winter-explore-btn').innerText()).trim(), c.explore);
+    assert.ok((await page.locator('.winter-shoe .winter-copy small').innerText()).includes(c.shoeLine));
+    assert.match(await page.locator('.winter-cue').innerText(), c.cue);
+    assert.equal(await page.evaluate(() => ({lang, docLang:document.documentElement.lang})).then(r => r.lang), c.lc);
+    await checkForbidden('screensaver-' + c.lc);
+  }
+
+  // Open CW2288-111 detail and test language sync with fixed KR size & UPC-A barcode.
+  await page.locator('.winter-shoe .winter-explore-btn[data-sku="CW2288-111"]').click();
+  await page.waitForSelector('#winterDetail');
+  const firstInStock = page.locator('#winterDetail .wd-sizes button:not(.is-oos):not([data-wd-sz="235"]):not([data-wd-sz="240"])').first();
+  const chosenKr = await firstInStock.getAttribute('data-wd-sz');
+  const chosenUpc = await firstInStock.getAttribute('data-wd-upc');
+  await firstInStock.click();
+  assert.match(chosenUpc || '', /^\d{12}$/);
+  assert.equal((await page.locator('#wdCode').innerText()).trim(), chosenUpc);
+
+  for (const [lc, expectedSub, sizePat] of [
+    ['en', 'KR size for checkout', new RegExp(`^US M .+ \\(KR ${chosenKr}\\)$`)],
+    ['zh', '\u7ED3\u8D26\u65F6\u8BF7\u6838\u5BF9 KR \u5C3A\u7801', new RegExp(`^EU .+ \\(KR ${chosenKr}\\)$`)],
+    ['ja', '\u30EC\u30B8\u3067KR\u30B5\u30A4\u30BA\u3092\u78BA\u8A8D', new RegExp(`^\\d+\\.\\dcm \\(KR ${chosenKr}\\)$`)],
+    ['ko', '', new RegExp(`^${chosenKr}$`)]
+  ]) {
+    await page.locator(`#winterDetail .wd-lang button[data-winter-lang="${lc}"]`).click();
+    assert.equal(await page.locator('#winterDetail').count(), 1);
+    const activeSz = page.locator('#winterDetail .wd-sizes button[aria-pressed="true"]');
+    assert.equal(await activeSz.getAttribute('data-wd-sz'), chosenKr);
+    assert.equal(await activeSz.getAttribute('data-wd-upc'), chosenUpc);
+    assert.equal((await page.locator('#wdCode').innerText()).trim(), chosenUpc);
+    assert.match((await page.locator('.wd-barcode-sz').innerText()).split('\n')[0].trim(), sizePat);
+    if (expectedSub) assert.equal((await page.locator('.wd-barcode-sz small').innerText()).trim(), expectedSub);
+    // Ambiguous 240 without disambiguating usSize must never guess: stays KR 240 in non-ko locales.
+    if (lc !== 'ko') {
+      assert.equal((await page.locator('#winterDetail .wd-sizes button[data-wd-sz="240"]').innerText()).trim(), 'KR 240');
+    }
+    await checkForbidden('detail-' + lc);
+  }
+
+  // Multi-angle exploration on CW2288-111 (5 angles) -> switch to CW2288-001 (1 angle, strip hidden).
+  assert.equal(await page.locator('#winterDetail .wd-thumb').count(), 5);
+  assert.equal((await page.locator('.wd-angle-count').innerText()).trim(), '1 / 5');
+  await page.locator('#winterDetail .wd-thumb[data-wd-angle="1"]').click();
+  assert.equal((await page.locator('.wd-angle-count').innerText()).trim(), '2 / 5');
+  await page.locator('#winterDetail [data-wd-stage]').click();
+  assert.equal((await page.locator('.wd-angle-count').innerText()).trim(), '3 / 5');
+
+  await page.locator('#winterDetail .wd-sw[data-wd-sku="CW2288-001"]').click();
+  assert.equal(await page.locator('#winterDetail .wd-thumb').count(), 0);
+  assert.equal(await page.locator('#winterDetail .wd-angle-count').count(), 0);
+  assert.equal(await page.locator('#winterDetail [data-wd-stage].is-interactive').count(), 0);
+
+  await page.locator('#winterDetail .wd-sw[data-wd-sku="CW2288-111"]').click();
+  assert.equal(await page.locator('#winterDetail .wd-thumb').count(), 5);
+  assert.equal((await page.locator('.wd-angle-count').innerText()).trim(), '1 / 5');
+
+  // Honest live SHIP vs store stock separation & clickable .is-oos size flow.
+  assert.match(await page.locator('#winterDetail .wd-status').innerText(), /\uC628\uB77C\uC778\(SHIP\).*\uAC00\uAE4C\uC6B4 \uC9C1\uC6D0\uC5D0\uAC8C \uBB38\uC758\uD574 \uC8FC\uC138\uC694/);
+  const oosBtn = page.locator('#winterDetail .wd-sizes button.is-oos').first();
+  assert.ok(await oosBtn.count() > 0, 'Expected at least one .is-oos size on CW2288-111');
+  assert.equal(await oosBtn.isDisabled(), false);
+  await oosBtn.click();
+  assert.equal(await oosBtn.getAttribute('aria-pressed'), 'true');
+  assert.match(await page.locator('#winterDetail .wd-status').innerText(), /\uC628\uB77C\uC778 \uD488\uC808 · \uB9E4\uC7A5 \uBCF4\uC720 \uC5EC\uBD80\uB294 \uAC00\uAE4C\uC6B4 \uC9C1\uC6D0\uC5D0\uAC8C \uBB38\uC758\uD574 \uC8FC\uC138\uC694/);
+  assert.equal(await page.locator('#wdBars').count(), 0);
+  await page.locator('#winterDetail [data-wd-act="ticket"]').click();
+  assert.equal(await page.locator('#winterDetail .wd-ticket').count(), 1);
+  const bodyBox = await page.locator('#winterDetail .wd-body').boundingBox();
+  const ticketBox = await page.locator('#winterDetail .wd-ticket').boundingBox();
+  const centerDelta = Math.abs((ticketBox.x + ticketBox.width/2) - (bodyBox.x + bodyBox.width/2));
+  assert.ok(centerDelta <= 2, `Expected .wd-ticket centered in .wd-body on 1280x800, delta=${centerDelta}`);
+  assert.match(await page.locator('#winterDetail .wd-ticket').innerText(), /\uAC00\uAE4C\uC6B4 \uC9C1\uC6D0\uC5D0\uAC8C \uBB38\uC758\uD574 \uC8FC\uC138\uC694/);
+  assert.match(await page.locator('#winterDetail .wd-ticket').innerText(), /\uC0AC\uC9C4\uC73C\uB85C \uB0A8\uACA8 \uC8FC\uC138\uC694/);
+  await checkForbidden('oos-ticket');
+  await page.locator('#winterDetail [data-wd-act="back-detail"]').click();
+
+  // Layered Escape: #winterDetail -> #winterBook -> #attract closed.
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#winterDetail').count(), 0);
+  assert.equal(await page.locator('#attract[open] #winterBook').count(), 1);
+
+  // HQ0458-004 (₩199,000, stale catalog) <-> HQ0458-202 (₩179,100 · -10% & dynamic sizes).
+  await page.evaluate(() => openWinterDetail('HQ0458-004'));
+  await page.waitForSelector('#winterDetail');
+  assert.match(await page.locator('#winterDetail .wd-price').innerText(), /₩199,000/);
+  assert.match(await page.locator('#winterDetail .wd-status').innerText(), /\uC2E4\uC2DC\uAC04 \uC7AC\uACE0 \uBBF8\uD655\uC778/);
+  const sz004 = await page.locator('#winterDetail .wd-sizes button').evaluateAll(bs => bs.map(b => b.dataset.wdSz));
+  assert.deepEqual(sz004, ['220','225','230','235','240','245','250']);
+  await page.locator('#winterDetail .wd-thumb[data-wd-angle="2"]').click();
+  assert.equal((await page.locator('.wd-angle-count').innerText()).trim(), '3 / 5');
+  await page.locator('#winterDetail .wd-sw[data-wd-sku="HQ0458-202"]').click();
+  assert.equal((await page.locator('.wd-angle-count').innerText()).trim(), '1 / 5');
+  assert.match(await page.locator('#winterDetail .wd-price').innerText(), /-10%/);
+  assert.match(await page.locator('#winterDetail .wd-price').innerText(), /₩179,100/);
+  const sz202 = await page.locator('#winterDetail .wd-sizes button').evaluateAll(bs => bs.map(b => b.dataset.wdSz));
+  assert.deepEqual(sz202, ['225','230','235','240','245','250','260']);
+
+  // Offline status verification inside #winterDetail.
+  await page.context().setOffline(true);
+  await page.evaluate(() => window.dispatchEvent(new Event('offline')));
+  assert.match(await page.locator('#winterDetail .wd-status').innerText(), /\uC624\uD504\uB77C\uC778 · \uC2E4\uC2DC\uAC04\/\uB9E4\uC7A5 \uC7AC\uACE0 \uBBF8\uD655\uC778/);
+  await page.context().setOffline(false);
+  await page.evaluate(() => window.dispatchEvent(new Event('online')));
+
+  // Unregistered apparel: IO9004-010 and IO9125-507 (Code128 style code, no fabricated sizes, staff inquiry).
+  for (const coatSku of coats) {
+    await page.evaluate(s => openWinterDetail(s), coatSku);
+    assert.equal(await page.locator('#winterDetail .wd-thumb').count(), 5);
+    assert.equal(await page.locator('#winterDetail .wd-sw').count(), 0);
+    assert.equal(await page.locator('#winterDetail .wd-single-color').count(), 1);
+    assert.equal(await page.locator('#winterDetail .wd-sizes button').count(), 0);
+    assert.match(await page.locator('#winterDetail .wd-price').innerText(), /₩463,200/);
+    assert.match(await page.locator('#winterDetail .wd-price').innerText(), /-20%/);
+    assert.match(await page.locator('#winterDetail .wd-status').innerText(), /\uC800\uC7A5\uC18C \uC2E4\uC2DC\uAC04 \uC7AC\uACE0\/\uC0AC\uC774\uC988\uD45C \uBBF8\uB4F1\uC7AC/);
+    assert.equal((await page.locator('#wdCode').innerText()).trim(), coatSku);
+    assert.equal(await page.locator('#wdBars').count(), 1);
+    await page.locator('#winterDetail [data-wd-act="ticket"]').click();
+    assert.match(await page.locator('#winterDetail .wd-ticket').innerText(), /\uAC00\uAE4C\uC6B4 \uC9C1\uC6D0\uC5D0\uAC8C \uBB38\uC758\uD574 \uC8FC\uC138\uC694/);
+    await checkForbidden('coat-' + coatSku);
+  }
+
+  // Close #winterDetail then #winterBook via Escape.
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#winterDetail').count(), 0);
+  await page.keyboard.press('Escape');
+  await page.locator('#winterBook').waitFor({state:'detached'});
+  assert.equal(await page.locator('#attract[open]').count(), 0);
+  assert.deepEqual(nonGet, []);
+  console.log('PASS interactive lookbook, 107 shoe chart rows, i18n sync, OOS flow, honest stock, Escape layers, zero non-GET');
+  await page.context().close();
+}
+
+async function langTimers() {
+  const page = await kiosk({viewport:{width:1280,height:800},reducedMotion:'reduce',serviceWorkers:'block'});
+  const now = Date.now();
+  await page.clock.install({time:now});
+  await page.clock.pauseAt(now + 1000);
+  await page.goto(url);
+  await page.waitForSelector('body[data-ready="1"]');
+
+  // Set main app language to EN -> manual .saver-btn preserves EN.
+  await page.evaluate(() => { lang = 'en'; applyLang(); });
+  await page.evaluate(() => document.querySelector('.saver-btn').click());
+  await page.waitForSelector('#winterBook .winter-pair');
+  assert.equal(await page.locator('#winterLang button[data-winter-lang="en"]').getAttribute('aria-pressed'), 'true');
+  assert.equal((await page.locator('.winter-shoe .winter-explore-btn').innerText()).trim(), 'Explore');
+
+  // Open detail in EN -> 30s idle inside #winterBook resets detail and returns to KR.
+  await page.locator('.winter-shoe .winter-explore-btn').click();
+  await page.waitForSelector('#winterDetail');
+  await page.clock.runFor(29999);
+  assert.equal(await page.locator('#winterDetail').count(), 1);
+  assert.equal(await page.evaluate(() => lang), 'en');
+  await page.clock.runFor(1);
+  assert.equal(await page.locator('#winterDetail').count(), 0);
+  assert.equal(await page.evaluate(() => lang), 'ko');
+  assert.equal(await page.locator('#winterLang button[data-winter-lang="ko"]').getAttribute('aria-pressed'), 'true');
+
+  // Switch to JA, dismiss #attract, then wait 30s idle entry -> resets to KR.
+  await page.locator('#winterLang button[data-winter-lang="ja"]').click();
+  assert.equal(await page.evaluate(() => lang), 'ja');
+  await page.clock.runFor(450);
+  await page.evaluate(() => new Promise(resolve => {
+    addEventListener('popstate', () => resolve(), {once:true});
+    document.querySelector('#attract').click();
+  }));
+  assert.equal(await page.evaluate(() => lang), 'ja');
+  await page.clock.runFor(29999);
+  assert.equal(await page.locator('#attract[open]').count(), 0);
+  await page.clock.runFor(1);
+  await page.waitForSelector('#winterBook .winter-pair');
+  assert.equal(await page.evaluate(() => lang), 'ko');
+  assert.equal(await page.locator('#winterLang button[data-winter-lang="ko"]').getAttribute('aria-pressed'), 'true');
+  console.log('PASS manual entry preserves lang; 30s detail/screensaver idle and 30s main idle reset to KR');
+  await page.context().close();
+}
+
 try {
   await Promise.all([offline(),gestures(),cycles(),transitions()]);
+  await interactive();
+  await langTimers();
   assert.deepEqual(errors,[]);
   console.log('PASS twenty offline photos, four header sizes, zero JS or unexpected console errors');
 } finally {

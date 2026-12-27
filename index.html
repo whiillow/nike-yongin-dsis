@@ -1211,7 +1211,7 @@ dialog{scrollbar-width:none}
 .winter-shoe img[data-view="outsole"]{top:53%}
 .winter-shoe img[data-view="top"]{top:32%;width:min(100%,25.5vh);transform:translate(-50%,-50%)}
 .winter-copy{
-  position:absolute;z-index:1;inset:auto 4% 6%;display:grid;gap:.37em;text-wrap:balance;word-break:keep-all;
+  position:absolute;z-index:1;inset:auto 4% 66px;display:grid;gap:.37em;text-wrap:balance;word-break:keep-all;
   font-size:min(5.9vw,2.75vh);line-height:1.2;letter-spacing:-.045em
 }
 .winter-copy small{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.25em .7em;max-width:100%;font-size:max(13px,.49em);font-weight:650;letter-spacing:-.01em}
@@ -1219,17 +1219,164 @@ dialog{scrollbar-width:none}
 .winter-copy h2{margin:0;font-size:1em;font-weight:900;line-height:inherit;letter-spacing:inherit;overflow-wrap:anywhere}
 .winter-copy p{font-size:.76em;font-weight:800;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
 .winter-copy strong{font-size:.86em}
-.winter-shoe .winter-copy{bottom:14%}
+.winter-shoe .winter-copy{bottom:15.5%}
 .winter-shoe small,.winter-cue{color:#43474c}
-.winter-cue{position:absolute;bottom:max(1.8vh,env(safe-area-inset-bottom));width:100%;font-size:clamp(12px,1.8vw,17px);line-height:1.3;font-weight:600}
+.winter-cue{position:absolute;bottom:max(1.8vh,env(safe-area-inset-bottom));width:100%;font-size:clamp(12px,1.8vw,17px);line-height:1.3;font-weight:600;pointer-events:none}
+#winterLang{
+  position:absolute;z-index:3;top:max(12px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));
+  display:inline-flex;align-items:center;gap:4px;padding:3px;border-radius:99px;
+  background:rgba(255,255,255,.94);border:1px solid var(--line)
+}
+#winterLang button,.wd-lang button{
+  min-width:40px;min-height:44px;padding:0 10px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:.04em;
+  color:var(--t2);transition:transform var(--press),background .14s ease-out,color .14s ease-out
+}
+#winterLang button[aria-pressed="true"],.wd-lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+@media(max-width:640px){
+  #winterLang{left:auto;right:max(8px,env(safe-area-inset-right));gap:2px;padding:2px}
+  #winterLang button{min-width:32px;padding:0 7px;font-size:11px}
+}
+.winter-explore-btn{
+  position:absolute;z-index:2;right:max(14px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:99px;
+  font-size:13px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;
+  transition:transform var(--press),background .14s ease-out,color .14s ease-out
+}
+.winter-coat .winter-explore-btn{background:rgba(255,255,255,.94);color:var(--ink);border:1px solid rgba(255,255,255,.72)}
+.winter-shoe .winter-explore-btn{background:var(--ink);color:#fff;border:1px solid var(--ink)}
+@media(orientation:portrait){
+  .winter-cue{left:max(14px,env(safe-area-inset-left));right:auto;width:calc(100% - 168px);text-align:left;bottom:max(14px,env(safe-area-inset-bottom))}
+  .winter-shoe .winter-explore-btn{bottom:max(8px,env(safe-area-inset-bottom))}
+}
 @media(orientation:landscape){
   .winter-pair{grid-template:100% / repeat(2,minmax(0,1fr))}
   .winter-coat .winter-photo:not(.detail) img{height:min(100%,78vw);bottom:0}
   .winter-coat .winter-photo[data-sku="IO9125-507"]:has(img[data-view="back"]) img{bottom:auto;top:0;height:min(150%,110vw);mask-image:linear-gradient(90deg,transparent,#000 11% 89%,transparent)}
   .winter-shoe img{width:min(100%,96vh)}
   .winter-shoe img[data-view="top"]{top:34%;width:min(100%,66vh)}
-  .winter-pair .winter-copy{bottom:10%;font-size:min(2.9vw,5vh)}
-  .winter-cue{right:0;width:50%;bottom:max(3vh,env(safe-area-inset-bottom));font-size:clamp(12px,1.9vh,18px)}
+  .winter-pair .winter-copy{bottom:max(118px,14%);font-size:min(2.9vw,5vh)}
+  .winter-explore-btn{left:50%;right:auto;translate:-50% 0;bottom:max(62px,7.2%)}
+  .winter-cue{right:0;width:50%;bottom:max(2.2vh,env(safe-area-inset-bottom));font-size:clamp(12px,1.9vh,18px)}
+}
+#winterDetail{
+  position:absolute;inset:0;z-index:10;background:var(--canvas);color:var(--ink);
+  display:flex;flex-direction:column;text-align:left;overflow:hidden
+}
+.wd-head{
+  flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));
+  border-bottom:1px solid var(--line);background:var(--canvas)
+}
+.wd-back{
+  display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:99px;
+  background:var(--canvas);box-shadow:var(--hairline);font-size:14px;font-weight:700;color:var(--ink);
+  transition:transform var(--press),background .14s ease-out
+}
+.wd-lang{display:inline-flex;align-items:center;gap:4px;padding:3px;border-radius:99px;box-shadow:var(--hairline);background:var(--canvas)}
+.wd-body{
+  flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:16px max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+  display:grid;gap:16px;align-content:start
+}
+.wd-gallery{display:grid;gap:8px;align-content:start}
+.wd-stage{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  height:min(38vh,360px);min-height:220px;padding:12px;border-radius:16px;background:var(--canvas);
+  box-shadow:var(--hairline);overflow:hidden;touch-action:pan-y
+}
+.wd-stage.is-interactive{cursor:pointer}
+.wd-stage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;pointer-events:none}
+.wd-angle-count{
+  position:absolute;right:10px;bottom:10px;padding:4px 8px;border-radius:99px;
+  background:rgba(17,17,19,.06);font:700 11px/1 var(--mono);color:var(--t2)
+}
+.wd-thumbs{display:flex;gap:8px;overflow-x:auto;padding:2px 0;scrollbar-width:none}
+.wd-thumbs::-webkit-scrollbar{display:none}
+.wd-thumb{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;min-height:44px;
+  padding:4px;border-radius:12px;background:var(--canvas);box-shadow:var(--hairline);
+  transition:transform var(--press),box-shadow .14s ease-out
+}
+.wd-thumb img{width:100%;height:100%;object-fit:contain}
+.wd-thumb[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--ink)}
+.wd-info{display:grid;gap:14px;align-content:start}
+.wd-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--t2)}
+.wd-meta b{font-family:var(--mono);letter-spacing:.05em;color:var(--ink)}
+.wd-title{font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.18;letter-spacing:-.03em;color:var(--ink)}
+.wd-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.wd-price s{font-size:15px}
+.wd-price .tint{font-size:12px;padding:4px 8px}
+.wd-section-lbl{font-size:12px;font-weight:800;color:var(--t2);margin-bottom:6px;display:block}
+.wd-swatches{display:flex;flex-wrap:wrap;gap:8px}
+.wd-sw{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 6px;border-radius:14px;
+  background:var(--canvas);box-shadow:var(--hairline);font-size:13px;font-weight:700;color:var(--ink);
+  transition:transform var(--press),box-shadow .14s ease-out
+}
+.wd-sw img{width:34px;height:34px;object-fit:contain;border-radius:8px}
+.wd-sw[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--ink);font-weight:800}
+.wd-single-color{
+  display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:6px 12px;border-radius:12px;
+  box-shadow:var(--hairline);font-size:13px;font-weight:700;color:var(--t2)
+}
+.wd-swatch-dot{width:14px;height:14px;border-radius:99px;border:1px solid rgba(17,17,19,.16);flex:none}
+.wd-status{
+  padding:10px 12px;border-radius:12px;background:#F7F7F8;border:1px solid var(--line);
+  font-size:13px;font-weight:600;line-height:1.45;color:var(--ink)
+}
+.wd-status.is-warn{background:#FFF8F3;border-color:#F5D4BE;color:#7A2B00}
+.wd-sizes{display:flex;flex-wrap:wrap;gap:8px}
+.wd-sizes button{
+  min-width:68px;min-height:44px;padding:6px 12px;border-radius:12px;background:var(--canvas);
+  box-shadow:var(--hairline);font-size:13px;font-weight:800;line-height:1.15;color:var(--ink);
+  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  transition:transform var(--press),background .14s ease-out,color .14s ease-out
+}
+.wd-sizes button small{font-size:10.5px;font-weight:600;opacity:.82}
+.wd-sizes button[aria-pressed="true"]:not(.is-oos){background:var(--ink);color:#fff;box-shadow:none}
+.wd-sizes button.is-oos{color:var(--t2);background:#FAFAFB;font-weight:600}
+.wd-sizes button.is-oos .wd-sz-main{text-decoration:line-through}
+.wd-sizes button.is-oos[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--ink);background:#F2F2F5;color:var(--ink);font-weight:800}
+.wd-barcode{
+  display:grid;gap:6px;justify-items:center;padding:14px 16px;border-radius:16px;
+  background:var(--canvas);box-shadow:var(--hairline);text-align:center
+}
+.wd-barcode-sz{font-size:15px;font-weight:800;color:var(--ink)}
+.wd-barcode-sz small{display:block;margin-top:2px;font-size:11.5px;font-weight:500;color:var(--t2)}
+.wd-barcode svg{width:min(280px,100%);height:68px}
+.wd-barcode-code{font:700 13px/1.2 var(--mono);letter-spacing:.08em;color:var(--ink)}
+.wd-barcode-stat{font-size:12px;font-weight:700;color:var(--t2)}
+.wd-actions{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
+.wd-cta{
+  flex:1;min-width:200px;min-height:48px;padding:0 20px;border-radius:99px;background:var(--or);color:#fff;
+  font-size:15px;font-weight:800;letter-spacing:-.01em;display:inline-flex;align-items:center;justify-content:center;
+  transition:transform var(--press),opacity .14s ease-out
+}
+.wd-ticket{
+  max-width:560px;width:100%;margin:auto;padding:24px;border-radius:20px;background:var(--canvas);
+  box-shadow:var(--hairline);display:grid;gap:16px;text-align:center
+}
+.wd-ticket-top{display:flex;align-items:center;gap:14px;text-align:left;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.wd-ticket-top img{width:76px;height:76px;object-fit:contain;flex:none;border-radius:12px;background:#FAFAFB;padding:4px}
+.wd-ticket-msg{display:grid;gap:6px;padding:8px 0}
+.wd-ticket-msg strong{font-size:20px;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+.wd-ticket-msg p{font-size:14px;font-weight:600;color:var(--t2);line-height:1.45}
+.wd-ticket-chosen{
+  display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;
+  padding:10px 14px;border-radius:12px;background:#F7F7F8;border:1px solid var(--line);font-size:14px;font-weight:800
+}
+.wd-ticket-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.wd-btn-sec{
+  min-height:48px;padding:0 18px;border-radius:99px;background:var(--canvas);box-shadow:var(--hairline);
+  font-size:14px;font-weight:800;color:var(--ink);transition:transform var(--press)
+}
+@media(prefers-reduced-motion:no-preference){
+  :is(.winter-explore-btn,#winterLang button,.wd-lang button,.wd-back,.wd-thumb,.wd-sw,.wd-sizes button,.wd-cta,.wd-btn-sec):active{transform:scale(.97)}
+}
+@media(orientation:landscape) and (min-width:900px){
+  .wd-body{grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:24px;padding:24px max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
+  .wd-stage{height:min(58vh,480px)}
+  .wd-ticket{grid-column:1 / -1;justify-self:center;width:min(100%,520px);margin:12px auto}
 }
 
 /* The checkout reference stays with its size, including when the grid wraps. */
@@ -1841,6 +1988,7 @@ function applyLang(){
   render();
   if($('#bc').open)renderBarcode(bcItem||cur());
   if($('#searchDlg').open)search(true);
+  if(typeof syncWinterBook==='function')syncWinterBook();
   for(const lens of selectionLenses.values())lens?.measure();
 }
 const productTitle=p=>lang==='ko'?(p._af1Title||p._equipTitle||KO[p.model||p.sku]||p.ko||p.name):trName(p,lang);
@@ -1939,7 +2087,11 @@ const PROD_I18N={
   'HJ1875-010':['Metcon 10','Metcon 10 综合训练鞋','メトコン 10'],
   'II7406-002':['Free Metcon 7','Free Metcon 7 训练鞋','フリー メトコン 7'],
   'IV5066-001':['Hybrid RN','Hybrid RN 多功能训练鞋','ハイブリッド RN'],
-  'JA0742-010':['Windrunner Light Jacket','Windrunner 轻薄夹克','ウィンドランナー ジャケット']
+  'JA0742-010':['Windrunner Light Jacket','Windrunner 轻薄夹克','ウィンドランナー ジャケット'],
+  'IO9004-010':["Men's Therma-FIT ADV 1000-Fill Down Jacket",'男款 Therma-FIT ADV 1000蓬松度羽绒服','メンズ Therma-FIT ADV 1000フィル ダウンジャケット'],
+  'IO9125-507':["Women's Therma-FIT ADV 1000-Fill Down Jacket",'女款 Therma-FIT ADV 1000蓬松度羽绒服','ウィメンズ Therma-FIT ADV 1000フィル ダウンジャケット'],
+  'HQ0458-004':['Nike Zoom Vomero 5','Nike Zoom Vomero 5 女鞋','ナイキ ズーム ボメロ 5'],
+  'HQ0458-202':['Nike Zoom Vomero 5','Nike Zoom Vomero 5 女鞋','ナイキ ズーム ボメロ 5']
 };
 const TAG_I18N={
   '데일리 베스트':['Everyday favorite','日常优选','デイリーの定番'],
@@ -2012,6 +2164,7 @@ const COLOR_I18N={
   '다크 그레이 헤더':['Dark Grey Heather','深麻灰','ダークグレー'],'크림 II':['Cream II','奶油白','クリーム II'],
   '올드 로얄':['Old Royal','皇家蓝','オールドロイヤル'],'그리드아이언':['Gridiron','铁灰色','グリッドアイアン'],
   '멀티컬러':['Multi-Color','拼色','マルチカラー'],'기본':['Standard','默认款','スタンダード'],
+  '퍼플':['Purple','紫色','パープル'],'브라운':['Brown','棕色','ブラウン'],
   '딥 블루':['Deep Blue','深蓝色','ディープブルー'],'Total Black':['Total Black','纯黑','トータルブラック']
 };
 function trName(p,lc=lang){
@@ -3250,23 +3403,25 @@ function upcA(svg,s){
   const d=[...s].map(n=>UPC[n]);
   drawBars(svg,'111'+d.slice(0,6).join('')+'11111'+d.slice(6).join('')+'111');
 }
-function barcode(code){
-  const s=String(code||'').trim(),svg=$('#bars'),stat=$('#bcstat'),upc=/^\d{12}$/.test(s);
-  svg.innerHTML='';$('#bccode').textContent=s;stat.hidden=true;stat.textContent='';
-  // Keep the scan area stable but empty while waiting for an explicit size.
-  $('#bcselect').hidden=code!==null;
+function renderBarcodeSvg(svg,codeEl,statEl,code){
+  const s=String(code||'').trim(),upc=/^\d{12}$/.test(s);
+  svg.innerHTML='';codeEl.textContent=s;statEl.hidden=true;statEl.textContent='';
   svg.setAttribute('aria-hidden',code===null);
   if(code===null)return;
   svg.removeAttribute('viewBox');
   // never draw a barcode that would scan as something else
-  if(!/^[\x20-\x7e]+$/.test(s)){$('#bccode').textContent=local('바코드 값 확인 필요','Check barcode','请检查条码','バーコードを確認してください');return}
-  if(upc&&!upcOk(s)){$('#bccode').textContent=local('UPC 숫자 확인 필요','Check UPC','请检查 UPC','UPC を確認してください');return}
+  if(!/^[\x20-\x7e]+$/.test(s)){codeEl.textContent=local('바코드 값 확인 필요','Check barcode','请检查条码','バーコードを確認してください');return}
+  if(upc&&!upcOk(s)){codeEl.textContent=local('UPC 숫자 확인 필요','Check UPC','请检查 UPC','UPC を確認してください');return}
   if(!upc){
-    stat.textContent=local('매장용 스타일코드','In-store style code','门店款号','店頭スタイルコード');
-    stat.hidden=false;
+    statEl.textContent=local('매장용 스타일코드','In-store style code','门店款号','店頭スタイルコード');
+    statEl.hidden=false;
   }
   if(window.JsBarcode){try{JsBarcode(svg,s,{format:upc?'UPC':'CODE128',width:3,height:110,displayValue:false,margin:30,lineColor:'#000',background:'#fff'});svg.removeAttribute('width');svg.removeAttribute('height');svg.style.cssText='';return}catch{svg.innerHTML=''}}
   (upc?upcA:code128)(svg,s);
+}
+function barcode(code){
+  $('#bcselect').hidden=code!==null;
+  renderBarcodeSvg($('#bars'),$('#bccode'),$('#bcstat'),code);
 }
 let bcItem=null,bcSz='',bcUpc,bcOptions=[];
 function drawCode(){
@@ -3570,7 +3725,7 @@ async function liveTop5(){
   if(j.context)Object.assign(store,{contextBadge:j.context.badge,contextDetail:j.context.detail,contextUpdated:j.context.stamp});
   store.stockAt=j.context?.stamp||store.contextUpdated;
   return {...source,store,recommended:source.recommended||RECOMMENDED,
-    weather:j.weather,extra:{...j.items,...j.recommended,...j.extra}};
+    liveFetchedAt:Date.parse(j.fetchedAt),weather:j.weather,extra:{...j.items,...j.recommended,...j.extra}};
 }
 
 async function liveWeather(){
@@ -3677,11 +3832,157 @@ $('.a-track').append($('.a-slide').cloneNode(true));
 console.assert($$('.a-slide').length===A_N+1&&$$('.a-dots i').length===A_N,'screensaver: 9 slides + clone, 9 dots');
 // Nike KR online prices. Preload the original studio views independently of stock feeds.
 const winterProducts=[
-  {kind:'coat',sku:'IO9004-010',views:['back','hood','hem','packable'],line:'ACG 라바 플로우 울트라라이트',name:'남성 써마 핏 ADV 1000필 거위 솜털 재킷',price:463200,originalPrice:579000},
-  {kind:'coat',sku:'IO9125-507',views:['back','baffle','hood','packable'],line:'ACG 라바 플로우 울트라라이트',name:'여성 써마 핏 ADV 1000필 거위 솜털 재킷',price:463200,originalPrice:579000},
-  {kind:'shoe',sku:'CW2288-111',views:['pair','top','heel','outsole'],line:'남성 신발',name:"나이키 에어 포스 1 '07",price:149000},
-  {kind:'shoe',sku:'HQ0458-004',views:['side','top','heel','outsole'],line:'여성 신발',name:'나이키 줌 보메로 5',price:199000}
+  {kind:'coat',department:'apparel',gender:'men',sku:'IO9004-010',views:['back','hood','hem','packable'],line:'ACG 라바 플로우 울트라라이트',name:'남성 써마 핏 ADV 1000필 거위 솜털 재킷',color:'블랙',colorHex:'#1A1A1D',price:463200,originalPrice:579000},
+  {kind:'coat',department:'apparel',gender:'women',sku:'IO9125-507',views:['back','baffle','hood','packable'],line:'ACG 라바 플로우 울트라라이트',name:'여성 써마 핏 ADV 1000필 거위 솜털 재킷',color:'퍼플',colorHex:'#5A4A63',price:463200,originalPrice:579000},
+  {kind:'shoe',department:'footwear',gender:'men',sku:'CW2288-111',views:['pair','top','heel','outsole'],line:'남성 신발',name:"나이키 에어 포스 1 '07",color:'화이트',colorHex:'#F4F4F5',price:149000},
+  {kind:'shoe',department:'footwear',gender:'women',sku:'HQ0458-004',views:['side','top','heel','outsole'],line:'여성 신발',name:'나이키 줌 보메로 5',color:'멀티컬러',colorHex:'#96918B',price:199000}
 ];
+const WINTER_COLORWAYS={
+  'CW2288-111':['CW2288-111','CW2288-001'],
+  'CW2288-001':['CW2288-111','CW2288-001'],
+  'HQ0458-004':['HQ0458-004','HQ0458-202'],
+  'HQ0458-202':['HQ0458-004','HQ0458-202'],
+  'IO9004-010':['IO9004-010'],
+  'IO9125-507':['IO9125-507']
+};
+const WINTER_CATALOG_FALLBACK={
+  'HQ0458-004':{fetchedAt:'2026-12-18T23:37:51.905Z',price:199000,orig:0,sizes:[['220','198967075107'],['225','198966347885'],['230','198966355415'],['235','198966318717'],['240','198966331198'],['245','198967093170'],['250','198967048125']]},
+  'HQ0458-202':{fetchedAt:'2026-12-18T23:37:51.905Z',price:179100,orig:199000,sizes:[['225','198966159174'],['230','198966169197'],['235','198966164796'],['240','198966163157'],['245','198966161771'],['250','198966168008'],['260','198966154841']]}
+};
+const WINTER_SKU_META={
+  'IO9004-010':{...winterProducts[0],angles:['','back','hood','hem','packable'].map(v=>({view:v||'front',src:'./lookbook/images/IO9004-010'+(v?'-'+v:'')+'.webp'}))},
+  'IO9125-507':{...winterProducts[1],angles:['','back','baffle','hood','packable'].map(v=>({view:v||'front',src:'./lookbook/images/IO9125-507'+(v?'-'+v:'')+'.webp'}))},
+  'CW2288-111':{...winterProducts[2],angles:['','pair','top','heel','outsole'].map(v=>({view:v||'front',src:'./lookbook/images/CW2288-111'+(v?'-'+v:'')+'.webp'}))},
+  'CW2288-001':{kind:'shoe',department:'footwear',gender:'men',sku:'CW2288-001',line:'남성 신발',name:"나이키 에어 포스 1 '07",color:'블랙',colorHex:'#2B2A2D',price:149000,angles:[{view:'front',src:'./assets/hd/CW2288-001-1200.webp',fallback:'./assets/hd/CW2288-001.webp'}]},
+  'HQ0458-004':{...winterProducts[3],angles:['','side','top','heel','outsole'].map(v=>({view:v||'front',src:'./lookbook/images/HQ0458-004'+(v?'-'+v:'')+'.webp'}))},
+  'HQ0458-202':{kind:'shoe',department:'footwear',gender:'women',sku:'HQ0458-202',line:'여성 신발',name:'나이키 줌 보메로 5',color:'브라운',colorHex:'#7A5E4D',price:179100,originalPrice:199000,angles:['.png','-1.jpg','-2.jpg','-3.jpg','-4.jpg'].map((ext,i)=>({view:['front','side','top','heel','outsole'][i],src:'./lookbook/images/HQ0458-202'+ext}))}
+};
+const WINTER_I18N={
+  ko:{
+    cue:'온라인 기준 · 화면을 터치하면 앱으로 돌아갑니다',
+    explore:'자세히 보기',
+    back:'← 화면보호기',
+    langAria:'언어 선택',
+    colors:'컬러웨이',
+    singleColor:'단일 컬러',
+    sizes:'사이즈',
+    angles:'각도 보기',
+    tapPhoto:'사진을 누르거나 밀어 다른 각도를 볼 수 있어요',
+    liveOnline:'온라인(SHIP) 재고 기준 · 매장 보유 여부는 가까운 직원에게 문의해 주세요',
+    oosOnline:'온라인 품절 · 매장 보유 여부는 가까운 직원에게 문의해 주세요',
+    staleCatalog:'실시간 재고 미확인 · 매장/온라인 재고는 가까운 직원에게 문의해 주세요',
+    offline:'오프라인 · 실시간/매장 재고 미확인 · 가까운 직원에게 문의해 주세요',
+    unregistered:'저장소 실시간 재고/사이즈표 미등재 · 매장 보유 및 주문 가능 여부는 가까운 직원에게 문의해 주세요',
+    styleCode:'매장용 스타일코드',
+    upcRef:'매장/온라인 확인용 UPC-A',
+    askStaff:'가까운 직원에게 문의해 주세요',
+    photoNote:'직원이 멀리 있다면 이 화면을 사진으로 남겨 주세요',
+    changeSize:'사이즈 변경',
+    backList:'목록으로',
+    sizeUnknown:'사이즈/재고 확인 요청',
+    oosBadge:'온라인 품절',
+    lines:{'ACG 라바 플로우 울트라라이트':'ACG 라바 플로우 울트라라이트','남성 신발':'남성 신발','여성 신발':'여성 신발'}
+  },
+  en:{
+    cue:'Online reference · Tap screen to return to kiosk',
+    explore:'Explore',
+    back:'← Screensaver',
+    langAria:'Language',
+    colors:'Colorways',
+    singleColor:'Single colorway',
+    sizes:'Sizes',
+    angles:'Angles',
+    tapPhoto:'Tap or swipe photo to view other angles',
+    liveOnline:'Nike.com/kr online (SHIP) stock · Please ask a nearby staff member for store shelf stock',
+    oosOnline:'Sold out online · Please ask a nearby staff member about store stock',
+    staleCatalog:'Real-time stock unverified · Please ask a nearby staff member about store or online stock',
+    offline:'Offline · Real-time and store stock unverified · Please ask a nearby staff member',
+    unregistered:'Live stock & size chart unavailable here · Please ask a nearby staff member for availability',
+    styleCode:'In-store style code',
+    upcRef:'UPC-A reference for staff check',
+    askStaff:'Please ask a nearby staff member',
+    photoNote:'If staff are away, please take a photo of this screen',
+    changeSize:'Change size',
+    backList:'Back to lookbook',
+    sizeUnknown:'Size & stock inquiry',
+    oosBadge:'Sold out online',
+    lines:{'ACG 라바 플로우 울트라라이트':'ACG Lava Flow Ultralight','남성 신발':"Men's Shoes",'여성 신발':"Women's Shoes"}
+  },
+  zh:{
+    cue:'线上参考 · 轻触屏幕返回导购首页',
+    explore:'查看详情',
+    back:'← 返回屏保',
+    langAria:'选择语言',
+    colors:'配色选择',
+    singleColor:'单一配色',
+    sizes:'尺码选择',
+    angles:'多角度',
+    tapPhoto:'轻触或滑动图片查看不同角度',
+    liveOnline:'Nike.com/kr 线上配送库存 · 门店现货请咨询附近店员',
+    oosOnline:'线上已售罄 · 门店库存请咨询附近店员',
+    staleCatalog:'未确认实时库存 · 门店/线上库存请咨询附近店员',
+    offline:'离线状态 · 未确认实时与门店库存 · 请咨询附近店员',
+    unregistered:'暂未收录实时库存与尺码表 · 门店现货及订购请咨询附近店员',
+    styleCode:'门店款号',
+    upcRef:'店员查询用 UPC-A 条码',
+    askStaff:'请咨询附近店员',
+    photoNote:'若店员不在附近，请拍照保存此页面',
+    changeSize:'更改尺码',
+    backList:'返回列表',
+    sizeUnknown:'尺码与库存咨询',
+    oosBadge:'线上售罄',
+    lines:{'ACG 라바 플로우 울트라라이트':'ACG Lava Flow 超轻羽绒','남성 신발':'男款鞋类','여성 신발':'女款鞋类'}
+  },
+  ja:{
+    cue:'オンライン基準 · 画面をタッチするとホームに戻ります',
+    explore:'詳しく見る',
+    back:'← スクリーンセーバー',
+    langAria:'言語選択',
+    colors:'カラー展開',
+    singleColor:'シングルカラー',
+    sizes:'サイズ',
+    angles:'アングル',
+    tapPhoto:'画像をタップまたはスワイプして別角度を確認できます',
+    liveOnline:'Nike.com/kr オンライン配送在庫基準 · 店頭在庫は近くのスタッフにお尋ねください',
+    oosOnline:'オンライン在庫切れ · 店頭在庫は近くのスタッフにお尋ねください',
+    staleCatalog:'リアルタイム在庫未確認 · 店頭・オンライン在庫は近くのスタッフにお尋ねください',
+    offline:'オフライン · リアルタイム／店頭在庫未確認 · 近くのスタッフにお尋ねください',
+    unregistered:'リアルタイム在庫・サイズ表未登録 · 店頭在庫や注文可否は近くのスタッフにお尋ねください',
+    styleCode:'店頭スタイルコード',
+    upcRef:'確認用 UPC-A コード',
+    askStaff:'近くのスタッフにお尋ねください',
+    photoNote:'スタッフが近くにいない場合は、この画面を写真に撮ってください',
+    changeSize:'サイズ変更',
+    backList:'一覧へ戻る',
+    sizeUnknown:'サイズ・在庫確認',
+    oosBadge:'オンライン品切れ',
+    lines:{'ACG 라바 플로우 울트라라이트':'ACG ラバ フロー ウルトラライト','남성 신발':'メンズシューズ','여성 신발':'ウィメンズシューズ'}
+  }
+};
+const WT=()=>WINTER_I18N[lang]||WINTER_I18N.ko;
+function winterTitle(product){
+  if(lang==='ko')return product.name;
+  return PROD_I18N[product.sku]?.[LI[lang]]||product.name;
+}
+function winterLine(product){
+  return WT().lines[product.line]||product.line;
+}
+function winterPriceHtml(product){
+  const discount=off(product);
+  const base=lang==='ko'?`${product.price.toLocaleString('ko-KR')}원`:`₩${product.price.toLocaleString('ko-KR')}`;
+  return `${base}${discount?` <strong>· -${discount}%</strong>`:''}`;
+}
+function renderWinterCopy(section,product){
+  section.querySelector('.winter-copy').innerHTML=`
+    <small>${esc(winterLine(product))}<b>${esc(product.sku)}</b></small>
+    <h2>${esc(winterTitle(product))}</h2>
+    <p>${winterPriceHtml(product)}</p>`;
+  const btn=section.querySelector('.winter-explore-btn');
+  if(btn){
+    btn.dataset.sku=product.sku;
+    btn.textContent=WT().explore;
+  }
+}
 const winterPhotos=winterProducts.flatMap(product=>
   ['',...(product.views||[])].map(view=>{
     const image=new Image();
@@ -3710,7 +4011,273 @@ const winterPanels=[
   {kind:'shoe',firstMs:7400,periodMs:7200,fxQueue:[],
     galleries:winterProducts.filter(p=>p.kind==='shoe').map(product=>({product,queue:[]}))}
 ];
-let bookTimer,guardUntil,resumeBook;
+let bookTimer,guardUntil,resumeBook,winterResetTimer;
+const winterDetailState={open:false,sku:'',angleIdx:0,sz:'',upc:'',ticketOpen:false};
+function clearWinterReset(){
+  clearTimeout(winterResetTimer);
+  winterResetTimer=0;
+}
+function armWinterReset(){
+  clearWinterReset();
+  if(!attractDialog.open||!$('#winterBook')||document.hidden)return;
+  if(!winterDetailState.open&&lang==='ko')return;
+  winterResetTimer=setTimeout(()=>{
+    if(!attractDialog.open||!$('#winterBook'))return;
+    const wasDetail=winterDetailState.open;
+    if(wasDetail){
+      winterDetailState.open=false;
+      winterDetailState.ticketOpen=false;
+      $('#winterDetail')?.remove();
+    }
+    if(lang!=='ko'){lang='ko';applyLang()}
+    else syncWinterBook();
+    if(wasDetail&&!document.hidden)resumeBook?.();
+    clearWinterReset();
+  },IDLE_MS);
+}
+function resolveWinterStock(sku){
+  const meta=WINTER_SKU_META[sku];
+  const now=Date.now(),maxAge=24*60*60*1000,online=navigator.onLine!==false;
+  const live=LIVE_EXTRA[sku];
+  const liveFresh=online&&live&&Number.isFinite(data.liveFetchedAt)&&data.liveFetchedAt<=now&&now-data.liveFetchedAt<maxAge;
+  if(liveFresh&&Array.isArray(live.sizes)&&live.sizes.length){
+    const price=live.price??meta.price;
+    const orig=live.fullPrice>price?live.fullPrice:null;
+    const sizes=live.sizes.filter(s=>s?.label&&/^\d{12}$/.test(String(s.upc||'')))
+      .map(s=>({label:String(s.label),upc:String(s.upc),avail:!!s.avail,usSize:s.usSize}));
+    return {meta,price,originalPrice:orig,sizes,mode:'live',verified:true};
+  }
+  if(meta.department==='footwear'){
+    const catHit=['af1','big','small'].map(k=>({kind:k,cat:catalogs[k],item:catalogs[k].items.find(x=>x.sku===sku)})).find(x=>x.item);
+    const fb=WINTER_CATALOG_FALLBACK[sku];
+    if(catHit){
+      const {cat:c,item}=catHit;
+      const price=item.price??meta.price;
+      const orig=item.orig>price?item.orig:null;
+      const sizes=(item.sizes||[]).map(catalogSize).filter(s=>s?.label&&/^\d{12}$/.test(String(s.upc||'')));
+      const fresh=online&&Number.isFinite(c.fetchedAt)&&c.fetchedAt<=now&&now-c.fetchedAt<maxAge;
+      return {meta,price,originalPrice:orig,sizes,mode:!online?'offline':fresh?'catalog':'stale',verified:false};
+    }
+    if(fb){
+      const price=fb.price??meta.price;
+      const orig=fb.orig>price?fb.orig:null;
+      const sizes=fb.sizes.map(catalogSize);
+      const t=Date.parse(fb.fetchedAt);
+      const fresh=online&&Number.isFinite(t)&&t<=now&&now-t<maxAge;
+      return {meta,price,originalPrice:orig,sizes,mode:!online?'offline':fresh?'catalog':'stale',verified:false};
+    }
+    if(live&&Array.isArray(live.sizes)&&live.sizes.length){
+      const price=live.price??meta.price;
+      const orig=live.fullPrice>price?live.fullPrice:null;
+      const sizes=live.sizes.filter(s=>s?.label&&/^\d{12}$/.test(String(s.upc||'')))
+        .map(s=>({label:String(s.label),upc:String(s.upc),avail:!!s.avail,usSize:s.usSize}));
+      return {meta,price,originalPrice:orig,sizes,mode:!online?'offline':'stale',verified:false};
+    }
+    const pm=Object.values(PROD_META).flatMap(m=>m.c||[]).find(r=>r[0]===sku);
+    if(pm&&pm[5]){
+      const price=pm[3]||meta.price;
+      const orig=pm[4]>price?pm[4]:null;
+      return {meta,price,originalPrice:orig,sizes:Z(pm[5]),mode:!online?'offline':'stale',verified:false};
+    }
+    return {meta,price:meta.price,originalPrice:meta.originalPrice||null,sizes:[],mode:!online?'offline':'stale',verified:false};
+  }
+  return {meta,price:meta.price,originalPrice:meta.originalPrice||null,sizes:[],mode:!online?'offline_unregistered':'unregistered',verified:false};
+}
+function syncWinterSelection(stockInfo){
+  const {sizes}=stockInfo;
+  if(!sizes.length){winterDetailState.sz='';winterDetailState.upc='';return null}
+  let found=sizes.find(s=>s.label===winterDetailState.sz&&(!winterDetailState.upc||s.upc===winterDetailState.upc))||
+    sizes.find(s=>s.label===winterDetailState.sz);
+  if(!found)found=sizes.find(s=>s.avail)||sizes[0];
+  winterDetailState.sz=found?.label||'';
+  winterDetailState.upc=found?.upc||'';
+  return found;
+}
+function renderWinterDetail(){
+  const book=$('#winterBook');
+  if(!book||!winterDetailState.open)return;
+  let el=$('#winterDetail');
+  if(!el){
+    el=document.createElement('div');
+    el.id='winterDetail';
+    el.setAttribute('role','region');
+    book.append(el);
+  }
+  const wt=WT();
+  const sku=winterDetailState.sku;
+  const info=resolveWinterStock(sku);
+  const {meta,price:curPrice,originalPrice:origPrice,sizes,mode}=info;
+  const prod={...meta,price:curPrice,originalPrice:origPrice};
+  el.setAttribute('aria-label',winterTitle(prod));
+  const angles=meta.angles||[];
+  if(winterDetailState.angleIdx>=angles.length)winterDetailState.angleIdx=0;
+  const activeAngle=angles[winterDetailState.angleIdx]||angles[0];
+  const found=syncWinterSelection(info);
+  const isOos=!!(found&&!found.avail&&mode==='live');
+  const swatches=WINTER_COLORWAYS[sku]||[sku];
+  const langPills=['ko','en','zh','ja'].map((lc,i)=>{
+    const code=['KR','EN','ZH','JA'][i];
+    return `<button type="button" data-winter-lang="${lc}" aria-pressed="${lang===lc}">${code}</button>`;
+  }).join('');
+  const headHtml=`<div class="wd-head">
+    <button type="button" class="wd-back" data-wd-act="close">${esc(wt.back)}</button>
+    <div class="wd-lang" role="group" aria-label="${esc(wt.langAria)}">${langPills}</div>
+  </div>`;
+
+  if(winterDetailState.ticketOpen){
+    const chosenText=found
+      ?(lang==='ko'?`KR ${found.label}`:`${sizeText(prod,found)}`)
+      :wt.sizeUnknown;
+    const statusMsg=isOos?wt.oosOnline:mode==='offline'||mode==='offline_unregistered'?wt.offline:
+      mode==='stale'?wt.staleCatalog:mode==='unregistered'?wt.unregistered:wt.liveOnline;
+    el.innerHTML=`${headHtml}<div class="wd-body">
+      <div class="wd-ticket">
+        <div class="wd-ticket-top">
+          <img src="${esc(angles[0].src)}" alt="${esc(winterTitle(prod))}" data-fb="${esc(angles[0].fallback||'')}">
+          <div>
+            <div class="wd-meta"><span>${esc(winterLine(prod))}</span><b>${esc(sku)}</b></div>
+            <strong class="wd-title" style="font-size:18px;display:block;margin:2px 0">${esc(winterTitle(prod))}</strong>
+            <div class="wd-price" style="font-size:16px">${off(prod)?`${pct(prod,'tint')}${was(prod)}`:''}${price(prod)}</div>
+          </div>
+        </div>
+        <div class="wd-ticket-chosen">
+          <span>${esc(trCol(meta.color))}</span>
+          <span>·</span>
+          <span>${esc(chosenText)}</span>
+          ${isOos?`<span class="tint" style="background:#FFF1EA;color:#B33A00">${esc(wt.oosBadge)}</span>`:''}
+        </div>
+        <div class="wd-ticket-msg">
+          <strong>${esc(wt.askStaff)}</strong>
+          <p>${esc(statusMsg)}</p>
+          <p>${esc(wt.photoNote)}</p>
+        </div>
+        <div class="wd-ticket-acts">
+          <button type="button" class="wd-btn-sec" data-wd-act="back-detail">${esc(wt.changeSize)}</button>
+          <button type="button" class="wd-cta" style="flex:0 1 auto;min-width:160px" data-wd-act="close">${esc(wt.backList)}</button>
+        </div>
+      </div>
+    </div>`;
+    return;
+  }
+
+  const thumbsHtml=angles.length>1?`<div class="wd-thumbs" role="group" aria-label="${esc(wt.angles)}">${angles.map((a,i)=>`
+    <button type="button" class="wd-thumb" data-wd-angle="${i}" aria-pressed="${i===winterDetailState.angleIdx}" aria-label="${esc(sku+' '+(i+1))}">
+      <img src="${esc(a.src)}" alt="" data-fb="${esc(a.fallback||'')}">
+    </button>`).join('')}</div>`:'';
+
+  const colorHtml=swatches.length>1?`<div>
+    <span class="wd-section-lbl">${esc(wt.colors)}</span>
+    <div class="wd-swatches" role="group" aria-label="${esc(wt.colors)}">${swatches.map(cSku=>{
+      const cm=WINTER_SKU_META[cSku];
+      const thumbSrc=cm.angles[0].src;
+      return `<button type="button" class="wd-sw" data-wd-sku="${esc(cSku)}" aria-pressed="${cSku===sku}">
+        <img src="${esc(thumbSrc)}" alt="" data-fb="${esc(cm.angles[0].fallback||'')}">
+        <span>${esc(trCol(cm.color))}</span>
+      </button>`;
+    }).join('')}</div>
+  </div>`:`<div>
+    <span class="wd-section-lbl">${esc(wt.colors)}</span>
+    <span class="wd-single-color"><i class="wd-swatch-dot" style="background:${esc(meta.colorHex)}"></i>${esc(wt.singleColor)} · ${esc(trCol(meta.color))}</span>
+  </div>`;
+
+  const statusText=isOos?wt.oosOnline:mode==='offline'||mode==='offline_unregistered'?wt.offline:
+    mode==='stale'?wt.staleCatalog:mode==='unregistered'?wt.unregistered:wt.liveOnline;
+  const warnClass=isOos||mode!=='live'?' is-warn':'';
+
+  const sizesHtml=sizes.length?`<div>
+    <span class="wd-section-lbl">${esc(wt.sizes)}</span>
+    <div class="wd-sizes" role="group" aria-label="${esc(wt.sizes)}">${sizes.map(s=>{
+      const primary=localSize(prod,s);
+      const mainLabel=primary?esc(primary):esc(sizeText(prod,s,primary));
+      const subLabel=primary?`<small>KR ${esc(s.label)}</small>`:'';
+      const oos=mode==='live'&&!s.avail;
+      const pressed=found&&found.label===s.label&&found.upc===s.upc;
+      return `<button type="button" data-wd-sz="${esc(s.label)}" data-wd-upc="${esc(s.upc)}" class="${oos?'is-oos':''}" aria-pressed="${!!pressed}" aria-label="${esc(sizeText(prod,s)+(oos?' · '+wt.oosBadge:''))}"><span class="wd-sz-main">${mainLabel}</span>${subLabel}</button>`;
+    }).join('')}</div>
+  </div>`:'';
+
+  const showBarcode=(meta.department==='apparel'&&!sizes.length)||(found&&!isOos);
+  const barcodeCode=meta.department==='apparel'&&!sizes.length?sku:found?.upc;
+  const barcodeTitle=found?`${esc(sizeText(prod,found))}${lang==='ko'?'':`<small>${esc(sizeHint())}</small>`}`:esc(wt.styleCode);
+  const barcodeHtml=showBarcode?`<div class="wd-barcode">
+    <div class="wd-barcode-sz">${barcodeTitle}</div>
+    <svg id="wdBars" role="img" aria-label="${esc(barcodeCode)}"></svg>
+    <p class="wd-barcode-code" id="wdCode"></p>
+    <p class="wd-barcode-stat" id="wdStat" hidden></p>
+  </div>`:'';
+
+  el.innerHTML=`${headHtml}<div class="wd-body">
+    <div class="wd-gallery">
+      <div class="wd-stage${angles.length>1?' is-interactive':''}" data-wd-stage>
+        <img src="${esc(activeAngle.src)}" alt="${esc(winterTitle(prod))}" data-fb="${esc(activeAngle.fallback||'')}">
+        ${angles.length>1?`<span class="wd-angle-count">${winterDetailState.angleIdx+1} / ${angles.length}</span>`:''}
+      </div>
+      ${thumbsHtml}
+    </div>
+    <div class="wd-info">
+      <div>
+        <div class="wd-meta"><span>${esc(winterLine(prod))}</span><b>${esc(sku)}</b></div>
+        <h2 class="wd-title">${esc(winterTitle(prod))}</h2>
+      </div>
+      <div class="wd-price">${off(prod)?`${pct(prod,'tint')}${was(prod)}`:''}${price(prod)}</div>
+      ${colorHtml}
+      <div class="wd-status${warnClass}" role="status">${esc(statusText)}</div>
+      ${sizesHtml}
+      ${barcodeHtml}
+      <div class="wd-actions">
+        <button type="button" class="wd-cta" data-wd-act="ticket">${esc(wt.askStaff)}</button>
+      </div>
+    </div>
+  </div>`;
+
+  if(showBarcode&&barcodeCode){
+    renderBarcodeSvg($('#wdBars'),$('#wdCode'),$('#wdStat'),barcodeCode);
+    if(mode==='stale'||mode==='offline'){
+      const stat=$('#wdStat');
+      if(stat){stat.textContent=wt.upcRef;stat.hidden=false}
+    }
+  }
+}
+function openWinterDetail(sku){
+  if(!WINTER_SKU_META[sku]||!$('#winterBook'))return;
+  pauseBook();
+  winterDetailState.open=true;
+  winterDetailState.sku=sku;
+  winterDetailState.angleIdx=0;
+  winterDetailState.sz='';
+  winterDetailState.upc='';
+  winterDetailState.ticketOpen=false;
+  if(sku.startsWith('HQ0458')&&!catalogs.small.items.length&&navigator.onLine!==false&&location.protocol!=='file:')loadCatalog('small');
+  renderWinterDetail();
+  $('#winterDetail .wd-back')?.focus({preventScroll:true});
+  armWinterReset();
+}
+function closeWinterDetail(){
+  if(!winterDetailState.open)return;
+  winterDetailState.open=false;
+  winterDetailState.ticketOpen=false;
+  $('#winterDetail')?.remove();
+  armWinterReset();
+  if(attractDialog.open&&!document.hidden)resumeBook?.();
+}
+function syncWinterBook(){
+  const book=$('#winterBook');
+  if(!book)return;
+  const wt=WT();
+  const langBox=$('#winterLang');
+  if(langBox){
+    langBox.setAttribute('aria-label',wt.langAria);
+    langBox.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.winterLang===lang));
+  }
+  const cue=book.querySelector('.winter-cue');
+  if(cue)cue.textContent=wt.cue;
+  book.querySelectorAll('.winter-pair section').forEach(sec=>{
+    const p=WINTER_SKU_META[sec.dataset.sku];
+    if(p)renderWinterCopy(sec,p);
+  });
+  if(winterDetailState.open)renderWinterDetail();
+  armWinterReset();
+}
 function shuffled(list,last){
   const result=[...list];
   for(let i=result.length-1;i>0;i--){
@@ -3743,11 +4310,7 @@ function advanceWinter(panel,section){
   if(product.kind==='coat'&&!['front','back'].includes(image.dataset.view))photo.classList.add('detail');
   photo.append(image);
   section.append(photo);
-  const discount=off(product);
-  section.querySelector('.winter-copy').innerHTML=`
-    <small>${product.line}<b>${product.sku}</b></small>
-    <h2>${product.name}</h2>
-    <p>${product.price.toLocaleString('ko-KR')}원${discount?` <strong>· -${discount}%</strong>`:''}</p>`;
+  renderWinterCopy(section,product);
   if(!previous)return;
   if(!sizeMotion.matches){previous.remove();return}
   // Cycle 6 GPU-accelerated editorial transitions without consecutive repeats per panel.
@@ -3763,6 +4326,7 @@ function advanceWinter(panel,section){
 function pauseBook(){
   clearTimeout(bookTimer);
   clearTimeout(aT);
+  clearWinterReset();
   for(const panel of winterPanels)clearTimeout(panel.timer);
   $('#winterBook')?.getAnimations({subtree:true}).forEach(animation=>animation.finish());
 }
@@ -3773,7 +4337,7 @@ function waitForBook(fallback){
 async function openWinter(lc){
   const book=document.createElement('div');
   book.id='winterBook';
-  book.innerHTML='<div class="winter-track"></div><p class="winter-cue">온라인 기준 · 화면을 터치하면 앱으로 돌아갑니다</p>';
+  book.innerHTML='<div class="winter-track"></div><div id="winterLang" role="group" aria-label="언어 선택"><button type="button" data-winter-lang="ko" aria-pressed="true">KR</button><button type="button" data-winter-lang="en" aria-pressed="false">EN</button><button type="button" data-winter-lang="zh" aria-pressed="false">ZH</button><button type="button" data-winter-lang="ja" aria-pressed="false">JA</button></div><p class="winter-cue"></p>';
   attractDialog.classList.add('has-book');
   $('#lookbookWait').hidden=false;
   book.hidden=true;
@@ -3805,10 +4369,82 @@ async function openWinter(lc){
   for(const panel of winterPanels){
     const section=document.createElement('section');
     section.className='winter-'+panel.kind;
-    section.innerHTML='<div class="winter-copy"></div>';
+    section.innerHTML='<div class="winter-copy"></div><button type="button" class="winter-explore-btn"></button>';
     pair.append(section);
     advanceWinter(panel,section);
   }
+  syncWinterBook();
+  let stageDrag=null;
+  book.addEventListener('pointerdown',e=>{
+    if(winterDetailState.open||lang!=='ko')armWinterReset();
+    const st=e.target.closest('[data-wd-stage]');
+    if(st&&e.isPrimary&&e.button===0)stageDrag={x:e.clientX,y:e.clientY,id:e.pointerId};
+  });
+  book.addEventListener('pointerup',e=>{
+    if(!stageDrag||stageDrag.id!==e.pointerId)return;
+    const {x,y}=stageDrag;stageDrag=null;
+    const angles=WINTER_SKU_META[winterDetailState.sku]?.angles||[];
+    if(angles.length<=1)return;
+    const dx=e.clientX-x,dy=e.clientY-y;
+    const tap=Math.hypot(dx,dy)<12;
+    if(!tap&&(Math.abs(dx)<24||Math.abs(dx)<Math.abs(dy)))return;
+    const dir=tap||dx<0?1:-1;
+    winterDetailState.angleIdx=(winterDetailState.angleIdx+dir+angles.length)%angles.length;
+    renderWinterDetail();
+    armWinterReset();
+  });
+  book.addEventListener('pointercancel',()=>{stageDrag=null});
+  book.addEventListener('click',e=>{
+    const langBtn=e.target.closest('[data-winter-lang]');
+    if(langBtn){
+      e.stopPropagation();
+      const next=langBtn.dataset.winterLang;
+      if(next&&next!==lang){lang=next;applyLang()}
+      else armWinterReset();
+      return;
+    }
+    const expBtn=e.target.closest('.winter-explore-btn');
+    if(expBtn){
+      e.stopPropagation();
+      openWinterDetail(expBtn.dataset.sku);
+      return;
+    }
+    if(e.target.closest('#winterDetail')){
+      e.stopPropagation();
+      armWinterReset();
+      const actBtn=e.target.closest('[data-wd-act]');
+      if(actBtn){
+        const act=actBtn.dataset.wdAct;
+        if(act==='close')closeWinterDetail();
+        else if(act==='ticket'){winterDetailState.ticketOpen=true;renderWinterDetail()}
+        else if(act==='back-detail'){winterDetailState.ticketOpen=false;renderWinterDetail()}
+        return;
+      }
+      const thumb=e.target.closest('[data-wd-angle]');
+      if(thumb){
+        winterDetailState.angleIdx=+thumb.dataset.wdAngle||0;
+        renderWinterDetail();
+        return;
+      }
+      const sw=e.target.closest('[data-wd-sku]');
+      if(sw){
+        const nextSku=sw.dataset.wdSku;
+        if(nextSku&&nextSku!==winterDetailState.sku){
+          winterDetailState.sku=nextSku;
+          winterDetailState.angleIdx=0;
+          winterDetailState.ticketOpen=false;
+          renderWinterDetail();
+        }
+        return;
+      }
+      const szBtn=e.target.closest('[data-wd-sz]');
+      if(szBtn){
+        winterDetailState.sz=szBtn.dataset.wdSz;
+        winterDetailState.upc=szBtn.dataset.wdUpc||'';
+        renderWinterDetail();
+      }
+    }
+  });
   const minGapMs=2000;
   let lastSwap=-Infinity;
   function start(panel){
@@ -3817,7 +4453,7 @@ async function openWinter(lc){
     let due=performance.now()+panel.firstMs;
     panel.timer=setTimeout(advance,panel.firstMs);
     function advance(){
-      if(!attractDialog.open||!book.isConnected||document.hidden)return;
+      if(!attractDialog.open||!book.isConnected||document.hidden||winterDetailState.open)return;
       const remaining=lastSwap+minGapMs-performance.now();
       if(remaining>0){
         panel.timer=setTimeout(advance,Math.ceil(remaining));
@@ -3830,12 +4466,18 @@ async function openWinter(lc){
       panel.timer=setTimeout(advance,Math.ceil(due-lastSwap));
     }
   }
-  resumeBook=()=>winterPanels.forEach(start);
+  resumeBook=()=>{
+    if(winterDetailState.open){armWinterReset();return}
+    winterPanels.forEach(start);
+    armWinterReset();
+  };
   if(!document.hidden)resumeBook();
 }
 // Keep the existing multilingual slides available even with a missing or outdated lookbook.
 function removeBook(){
   pauseBook();
+  winterDetailState.open=false;
+  winterDetailState.ticketOpen=false;
   resumeBook=null;
   $('#winterBook')?.remove();
   $('#lookbookFrame')?.remove();
@@ -3881,8 +4523,25 @@ addEventListener('message',event=>{
   }else if(type==='dsis:lookbook:error')showSlides();
   else if(type==='dsis:lookbook:exit')attractDialog.close();
 });
-// Child touches stay in the frame. A swipe or key on the slides still wakes the kiosk.
+// Child touches stay in the frame or interactive winter controls. A swipe or key on the ambient slides wakes the kiosk.
+attractDialog.addEventListener('cancel',e=>{
+  if(winterDetailState.open){
+    e.preventDefault();
+    closeWinterDetail();
+  }
+});
 ['click','touchend','keydown'].forEach(t=>attractDialog.addEventListener(t,e=>{
+  const interactive=e.target.closest('#winterLang, .winter-explore-btn, #winterDetail');
+  if(t==='keydown'){
+    if(winterDetailState.open){
+      if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeWinterDetail()}
+      else armWinterReset();
+      return;
+    }
+    if(interactive&&e.key!=='Escape')return;
+  }else if(interactive){
+    return;
+  }
   e.preventDefault();
   e.stopPropagation();
   if(t!=='keydown'&&performance.now()<guardUntil)return;
@@ -3997,7 +4656,7 @@ arm();
 let lastTap={i:-1,t:0,sku:''};
 document.addEventListener('pointercancel',()=>{lastTap.i=-1});
 const ACT={
-  attract(){
+  attract(trigger){
     clearTimeout(idleT);
     if(attractDialog.open){
       const frame=$('#lookbookFrame');
@@ -4009,8 +4668,9 @@ const ACT={
     for(const d of $$('dialog[open]'))d.close();
     removeBook();
     aSku='';
+    const manual=trigger==='button'||(trigger&&typeof trigger==='object'&&trigger.nodeType===1);
+    if(!manual&&lang!=='ko'){lang='ko';applyLang()}
     const lc=lang;
-    if(lang!=='ko'){lang='ko';applyLang()}
     guardUntil=performance.now()+400;
     attractDialog.showModal();
     pushLayer(attractDialog);
@@ -4605,6 +5265,7 @@ async function loadCatalog(kind,force=false){
     catalog.items=j.items;
     catalog.viewMode=null;
     catalog.stamp=j.stamp;
+    catalog.fetchedAt=Date.parse(j.fetchedAt);
     pools.delete('brand');
     if(kind==='af1')pools.delete('footwear');
     if(selected){
@@ -4623,6 +5284,7 @@ async function loadCatalog(kind,force=false){
     if(brandRules[collection]||collection===kind||(!collection&&!$('#bc').open&&(eventUpdate||(kind==='af1'&&cat==='footwear'))))render();
     else if(!collection&&cat==='footwear'&&activeFinder()===SPORT_FINDER[sportTab])fill($('#reco'),reco(activeFinder(),true));
     if($('#searchDlg').open&&!$('#bc').open&&resultsKind.has(kind))search(true);
+    if(winterDetailState.open)renderWinterDetail();
   }
 }
 
@@ -4641,6 +5303,7 @@ async function silentSync(){
     const key=JSON.stringify(live);if(key===silentSync.last)return; // same file as last time: no re-render while a customer is browsing
     silentSync.last=key;
     adopt(live);render();
+    if(winterDetailState.open)renderWinterDetail();
   }catch{}
 }
 if(location.protocol!=='file:'){
@@ -4648,6 +5311,8 @@ if(location.protocol!=='file:'){
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')silentSync()});
   setInterval(()=>{if(document.visibilityState==='visible')silentSync()},10*60000); // screen left on all day: check the stock file every 10 min
 }
+addEventListener('online',()=>{if(winterDetailState.open)renderWinterDetail()});
+addEventListener('offline',()=>{if(winterDetailState.open)renderWinterDetail()});
 </script>
 </body>
 </html>
