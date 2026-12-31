@@ -12,10 +12,23 @@
 <script>/* browsers block manifests on file:// */if(location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend",'<link rel="manifest" href="manifest.json">')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Asta+Sans:wght@400..800&display=swap" rel="stylesheet">
 <link rel="icon" href="data:,">
 <style>
+/* Happiness Sans Title — 현대백화점 상업 무료 배포 폰트 (폰트 파일 자체 유료 재판매 금지) */
+@font-face{
+  font-family:'Happiness Sans Title';
+  src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2205@1.0/Happiness-Sans-Title.woff2') format('woff2');
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
 :root{
+  --font-display:'Happiness Sans Title','SUIT Variable',sans-serif;
+  --font-ui:'SUIT Variable',-apple-system,'Apple SD Gothic Neo',sans-serif;
+  --font-num:'Asta Sans','SUIT Variable',sans-serif;
   --canvas:#FFFFFF;--ink:#111113;--t2:#595959;--line:#EAEAEA;--edge:var(--line);--or:#FA5400;--sale:#B33A00;
   --ease:cubic-bezier(.22,1,.36,1);--mono:Menlo,ui-monospace,monospace;
   --press:140ms ease-out;--hairline:inset 0 0 0 1px var(--line);
@@ -26,7 +39,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overscroll-behavior:none}
-body{background:var(--canvas);color:var(--ink);font-family:Inter,"Apple SD Gothic Neo",Pretendard,-apple-system,"Noto Sans KR",sans-serif;font-size:14px;line-height:1.4;word-break:keep-all;font-variant-numeric:tabular-nums;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;overflow:hidden;touch-action:manipulation}
+body{background:var(--canvas);color:var(--ink);font-family:var(--font-ui);font-size:14px;line-height:1.4;word-break:keep-all;font-variant-numeric:tabular-nums;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;overflow:hidden;touch-action:manipulation}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;touch-action:manipulation}
 a{color:inherit;text-decoration:none}
@@ -74,8 +87,8 @@ img:is([src^="assets/hd/CW2288-111"],[src^="assets/hd/DD8959-100"]){
 .tint{display:inline-block;padding:3px 6px;border-radius:99px;font-size:10px;line-height:1}
 s{color:var(--t2);font-weight:500}
 /* Keep ₩ glued to its digits everywhere (never wrap alone onto the next line) */
-.w{display:inline;font-family:Inter,system-ui,sans-serif;font-weight:inherit;letter-spacing:0;margin-right:.02em;font-style:normal}
-.won{display:inline;white-space:nowrap;font-variant-numeric:tabular-nums}
+.w{display:inline;font-family:var(--font-num);font-weight:inherit;letter-spacing:0;margin-right:.02em;font-style:normal}
+.won{display:inline;font-family:var(--font-num);white-space:nowrap;font-variant-numeric:tabular-nums}
 .sku{font:500 10px/1.4 var(--mono);letter-spacing:.06em;color:var(--t2)}
 
 /* segmented control with one sliding thumb: ink, or white for tabs so dark cutouts stay visible */
@@ -1774,7 +1787,7 @@ img:is([src*="CW2288-111"],[src*="DD8959-100"],[src*="HM6803-116"],[src*="DH2920
   font:600 11px/1.25 var(--mono);letter-spacing:.05em;color:var(--mute);margin-bottom:5px;
 }
 .spot #spotTxt .spot-eyebrow .spot-col-name{
-  font-family:Inter,"Apple SD Gothic Neo",Pretendard,-apple-system,"Noto Sans KR",sans-serif;
+  font-family:var(--font-ui);
   font-weight:700;letter-spacing:-.01em;color:var(--t2);
 }
 .spot #spotTxt h1{font-size:25px;font-weight:900;letter-spacing:-.035em;line-height:1.15;white-space:normal;text-wrap:balance;color:var(--ink)}
@@ -2420,6 +2433,34 @@ img:is([src*="CW2288-111"],[src*="DD8959-100"],[src*="HM6803-116"],[src*="DH2920
       --shoe-max-h:min(calc(100cqh - var(--shoe-top-pad) - var(--shoe-bottom-pad)),78px);
     }
   }
+}
+/* ============================================================
+   Typography Role Separation (Happiness Sans Title + SUIT Variable + Asta Sans)
+   ============================================================ */
+.spot #spotTxt h1,
+.f-name,
+.f-desk-row h1,
+.sec-head strong,
+#stock > span,
+.fs-head strong,
+#cards .card .nm,
+.bc-top h3{
+  font-family:var(--font-display);
+  font-weight:400;
+  font-synthesis-weight:none;
+}
+#cards .card .nm{letter-spacing:-.02em}
+.spot #spotTxt h1,.f-name,.f-desk-row h1{letter-spacing:-.025em}
+.sec-head strong,#stock > span,.fs-head strong{letter-spacing:-.015em}
+
+.pr,.pr strong,.pr s,.pr .off,
+#spotPr strong,#spotPr s,#spotPr .tint,#spotPr .save-pill,
+.f-pr-wrap,.f-pr-wrap strong,.f-pr-wrap s,.f-pr-wrap .off,
+.sizes button,#sizes button,#focusSizes button,#bc .sizes button,
+.prog-txt,#homeColMeta,.focus-strip-stat,#focusSizeRange,#brandCount,.cdot-more,
+.bc-top .pr,.bc-top strong,.bc-top s,.bc-top .off{
+  font-family:var(--font-num);
+  font-variant-numeric:tabular-nums;
 }
 </style>
 </head>
