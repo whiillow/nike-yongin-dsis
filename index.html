@@ -1536,8 +1536,11 @@ dialog{scrollbar-width:none}
 img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM6803-116"],[src*="DH2920-111"],[src*="CZ0270-103"],[src*="IH4498-101"],[src*="IH4491-101"],[src*="IF5888-100"],[src*="SX7664-100"],[src*="SX7676-100"]){
   filter:var(--white-shoe-shadow)!important;
 }
-#spotImg img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM6803-116"],[src*="DH2920-111"],[src*="CZ0270-103"],[src*="IH4498-101"],[src*="IH4491-101"],[src*="IF5888-100"],[src*="SX7664-100"],[src*="SX7676-100"]){
+#spotImg img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM6803-116"],[src*="DH2920-111"],[src*="CZ0270-103"],[src*="IH4498-101"],[src*="IH4491-101"]){
   filter:drop-shadow(0 0 1px rgba(17,17,19,.26)) drop-shadow(6px 16px 18px rgba(17,17,19,.16)) drop-shadow(0 5px 7px rgba(17,17,19,.10))!important;
+}
+#spotImg:not(.shoe) img:is([data-white-shoe="1"],[src*="IF5888-100"],[src*="SX7664-100"],[src*="SX7676-100"]){
+  filter:drop-shadow(0 0 1px rgba(17,17,19,.22))!important;
 }
 
 /* 1. Slim R->L Marquee Ticker (replaces bulky .hero-banner, zero #FA5400) */
@@ -1737,7 +1740,10 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
 .spot .stock{order:3;width:100%;grid-area:auto!important;border-top:1px solid var(--line-soft);padding-top:8px;min-width:0}
 .spot-stage-col{
   grid-area:img!important;position:relative;z-index:3;overflow:visible;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;width:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:0;width:100%;
+}
+.spot-stage-col:has(.spot-angles:not([hidden])){
+  justify-content:flex-start;height:244px;
 }
 #spotImg{grid-area:auto!important;position:relative;z-index:3;align-self:flex-start}
 #spotTxt{grid-area:txt!important;position:relative;z-index:1}
@@ -1747,15 +1753,15 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
   width:calc(100% + 26px)!important;max-width:none;height:248px;margin:0 -26px 0 0!important;border-radius:22px;overflow:visible;
   display:flex;align-items:center;justify-content:center;container-type:size;
   perspective:900px;transform-style:preserve-3d;cursor:grab;touch-action:pan-y;
-  --tilt-x:0.8deg;--tilt-y:-1.2deg;--fg-x:0px;--fg-y:0px;--shadow-x:0px;--shadow-scale:1;
+  --tilt-x:0.8deg;--tilt-y:-1.2deg;--fg-x:0px;--fg-y:0px;--sheen-x:0%;--sheen-y:0%;--shadow-x:0px;--shadow-scale:1;
 }
 #spotImg:not(.shoe){
-  --tilt-x:1.0deg;--tilt-y:-2.4deg;
+  --tilt-x:1.2deg;--tilt-y:-2.6deg;
 }
 .spot-stage-col:has(.spot-angles:not([hidden])) #spotImg,
-.spot-stage-col:has(.spot-angles:not([hidden])) #spotImg.shoe{height:218px}
+.spot-stage-col:has(.spot-angles:not([hidden])) #spotImg.shoe{height:204px}
 .spot-angles{
-  position:relative;z-index:4;
+  position:relative;z-index:4;margin-block:auto;transform:translate(15px,-0.4px);
   display:inline-flex;align-items:center;justify-content:center;gap:2px;height:26px;padding:2px;
   border-radius:999px;background:var(--track);box-shadow:inset 0 0 0 1px #E6E8EE;max-width:100%;flex:none;
 }
@@ -1782,10 +1788,31 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
   filter:drop-shadow(0 20px 22px rgba(17,17,19,.18)) drop-shadow(0 7px 9px rgba(17,17,19,.11)) drop-shadow(0 1px 2px rgba(17,17,19,.08));
 }
 .spot .spot-top .box.spot-hero:not(.shoe) img{
-  filter:drop-shadow(0 1px 1px rgba(17,17,19,.10)) drop-shadow(6px 14px 14px rgba(17,17,19,.15)) drop-shadow(-1px 4px 6px rgba(17,17,19,.06));
+  filter:none!important;
 }
 .spot .spot-top .box.spot-hero img[data-angle]{
-  width:96%;height:96%;object-position:center center;
+  width:96%;height:96%;object-position:center bottom;
+}
+.hero-sheen{
+  position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;
+  transition:opacity 240ms var(--ease);
+}
+.hero-sheen[hidden]{display:none!important}
+#spotImg:not(.shoe) .hero-sheen[data-sheen="1"]{
+  opacity:1;
+  -webkit-mask-image:var(--sheen-mask);mask-image:var(--sheen-mask);
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  background:
+    radial-gradient(64% 56% at calc(32% + var(--sheen-x,0%)) calc(24% + var(--sheen-y,0%)),rgba(255,255,255,.18) 0%,rgba(255,255,255,.06) 46%,transparent 76%),
+    linear-gradient(124deg,transparent 14%,rgba(255,255,255,.04) 28%,rgba(255,255,255,.15) 43%,rgba(255,255,255,.03) 58%,transparent 72%);
+  mix-blend-mode:screen;
+}
+#spotImg:not(.shoe) .hero-sheen[data-sheen="1"][data-sheen-light="1"]{
+  background:
+    radial-gradient(56% 48% at calc(32% + var(--sheen-x,0%)) calc(24% + var(--sheen-y,0%)),rgba(255,255,255,.06) 0%,transparent 72%),
+    linear-gradient(124deg,transparent 22%,rgba(17,17,19,.04) 44%,rgba(255,255,255,.05) 56%,transparent 74%);
+  mix-blend-mode:normal;
 }
 .ambient-wrap{position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate}
 .ambient-wrap::before{
@@ -1805,13 +1832,13 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
   transform:translate3d(calc(-50% + var(--shadow-x,0px)),0,0) scaleX(var(--shadow-scale,1));
   transition:transform 520ms cubic-bezier(.18,.92,.28,1);
 }
-#spotImg.shoe::after{display:none}
+#spotImg.shoe::after,#spotImg:not(.shoe)::after,#focusGlow:not(.shoe)::after{display:none}
 #spotImg.is-tilting::after{transition:transform 70ms linear}
 .ambient-wrap img{
   position:relative;z-index:1;width:100%;height:100%;object-fit:contain;object-position:center bottom;
   transition:opacity 240ms var(--ease),transform 280ms var(--ease);
 }
-.ambient-wrap img.swapping{opacity:0;transform:translate3d(12px,0,0)}
+.ambient-wrap img.swapping{opacity:0;transform:translate3d(0,5px,0) scale(.975)}
 .spot #spotTxt{display:block!important;min-width:0;max-width:100%;align-self:end}
 .spot #spotTxt .spot-eyebrow{
   display:flex;align-items:center;gap:6px;flex-wrap:wrap;
@@ -1907,6 +1934,7 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
 }
 .c-img{width:100%;height:60px;padding:2px 6px 0;display:flex;align-items:center;justify-content:center}
 .c-img img{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 4px 5px rgba(17,17,19,.08))}
+.c-img:not(.shoe) img{filter:none}
 .c-code{font:700 11.5px/1.25 var(--mono);color:#3A3A40;letter-spacing:.01em}
 .c-card[aria-pressed="true"] .c-code{color:#111113;font-weight:800}
 
@@ -2072,10 +2100,11 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
   .spot{gap:8px!important;padding-top:8px!important}
   .spot-left{gap:8px}
   .spot-top{grid-template-columns:228px minmax(0,1fr);gap:4px 20px}
+  .spot-stage-col:has(.spot-angles:not([hidden])){height:126px}
   .spot .spot-top .box.spot-hero,#spotImg.shoe{width:calc(100% + 18px)!important;margin:0 -18px 0 0!important;height:126px}
   .spot-stage-col:has(.spot-angles:not([hidden])) #spotImg,
-  .spot-stage-col:has(.spot-angles:not([hidden])) #spotImg.shoe{height:98px}
-  .spot-angles{height:24px;padding:2px}
+  .spot-stage-col:has(.spot-angles:not([hidden])) #spotImg.shoe{height:94px}
+  .spot-angles{height:24px;padding:2px;transform:translate(10px,2.8px)}
   .spot-angles button{height:20px;padding:0 7px;font-size:10.5px}
   .spot #spotTxt h1{font-size:23px}
   .spot #spotTxt .spot-benefit{font-size:12.5px;margin-top:4px;-webkit-line-clamp:1}
@@ -2090,6 +2119,10 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
   .spot .stock{padding-top:6px}
   #stock{margin-bottom:5px}
   #sizes button{height:32px;min-height:32px;font-size:13px;font-weight:700;border-radius:10px}
+  .spot.is-sparse-sizes{justify-content:space-between;padding-bottom:10px!important}
+  .spot.is-sparse-sizes .stock{padding-top:10px}
+  .spot.is-sparse-sizes #stock{margin-bottom:8px}
+  .spot.is-sparse-sizes #sizes button{height:42px;min-height:42px;font-size:13.5px;border-radius:11px}
   #home > .bar{padding:7px var(--rail) 10px}
   #home > .bar .hint{margin-bottom:5px;font-size:10.5px}
   #home > .bar .dock .cta{height:46px;font-size:15px}
@@ -2144,11 +2177,14 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
     grid-column:1!important;grid-row:1 / 5!important;
     height:100%;min-height:0;min-width:0;
     padding-right:0;border-right:0;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
     position:relative;z-index:3;overflow:visible;
   }
+  .spot-stage-col:has(.spot-angles:not([hidden])){
+    justify-content:flex-start;height:100%;padding-top:10px;
+  }
   .spot .spot-top .box.spot-hero,#spotImg.shoe{
-    width:calc(100% + 26px)!important;margin:0 -26px 0 0!important;height:282px;min-height:0;flex:0 1 auto;
+    width:calc(100% + 26px)!important;margin:0 -26px 0 0!important;height:274px;min-height:0;flex:0 1 auto;
   }
   .spot-stage-col:has(.spot-angles:not([hidden])) #spotImg,
   .spot-stage-col:has(.spot-angles:not([hidden])) #spotImg.shoe{
@@ -2159,9 +2195,9 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
   }
   .spot .spot-top .box.spot-hero.shoe img[data-angle="p34"],
   .spot .spot-top .box.spot-hero.shoe img[data-angle="side"]{
-    width:96%;height:94%;object-position:center center;margin:0;
+    width:96%;height:94%;object-position:center bottom;margin:0;
   }
-  .spot-angles{height:26px;padding:2px}
+  .spot-angles{height:26px;padding:2px;margin-block:auto;transform:translate(15px,1.5px)}
   .spot-angles button{height:22px;padding:0 10px;font-size:11px}
   .spot #spotTxt{
     grid-column:2!important;grid-row:1!important;
@@ -2205,6 +2241,24 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
   #stock{margin-bottom:3px;font-size:13.5px}
   #sizes{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
   #sizes button{height:32px;min-height:32px;font-size:12.5px;font-weight:700;border-radius:10px}
+  /* Breathable vertical distribution for sparse Apparel & EQ (<=7 sizes, single row); Footwear 17-size grid untouched */
+  .spot.is-sparse-sizes{
+    grid-template-rows:auto auto 1fr auto!important;
+    align-items:stretch!important;row-gap:4px!important;
+  }
+  .spot.is-sparse-sizes #spotTxt{padding-top:4px}
+  .spot.is-sparse-sizes #spotTxt h1{font-size:24px}
+  .spot.is-sparse-sizes #spotPr{padding-top:2px;margin-bottom:2px}
+  .spot.is-sparse-sizes #spotPr strong{font-size:24px}
+  .spot.is-sparse-sizes .colors-wrap{align-self:center;padding:8px 0 6px}
+  .spot.is-sparse-sizes .sec-head{margin-bottom:5px}
+  .spot.is-sparse-sizes .c-card{width:130px;padding:6px 8px;gap:4px}
+  .spot.is-sparse-sizes .c-img{height:44px}
+  .spot.is-sparse-sizes .rail-meta{margin-top:5px}
+  .spot.is-sparse-sizes .stock{align-self:end;padding-top:8px;padding-bottom:4px;margin-top:0}
+  .spot.is-sparse-sizes #stock{margin-bottom:7px;font-size:14px}
+  .spot.is-sparse-sizes #sizes{gap:6px}
+  .spot.is-sparse-sizes #sizes button{height:44px;min-height:44px;font-size:13.5px;border-radius:12px}
   #home > .bar{padding:8px var(--rail) 10px}
   #home > .bar .hint{font-size:11px;margin-bottom:4px}
   #home > .bar .dock .cta{height:44px;font-size:15px}
@@ -2256,11 +2310,12 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
   #cards .card,#scroll:not([data-category="footwear"]) #cards .card{height:190px;--media-height:70px;padding:5px 6px 7px}
   #cards .card .pr{height:38px;min-height:38px;padding-top:3px}
   .spot{grid-template-columns:minmax(0,44fr) minmax(0,56fr)!important;gap:2px 20px!important;padding-top:4px!important}
-  .spot-stage-col{padding-right:0;gap:4px}
-  .spot .spot-top .box.spot-hero,#spotImg.shoe{width:calc(100% + 18px)!important;margin:0 -18px 0 0!important;height:262px}
+  .spot-stage-col{padding-right:0;gap:0}
+  .spot-stage-col:has(.spot-angles:not([hidden])){padding-top:8px}
+  .spot .spot-top .box.spot-hero,#spotImg.shoe{width:calc(100% + 18px)!important;margin:0 -18px 0 0!important;height:246px}
   .spot-stage-col:has(.spot-angles:not([hidden])) #spotImg,
   .spot-stage-col:has(.spot-angles:not([hidden])) #spotImg.shoe{height:238px}
-  .spot-angles{height:24px;padding:2px}
+  .spot-angles{height:24px;padding:2px;margin-block:auto;transform:translate(11px,1.2px)}
   .spot-angles button{height:20px;padding:0 8px;font-size:10.5px}
   .spot #spotTxt h1{font-size:19px}
   .spot #spotPr strong{font-size:20px}
@@ -2269,6 +2324,18 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
   .c-img{height:34px}
   #sizes{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
   #sizes button{height:32px;min-height:32px;font-size:12px}
+  .spot.is-sparse-sizes #spotTxt{padding-top:2px}
+  .spot.is-sparse-sizes #spotTxt h1{font-size:20px}
+  .spot.is-sparse-sizes #spotTxt .spot-benefit{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .spot.is-sparse-sizes #spotPr{padding-top:0;margin-bottom:0}
+  .spot.is-sparse-sizes #spotPr strong{font-size:21px}
+  .spot.is-sparse-sizes .colors-wrap{padding:4px 0}
+  .spot.is-sparse-sizes .c-card{width:118px;padding:4px 6px;gap:3px}
+  .spot.is-sparse-sizes .c-img{height:38px}
+  .spot.is-sparse-sizes .stock{padding-top:6px;padding-bottom:4px}
+  .spot.is-sparse-sizes #stock{margin-bottom:5px;font-size:13.5px}
+  .spot.is-sparse-sizes #sizes{gap:5px}
+  .spot.is-sparse-sizes #sizes button{height:40px;min-height:40px;font-size:13px;border-radius:11px}
   #home > .bar{padding:6px var(--rail) 8px}
   #home > .bar .dock .cta{height:40px;font-size:14.5px}
   .f-desk-row h1{font-size:25px}
@@ -2276,6 +2343,13 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
   #focusSizes button{height:36px;min-height:36px;font-size:12.5px}
 }
 
+@media (min-width:700px) and (min-height:1101px) and (orientation:portrait){
+  .spot.is-sparse-sizes{justify-content:space-between;padding-bottom:12px!important}
+  .spot.is-sparse-sizes .colors-wrap{padding-top:6px}
+  .spot.is-sparse-sizes .stock{padding-top:14px}
+  .spot.is-sparse-sizes #stock{margin-bottom:10px}
+  .spot.is-sparse-sizes #sizes button{height:48px;min-height:48px;font-size:14.5px;border-radius:13px}
+}
 /* Mobile (<700px) graceful layout */
 @media (max-width:699px){
   :root{--rail:16px}
@@ -2291,10 +2365,10 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
 }
 
 @media(prefers-reduced-motion:reduce){
-  .tick-track,.focus-main,.ambient-wrap img,.ambient-wrap::after,.hero-3d-stage,.lens-sheet,.filter-sheet,#brandRail .category-lens{
+  .tick-track,.focus-main,.ambient-wrap img,.ambient-wrap::after,.hero-3d-stage,.hero-sheen,.lens-sheet,.filter-sheet,#brandRail .category-lens{
     animation:none!important;transition:none!important;
   }
-  .spot .spot-top .box.spot-hero,#spotImg.shoe{--tilt-x:0deg;--tilt-y:0deg;--fg-x:0px;--fg-y:0px;--shadow-x:0px;--shadow-scale:1}
+  .spot .spot-top .box.spot-hero,#spotImg.shoe{--tilt-x:0deg;--tilt-y:0deg;--fg-x:0px;--fg-y:0px;--shadow-x:0px;--shadow-scale:1;--sheen-x:0%;--sheen-y:0%}
 }
 
 /* ============================================================
@@ -2534,11 +2608,11 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
       --shoe-max-h:min(calc(100cqh - var(--shoe-top-pad) - var(--shoe-bottom-pad)),34px);
     }
   }
-  /* Apparel & Equipment Hero Auto-Trim & Grounded 3D Fit (aspect-preserving, 84-86% safe headroom, zero clipping) */
-  #spotImg:not(.shoe) .hero-3d-stage img[data-hero-fitted="1"]{
+  /* Apparel & Equipment Hero Auto-Trim & Alpha-Masked Specular 3D Fit (zero floor shadow, zero clipping) */
+  #spotImg:not(.shoe) .hero-3d-stage :is(img[data-hero-fitted="1"],.hero-sheen[data-sheen="1"]){
     --hf-pad-x:16px;
     --hf-pad-top:14px;
-    --hf-pad-bot:22px;
+    --hf-pad-bot:14px;
     --hf-scale:min(
       calc((100cqw - 2 * var(--hf-pad-x)) / (var(--hero-right) - var(--hero-left))),
       calc((100cqh - var(--hf-pad-top) - var(--hf-pad-bot)) / (var(--hero-bottom) - var(--hero-top)))
@@ -2551,20 +2625,20 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
     max-height:none!important;
     object-fit:fill!important;
     left:calc((100cqw - (var(--hero-left) + var(--hero-right)) * var(--hf-scale)) / 2)!important;
-    top:calc(100cqh - var(--hf-pad-bot) - var(--hero-bottom) * var(--hf-scale))!important;
+    top:calc((100cqh - (var(--hero-top) + var(--hero-bottom)) * var(--hf-scale)) / 2)!important;
   }
   @media (min-width:960px) and (orientation:landscape){
-    #spotImg:not(.shoe) .hero-3d-stage img[data-hero-fitted="1"]{
+    #spotImg:not(.shoe) .hero-3d-stage :is(img[data-hero-fitted="1"],.hero-sheen[data-sheen="1"]){
       --hf-pad-x:18px;
       --hf-pad-top:16px;
-      --hf-pad-bot:24px;
+      --hf-pad-bot:16px;
     }
   }
   @media (min-width:700px) and (max-height:1100px) and (orientation:portrait){
-    #spotImg:not(.shoe) .hero-3d-stage img[data-hero-fitted="1"]{
+    #spotImg:not(.shoe) .hero-3d-stage :is(img[data-hero-fitted="1"],.hero-sheen[data-sheen="1"]){
       --hf-pad-x:10px;
       --hf-pad-top:9px;
-      --hf-pad-bot:12px;
+      --hf-pad-bot:9px;
     }
   }
 }
@@ -4289,28 +4363,44 @@ function readHeroInkBounds(el){
 function fitHeroProductInk(el){
   if(!el||!el.complete||!el.naturalWidth||!el.currentSrc)return;
   const wrap=el.closest('#spotImg');
+  const stage=el.closest('.hero-3d-stage');
+  const sheen=stage?.querySelector('.hero-sheen');
   if(!wrap||wrap.classList.contains('shoe')){
     el.removeAttribute('data-hero-fitted');
+    if(sheen){sheen.removeAttribute('data-sheen');sheen.hidden=true;}
     return;
   }
   const key=el.currentSrc;
   if(!heroInkBounds.has(key))heroInkBounds.set(key,readHeroInkBounds(el));
   const b=heroInkBounds.get(key);
-  if(!b)return;
-  el.style.setProperty('--hero-nat-w',b.w);
-  el.style.setProperty('--hero-nat-h',b.h);
-  el.style.setProperty('--hero-left',b.left);
-  el.style.setProperty('--hero-top',b.top);
-  el.style.setProperty('--hero-right',b.right);
-  el.style.setProperty('--hero-bottom',b.bottom);
+  if(!b){
+    if(sheen){sheen.removeAttribute('data-sheen');sheen.hidden=true;}
+    return;
+  }
+  const setVars=target=>{
+    target.style.setProperty('--hero-nat-w',b.w);
+    target.style.setProperty('--hero-nat-h',b.h);
+    target.style.setProperty('--hero-left',b.left);
+    target.style.setProperty('--hero-top',b.top);
+    target.style.setProperty('--hero-right',b.right);
+    target.style.setProperty('--hero-bottom',b.bottom);
+  };
+  setVars(el);
   el.setAttribute('data-hero-fitted','1');
-  const box=wrap.getBoundingClientRect();
-  if(box.width>0&&box.height>0){
-    const padX=16,padY=36;
-    const sc=Math.min((box.width-2*padX)/(b.right-b.left),(box.height-padY)/(b.bottom-b.top));
-    const inkW=(b.right-b.left)*sc;
-    const pct=Math.min(62,Math.max(22,Math.round((inkW/box.width)*80)));
-    wrap.style.setProperty('--pedestal-w',pct+'%');
+  if(sheen){
+    let sameOrigin=false;
+    try{sameOrigin=new URL(key,location.href).origin===location.origin;}catch{}
+    if(sameOrigin){
+      setVars(sheen);
+      sheen.style.setProperty('--sheen-mask',`url("${key.replace(/"/g,'%22')}")`);
+      sheen.toggleAttribute('data-sheen-light',WHITE_SHOE_SKUS.has(el.dataset.photoSku||''));
+      if(WHITE_SHOE_SKUS.has(el.dataset.photoSku||''))sheen.setAttribute('data-sheen-light','1');
+      sheen.setAttribute('data-sheen','1');
+      sheen.hidden=false;
+    }else{
+      sheen.removeAttribute('data-sheen');
+      sheen.hidden=true;
+    }
   }
 }
 function alignVisibleShoes(root=document){
@@ -4690,12 +4780,16 @@ function bindHero3DTilt(el){
     const ry=Math.max(-2.6,Math.min(2.6,nx*2.6));
     const fgx=Math.max(-4.5,Math.min(4.5,nx*4.5));
     const fgy=Math.max(-3.0,Math.min(3.0,ny*3.0));
+    const shx=Math.max(-22,Math.min(22,nx*22));
+    const shy=Math.max(-14,Math.min(14,ny*14));
     const sx=Math.max(-5,Math.min(5,-nx*5));
     const ss=Math.max(.96,1-Math.abs(ny)*.03);
     el.style.setProperty('--tilt-x',rx.toFixed(2)+'deg');
     el.style.setProperty('--tilt-y',ry.toFixed(2)+'deg');
     el.style.setProperty('--fg-x',fgx.toFixed(1)+'px');
     el.style.setProperty('--fg-y',fgy.toFixed(1)+'px');
+    el.style.setProperty('--sheen-x',shx.toFixed(1)+'%');
+    el.style.setProperty('--sheen-y',shy.toFixed(1)+'%');
     el.style.setProperty('--shadow-x',sx.toFixed(1)+'px');
     el.style.setProperty('--shadow-scale',ss.toFixed(3));
   };
@@ -4712,10 +4806,12 @@ function bindHero3DTilt(el){
     if(raf){cancelAnimationFrame(raf);raf=0;}
     el.classList.remove('is-tilting');
     const isNonShoe=!el.classList.contains('shoe');
-    el.style.setProperty('--tilt-x',reducedMotion.matches?'0deg':(isNonShoe?'1.0deg':REST_X));
-    el.style.setProperty('--tilt-y',reducedMotion.matches?'0deg':(isNonShoe?'-2.4deg':REST_Y));
+    el.style.setProperty('--tilt-x',reducedMotion.matches?'0deg':(isNonShoe?'1.2deg':REST_X));
+    el.style.setProperty('--tilt-y',reducedMotion.matches?'0deg':(isNonShoe?'-2.6deg':REST_Y));
     el.style.setProperty('--fg-x','0px');
     el.style.setProperty('--fg-y','0px');
+    el.style.setProperty('--sheen-x','0%');
+    el.style.setProperty('--sheen-y','0%');
     el.style.setProperty('--shadow-x','0px');
     el.style.setProperty('--shadow-scale','1');
   };
@@ -5104,6 +5200,7 @@ function render(){
     const p=colors[colorIdx]||b,S=sizesOf(p);
     const selected=(szOf===p.sku&&selectedSize(S,sz,szUpc))||
       S.find(s=>s.avail&&s.label===p._prefSz)||S.find(s=>s.avail)||S[0];
+    $('.spot').classList.toggle('is-sparse-sizes',S.length>0&&S.length<=7);
     szOf=p.sku;
     sz=selected?.label||'';
     szUpc=selected?.upc;
@@ -5111,13 +5208,18 @@ function render(){
     const spotWrap=$('#spotImg');
     let spotStage=spotWrap.querySelector('.hero-3d-stage');
     if(!spotStage){
-      spotWrap.innerHTML='<span class="hero-3d-stage"><img alt=""></span>';
+      spotWrap.innerHTML='<span class="hero-3d-stage"><img alt=""><span class="hero-sheen" aria-hidden="true" hidden></span></span>';
       spotStage=spotWrap.querySelector('.hero-3d-stage');
     }
     bindHero3DTilt(spotWrap);
     const spotImgEl=spotStage.querySelector('img');
     const isFootwear=(p.department||cat)==='footwear';
     spotWrap.classList.toggle('shoe',isFootwear);
+    if(isFootwear){
+      spotImgEl.removeAttribute('data-hero-fitted');
+      const sh=spotStage.querySelector('.hero-sheen');
+      if(sh){sh.removeAttribute('data-sheen');sh.hidden=true;}
+    }
     const availAngles=isFootwear&&SHOE_ANGLES[p.sku]
       ?ANGLE_KEYS.filter((_,ai)=>!!SHOE_ANGLES[p.sku][ai])
       :[];
