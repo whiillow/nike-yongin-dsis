@@ -1724,8 +1724,8 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
 
 /* 6. Lower Showcase (.spot) — 3D Studio Hero + Ambient Pedestal + Horizontal Color Rail + Full Sizes */
 .spot{
-  flex:1;min-height:0;display:flex!important;flex-direction:column!important;gap:9px!important;
-  align-items:stretch!important;border-top:1px solid var(--line);padding:10px 0 0!important;margin:0!important;overflow:hidden;
+  flex:1 0 auto;min-height:auto;display:flex!important;flex-direction:column!important;gap:9px!important;
+  align-items:stretch!important;border-top:1px solid var(--line);padding:10px 0 0!important;margin:0!important;overflow-x:clip;overflow-y:visible;
 }
 /* Override legacy named grid-areas from v5 so portrait & landscape flex/grid flow cleanly */
 .spot-left{display:contents}
@@ -1793,6 +1793,26 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
 .spot .spot-top .box.spot-hero img[data-angle]{
   width:96%;height:96%;object-position:center bottom;
 }
+#spotImg.is-model-photo{cursor:grab}
+#spotImg.is-model-photo .hero-3d-stage{transform:none!important;transition:none!important}
+#spotImg.is-model-photo img{
+  width:auto!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+  border-radius:16px!important;object-fit:cover!important;object-position:center 15%!important;
+  filter:none!important;box-shadow:none!important;
+}
+.hero-nav{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:6;
+  width:28px;height:28px;border:0;border-radius:999px;
+  background:rgba(255,255,255,.88);color:#111113;font-size:17px;font-weight:700;line-height:1;
+  display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 2px 8px rgba(17,17,19,.10),inset 0 0 0 1px rgba(17,17,19,.08);
+  transition:transform var(--press),background 150ms var(--ease),opacity 150ms var(--ease);
+}
+.hero-nav:hover{background:#FFFFFF}
+.hero-nav:active{transform:translateY(-50%) scale(.94)}
+.hero-nav[hidden]{display:none!important}
+.hero-prev{left:max(8px,calc(50% - 126px))}
+.hero-next{right:max(8px,calc(50% - 126px))}
 .hero-sheen{
   position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;
   transition:opacity 240ms var(--ease);
@@ -2106,6 +2126,10 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
   .spot-stage-col:has(.spot-angles:not([hidden])) #spotImg.shoe{height:94px}
   .spot-angles{height:24px;padding:2px;transform:translate(10px,2.8px)}
   .spot-angles button{height:20px;padding:0 7px;font-size:10.5px}
+  #spotImg.is-model-photo img{border-radius:12px!important}
+  .hero-nav{width:24px;height:24px;font-size:15px}
+  .hero-prev{left:max(4px,calc(50% - 70px))}
+  .hero-next{right:max(4px,calc(50% - 70px))}
   .spot #spotTxt h1{font-size:23px}
   .spot #spotTxt .spot-benefit{font-size:12.5px;margin-top:4px;-webkit-line-clamp:1}
   .spot #spotPr strong{font-size:25px}
@@ -2145,8 +2169,8 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
   #home .top .tools .pill.icon-only,#home .top .tools .pill.home-btn,#focusView .top .pill.icon-only{width:32px}
   #scroll{
     display:grid!important;grid-template-columns:400px minmax(0,1fr);
-    grid-template-rows:auto auto auto minmax(0,1fr);
-    gap:6px 16px!important;padding:6px var(--rail) 6px!important;overflow:hidden!important;
+    grid-template-rows:auto auto auto minmax(max-content,1fr);
+    gap:6px 16px!important;padding:6px var(--rail) 6px!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;
   }
   .feature-head{grid-column:1/-1}
   #brandRail{height:40px;padding:3px}
@@ -2170,7 +2194,7 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
     grid-template-columns:minmax(0,45fr) minmax(0,55fr)!important;
     grid-template-rows:auto auto auto minmax(0,1fr)!important;
     gap:2px 28px!important;
-    padding-top:6px!important;align-items:start!important;overflow:hidden;
+    padding-top:6px!important;align-items:start!important;min-height:max-content;overflow-x:clip;overflow-y:visible;
   }
   .spot-left,.spot-top{display:contents!important}
   .spot-stage-col{
@@ -2198,6 +2222,9 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
     width:96%;height:94%;object-position:center bottom;margin:0;
   }
   .spot-angles{height:26px;padding:2px;margin-block:auto;transform:translate(15px,1.5px)}
+  .spot-stage-col:has(#spotImg.is-model-photo) .spot-angles{transform:translate(15px,3px)}
+  .hero-prev{left:max(8px,calc(50% - 148px))}
+  .hero-next{right:max(8px,calc(50% - 148px))}
   .spot-angles button{height:22px;padding:0 10px;font-size:11px}
   .spot #spotTxt{
     grid-column:2!important;grid-row:1!important;
@@ -2275,7 +2302,7 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
   .focus-strip{display:none!important}
   .focus-main{
     display:grid;grid-template-columns:1.04fr 1.06fr;gap:0 28px;
-    padding:10px var(--rail) 10px;overflow:hidden;
+    padding:10px var(--rail) 10px;overflow-y:auto;overflow-x:hidden;
   }
   .focus-stage{height:100%;padding:18px 24px;justify-content:center}
   .stage-badges{position:absolute;top:16px;left:20px;right:20px;width:auto;margin:0}
@@ -2316,6 +2343,9 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
   .spot-stage-col:has(.spot-angles:not([hidden])) #spotImg,
   .spot-stage-col:has(.spot-angles:not([hidden])) #spotImg.shoe{height:238px}
   .spot-angles{height:24px;padding:2px;margin-block:auto;transform:translate(11px,1.2px)}
+  .spot-stage-col:has(#spotImg.is-model-photo) .spot-angles{transform:translate(11px,3px)}
+  .hero-prev{left:max(6px,calc(50% - 134px))}
+  .hero-next{right:max(6px,calc(50% - 134px))}
   .spot-angles button{height:20px;padding:0 8px;font-size:10.5px}
   .spot #spotTxt h1{font-size:19px}
   .spot #spotPr strong{font-size:20px}
@@ -3270,7 +3300,7 @@ const UI_I18N={
     ticker:['매장에 없는 사이즈·상품도 무료배송으로 주문할 수 있어요','원하는 제품·컬러·사이즈를 골라 직원에게 보여 주세요','Out-of-stock? Order in-store with FREE delivery'],
     otherColors:'다른 컬러도 주문할 수 있어요',slideHint:'옆으로 넘기기',tapColorHint:'컬러를 눌러 확인',unverified:'확인 필요',liveCheckNeeded:'실시간 재고 확인 필요',
     saveFmt:amt=>`${amt} 절약`,trustCue:'매장 주문 · 무료배송',
-    angles:{p34:'3/4',side:'옆면',top:'위',heel:'뒤태',sole:'밑창'},
+    angles:{p34:'3/4',side:'옆면',top:'위',heel:'뒤태',sole:'밑창',wear:'착용',wear2:'착용 2',back:'뒷면',full:'전신',detail:'디테일',item:'단품'},
     focusTitle:'검색 · 필터 결과',backList:'← 목록',orderable:'주문 가능',colTapHint:'카드를 눌러 자세히 보기'},
   en:{code:'EN',tabs:{footwear:'Footwear',apparel:'Apparel',equipment:'Equipment'},shelf:{top5:'TOP 5',recommended:'Staff Picks'},gender:{all:'All',men:'Men',women:'Women',kids:'Kids'},refresh:'Refresh',selSize:'Select Size',oos:'Sold Out',live:'Live Stock ↗',scan:'Scan Barcode',barHint:'Prices & stock update live from Nike.com Korea. In-store orders (DSIS) cannot be exchanged; returns follow Nike policy.',sqPh:'Model, SKU, gloves, bags, KR 220/295',sfAll:'All',sfAf1:'AF1',sf235:'≤235',sf295:'295+',close:'Close',back:'← Back',backSearch:'← Search results',backAria:'Back',nikeTip:'Inside Nike.com, use device ◁ Back or swipe from the left edge',recentSearch:'Recent search',noRes:'No results here. Try Nike.com.',searchAll:'Search All',bcHint:'In-store orders (DSIS) cannot be exchanged; returns follow Nike Korea policy.',emptyG:'No items for this gender in this category.',viewAll:'View All',
     saver:'Screensaver',filter:'Filter',filterTitle:'Filter & Sort',reset:'Reset',apply:'Apply',rangeLbl:'Size & Line',sortLbl:'Sort',
@@ -3278,7 +3308,7 @@ const UI_I18N={
     ticker:['Out-of-stock size or style? Order in-store with FREE delivery','Pick your style, color & size and show a store associate','매장에 없는 사이즈·상품도 무료배송으로 주문할 수 있어요'],
     otherColors:'More colors available to order',slideHint:'Swipe to browse',tapColorHint:'Tap a color to preview',unverified:'Check stock',liveCheckNeeded:'Live stock check needed',
     saveFmt:amt=>`Save ${amt}`,trustCue:'In-store order · Free shipping',
-    angles:{p34:'3/4',side:'Side',top:'Top',heel:'Heel',sole:'Sole'},
+    angles:{p34:'3/4',side:'Side',top:'Top',heel:'Heel',sole:'Sole',wear:'Model',wear2:'Look 2',back:'Back',full:'Full',detail:'Detail',item:'Item'},
     focusTitle:'Search & Filter Focus',backList:'← List',orderable:'Available',colTapHint:'Tap a card for full view'},
   zh:{code:'中文',tabs:{footwear:'鞋类',apparel:'服装',equipment:'装备'},shelf:{top5:'TOP 5',recommended:'店员推荐'},gender:{all:'全部',men:'男款',women:'女款',kids:'儿童'},refresh:'刷新',selSize:'选择尺码',oos:'暂时缺货',live:'实时库存 ↗',scan:'扫码下单',barHint:'价格与库存以韩国 Nike.com 实时为准。店内订单(DSIS)不支持换货，退货按耐克政策办理。',sqPh:'搜索款式、货号、手套、包袋或 235以下/295以上',sfAll:'全部',sfAf1:'AF1',sf235:'235以下',sf295:'295以上',close:'关闭',back:'← 返回',backSearch:'← 搜索结果',backAria:'返回',nikeTip:'在 Nike.com 内返回请按设备 ◁ 键或从左边缘滑动',recentSearch:'最近搜索',noRes:'没有找到相关商品，请前往 Nike.com 查找。',searchAll:'在全部中查找',bcHint:'店内订单(DSIS)不支持换货，退货可按耐克官方政策申请。',emptyG:'该分类暂无所选性别商品。',viewAll:'查看全部',
     saver:'屏保',filter:'筛选',filterTitle:'筛选 · 排序',reset:'重置',apply:'应用',rangeLbl:'尺码 · 系列',sortLbl:'排序',
@@ -3286,7 +3316,7 @@ const UI_I18N={
     ticker:['店内缺码或缺货商品也可免费配送下单','选择喜欢的款式、颜色和尺码后出示给店员','Out-of-stock? Order in-store with FREE delivery'],
     otherColors:'其他配色也可订购',slideHint:'左右滑动',tapColorHint:'点击配色查看',unverified:'需确认',liveCheckNeeded:'需确认实时库存',
     saveFmt:amt=>`立省 ${amt}`,trustCue:'店内下单 · 免费配送',
-    angles:{p34:'3/4',side:'侧面',top:'俯视',heel:'后跟',sole:'鞋底'},
+    angles:{p34:'3/4',side:'侧面',top:'俯视',heel:'后跟',sole:'鞋底',wear:'上身',wear2:'上身 2',back:'背面',full:'全身',detail:'细节',item:'单品'},
     focusTitle:'搜索 · 筛选详情',backList:'← 列表',orderable:'可订购',colTapHint:'点击商品查看详情'},
   ja:{code:'日本語',tabs:{footwear:'シューズ',apparel:'ウェア',equipment:'ギア'},shelf:{top5:'TOP 5',recommended:'スタッフおすすめ'},gender:{all:'すべて',men:'メンズ',women:'ウィメンズ',kids:'キッズ'},refresh:'更新',selSize:'サイズ選択',oos:'在庫切れ',live:'リアルタイム ↗',scan:'バーコード',barHint:'価格・在庫は Nike.com 韓国基準で変動します。店頭注文(DSIS)は交換不可、返品はナイキ規定に準じます。',sqPh:'モデル名・品番・手袋・バッグ・235以下/295以上',sfAll:'すべて',sfAf1:'AF1',sf235:'235以下',sf295:'295以上',close:'閉じる',back:'← 戻る',backSearch:'← 検索結果',backAria:'戻る',nikeTip:'Nike.com 内で戻るには端末の ◁ ボタンまたは左端スワイプ',recentSearch:'最近の検索',noRes:'該当商品がありません。Nike.com でお探しください。',searchAll:'すべてから探す',bcHint:'店頭注文(DSIS)は交換不可となります。返品はナイキ規定に従い申請できます。',emptyG:'このカテゴリーに該当商品がありません。',viewAll:'すべて見る',
     saver:'スクリーンセーバー',filter:'フィルター',filterTitle:'フィルター · 並び替え',reset:'リセット',apply:'適用する',rangeLbl:'サイズ · ライン',sortLbl:'並び替え',
@@ -3294,7 +3324,7 @@ const UI_I18N={
     ticker:['店頭にないサイズ・商品も送料無料でご注文いただけます','ご希望のモデル・カラー・サイズを選んでスタッフにお見せください','Out-of-stock? Order in-store with FREE delivery'],
     otherColors:'他のカラーも注文できます',slideHint:'横にスワイプ',tapColorHint:'カラーをタップして確認',unverified:'要確認',liveCheckNeeded:'リアルタイム在庫の確認が必要',
     saveFmt:amt=>`${amt} お得`,trustCue:'店頭注文 · 送料無料',
-    angles:{p34:'3/4',side:'サイド',top:'トップ',heel:'ヒール',sole:'ソール'},
+    angles:{p34:'3/4',side:'サイド',top:'トップ',heel:'ヒール',sole:'ソール',wear:'着用',wear2:'着用 2',back:'後ろ',full:'全身',detail:'ディテール',item:'単体'},
     focusTitle:'検索 · フィルター結果',backList:'← 一覧',orderable:'注文可能',colTapHint:'カードをタップして詳しく見る'}
 };
 const T=()=>UI_I18N[lang]||UI_I18N.ko;
@@ -4365,7 +4395,7 @@ function fitHeroProductInk(el){
   const wrap=el.closest('#spotImg');
   const stage=el.closest('.hero-3d-stage');
   const sheen=stage?.querySelector('.hero-sheen');
-  if(!wrap||wrap.classList.contains('shoe')){
+  if(!wrap||wrap.classList.contains('shoe')||el.getAttribute('data-model-photo')==='1'){
     el.removeAttribute('data-hero-fitted');
     if(sheen){sheen.removeAttribute('data-sheen');sheen.hidden=true;}
     return;
@@ -4765,7 +4795,62 @@ const shoeAngleUrl=(sku,angle='p34',size=600)=>{
   const tail=list?.[i>=0?i:0];
   return tail?`https://static.nike.com/a/images/e_trim/w_${size},c_limit,f_png/${tail}`:'';
 };
-let spotAngle='p34',spotAngleSku='',spotCurrentProd=null;
+/* Verified official nike.com/kr PDP editorial model-worn galleries [labelKey, tail]; final 'item' (단품) uses local RGBA cutout */
+const APPAREL_GALLERY={
+  'IF5888-100':[['wear','89b95f72-93aa-4717-9e9e-0945ceaffe43/AS+W+NK+TF+DWN+WPFR+WRM+VEST.png'],['back','7f4005a2-6eb4-4f25-9ed7-fe7fa683a531/AS+W+NK+TF+DWN+WPFR+WRM+VEST.png'],['detail','0a4f088f-9524-49c6-952b-4078c0d0d5ad/AS+W+NK+TF+DWN+WPFR+WRM+VEST.png']],
+  'IZ8072-010':[['wear','a35dc96e-ef77-4d9c-9567-1b7f02658af0/AS+M+NK+TECH+FLC+WR+FZ+JKT+RFL.png'],['full','30126aad-77c2-4cf0-a0f7-94c9c4046db4/AS+M+NK+TECH+FLC+WR+FZ+JKT+RFL.png'],['back','44cabf30-2895-431f-9e1f-2cf99905e95a/AS+M+NK+TECH+FLC+WR+FZ+JKT+RFL.png']],
+  'FN3860-010':[['wear','0234f868-539f-4c77-bd8b-0a3f2f4841c0/AS+M+NK+CLUB+BB+PO+HOODIE.png'],['back','941b2ebf-57c9-471d-a243-f41d0622d70d/AS+M+NK+CLUB+BB+PO+HOODIE.png'],['full','090823fc-1ecf-4e08-b531-b9c2b6ecdba4/AS+M+NK+CLUB+BB+PO+HOODIE.png']],
+  'HV4099-010':[['wear','9180ad64-e5ea-4f0c-9202-0e0af2de967c/M+J+DF+SPRT+SS+COMP+TOP.png'],['back','2b11c522-e776-4e80-b1c2-7aa06b64c716/M+J+DF+SPRT+SS+COMP+TOP.png'],['detail','464e4340-44b6-4e9a-9cd9-74c213ed62fb/M+J+DF+SPRT+SS+COMP+TOP.png']],
+  'FB7933-010':[['wear','3f460701-4c4b-4418-bea3-81bc4fc3b903/AS+M+NP+DF+TIGHT+TOP+SS.png'],['back','5ed8fd25-c4d2-41e8-a03d-767fed16d2f4/AS+M+NP+DF+TIGHT+TOP+SS.png'],['full','d64ebcbe-820c-47bb-a6ed-ad8e55d22356/AS+M+NP+DF+TIGHT+TOP+SS.png']],
+  'FN3732-010':[['wear','7086d4c8-df04-4c1e-a113-16edecfd3688/AS+M+NK+CLUB+BB+OH+PANT.png'],['back','70221bbc-33ad-4b59-a127-14552e9b0336/AS+M+NK+CLUB+BB+OH+PANT.png'],['detail','26a7ae65-f45a-44b8-ab9c-da1d45fad9a7/AS+M+NK+CLUB+BB+OH+PANT.png']],
+  'FZ0635-010':[['wear','3349a9d8-763c-4d53-8e58-493eb62b3ddd/AS+M+NK+CLUB+TF+LTWT+QLT+FILL.png'],['back','d9a10341-6f7d-4169-bc30-4af0ff591e8f/AS+M+NK+CLUB+TF+LTWT+QLT+FILL.png'],['detail','deb76a87-dc53-4642-99d5-f4a72c3639ff/AS+M+NK+CLUB+TF+LTWT+QLT+FILL.png']],
+  'IX1935-063':[['wear','950c4b58-1263-44c1-ac7b-d108898251e4/AS+M+NK+SOLO+BB+BUNGEE+PANT.png'],['back','95c0f72f-8136-4fb6-abc5-6542c675c32a/AS+M+NK+SOLO+BB+BUNGEE+PANT.png'],['detail','67ae6886-dfcf-423e-89d8-c21168460a8a/AS+M+NK+SOLO+BB+BUNGEE+PANT.png']],
+  'IZ4051-015':[['wear','0113fe9b-1a7d-4550-9142-66691833a236/AS+W+NSW+CHAGI+JKT.png'],['wear2','c6dd353b-4628-4612-8f93-578480bea842/AS+W+NSW+CHAGI+JKT.png'],['back','ec7cc6f1-3e17-4fbd-8e10-70cbde66c207/AS+W+NSW+CHAGI+JKT.png']],
+  'IR2245-010':[['wear','4b79ad69-ca9f-4679-aa5b-c47c602878a7/AS+M+ACG+TFADV+LAVA+FLOW+HOOD.png'],['back','a37ab133-a97b-42f1-8308-90247265d8e4/AS+M+ACG+TFADV+LAVA+FLOW+HOOD.png'],['detail','54dd90c2-14f2-4578-8b26-4dd8650d85b1/AS+M+ACG+TFADV+LAVA+FLOW+HOOD.png']],
+  'IR2247-010':[['wear','185359e2-3f25-41a9-badc-6c6917a842fb/AS+W+ACG+TFADV+LAVA+FLOW+JKT.png'],['back','a12c9445-3475-468b-8583-1098a8096c1c/AS+W+ACG+TFADV+LAVA+FLOW+JKT.png'],['full','5f7072ca-e586-41c4-971a-97d0a41ca5e5/AS+W+ACG+TFADV+LAVA+FLOW+JKT.png']],
+  'IM8162-010':[['wear','7e031cbb-da1e-422b-921a-96fb1ac5a075/AS+W+NK+UV+CLSSC+HOODED+JKT.png'],['back','61e0de95-b07d-4f89-9245-37acd6b7d480/AS+W+NK+UV+CLSSC+HOODED+JKT.png'],['full','14e017c0-4ade-4e0b-a1cf-6e4189b0f5f6/AS+W+NK+UV+CLSSC+HOODED+JKT.png']],
+  'HJ2253-010':[['wear','411ca5fd-bdd7-4024-be06-c69f4f869c86/AS+W+NK+DF+SWIFT+HR+7%2F8+TIGHT.png'],['wear2','6a5d2807-b2ba-474f-ad7c-4b907bd35992/AS+W+NK+DF+SWIFT+HR+7%2F8+TIGHT.png'],['detail','5495b073-6957-46e8-a70a-8d6d3c124915/AS+W+NK+DF+SWIFT+HR+7%2F8+TIGHT.png']],
+  'FD3000-010':[['wear','cd5d36b5-31c7-40e0-b793-0aa854e5dbc1/K+NSW+CLUB+FLC+HDY+LBR.png'],['back','580b93e8-bdea-4db2-9431-25d4f77a012d/K+NSW+CLUB+FLC+HDY+LBR.png'],['detail','e516ab58-e656-4fcb-9d29-5a56cfc00331/K+NSW+CLUB+FLC+HDY+LBR.png']],
+  'FD3004-010':[['wear','ddb5ec7a-362b-4d5b-8678-b18ebefc5e8e/K+NSW+CLUB+FLC+HD+FZ+LS+LBR.png'],['back','9ac89b9c-f55f-4dc3-8a58-5f3c74e8bbb3/K+NSW+CLUB+FLC+HD+FZ+LS+LBR.png'],['detail','a61f2d5e-8019-466e-a55b-19af3dbc9580/K+NSW+CLUB+FLC+HD+FZ+LS+LBR.png']],
+  'FD3008-010':[['wear','0aa2f844-3cd1-49b4-ae38-94b0f649f743/K+NSW+CLUB+FLC+JGGR+LBR.png'],['back','ead7ff9e-3929-41af-8da0-4d1b07ba529b/K+NSW+CLUB+FLC+JGGR+LBR.png'],['detail','73680f67-0f78-4c24-821b-e436b76565aa/K+NSW+CLUB+FLC+JGGR+LBR.png']],
+  'FD3006-010':[['wear','f7a36ca5-b21b-49b9-93d9-8743ad5d6ce2/K+NSW+CLUB+FLC+CREW+LS+LBR.png'],['back','39d9c5fa-4a2d-4215-b186-b726159a9da4/K+NSW+CLUB+FLC+CREW+LS+LBR.png'],['full','77a97895-382e-4111-9649-9dfafd294495/K+NSW+CLUB+FLC+CREW+LS+LBR.png']],
+  'IZ7619-010':[['wear','524bf71f-ad5c-47ec-8913-8c0c199bafcf/ACN+ACG+REVERSIBLE+JACKET.png'],['wear2','496e5ae1-72e1-41fe-a1c7-601d915062fe/ACN+ACG+REVERSIBLE+JACKET.png'],['back','5e597c41-5583-442a-92ae-ef46a532feda/ACN+ACG+REVERSIBLE+JACKET.png']],
+  'HV4099-100':[['wear','7b05d90f-efa1-418e-b2de-4d3a7346f70d/M+J+DF+SPRT+SS+COMP+TOP.png'],['back','c3df5fd2-ecf4-45ac-979a-526a2930161e/M+J+DF+SPRT+SS+COMP+TOP.png'],['detail','4d40ce31-7d09-46c2-8d21-e8afc3a6de90/M+J+DF+SPRT+SS+COMP+TOP.png']],
+  'FN3732-063':[['wear','531a40a1-27e6-4dab-9784-bffcb16a6efb/AS+M+NK+CLUB+BB+OH+PANT.png'],['back','46975df2-2169-44d7-89d4-29763251f7ba/AS+M+NK+CLUB+BB+OH+PANT.png'],['detail','9ba5f637-2a9f-4601-91bb-892155543740/AS+M+NK+CLUB+BB+OH+PANT.png']],
+  'IX1935-001':[['wear','3528e29d-971c-4e5a-b1ec-a8b18cd59666/AS+M+NK+SOLO+BB+BUNGEE+PANT.png'],['back','0b8ba46f-d932-4879-a00b-966183000471/AS+M+NK+SOLO+BB+BUNGEE+PANT.png'],['detail','ab805c09-29e4-402e-acd4-3002d4de9dd8/AS+M+NK+SOLO+BB+BUNGEE+PANT.png']],
+  'IR2245-236':[['wear','18001642-16de-4f9e-ae2e-d5f7ff90bf06/AS+M+ACG+TFADV+LAVA+FLOW+HOOD.png'],['back','806a16f4-005a-4524-8c3c-348e5291d662/AS+M+ACG+TFADV+LAVA+FLOW+HOOD.png'],['detail','cf5adfec-4d98-4d58-ab6e-e7631f985f62/AS+M+ACG+TFADV+LAVA+FLOW+HOOD.png']],
+  'IR2245-417':[['wear','5c96675c-5acb-45fb-a117-a23d1e709074/AS+M+ACG+TFADV+LAVA+FLOW+HOOD.png'],['back','03acd553-b261-4a5e-a422-5acc3b89a459/AS+M+ACG+TFADV+LAVA+FLOW+HOOD.png'],['detail','f0481dc3-e412-49dd-8066-4a463f48c96c/AS+M+ACG+TFADV+LAVA+FLOW+HOOD.png']]
+};
+const apparelGalleryUrl=tail=>tail?`https://static.nike.com/a/images/t_PDP_936_v1/f_auto,q_auto:eco/${tail}`:'';
+function spotSlidesFor(p){
+  if(!p)return [];
+  const dept=p.department||cat;
+  if(dept==='footwear'&&SHOE_ANGLES[p.sku]){
+    return ANGLE_KEYS.filter((_,ai)=>!!SHOE_ANGLES[p.sku][ai]).map(k=>({key:k,src:shoeAngleUrl(p.sku,k,1200),isModel:false}));
+  }
+  if(dept==='apparel'&&APPAREL_GALLERY[p.sku]){
+    return [...APPAREL_GALLERY[p.sku].map(([k,tail])=>({key:k,src:apparelGalleryUrl(tail),isModel:true})),{key:'item',src:'',isModel:false}];
+  }
+  return [];
+}
+let spotAngle='p34',spotAngleSku='',spotCurrentProd=null,spotCurrentSlides=[];
+function selectSpotSlide(nextKey){
+  if(!spotCurrentProd||!spotCurrentSlides.length)return;
+  const slide=spotCurrentSlides.find(s=>s.key===nextKey)||spotCurrentSlides[0];
+  if(!slide)return;
+  spotAngle=slide.key;
+  $$('#spotAngles button').forEach(b=>b.setAttribute('aria-selected',b.dataset.spotAngle===spotAngle));
+  const spotWrap=$('#spotImg'),spotImgEl=spotWrap?.querySelector('img');
+  if(spotWrap&&spotImgEl){
+    swapHeroPhoto(spotWrap,spotImgEl,spotCurrentProd,{srcOverride:slide.src,angleKey:slide.isModel?'':(spotWrap.classList.contains('shoe')?slide.key:''),isModel:slide.isModel});
+  }
+}
+function stepSpotSlide(delta){
+  if(spotCurrentSlides.length<2)return;
+  const curIdx=Math.max(0,spotCurrentSlides.findIndex(s=>s.key===spotAngle));
+  const next=spotCurrentSlides[(curIdx+delta+spotCurrentSlides.length)%spotCurrentSlides.length];
+  if(next)selectSpotSlide(next.key);
+}
 const swapTokens=new WeakMap();
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const heroTiltBound=new WeakSet();
@@ -4815,34 +4900,58 @@ function bindHero3DTilt(el){
     el.style.setProperty('--shadow-x','0px');
     el.style.setProperty('--shadow-scale','1');
   };
+  let swipeStart=null;
   el.addEventListener('pointerdown',e=>{
-    if(reducedMotion.matches)return;
+    if(e.target.closest('button'))return;
+    if(spotCurrentSlides.length>1&&(e.pointerType==='touch'||e.button===0)){
+      swipeStart={id:e.pointerId,x:e.clientX,y:e.clientY};
+    }
+    if(reducedMotion.matches||el.classList.contains('is-model-photo'))return;
     active=true;
     el.classList.add('is-tilting');
     try{el.setPointerCapture(e.pointerId);}catch{}
     updateFromEvent(e);
   });
   el.addEventListener('pointermove',e=>{
-    if(reducedMotion.matches)return;
+    if(reducedMotion.matches||el.classList.contains('is-model-photo'))return;
     if(active||(e.pointerType==='mouse'&&e.buttons===0)){
       el.classList.add('is-tilting');
       updateFromEvent(e);
     }
   });
-  el.addEventListener('pointerup',reset);
-  el.addEventListener('pointercancel',reset);
+  const endSwipe=e=>{
+    if(swipeStart&&swipeStart.id===e.pointerId){
+      const dx=e.clientX-swipeStart.x,dy=e.clientY-swipeStart.y;
+      swipeStart=null;
+      if(spotCurrentSlides.length>1&&Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)*1.4){
+        stepSpotSlide(dx<0?1:-1);
+      }
+    }
+    reset();
+  };
+  el.addEventListener('pointerup',endSwipe);
+  el.addEventListener('pointercancel',()=>{swipeStart=null;reset();});
   el.addEventListener('pointerleave',reset);
 }
-function swapHeroPhoto(wrapEl,imgEl,p,{srcOverride='',angleKey=''}={}){
+function swapHeroPhoto(wrapEl,imgEl,p,{srcOverride='',angleKey='',isModel=false}={}){
   const targetSrc=srcOverride||img(p,true),fallbackSrc=img(p,true)||thumb(p);
-  const photoKey=`${p.sku}:${angleKey}:${targetSrc}`;
+  const photoKey=`${p.sku}:${angleKey}:${isModel?1:0}:${targetSrc}`;
   wrapEl.style.setProperty('--glow-rgb',glowRgbFor(p));
-  imgEl.toggleAttribute('data-white-shoe',WHITE_SHOE_SKUS.has(p.sku));
-  if(WHITE_SHOE_SKUS.has(p.sku))imgEl.setAttribute('data-white-shoe','1');
+  wrapEl.classList.toggle('is-model-photo',!!isModel);
+  if(isModel){
+    imgEl.setAttribute('data-model-photo','1');
+    imgEl.removeAttribute('data-hero-fitted');
+    const sh=wrapEl.querySelector('.hero-sheen');
+    if(sh){sh.removeAttribute('data-sheen');sh.hidden=true;}
+  }else{
+    imgEl.removeAttribute('data-model-photo');
+  }
+  imgEl.toggleAttribute('data-white-shoe',!isModel&&WHITE_SHOE_SKUS.has(p.sku));
+  if(!isModel&&WHITE_SHOE_SKUS.has(p.sku))imgEl.setAttribute('data-white-shoe','1');
   if(angleKey)imgEl.setAttribute('data-angle',angleKey);else imgEl.removeAttribute('data-angle');
   if(imgEl.dataset.photoKey===photoKey&&imgEl.getAttribute('src')===targetSrc){
     imgEl.classList.remove('swapping');
-    if(wrapEl.id==='spotImg'&&!wrapEl.classList.contains('shoe'))fitHeroProductInk(imgEl);
+    if(wrapEl.id==='spotImg'&&!wrapEl.classList.contains('shoe')&&!isModel)fitHeroProductInk(imgEl);
     return;
   }
   const token=(swapTokens.get(imgEl)||0)+1;
@@ -4852,7 +4961,16 @@ function swapHeroPhoto(wrapEl,imgEl,p,{srcOverride='',angleKey=''}={}){
     imgEl.dataset.photoSku=p.sku;
     imgEl.dataset.photoKey=photoKey;
     setProductPhoto(imgEl,targetSrc,fallbackSrc);
-    if(wrapEl.id==='spotImg'&&!wrapEl.classList.contains('shoe')&&imgEl.complete&&imgEl.naturalWidth)fitHeroProductInk(imgEl);
+    if(isModel){
+      const prevErr=imgEl.onerror;
+      imgEl.onerror=function(){
+        wrapEl.classList.remove('is-model-photo');
+        imgEl.removeAttribute('data-model-photo');
+        if(prevErr)prevErr.call(this);
+        if(imgEl.complete&&imgEl.naturalWidth)fitHeroProductInk(imgEl);
+      };
+    }
+    if(wrapEl.id==='spotImg'&&!wrapEl.classList.contains('shoe')&&!isModel&&imgEl.complete&&imgEl.naturalWidth)fitHeroProductInk(imgEl);
     requestAnimationFrame(()=>{
       if(swapTokens.get(imgEl)===token)imgEl.classList.remove('swapping');
     });
@@ -5208,7 +5326,7 @@ function render(){
     const spotWrap=$('#spotImg');
     let spotStage=spotWrap.querySelector('.hero-3d-stage');
     if(!spotStage){
-      spotWrap.innerHTML='<span class="hero-3d-stage"><img alt=""><span class="hero-sheen" aria-hidden="true" hidden></span></span>';
+      spotWrap.innerHTML='<span class="hero-3d-stage"><img alt=""><span class="hero-sheen" aria-hidden="true" hidden></span></span><button type="button" class="hero-nav hero-prev" data-spot-step="-1" aria-label="이전 사진" hidden>‹</button><button type="button" class="hero-nav hero-next" data-spot-step="1" aria-label="다음 사진" hidden>›</button>';
       spotStage=spotWrap.querySelector('.hero-3d-stage');
     }
     bindHero3DTilt(spotWrap);
@@ -5220,27 +5338,34 @@ function render(){
       const sh=spotStage.querySelector('.hero-sheen');
       if(sh){sh.removeAttribute('data-sheen');sh.hidden=true;}
     }
-    const availAngles=isFootwear&&SHOE_ANGLES[p.sku]
-      ?ANGLE_KEYS.filter((_,ai)=>!!SHOE_ANGLES[p.sku][ai])
-      :[];
-    if(spotAngleSku!==p.sku||!availAngles.includes(spotAngle)){
+    const slides=spotSlidesFor(p);
+    spotCurrentSlides=slides;
+    const availKeys=slides.map(s=>s.key);
+    if(spotAngleSku!==p.sku||!availKeys.includes(spotAngle)){
       spotAngleSku=p.sku;
-      spotAngle=availAngles[0]||'p34';
+      spotAngle=availKeys[0]||'p34';
     }
     spotCurrentProd=p;
+    const activeSlide=slides.find(s=>s.key===spotAngle)||slides[0]||null;
+    const showNav=!isFootwear&&slides.length>1;
+    spotWrap.querySelectorAll('.hero-nav').forEach(btn=>{btn.hidden=!showNav;});
     const anglesEl=$('#spotAngles');
     if(anglesEl){
-      if(availAngles.length>1){
+      if(slides.length>1){
         const labels=T().angles||UI_I18N.ko.angles;
-        fill(anglesEl,availAngles.map(k=>`<button type="button" role="tab" data-spot-angle="${k}" aria-selected="${k===spotAngle}">${esc(labels[k]||k)}</button>`).join(''));
+        anglesEl.setAttribute('aria-label',isFootwear?local('신발 각도','Shoe angles','鞋款角度','シューズ角度'):local('제품 사진','Product photos','商品图片','商品写真'));
+        fill(anglesEl,slides.map(s=>`<button type="button" role="tab" data-spot-angle="${s.key}" aria-selected="${s.key===spotAngle}">${esc(labels[s.key]||s.key)}</button>`).join(''));
         anglesEl.hidden=false;
       }else{
         anglesEl.hidden=true;
         fill(anglesEl,'');
       }
     }
-    const heroOverride=availAngles.length?shoeAngleUrl(p.sku,spotAngle,1200):'';
-    swapHeroPhoto(spotWrap,spotImgEl,p,{srcOverride:heroOverride,angleKey:availAngles.length?spotAngle:''});
+    swapHeroPhoto(spotWrap,spotImgEl,p,{
+      srcOverride:activeSlide?activeSlide.src:'',
+      angleKey:activeSlide&&isFootwear?activeSlide.key:'',
+      isModel:!!activeSlide?.isModel
+    });
 
     const titleTxt=ko(p);
     const guideLine=GUIDE_CONTENT[p.sku]?.[lang]?.[2]||GUIDE_CONTENT[b.sku]?.[lang]?.[2]||'';
@@ -5782,7 +5907,7 @@ function toast(txt){
 
 
 /* attract screen: a modal dialog, so a refresh in progress waits for it like for any other sheet */
-const IDLE_MS=30000;
+const IDLE_MS=45000;
 const attractDialog=$('#attract');
 let idleT,aT,aLoop=0,aIdx=0,aLc='ko',aSku='';
 function arm(){
@@ -6807,13 +6932,10 @@ document.addEventListener('click',e=>{
     render();
   }
   else if(d.spotAngle){
-    if(!spotCurrentProd||!SHOE_ANGLES[spotCurrentProd.sku])return;
-    spotAngle=d.spotAngle;
-    $$('#spotAngles button').forEach(b=>b.setAttribute('aria-selected',b.dataset.spotAngle===spotAngle));
-    const spotWrap=$('#spotImg'),spotImgEl=spotWrap?.querySelector('img');
-    if(spotWrap&&spotImgEl){
-      swapHeroPhoto(spotWrap,spotImgEl,spotCurrentProd,{srcOverride:shoeAngleUrl(spotCurrentProd.sku,spotAngle,1200),angleKey:spotAngle});
-    }
+    selectSpotSlide(d.spotAngle);
+  }
+  else if(d.spotStep){
+    stepSpotSlide(+d.spotStep);
   }
   else if(d.cMode){
     const ci=+d.cIdx;
