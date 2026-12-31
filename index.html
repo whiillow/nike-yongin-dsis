@@ -1729,54 +1729,34 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
 .spot-top{
   order:1;width:100%;max-width:100%;display:grid;
   grid-template-areas:"img txt" "img price";
-  grid-template-columns:372px minmax(0,1fr);
-  gap:6px 24px;align-items:center;align-content:center;min-width:0;
+  grid-template-columns:382px minmax(0,1fr);
+  gap:6px 28px;align-items:center;align-content:center;min-width:0;overflow:visible;
 }
 .colors-wrap{display:flex;flex-direction:column;min-width:0;width:100%}
 .spot .colors-wrap{order:2}
 .spot .stock{order:3;width:100%;grid-area:auto!important;border-top:1px solid var(--line-soft);padding-top:8px;min-width:0}
-.spot-stage-col{grid-area:img!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;width:100%}
-#spotImg{grid-area:auto!important}
-#spotTxt{grid-area:txt!important}
-#spotPr{grid-area:price!important}
+.spot-stage-col{
+  grid-area:img!important;position:relative;z-index:3;overflow:visible;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;width:100%;
+}
+.spot-stage-col::after{
+  content:"";position:absolute;right:-2px;top:8%;bottom:12%;width:1px;
+  background:var(--line);z-index:0;pointer-events:none;
+}
+#spotImg{grid-area:auto!important;position:relative;z-index:3;align-self:flex-start}
+#spotTxt{grid-area:txt!important;position:relative;z-index:1}
+#spotPr{grid-area:price!important;position:relative;z-index:1}
 .spot .spot-top .box.spot-hero,
 #spotImg.shoe{
-  width:100%!important;max-width:none;height:248px;margin:0!important;border-radius:22px;overflow:visible;
+  width:calc(100% + 26px)!important;max-width:none;height:248px;margin:0 -26px 0 0!important;border-radius:22px;overflow:visible;
   display:flex;align-items:center;justify-content:center;container-type:size;
   perspective:900px;transform-style:preserve-3d;cursor:grab;touch-action:pan-y;
-  --tilt-x:0.8deg;--tilt-y:-1.2deg;--fg-x:0px;--fg-y:0px;--depth-x:0px;--depth-y:0px;--shadow-x:0px;--shadow-scale:1;
+  --tilt-x:0.8deg;--tilt-y:-1.2deg;--fg-x:0px;--fg-y:0px;--shadow-x:0px;--shadow-scale:1;
 }
-.spot-depth-type{
-  position:absolute;inset:0;z-index:1;pointer-events:none;user-select:none;overflow:hidden;
-  display:flex;align-items:center;justify-content:center;
-  will-change:transform,opacity;
-  transform:translate3d(var(--depth-x,0px),var(--depth-y,0px),0);
-  transition:transform 520ms cubic-bezier(.18,.92,.28,1),opacity 260ms var(--ease);
-}
-#spotImg.shoe .spot-depth-type{
-  align-items:flex-start;padding-top:3%;
-}
-.spot-depth-type[hidden]{display:none!important}
-.spot-depth-inner{
-  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
-  font-family:var(--font-num);font-weight:800;font-style:normal;
-  font-size:calc(clamp(32px,min(22cqw,48cqh),128px) * var(--depth-scale,1));
-  line-height:.84;letter-spacing:-.055em;text-transform:uppercase;text-align:center;
-  white-space:nowrap;
-  background:linear-gradient(180deg,rgba(17,17,19,.155) 0%,rgba(17,17,19,.055) 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.spot-depth-type[data-lines="1"] .spot-depth-inner{
-  font-size:calc(clamp(38px,min(27cqw,58cqh),148px) * var(--depth-scale,1));
-}
-#spotImg[data-white-hero="1"] .spot-depth-inner{
-  background:linear-gradient(180deg,rgba(17,17,19,.205) 0%,rgba(17,17,19,.085) 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-#spotImg.is-tilting .spot-depth-type{transition:transform 70ms linear}
 .spot-stage-col:has(.spot-angles:not([hidden])) #spotImg,
 .spot-stage-col:has(.spot-angles:not([hidden])) #spotImg.shoe{height:218px}
 .spot-angles{
+  position:relative;z-index:4;
   display:inline-flex;align-items:center;justify-content:center;gap:2px;height:26px;padding:2px;
   border-radius:999px;background:var(--track);box-shadow:inset 0 0 0 1px #E6E8EE;max-width:100%;flex:none;
 }
@@ -1792,18 +1772,18 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
 }
 #spotImg.is-tilting{cursor:grabbing}
 .hero-3d-stage{
-  position:relative;z-index:2;width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+  position:relative;z-index:3;width:100%;height:100%;display:flex;align-items:center;justify-content:center;
   container-type:size;transform-style:preserve-3d;will-change:transform;
   transform:translate3d(var(--fg-x,0px),var(--fg-y,0px),0) rotateX(var(--tilt-x,0.8deg)) rotateY(var(--tilt-y,-1.2deg));
   transition:transform 520ms cubic-bezier(.18,.92,.28,1);
 }
 #spotImg.is-tilting .hero-3d-stage{transition:transform 70ms linear}
 .spot .spot-top .box.spot-hero img{
-  position:relative;inset:auto;width:100%;height:100%;object-fit:contain;object-position:center bottom;
-  filter:drop-shadow(0 18px 18px rgba(17,17,19,.16)) drop-shadow(0 6px 6px rgba(17,17,19,.10)) drop-shadow(0 1px 2px rgba(17,17,19,.08));
+  position:relative;inset:auto;width:100%;height:100%;object-fit:contain;object-position:center center;
+  filter:drop-shadow(0 20px 22px rgba(17,17,19,.18)) drop-shadow(0 7px 9px rgba(17,17,19,.11)) drop-shadow(0 1px 2px rgba(17,17,19,.08));
 }
 .spot .spot-top .box.spot-hero img[data-angle]{
-  width:88%;height:88%;object-position:center bottom;
+  width:96%;height:96%;object-position:center center;
 }
 .ambient-wrap{position:relative;display:flex;align-items:center;justify-content:center;isolation:isolate}
 .ambient-wrap::before{
@@ -2088,8 +2068,8 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
   #cards .card .pr strong,#cards .card .pr strong.sale{font-size:15.5px;line-height:20px;height:20px}
   .spot{gap:8px!important;padding-top:8px!important}
   .spot-left{gap:8px}
-  .spot-top{grid-template-columns:224px minmax(0,1fr);gap:4px 16px}
-  .spot .spot-top .box.spot-hero,#spotImg.shoe{height:126px}
+  .spot-top{grid-template-columns:228px minmax(0,1fr);gap:4px 20px}
+  .spot .spot-top .box.spot-hero,#spotImg.shoe{width:calc(100% + 18px)!important;margin:0 -18px 0 0!important;height:126px}
   .spot-stage-col:has(.spot-angles:not([hidden])) #spotImg,
   .spot-stage-col:has(.spot-angles:not([hidden])) #spotImg.shoe{height:98px}
   .spot-angles{height:24px;padding:2px}
@@ -2148,35 +2128,38 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
   #cards .card .sku{height:15px;line-height:15px;margin-bottom:3px}
   #cards .card .pr{height:40px;min-height:40px;padding-top:3px;grid-template-rows:14px 20px}
   #cards .card .pr strong,#cards .card .pr strong.sale{font-size:16.5px;line-height:20px;height:20px}
-  /* 2-Column Home Showcase in Landscape: Left Large Hero Stage (~46%) + Right Info/Colors/Sizes (~54%) */
+  /* 2-Column Home Showcase in Landscape: Left Large Breakout Hero (~45%) + Right Info/Colors/Sizes (~55%) */
   .spot{
     grid-column:1/-1;grid-row:4;display:grid!important;
-    grid-template-columns:minmax(0,46fr) minmax(0,54fr)!important;
+    grid-template-columns:minmax(0,45fr) minmax(0,55fr)!important;
     grid-template-rows:auto auto auto minmax(0,1fr)!important;
-    gap:2px 22px!important;
+    gap:2px 28px!important;
     padding-top:6px!important;align-items:start!important;overflow:hidden;
   }
   .spot-left,.spot-top{display:contents!important}
   .spot-stage-col{
     grid-column:1!important;grid-row:1 / 5!important;
     height:100%;min-height:0;min-width:0;
-    padding-right:20px;border-right:1px solid var(--line);
+    padding-right:0;border-right:0;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-    overflow:hidden;
+    position:relative;z-index:3;overflow:visible;
+  }
+  .spot-stage-col::after{
+    right:-2px;top:2%;bottom:2%;
   }
   .spot .spot-top .box.spot-hero,#spotImg.shoe{
-    width:100%!important;height:282px;min-height:0;flex:0 1 auto;
+    width:calc(100% + 26px)!important;margin:0 -26px 0 0!important;height:282px;min-height:0;flex:0 1 auto;
   }
   .spot-stage-col:has(.spot-angles:not([hidden])) #spotImg,
   .spot-stage-col:has(.spot-angles:not([hidden])) #spotImg.shoe{
     height:256px;
   }
   .spot .spot-top .box.spot-hero img{
-    width:90%;height:90%;object-fit:contain;object-position:center center;
+    width:95%;height:94%;object-fit:contain;object-position:center center;
   }
   .spot .spot-top .box.spot-hero.shoe img[data-angle="p34"],
   .spot .spot-top .box.spot-hero.shoe img[data-angle="side"]{
-    width:88%;height:84%;object-position:center bottom;margin-top:auto;margin-bottom:4px;
+    width:96%;height:94%;object-position:center center;margin:0;
   }
   .spot-angles{height:26px;padding:2px}
   .spot-angles button{height:22px;padding:0 10px;font-size:11px}
@@ -2272,9 +2255,9 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
   #catTitle :is(#shelf,#gender,#rangeFilter,#refreshBtn){height:32px;min-height:32px}
   #cards .card,#scroll:not([data-category="footwear"]) #cards .card{height:190px;--media-height:70px;padding:5px 6px 7px}
   #cards .card .pr{height:38px;min-height:38px;padding-top:3px}
-  .spot{grid-template-columns:minmax(0,45fr) minmax(0,55fr)!important;gap:2px 16px!important;padding-top:4px!important}
-  .spot-stage-col{padding-right:14px;gap:4px}
-  .spot .spot-top .box.spot-hero,#spotImg.shoe{height:262px}
+  .spot{grid-template-columns:minmax(0,44fr) minmax(0,56fr)!important;gap:2px 20px!important;padding-top:4px!important}
+  .spot-stage-col{padding-right:0;gap:4px}
+  .spot .spot-top .box.spot-hero,#spotImg.shoe{width:calc(100% + 18px)!important;margin:0 -18px 0 0!important;height:262px}
   .spot-stage-col:has(.spot-angles:not([hidden])) #spotImg,
   .spot-stage-col:has(.spot-angles:not([hidden])) #spotImg.shoe{height:238px}
   .spot-angles{height:24px;padding:2px}
@@ -2308,10 +2291,10 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
 }
 
 @media(prefers-reduced-motion:reduce){
-  .tick-track,.focus-main,.ambient-wrap img,.ambient-wrap::after,.hero-3d-stage,.spot-depth-type,.lens-sheet,.filter-sheet,#brandRail .category-lens{
+  .tick-track,.focus-main,.ambient-wrap img,.ambient-wrap::after,.hero-3d-stage,.lens-sheet,.filter-sheet,#brandRail .category-lens{
     animation:none!important;transition:none!important;
   }
-  .spot .spot-top .box.spot-hero,#spotImg.shoe{--tilt-x:0deg;--tilt-y:0deg;--fg-x:0px;--fg-y:0px;--depth-x:0px;--depth-y:0px;--shadow-x:0px;--shadow-scale:1}
+  .spot .spot-top .box.spot-hero,#spotImg.shoe{--tilt-x:0deg;--tilt-y:0deg;--fg-x:0px;--fg-y:0px;--shadow-x:0px;--shadow-scale:1}
 }
 
 /* ============================================================
@@ -4586,88 +4569,6 @@ const shoeAngleUrl=(sku,angle='p34',size=600)=>{
   return tail?`https://static.nike.com/a/images/e_trim/w_${size},c_limit,f_png/${tail}`:'';
 };
 let spotAngle='p34',spotAngleSku='',spotCurrentProd=null;
-const DEPTH_RULES=[
-  [/air\s*force\s*1|에어\s*포스\s*1|포스\s*1/i,['AIR FORCE']],
-  [/pegasus\s*plus|페가수스\s*플러스/i,['PEGASUS']],
-  [/pegasus|페가수스/i,['PEGASUS']],
-  [/vomero\s*18|보메로\s*18/i,['VOMERO 18']],
-  [/vomero\s*5|보메로\s*5/i,['VOMERO 5']],
-  [/vomero|보메로/i,['VOMERO']],
-  [/journey\s*run|저니\s*런/i,['JOURNEY']],
-  [/moon\s*shoe|문\s*슈/i,['MOON SHOE']],
-  [/dunk\s*low|덩크\s*로우/i,['DUNK LOW']],
-  [/dunk|덩크/i,['DUNK']],
-  [/air\s*max\s*moto|모토\s*2k/i,['AIR MAX']],
-  [/air\s*max|에어\s*맥스/i,['AIR MAX']],
-  [/court\s*borough|코트\s*버로우/i,['COURT']],
-  [/flex\s*runner|플렉스\s*러너/i,['FLEX RUN']],
-  [/burrow|버로우/i,['BURROW']],
-  [/tech\s*fleece|테크\s*플리스/i,['TECH','FLEECE']],
-  [/windrunner|윈드러너/i,['WIND','RUNNER']],
-  [/windpuffer|윈드푸퍼/i,['WIND','PUFFER']],
-  [/club\s*fleece|클럽\s*플리스/i,['CLUB','FLEECE']],
-  [/solo\s*fleece|솔로\s*플리스/i,['SOLO','FLEECE']],
-  [/\bacg\b/i,['ACG']],
-  [/skims|스킴스/i,['SKIMS']],
-  [/gore[\s-]*tex|고어텍스/i,['GORE-TEX']],
-  [/jordan|조던/i,['JORDAN']],
-  [/nike\s*pro|프로\s*드라이/i,['NIKE','PRO']],
-  [/metcon|메트콘/i,['METCON']],
-  [/alphafly|알파플라이/i,['ALPHAFLY']],
-  [/mercurial|머큐리얼/i,['MERCURIAL']],
-  [/phantom|팬텀/i,['PHANTOM']],
-  [/tiempo|티엠포/i,['TIEMPO']],
-  [/shox|샥스/i,['SHOX']],
-  [/structure|스트럭처/i,['STRUCTURE']],
-  [/brasilia|브라질리아/i,['BRASILIA']],
-  [/heritage|헤리티지/i,['HERITAGE']],
-  [/utility|유틸리티/i,['UTILITY']],
-  [/elemental|엘리멘탈/i,['ELEMENTAL']],
-  [/everyday|에브리데이/i,['EVERYDAY']],
-  [/swift|스위프트/i,['SWIFT']],
-  [/free\s*2025|프리\s*2025/i,['FREE']]
-];
-function depthWordmarkFor(p){
-  const src=[PROD_I18N[p.model||p.sku]?.[0],PROD_I18N[p.sku]?.[0],p.modelName,ko(p),p.name].filter(Boolean).join(' ');
-  for(const [re,lines] of DEPTH_RULES)if(re.test(src))return lines;
-  const skip=new Set(['NIKE','MEN','MENS','WOMEN','WOMENS','WMNS','KIDS','BIG','LITTLE','BABY','SE','OG','W','GS','PS','TD','LOW','MID','HIGH','THE']);
-  const tokens=(src.toUpperCase().match(/[A-Z0-9]{2,}/g)||[]).filter(t=>!skip.has(t)&&!/^\d{4,}$/.test(t));
-  if(tokens.length>=2)return [tokens[0],tokens[1]];
-  if(tokens.length===1)return [tokens[0]];
-  return ['NIKE'];
-}
-const heroAlphaCache=new Map();
-function probeHeroAlpha(imgEl){
-  if(!imgEl||!imgEl.complete||!imgEl.naturalWidth)return null;
-  if(imgEl.hasAttribute('data-photo-matte'))return true;
-  const key=imgEl.currentSrc||imgEl.getAttribute('src')||'';
-  if(heroAlphaCache.has(key))return heroAlphaCache.get(key);
-  let ok=false;
-  try{
-    const w=Math.min(48,imgEl.naturalWidth),h=Math.min(48,imgEl.naturalHeight);
-    const cv=document.createElement('canvas');
-    cv.width=w;cv.height=h;
-    const ctx=cv.getContext('2d',{willReadFrequently:true});
-    if(ctx){
-      ctx.drawImage(imgEl,0,0,w,h);
-      const d=ctx.getImageData(0,0,w,h).data;
-      const corners=[d[3],d[(w-1)*4+3],d[((h-1)*w)*4+3],d[((h-1)*w+(w-1))*4+3]];
-      ok=corners.filter(a=>a<=12).length>=2;
-    }
-  }catch{
-    ok=/static\.nike\.com\/a\/images\/(?:e_trim\/)?w_\d+,c_limit,f_png\//.test(key);
-  }
-  if(heroAlphaCache.size>=120)heroAlphaCache.delete(heroAlphaCache.keys().next().value);
-  heroAlphaCache.set(key,ok);
-  return ok;
-}
-function syncSpotDepthAlpha(wrapEl,imgEl){
-  const depthEl=wrapEl?.querySelector('#spotDepthType');
-  if(!depthEl||!imgEl)return;
-  const alpha=probeHeroAlpha(imgEl);
-  if(alpha===null)return;
-  depthEl.hidden=!alpha;
-}
 const swapTokens=new WeakMap();
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const heroTiltBound=new WeakSet();
@@ -4678,20 +4579,16 @@ function bindHero3DTilt(el){
   const REST_X='0.8deg',REST_Y='-1.2deg';
   const apply=()=>{
     raf=0;
-    const rx=Math.max(-2.5,Math.min(2.5,-ny*2.5));
-    const ry=Math.max(-2.5,Math.min(2.5,nx*2.5));
-    const fgx=Math.max(-5.5,Math.min(5.5,nx*5.5));
-    const fgy=Math.max(-3.5,Math.min(3.5,ny*3.5));
-    const dx=Math.max(-6,Math.min(6,-nx*6));
-    const dy=Math.max(-4,Math.min(4,-ny*4));
+    const rx=Math.max(-2.6,Math.min(2.6,-ny*2.6));
+    const ry=Math.max(-2.6,Math.min(2.6,nx*2.6));
+    const fgx=Math.max(-4.5,Math.min(4.5,nx*4.5));
+    const fgy=Math.max(-3.0,Math.min(3.0,ny*3.0));
     const sx=Math.max(-5,Math.min(5,-nx*5));
     const ss=Math.max(.96,1-Math.abs(ny)*.03);
     el.style.setProperty('--tilt-x',rx.toFixed(2)+'deg');
     el.style.setProperty('--tilt-y',ry.toFixed(2)+'deg');
     el.style.setProperty('--fg-x',fgx.toFixed(1)+'px');
     el.style.setProperty('--fg-y',fgy.toFixed(1)+'px');
-    el.style.setProperty('--depth-x',dx.toFixed(1)+'px');
-    el.style.setProperty('--depth-y',dy.toFixed(1)+'px');
     el.style.setProperty('--shadow-x',sx.toFixed(1)+'px');
     el.style.setProperty('--shadow-scale',ss.toFixed(3));
   };
@@ -4711,8 +4608,6 @@ function bindHero3DTilt(el){
     el.style.setProperty('--tilt-y',reducedMotion.matches?'0deg':REST_Y);
     el.style.setProperty('--fg-x','0px');
     el.style.setProperty('--fg-y','0px');
-    el.style.setProperty('--depth-x','0px');
-    el.style.setProperty('--depth-y','0px');
     el.style.setProperty('--shadow-x','0px');
     el.style.setProperty('--shadow-scale','1');
   };
@@ -4743,7 +4638,6 @@ function swapHeroPhoto(wrapEl,imgEl,p,{srcOverride='',angleKey=''}={}){
   if(angleKey)imgEl.setAttribute('data-angle',angleKey);else imgEl.removeAttribute('data-angle');
   if(imgEl.dataset.photoKey===photoKey&&imgEl.getAttribute('src')===targetSrc){
     imgEl.classList.remove('swapping');
-    syncSpotDepthAlpha(wrapEl,imgEl);
     return;
   }
   const token=(swapTokens.get(imgEl)||0)+1;
@@ -4753,7 +4647,6 @@ function swapHeroPhoto(wrapEl,imgEl,p,{srcOverride='',angleKey=''}={}){
     imgEl.dataset.photoSku=p.sku;
     imgEl.dataset.photoKey=photoKey;
     setProductPhoto(imgEl,targetSrc,fallbackSrc);
-    if(imgEl.complete&&imgEl.naturalWidth)syncSpotDepthAlpha(wrapEl,imgEl);
     requestAnimationFrame(()=>{
       if(swapTokens.get(imgEl)===token)imgEl.classList.remove('swapping');
     });
@@ -5106,32 +4999,15 @@ function render(){
     szUpc=selected?.upc;
 
     const spotWrap=$('#spotImg');
-    let depthEl=spotWrap.querySelector('#spotDepthType');
     let spotStage=spotWrap.querySelector('.hero-3d-stage');
     if(!spotStage){
-      spotWrap.innerHTML='<span class="spot-depth-type" id="spotDepthType" aria-hidden="true" hidden></span><span class="hero-3d-stage"><img alt=""></span>';
-      depthEl=spotWrap.querySelector('#spotDepthType');
+      spotWrap.innerHTML='<span class="hero-3d-stage"><img alt=""></span>';
       spotStage=spotWrap.querySelector('.hero-3d-stage');
-      const initImg=spotStage.querySelector('img');
-      initImg.addEventListener('load',()=>syncSpotDepthAlpha(spotWrap,initImg));
-      initImg.addEventListener('error',()=>{if(depthEl)depthEl.hidden=true;});
     }
     bindHero3DTilt(spotWrap);
     const spotImgEl=spotStage.querySelector('img');
     const isFootwear=(p.department||cat)==='footwear';
     spotWrap.classList.toggle('shoe',isFootwear);
-    if(WHITE_SHOE_SKUS.has(p.sku))spotWrap.setAttribute('data-white-hero','1');
-    else spotWrap.removeAttribute('data-white-hero');
-    if(depthEl){
-      const lines=depthWordmarkFor(p);
-      const maxLen=Math.max(...lines.map(l=>l.length));
-      const scale=lines.length===1
-        ?(maxLen<=4?1.14:maxLen<=6?0.96:maxLen<=8?0.84:0.74)
-        :(maxLen<=5?1.08:maxLen<=7?0.92:maxLen<=9?0.78:0.66);
-      depthEl.dataset.lines=String(lines.length);
-      depthEl.style.setProperty('--depth-scale',scale.toFixed(2));
-      fill(depthEl,`<span class="spot-depth-inner">${lines.map(l=>`<span>${esc(l)}</span>`).join('')}</span>`);
-    }
     const availAngles=isFootwear&&SHOE_ANGLES[p.sku]
       ?ANGLE_KEYS.filter((_,ai)=>!!SHOE_ANGLES[p.sku][ai])
       :[];
