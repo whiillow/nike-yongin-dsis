@@ -1797,8 +1797,8 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
 #spotImg.is-model-photo .hero-3d-stage{transform:none!important;transition:none!important}
 #spotImg.is-model-photo img{
   width:auto!important;height:100%!important;max-width:100%!important;max-height:100%!important;
-  border-radius:16px!important;object-fit:cover!important;object-position:center 15%!important;
-  filter:none!important;box-shadow:none!important;
+  border-radius:0!important;object-fit:contain!important;object-position:center bottom!important;
+  filter:none!important;box-shadow:none!important;background:transparent!important;
 }
 .hero-nav{
   position:absolute;top:50%;transform:translateY(-50%);z-index:6;
@@ -2126,7 +2126,6 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
   .spot-stage-col:has(.spot-angles:not([hidden])) #spotImg.shoe{height:94px}
   .spot-angles{height:24px;padding:2px;transform:translate(10px,2.8px)}
   .spot-angles button{height:20px;padding:0 7px;font-size:10.5px}
-  #spotImg.is-model-photo img{border-radius:12px!important}
   .hero-nav{width:24px;height:24px;font-size:15px}
   .hero-prev{left:max(4px,calc(50% - 70px))}
   .hero-next{right:max(4px,calc(50% - 70px))}
@@ -4795,33 +4794,33 @@ const shoeAngleUrl=(sku,angle='p34',size=600)=>{
   const tail=list?.[i>=0?i:0];
   return tail?`https://static.nike.com/a/images/e_trim/w_${size},c_limit,f_png/${tail}`:'';
 };
-/* Verified official nike.com/kr PDP editorial model-worn galleries [labelKey, tail]; final 'item' (단품) uses local RGBA cutout */
+/* Same-origin Apple Vision lifted transparent RGBA WebP model cutouts [labelKey]; final 'item' (단품) uses assets/hd/<SKU>.webp */
 const APPAREL_GALLERY={
-  'IF5888-100':[['wear','89b95f72-93aa-4717-9e9e-0945ceaffe43/AS+W+NK+TF+DWN+WPFR+WRM+VEST.png'],['back','7f4005a2-6eb4-4f25-9ed7-fe7fa683a531/AS+W+NK+TF+DWN+WPFR+WRM+VEST.png'],['detail','0a4f088f-9524-49c6-952b-4078c0d0d5ad/AS+W+NK+TF+DWN+WPFR+WRM+VEST.png']],
-  'IZ8072-010':[['wear','a35dc96e-ef77-4d9c-9567-1b7f02658af0/AS+M+NK+TECH+FLC+WR+FZ+JKT+RFL.png'],['full','30126aad-77c2-4cf0-a0f7-94c9c4046db4/AS+M+NK+TECH+FLC+WR+FZ+JKT+RFL.png'],['back','44cabf30-2895-431f-9e1f-2cf99905e95a/AS+M+NK+TECH+FLC+WR+FZ+JKT+RFL.png']],
-  'FN3860-010':[['wear','0234f868-539f-4c77-bd8b-0a3f2f4841c0/AS+M+NK+CLUB+BB+PO+HOODIE.png'],['back','941b2ebf-57c9-471d-a243-f41d0622d70d/AS+M+NK+CLUB+BB+PO+HOODIE.png'],['full','090823fc-1ecf-4e08-b531-b9c2b6ecdba4/AS+M+NK+CLUB+BB+PO+HOODIE.png']],
-  'HV4099-010':[['wear','9180ad64-e5ea-4f0c-9202-0e0af2de967c/M+J+DF+SPRT+SS+COMP+TOP.png'],['back','2b11c522-e776-4e80-b1c2-7aa06b64c716/M+J+DF+SPRT+SS+COMP+TOP.png'],['detail','464e4340-44b6-4e9a-9cd9-74c213ed62fb/M+J+DF+SPRT+SS+COMP+TOP.png']],
-  'FB7933-010':[['wear','3f460701-4c4b-4418-bea3-81bc4fc3b903/AS+M+NP+DF+TIGHT+TOP+SS.png'],['back','5ed8fd25-c4d2-41e8-a03d-767fed16d2f4/AS+M+NP+DF+TIGHT+TOP+SS.png'],['full','d64ebcbe-820c-47bb-a6ed-ad8e55d22356/AS+M+NP+DF+TIGHT+TOP+SS.png']],
-  'FN3732-010':[['wear','7086d4c8-df04-4c1e-a113-16edecfd3688/AS+M+NK+CLUB+BB+OH+PANT.png'],['back','70221bbc-33ad-4b59-a127-14552e9b0336/AS+M+NK+CLUB+BB+OH+PANT.png'],['detail','26a7ae65-f45a-44b8-ab9c-da1d45fad9a7/AS+M+NK+CLUB+BB+OH+PANT.png']],
-  'FZ0635-010':[['wear','3349a9d8-763c-4d53-8e58-493eb62b3ddd/AS+M+NK+CLUB+TF+LTWT+QLT+FILL.png'],['back','d9a10341-6f7d-4169-bc30-4af0ff591e8f/AS+M+NK+CLUB+TF+LTWT+QLT+FILL.png'],['detail','deb76a87-dc53-4642-99d5-f4a72c3639ff/AS+M+NK+CLUB+TF+LTWT+QLT+FILL.png']],
-  'IX1935-063':[['wear','950c4b58-1263-44c1-ac7b-d108898251e4/AS+M+NK+SOLO+BB+BUNGEE+PANT.png'],['back','95c0f72f-8136-4fb6-abc5-6542c675c32a/AS+M+NK+SOLO+BB+BUNGEE+PANT.png'],['detail','67ae6886-dfcf-423e-89d8-c21168460a8a/AS+M+NK+SOLO+BB+BUNGEE+PANT.png']],
-  'IZ4051-015':[['wear','0113fe9b-1a7d-4550-9142-66691833a236/AS+W+NSW+CHAGI+JKT.png'],['wear2','c6dd353b-4628-4612-8f93-578480bea842/AS+W+NSW+CHAGI+JKT.png'],['back','ec7cc6f1-3e17-4fbd-8e10-70cbde66c207/AS+W+NSW+CHAGI+JKT.png']],
-  'IR2245-010':[['wear','4b79ad69-ca9f-4679-aa5b-c47c602878a7/AS+M+ACG+TFADV+LAVA+FLOW+HOOD.png'],['back','a37ab133-a97b-42f1-8308-90247265d8e4/AS+M+ACG+TFADV+LAVA+FLOW+HOOD.png'],['detail','54dd90c2-14f2-4578-8b26-4dd8650d85b1/AS+M+ACG+TFADV+LAVA+FLOW+HOOD.png']],
-  'IR2247-010':[['wear','185359e2-3f25-41a9-badc-6c6917a842fb/AS+W+ACG+TFADV+LAVA+FLOW+JKT.png'],['back','a12c9445-3475-468b-8583-1098a8096c1c/AS+W+ACG+TFADV+LAVA+FLOW+JKT.png'],['full','5f7072ca-e586-41c4-971a-97d0a41ca5e5/AS+W+ACG+TFADV+LAVA+FLOW+JKT.png']],
-  'IM8162-010':[['wear','7e031cbb-da1e-422b-921a-96fb1ac5a075/AS+W+NK+UV+CLSSC+HOODED+JKT.png'],['back','61e0de95-b07d-4f89-9245-37acd6b7d480/AS+W+NK+UV+CLSSC+HOODED+JKT.png'],['full','14e017c0-4ade-4e0b-a1cf-6e4189b0f5f6/AS+W+NK+UV+CLSSC+HOODED+JKT.png']],
-  'HJ2253-010':[['wear','411ca5fd-bdd7-4024-be06-c69f4f869c86/AS+W+NK+DF+SWIFT+HR+7%2F8+TIGHT.png'],['wear2','6a5d2807-b2ba-474f-ad7c-4b907bd35992/AS+W+NK+DF+SWIFT+HR+7%2F8+TIGHT.png'],['detail','5495b073-6957-46e8-a70a-8d6d3c124915/AS+W+NK+DF+SWIFT+HR+7%2F8+TIGHT.png']],
-  'FD3000-010':[['wear','cd5d36b5-31c7-40e0-b793-0aa854e5dbc1/K+NSW+CLUB+FLC+HDY+LBR.png'],['back','580b93e8-bdea-4db2-9431-25d4f77a012d/K+NSW+CLUB+FLC+HDY+LBR.png'],['detail','e516ab58-e656-4fcb-9d29-5a56cfc00331/K+NSW+CLUB+FLC+HDY+LBR.png']],
-  'FD3004-010':[['wear','ddb5ec7a-362b-4d5b-8678-b18ebefc5e8e/K+NSW+CLUB+FLC+HD+FZ+LS+LBR.png'],['back','9ac89b9c-f55f-4dc3-8a58-5f3c74e8bbb3/K+NSW+CLUB+FLC+HD+FZ+LS+LBR.png'],['detail','a61f2d5e-8019-466e-a55b-19af3dbc9580/K+NSW+CLUB+FLC+HD+FZ+LS+LBR.png']],
-  'FD3008-010':[['wear','0aa2f844-3cd1-49b4-ae38-94b0f649f743/K+NSW+CLUB+FLC+JGGR+LBR.png'],['back','ead7ff9e-3929-41af-8da0-4d1b07ba529b/K+NSW+CLUB+FLC+JGGR+LBR.png'],['detail','73680f67-0f78-4c24-821b-e436b76565aa/K+NSW+CLUB+FLC+JGGR+LBR.png']],
-  'FD3006-010':[['wear','f7a36ca5-b21b-49b9-93d9-8743ad5d6ce2/K+NSW+CLUB+FLC+CREW+LS+LBR.png'],['back','39d9c5fa-4a2d-4215-b186-b726159a9da4/K+NSW+CLUB+FLC+CREW+LS+LBR.png'],['full','77a97895-382e-4111-9649-9dfafd294495/K+NSW+CLUB+FLC+CREW+LS+LBR.png']],
-  'IZ7619-010':[['wear','524bf71f-ad5c-47ec-8913-8c0c199bafcf/ACN+ACG+REVERSIBLE+JACKET.png'],['wear2','496e5ae1-72e1-41fe-a1c7-601d915062fe/ACN+ACG+REVERSIBLE+JACKET.png'],['back','5e597c41-5583-442a-92ae-ef46a532feda/ACN+ACG+REVERSIBLE+JACKET.png']],
-  'HV4099-100':[['wear','7b05d90f-efa1-418e-b2de-4d3a7346f70d/M+J+DF+SPRT+SS+COMP+TOP.png'],['back','c3df5fd2-ecf4-45ac-979a-526a2930161e/M+J+DF+SPRT+SS+COMP+TOP.png'],['detail','4d40ce31-7d09-46c2-8d21-e8afc3a6de90/M+J+DF+SPRT+SS+COMP+TOP.png']],
-  'FN3732-063':[['wear','531a40a1-27e6-4dab-9784-bffcb16a6efb/AS+M+NK+CLUB+BB+OH+PANT.png'],['back','46975df2-2169-44d7-89d4-29763251f7ba/AS+M+NK+CLUB+BB+OH+PANT.png'],['detail','9ba5f637-2a9f-4601-91bb-892155543740/AS+M+NK+CLUB+BB+OH+PANT.png']],
-  'IX1935-001':[['wear','3528e29d-971c-4e5a-b1ec-a8b18cd59666/AS+M+NK+SOLO+BB+BUNGEE+PANT.png'],['back','0b8ba46f-d932-4879-a00b-966183000471/AS+M+NK+SOLO+BB+BUNGEE+PANT.png'],['detail','ab805c09-29e4-402e-acd4-3002d4de9dd8/AS+M+NK+SOLO+BB+BUNGEE+PANT.png']],
-  'IR2245-236':[['wear','18001642-16de-4f9e-ae2e-d5f7ff90bf06/AS+M+ACG+TFADV+LAVA+FLOW+HOOD.png'],['back','806a16f4-005a-4524-8c3c-348e5291d662/AS+M+ACG+TFADV+LAVA+FLOW+HOOD.png'],['detail','cf5adfec-4d98-4d58-ab6e-e7631f985f62/AS+M+ACG+TFADV+LAVA+FLOW+HOOD.png']],
-  'IR2245-417':[['wear','5c96675c-5acb-45fb-a117-a23d1e709074/AS+M+ACG+TFADV+LAVA+FLOW+HOOD.png'],['back','03acd553-b261-4a5e-a422-5acc3b89a459/AS+M+ACG+TFADV+LAVA+FLOW+HOOD.png'],['detail','f0481dc3-e412-49dd-8066-4a463f48c96c/AS+M+ACG+TFADV+LAVA+FLOW+HOOD.png']]
+  'IF5888-100':['wear','full','back'],
+  'IZ8072-010':['wear','full','back'],
+  'FN3860-010':['wear','full','back'],
+  'HV4099-010':['wear','back','full'],
+  'FB7933-010':['wear','full','back'],
+  'FN3732-010':['wear','back','full'],
+  'FZ0635-010':['wear','wear2','back'],
+  'IX1935-063':['wear','wear2','back'],
+  'IZ4051-015':['wear','wear2','back'],
+  'IR2245-010':['wear','full','back'],
+  'IR2247-010':['wear','full','back'],
+  'IM8162-010':['wear','full','back'],
+  'HJ2253-010':['wear','wear2'],
+  'FD3000-010':['wear','back','full'],
+  'FD3004-010':['wear','back','full'],
+  'FD3008-010':['wear','back','full'],
+  'FD3006-010':['wear','back','full'],
+  'IZ7619-010':['wear','wear2','back'],
+  'HV4099-100':['wear','back','full'],
+  'FN3732-063':['wear','back','full'],
+  'IX1935-001':['wear','wear2','back'],
+  'IR2245-236':['wear','full','back'],
+  'IR2245-417':['wear','full','back']
 };
-const apparelGalleryUrl=tail=>tail?`https://static.nike.com/a/images/t_PDP_936_v1/f_auto,q_auto:eco/${tail}`:'';
+const apparelCutoutUrl=(sku,key)=>`assets/model-cutout/${sku}-${key}.webp`;
 function spotSlidesFor(p){
   if(!p)return [];
   const dept=p.department||cat;
@@ -4829,7 +4828,7 @@ function spotSlidesFor(p){
     return ANGLE_KEYS.filter((_,ai)=>!!SHOE_ANGLES[p.sku][ai]).map(k=>({key:k,src:shoeAngleUrl(p.sku,k,1200),isModel:false}));
   }
   if(dept==='apparel'&&APPAREL_GALLERY[p.sku]){
-    return [...APPAREL_GALLERY[p.sku].map(([k,tail])=>({key:k,src:apparelGalleryUrl(tail),isModel:true})),{key:'item',src:'',isModel:false}];
+    return [...APPAREL_GALLERY[p.sku].map(k=>({key:k,src:apparelCutoutUrl(p.sku,k),isModel:true})),{key:'item',src:'',isModel:false}];
   }
   return [];
 }
