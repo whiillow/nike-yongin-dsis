@@ -1,7 +1,7 @@
 /* Yongin DSIS kiosk shell. Same-origin GET only. Not registered from file://. */
-const CACHE = 'yongin-dsis-v107-shell';
+const CACHE = 'yongin-dsis-v108-shell';
 // own cache: every sync renames CACHE, and the cutouts/lookbooks must survive that.
-const HD_CACHE = 'yongin-dsis-hd-v59';
+const HD_CACHE = 'yongin-dsis-hd-v60';
 const CATALOGS = ['nike_kr_smallsize_catalog.json', 'nike_kr_bigsize_catalog.json', 'nike_kr_af1_catalog.json', 'nike_kr_equipment_catalog.json'];
 const BRAND_LOGOS = [
   './assets/brands/sculpt-acg.png',
@@ -153,7 +153,7 @@ self.addEventListener('fetch', event => {
     event.respondWith(cacheFirst(request, photo ? HD_CACHE : CACHE));
     return;
   }
-  event.respondWith(/\/assets\/(hd|lookbook|action)\//.test(url.pathname) ? cacheFirst(request) : networkFirst(request));
+  event.respondWith(/\/assets\/(hd|lookbook|action|model-cutout)\//.test(url.pathname) ? cacheFirst(request) : networkFirst(request));
 });
 
 async function cacheFirst(request, cacheName = HD_CACHE) {
