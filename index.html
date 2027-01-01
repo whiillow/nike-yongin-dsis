@@ -109,10 +109,12 @@ s{color:var(--t2);font-weight:500}
 .category-lens::before,.category-lens::after,.category-lens canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
 .category-lens::before{content:"";background:radial-gradient(82% 48% at 66% 1%,#fff9,transparent 80%),linear-gradient(120deg,#becce15e 2%,#ffffff69 13%,transparent 30%,#ffffff40 76%,#b7c4dc55 96%);box-shadow:inset 0 0 0 1.2px #ffffffaf,inset 0 0 5px 2px #9babc373,inset 0 4px 8px #fff,inset 1px -4px 5px #ffffff9f}
 .category-lens::after{content:"";background:radial-gradient(80% 42% at var(--glint,37%) 0%,#fff 0%,#ffffffad 7%,transparent 32%),radial-gradient(60% 10% at 75% 99%,#fff,transparent),linear-gradient(175deg,#ffffff75 1%,transparent 26%,transparent 70%,#ffffff5e);box-shadow:inset 1.5px 1.5px 1.6px #fff,inset -1.3px -1.2px 1px #fbfeff,inset 0 -2.5px 2.2px -1px #8291ab88,inset 0 3px 4px -1px #667c97aa}
-.category-lens.compact-lens{top:0;box-shadow:var(--selection-glass-compact)}
+.category-lens.compact-lens{top:0;box-shadow:var(--selection-glass-compact);transform-origin:left top;will-change:transform,opacity;transition:transform 240ms var(--ease),opacity 180ms var(--ease)!important}
 .compact-lens::before{background:linear-gradient(90deg,#8eadd56b,transparent 11%,transparent 89%,#c7aad17a);box-shadow:none;opacity:var(--rim,0)}
 .compact-lens::after{background:radial-gradient(56% 24% at var(--glint,37%) 0%,#fff,transparent);box-shadow:none}
-#tabs .category-lens{transition:scale var(--press)}
+#tabs.has-lens > button{position:relative;z-index:2}
+#tabs .category-lens{will-change:transform,opacity;transition:transform 260ms var(--ease),opacity 200ms var(--ease)!important}
+.has-lens.is-dragging .category-lens{transition:opacity 180ms var(--ease)!important}
 .has-lens > button > .lens-label{position:relative;z-index:2}
 @media(forced-colors:active){
   :is(.lens-group > button,#big295Btn,#small235Btn,#af1Btn)[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px;color:Highlight}
@@ -495,7 +497,7 @@ dialog::backdrop{background:rgba(17,17,17,.32)}
 @keyframes pillPop{from{transform:scale(.92)}55%{transform:scale(1.05)}to{transform:none}}
 
 /* v5 iOS 3D cards: soft elevation on white; cutouts sit directly on the card (no grey well) */
-.card{--media-height:104px;--name-leading:17px;position:relative;display:flex;flex-direction:column;overflow:hidden;min-width:0;height:100%;padding:8px;border:1.5px solid transparent;border-radius:calc(16px + 8px);text-align:center;background:transparent;transition:transform var(--press),box-shadow .5s var(--ease),border-color .5s var(--ease)}
+.card{--media-height:104px;--name-leading:17px;position:relative;display:flex;flex-direction:column;overflow:hidden;min-width:0;height:100%;padding:8px;border:1.5px solid transparent;border-radius:calc(16px + 8px);text-align:center;background:transparent;transition:transform var(--press)}
 .card[aria-pressed=true]{background:var(--canvas);border-color:var(--ink);box-shadow:var(--ios-sel)}
 @media(hover:hover){.card:not([aria-pressed=true]):hover{border-color:var(--line)}}
 @media(max-width:699px){.card{--media-height:102px}}
@@ -1655,7 +1657,7 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
 .active-chip:hover{background:#EAECEF}
 
 /* 5. 5-Up Product Cards — Madia stroke/color diet, single iOS 27 Liquid Glass selection, locked baseline */
-#cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;flex:none;padding:2px 0}
+#cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;flex:none;padding:2px 0;contain:layout style}
 #cards .card{
   --media-height:108px;--name-leading:19px;
   position:relative;display:flex;flex-direction:column;height:264px;
@@ -1715,7 +1717,7 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
   flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;align-content:start;
   grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:2px 0 10px;margin:0;
 }
-#scroll[data-collection] #cards .card{height:auto;min-height:212px;--media-height:102px;padding:8px 6px 8px}
+#scroll[data-collection] #cards .card{height:auto;min-height:212px;--media-height:102px;padding:8px 6px 8px;content-visibility:auto;contain-intrinsic-size:auto 212px}
 #scroll[data-collection] #cards .card .name-slot{height:36px;margin:0 2px 2px}
 #scroll[data-collection] #cards .card .pr{display:grid;grid-template-rows:13px 19px;margin:auto 2px 0;padding-top:5px}
 #scroll[data-collection] #cards .card .pr-top{order:0}
@@ -1766,10 +1768,11 @@ img:is([data-white-shoe="1"],[src*="CW2288-111"],[src*="DD8959-100"],[src*="HM68
   border-radius:999px;background:var(--track);box-shadow:inset 0 0 0 1px #E6E8EE;max-width:100%;flex:none;
 }
 .spot-angles[hidden]{display:none!important}
+#homeRail,#sizes{contain:layout style}
 .spot-angles button{
   height:22px;padding:0 10px;border:0;border-radius:999px;background:transparent;
   font:600 11.5px/1 var(--font-ui);color:#4A4D55;letter-spacing:-.01em;white-space:nowrap;
-  transition:background 160ms var(--ease),color 160ms var(--ease),transform var(--press);
+  transition:transform var(--press),opacity 140ms var(--ease);
 }
 .spot-angles button[aria-selected="true"]{
   background:#FFFFFF;color:#111113;font-weight:700;
@@ -4201,9 +4204,10 @@ const galleryPhoto=sku=>galleryShoes.has(sku)&&/^https?:$/.test(location.protoco
 const thumb=p=>catalogBackups.get(p.sku)||((p._equip||p.sku==='FN0228-113')&&inlinePhoto(p.sku))||p.imageUrl||inlinePhoto(p.sku)||NOIMG;
 const nikeCDN=src=>src.startsWith('https://static.nike.com/');
 const productPhoto=(src,fallback=NOIMG,attrs='')=>
-  `<img${nikeCDN(src)?' crossorigin="anonymous"':''} src="${esc(src)}" data-fb="${esc(fallback)}" ${attrs}>`;
+  `<img${nikeCDN(src)?' crossorigin="anonymous"':''} decoding="async" src="${esc(src)}" data-fb="${esc(fallback)}" ${attrs}>`;
 function setProductPhoto(el,src,fallback=NOIMG){
   if(el.id==='bcimg'&&el.getAttribute('src')!==src)el.style.visibility='hidden';
+  el.decoding='async';
   el.style.removeProperty('content');
   el.removeAttribute('data-photo-matte');
   el.removeAttribute('data-cutout-shape');
@@ -4234,7 +4238,7 @@ const colorPhoto=sku=>{
 const productMatteSelector='.box img,.reco-thumb img,.sw img,.cdot img,.a4-thumbs img';
 const productMattes=new Map();
 function removePhotoMatte(img,studio=false){
-  const scale=Math.min(1,480/Math.max(img.naturalWidth,img.naturalHeight));
+  const scale=Math.min(1,240/Math.max(img.naturalWidth,img.naturalHeight));
   const width=Math.max(1,Math.round(img.naturalWidth*scale));
   const height=Math.max(1,Math.round(img.naturalHeight*scale));
   const canvas=document.createElement('canvas');
@@ -4294,18 +4298,56 @@ function removePhotoMatte(img,studio=false){
   ctx.putImageData(frame,0,0);
   return canvas.toDataURL();
 }
+const imgWorkQueue=new Set();
+let imgWorkScheduled=0,imgWorkPauseUntil=0;
+function pauseImgWork(ms=300){imgWorkPauseUntil=Math.max(imgWorkPauseUntil,performance.now()+ms);}
+['pointerdown','click'].forEach(ev=>document.addEventListener(ev,()=>pauseImgWork(300),{capture:true,passive:true}));
+function flushImgWork(){
+  imgWorkScheduled=0;
+  const wait=imgWorkPauseUntil-performance.now();
+  if(wait>0){
+    imgWorkScheduled=setTimeout(()=>{imgWorkScheduled=0;scheduleImgWorkDrain();},Math.ceil(wait));
+    return;
+  }
+  const it=imgWorkQueue.values().next();
+  if(!it.done){
+    imgWorkQueue.delete(it.value);
+    it.value();
+  }
+  if(imgWorkQueue.size)scheduleImgWorkDrain();
+}
+function scheduleImgWorkDrain(){
+  if(imgWorkScheduled)return;
+  if(typeof requestIdleCallback==='function'){
+    imgWorkScheduled=requestIdleCallback(flushImgWork,{timeout:120});
+  }else{
+    imgWorkScheduled=requestAnimationFrame(flushImgWork);
+  }
+}
+function enqueueImgWork(fn){
+  imgWorkQueue.add(fn);
+  scheduleImgWorkDrain();
+}
 function showProductMatte(img){
   const studio=nikeCDN(img.currentSrc)&&!!img.closest('#scroll[data-brand]');
   const src=(studio?'brand:':'')+img.currentSrc;
-  if(!productMattes.has(src)){
-    let matte='';
-    try{matte=removePhotoMatte(img,studio)}catch{} // a foreign source can still be displayed by the browser
-    if(productMattes.size>=64)productMattes.delete(productMattes.keys().next().value);
-    productMattes.set(src,matte);
-  }
-  const matte=productMattes.get(src);
-  img.style.content=matte?`url("${matte}")`:'';
-  img.toggleAttribute('data-photo-matte',!!matte);
+  const apply=()=>{
+    if(!img.isConnected)return;
+    const matte=productMattes.get(src);
+    img.style.content=matte?`url("${matte}")`:'';
+    img.toggleAttribute('data-photo-matte',!!matte);
+  };
+  if(productMattes.has(src)){apply();return;}
+  enqueueImgWork(()=>{
+    if(!img.isConnected||!img.complete||!img.naturalWidth)return;
+    if(!productMattes.has(src)){
+      let matte='';
+      try{matte=removePhotoMatte(img,studio)}catch{}
+      if(productMattes.size>=96)productMattes.delete(productMattes.keys().next().value);
+      productMattes.set(src,matte);
+    }
+    apply();
+  });
 }
 document.addEventListener('load',event=>{
   const img=event.target;
@@ -4386,16 +4428,24 @@ function readShoeInkBounds(el){
 function fitShoeAlign(el){
   if(!el||!el.complete||!el.naturalWidth||!el.currentSrc)return;
   const key=el.currentSrc;
-  if(!shoeInkBounds.has(key))shoeInkBounds.set(key,readShoeInkBounds(el));
-  const b=shoeInkBounds.get(key);
-  if(!b)return;
-  el.style.setProperty('--shoe-nat-w',b.w);
-  el.style.setProperty('--shoe-nat-h',b.h);
-  el.style.setProperty('--shoe-left',b.left);
-  el.style.setProperty('--shoe-top',b.top);
-  el.style.setProperty('--shoe-right',b.right);
-  el.style.setProperty('--shoe-bottom',b.bottom);
-  el.setAttribute('data-shoe-aligned','1');
+  const apply=()=>{
+    if(!el.isConnected)return;
+    const b=shoeInkBounds.get(key);
+    if(!b)return;
+    el.style.setProperty('--shoe-nat-w',b.w);
+    el.style.setProperty('--shoe-nat-h',b.h);
+    el.style.setProperty('--shoe-left',b.left);
+    el.style.setProperty('--shoe-top',b.top);
+    el.style.setProperty('--shoe-right',b.right);
+    el.style.setProperty('--shoe-bottom',b.bottom);
+    el.setAttribute('data-shoe-aligned','1');
+  };
+  if(shoeInkBounds.has(key)){apply();return;}
+  enqueueImgWork(()=>{
+    if(!el.isConnected||!el.complete||!el.naturalWidth)return;
+    if(!shoeInkBounds.has(key))shoeInkBounds.set(key,readShoeInkBounds(el));
+    apply();
+  });
 }
 const heroInkBounds=new Map();
 function readHeroInkBounds(el){
@@ -4494,46 +4544,54 @@ function alignVisibleShoes(root=document){
   });
 }
 function readCutoutBounds(el){
-  // Measure both resolutions in the CSS layout's coordinate space.
+  // Measure both resolutions in the CSS layout's 800×460 coordinate space using a 4× downsampled scan (16× faster).
   const width=800,height=460;
   if(!(el.naturalWidth===width&&el.naturalHeight===height||
        el.naturalWidth===2000&&el.naturalHeight===1150))return null;
+  const sw=200,sh=115;
   const canvas=document.createElement('canvas');
-  canvas.width=width;
-  canvas.height=height;
+  canvas.width=sw;canvas.height=sh;
   const ctx=canvas.getContext('2d',{willReadFrequently:true});
   if(!ctx)return null;
   try{
-    ctx.drawImage(el,0,0,width,height);
-    const pixels=ctx.getImageData(0,0,width,height).data;
-    let left=width,top=height,right=0,bottom=0;
-    for(let y=0;y<height;y++){
-      for(let x=0;x<width;x++){
-        if(pixels[(y*width+x)*4+3]<=12)continue;
-        left=Math.min(left,x);
-        top=Math.min(top,y);
-        right=Math.max(right,x+1);
-        bottom=Math.max(bottom,y+1);
+    ctx.drawImage(el,0,0,sw,sh);
+    const pixels=ctx.getImageData(0,0,sw,sh).data;
+    let left=sw,top=sh,right=0,bottom=0;
+    for(let y=0;y<sh;y++){
+      for(let x=0;x<sw;x++){
+        if(pixels[(y*sw+x)*4+3]<=12)continue;
+        if(x<left)left=x;
+        if(y<top)top=y;
+        if(x+1>right)right=x+1;
+        if(y+1>bottom)bottom=y+1;
       }
     }
-    if(right<=left||bottom<=top||right-left===width&&bottom-top===height)return null;
-    return {left,top,right,bottom};
+    if(right<=left||bottom<=top||right-left===sw&&bottom-top===sh)return null;
+    return {left:left*4,top:top*4,right:right*4,bottom:bottom*4};
   }catch{
     return null;
   }
 }
 function fitKioskCutout(el){
   if(!el.complete||!el.naturalWidth||!el.currentSrc||new URL(el.currentSrc).origin!==location.origin)return;
-  // The source bounds survive list changes. CSS uses the current slot dimensions on rotation.
-  if(!cutoutBounds.has(el.currentSrc))cutoutBounds.set(el.currentSrc,readCutoutBounds(el));
-  const bounds=cutoutBounds.get(el.currentSrc);
-  if(!bounds)return;
-  const {left,top,right,bottom}=bounds;
-  el.style.setProperty('--cutout-left',left);
-  el.style.setProperty('--cutout-top-edge',top);
-  el.style.setProperty('--cutout-right',right);
-  el.style.setProperty('--cutout-bottom-edge',bottom);
-  el.dataset.cutoutShape=(right-left)/(bottom-top)<=1.15?'tall':'wide';
+  const key=el.currentSrc;
+  const apply=()=>{
+    if(!el.isConnected)return;
+    const bounds=cutoutBounds.get(key);
+    if(!bounds)return;
+    const {left,top,right,bottom}=bounds;
+    el.style.setProperty('--cutout-left',left);
+    el.style.setProperty('--cutout-top-edge',top);
+    el.style.setProperty('--cutout-right',right);
+    el.style.setProperty('--cutout-bottom-edge',bottom);
+    el.dataset.cutoutShape=(right-left)/(bottom-top)<=1.15?'tall':'wide';
+  };
+  if(cutoutBounds.has(key)){apply();return;}
+  enqueueImgWork(()=>{
+    if(!el.isConnected||!el.complete||!el.naturalWidth)return;
+    if(!cutoutBounds.has(key))cutoutBounds.set(key,readCutoutBounds(el));
+    apply();
+  });
 }
 if(CSS.supports('width','1cqw')){
   document.addEventListener('load',event=>{
@@ -5415,6 +5473,18 @@ function render(){
       angleKey:activeSlide&&isFootwear?activeSlide.key:'',
       isModel:!!activeSlide?.isModel
     });
+    if(slides.length>1){
+      const warmUrls=slides.filter(s=>s.key!==spotAngle).map(s=>s.src||img(p,true)).filter(Boolean);
+      enqueueImgWork(()=>{
+        for(const u of warmUrls){
+          const pre=new Image();
+          pre.decoding='async';
+          if(nikeCDN(u))pre.crossOrigin='anonymous';
+          pre.src=u;
+          pre.decode?.().catch(()=>{});
+        }
+      });
+    }
 
     const titleTxt=ko(p);
     const guideLine=GUIDE_CONTENT[p.sku]?.[lang]?.[2]||GUIDE_CONTENT[b.sku]?.[lang]?.[2]||'';
@@ -5499,23 +5569,30 @@ function render(){
 
   const cards=$('#cards'),rail=$('#rail');
   rail.hidden=true;
-  if(cards._list!==list||cards.langKey!==lang){
+  const resolvedCards=list.length?list.map((x,i)=>!opts&&i===idx?cur(x):x):[];
+  const use34Cards=!collection&&cat==='footwear'&&resolvedCards.length>0&&resolvedCards.every(x=>!!SHOE_ANGLES[x.sku]);
+  const cardsKey=list.length?`${collection}|${cat}|${lang}|${use34Cards?1:0}|${resolvedCards.map(x=>x.sku).join(',')}`:'';
+  if(cards._key!==cardsKey){
     chipObserver.disconnect();
     queuedChips.clear();
   }
   if(list.length){
-    if(cards._list!==list||cards.langKey!==lang){
-      const resolvedCards=list.map((x,i)=>!opts&&i===idx?cur(x):x);
-      const use34Cards=!collection&&cat==='footwear'&&resolvedCards.length>0&&resolvedCards.every(x=>!!SHOE_ANGLES[x.sku]);
+    if(cards._key!==cardsKey){
       fill(cards,resolvedCards.map((x,i)=>card(x,`data-card="${i}" aria-pressed="false" style="--d:${Math.min(i,9)}"`,x.department||cat,'',!!collection,use34Cards)).join(''));
-      cards._list=opts||brand?list:null;
+      cards._list=list;
+      cards._key=cardsKey;
       cards.langKey=lang;
       if(opts||brand)cards.querySelectorAll('.color-count').forEach(el=>chipObserver.observe(el));
     }
-    cards.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed',false);
-    cards.children[idx]?.setAttribute('aria-pressed',true);
+    const prevPressed=cards.querySelector('[aria-pressed="true"]');
+    const nextPressed=cards.children[idx];
+    if(prevPressed!==nextPressed){
+      prevPressed?.setAttribute('aria-pressed',false);
+      nextPressed?.setAttribute('aria-pressed',true);
+    }
   }else{
     cards._list=null;
+    cards._key='';
     const source=catalogs[collection];
     if(brand){
       const message=loading?local('불러오는 중…','Loading…','加载中…','読み込み中…'):
@@ -5549,13 +5626,10 @@ function setCollection(next,filter='all'){
 }
 function select(i,c=cat,m=shelfMode,{reset=false}={}){
   sizePress?.cancel();
-  const dir=(c!==cat?CATS.indexOf(c)-CATS.indexOf(cat):m!==shelfMode?(m==='recommended'?1:-1):i-idx)>=0?1:-1;
   if(c!==cat||m!==shelfMode)lastTap.i=-1;
   if(reset||c!==cat){cat=c;genderFilter='all';setCollection('');sportTab='running'}
   shelfMode=m;idx=i;varSku=null;
   render();
-  $('#home').style.setProperty('--enter',dir>0?'spotEnterR':'spotEnterL');
-  replay($('#home'),'go');
 }
 function card(p,attrs,c=cat,from='',compact=false,use34=false){
   const resolved=compact?[]:resolveColorways(p);
@@ -7028,17 +7102,32 @@ document.addEventListener('click',e=>{
   }
   else if(d.brand){
     const key=d.brand;
+    const nextCol=collection===key?'':key;
+    // Launch GPU brand lens on Frame 0 before rebuilding the collection grid
+    press(brandRail,brandKeys.indexOf(nextCol));
+    press(categoryTabs,nextCol?-1:CATS.indexOf(cat));
     genderFilter='all';
-    setCollection(collection===key?'':key);
+    setCollection(nextCol);
     if(collection)for(const kind of Object.keys(catalogs))loadCatalog(kind);
-    select(0);
+    scheduleRender();
   }
   else if(d.cat&&(d.cat!==cat||brandRules[collection]||collection)){
+    press(brandRail,-1);
+    press(categoryTabs,CATS.indexOf(d.cat));
     select(0,d.cat,shelfMode,{reset:true});
   }
-  else if(d.shelf&&(d.shelf!==shelfMode||collection)){setCollection('');select(0,cat,d.shelf)}
-  else if(d.gender==='all'&&brandRules[collection]){genderFilter='all';setCollection('');select(0)}
-  else if(d.gender&&d.gender!==genderFilter){genderFilter=d.gender;setCollection(collection);select(0)}
+  else if(d.shelf&&(d.shelf!==shelfMode||collection)){
+    press($('#shelf'),Object.keys(T().shelf).indexOf(d.shelf));
+    setCollection('');select(0,cat,d.shelf);
+  }
+  else if(d.gender==='all'&&brandRules[collection]){
+    press($('#gender'),0);
+    genderFilter='all';setCollection('');select(0);
+  }
+  else if(d.gender&&d.gender!==genderFilter){
+    press($('#gender'),GENDERS.indexOf(d.gender));
+    genderFilter=d.gender;setCollection(collection);select(0);
+  }
   else if(d.range&&d.range!==range){setCollection(collection,d.range);select(0)}
   else if(d.retry===collection&&collection){loadCatalog(collection,true);render()}
   else if(d.sf){
@@ -7122,182 +7211,44 @@ function createSelectionLens(tabs,{category=false,brand=false,draggable=true,scr
   });
 
   const lens=document.createElement('span');
-  const canvas=category?document.createElement('canvas'):null;
-  const source=category?document.createElement('canvas'):null;
-  let ctx,sourceCtx;
-  if(category){
-    try{
-      ctx=canvas.getContext('2d');
-      sourceCtx=source.getContext('2d',{willReadFrequently:true});
-    }catch{}
-    if(ctx&&sourceCtx)lens.append(canvas);
-  }
-  const graphics=!!(ctx&&sourceCtx&&window.Path2D&&sourceCtx.roundRect);
   lens.className=category||brand?'category-lens':'category-lens compact-lens';
   lens.setAttribute('aria-hidden','true');
   lens.hidden=true;
   tabs.append(lens);
 
   const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
-  const sourceScale=3;
-  let active=-1,position=0,speed=0,bulge=0,bulgeSpeed=0,frame=0,previousTime=0;
-  let gesture=null,blockedPointer=null,ready=false,geometry=[];
-  let firstCenter,step,width,height,tabWidth,tabHeight,ratio,sourcePixels,optics,pixels;
-
-  function paintSource(rect){
-    source.width=Math.ceil(tabWidth*sourceScale);
-    source.height=Math.ceil(tabHeight*sourceScale);
-    const c=sourceCtx;
-    const scaleX=tabWidth/rect.width,scaleY=tabHeight/rect.height;
-    c.scale(sourceScale,sourceScale);
-    c.fillStyle=c.strokeStyle='#111113';
-    c.lineWidth=1.85;
-    c.lineJoin=c.lineCap='round';
-    for(const button of buttons){
-      const [svg,label]=button.children;
-      const icon=svg.getBoundingClientRect(),text=label.getBoundingClientRect();
-      const style=getComputedStyle(button);
-      const paths=[...svg.querySelectorAll('path')].map(path=>new Path2D(path.getAttribute('d')));
-      c.save();
-      c.translate((icon.left-rect.left)*scaleX,(icon.top-rect.top)*scaleY);
-      c.scale(icon.width*scaleX/24,icon.height*scaleY/24);
-      if(button.dataset.cat==='equipment'){
-        const shape=svg.querySelector('rect');
-        const bag=new Path2D();
-        bag.roundRect(...['x','y','width','height','rx'].map(name=>Number(shape.getAttribute(name))));
-        c.stroke(paths[0]);
-        c.fill(bag);
-        c.stroke(bag);
-        c.globalCompositeOperation='destination-out';
-        c.lineWidth=1.4;
-        c.stroke(paths[1]);
-        c.stroke(paths[2]);
-      }else{
-        for(const path of paths){c.fill(path);c.stroke(path)}
-        if(button.dataset.cat==='footwear'){
-          c.globalCompositeOperation='destination-out';
-          c.lineWidth=1.25;
-          c.stroke(new Path2D('M4.4 16.5H20.2'));
-        }
-      }
-      c.restore();
-      c.font=style.fontWeight+' '+style.fontSize+' '+style.fontFamily;
-      if('letterSpacing' in c)c.letterSpacing=style.letterSpacing==='normal'?'0px':style.letterSpacing;
-      c.textAlign='center';
-      c.textBaseline='middle';
-      c.fillText(label.textContent,(text.left-rect.left+text.width/2)*scaleX,(text.top-rect.top+text.height/2)*scaleY);
-    }
-    sourcePixels=c.getImageData(0,0,source.width,source.height).data;
-  }
-
-  function mapOptics(){
-    const w=canvas.width,h=canvas.height,r=height/2;
-    optics=new Float32Array(w*h*6);
-    pixels=ctx.createImageData(w,h);
-    let k=0;
-    for(let j=0;j<h;j++){
-      const y=(j+.5-h/2)*height/h;
-      for(let i=0;i<w;i++){
-        const x=(i+.5-w/2)*width/w;
-        const u=x-clamp(x,-width/2+r,width/2-r),d=Math.max(.01,Math.hypot(u,y));
-        const rim=clamp(1-(r-d)/13,0,1),lift=9*rim**4-1.3*rim;
-        optics[k++]=x;
-        optics[k++]=y;
-        optics[k++]=lift*u/d;
-        optics[k++]=lift*y/d;
-        optics[k++]=rim**3*u/d;
-        optics[k++]=rim**3*y/d;
-      }
-    }
-  }
-
-  function sample(x,y){
-    const w=source.width;
-    if(x<0||x>=w-1||y<0||y>=source.height-1)return 0;
-    const a=x|0,b=y|0,fx=x-a,fy=y-b,p=(a+b*w)*4+3,q=p+w*4;
-    return (sourcePixels[p]*(1-fx)+sourcePixels[p+4]*fx)*(1-fy)+(sourcePixels[q]*(1-fx)+sourcePixels[q+4]*fx)*fy;
-  }
+  let active=-1,position=0,gesture=null,blockedPointer=null,ready=false,geometry=[];
+  let firstCenter=0,step=0,width=0,height=0,tabWidth=0,tabHeight=0,baseW=1,baseH=1;
 
   function draw(){
     const clear=active<0&&!gesture?.drag;
-    // Keep the brand lens at its last position while the tint fades back to neutral.
     lens.hidden=!brand&&clear;
     if(brand)lens.classList.toggle('is-clear',clear);
     if(clear)return;
-    const expansion=clamp(bulge,0,1.1);
+    const index=clamp(position,0,Math.max(0,buttons.length-1));
     if(brand){
-      const index=clamp(position,0,buttons.length-1);
       lens.style.transform=`translate3d(${firstCenter+index*step-width/2}px,0,0)`;
       return;
     }
-    if(!category){
-      // Keep compact labels in the DOM above the lens at their original size.
-      const index=clamp(position,0,geometry.length-1),left=Math.floor(index),mix=index-left;
-      const a=geometry[left],b=geometry[Math.ceil(index)];
-      const w=a.width+(b.width-a.width)*mix,h=a.height+(b.height-a.height)*mix;
-      const x=a.x+(b.x-a.x)*mix,y=a.y+(b.y-a.y)*mix;
-      lens.style.width=w+'px';
-      lens.style.height=h+'px';
-      lens.style.transform=`translate3d(${x-w/2}px,${y-h/2}px,0) scale(${1+.013*expansion},${1+.027*expansion})`;
-      lens.style.setProperty('--glint',(38+index/Math.max(1,buttons.length-1)*25)+'%');
-      lens.style.setProperty('--rim',Math.min(.25,Math.abs(index-Math.round(index))));
+    if(category){
+      const center=firstCenter+index*step;
+      lens.style.transform=`translate3d(${center-width/2}px,-50%,0)`;
+      lens.style.setProperty('--glint',(26+index*24)+'%');
       return;
     }
-    const center=firstCenter+position*step;
-    const stretchX=1+expansion*.064,stretchY=1+expansion*.11;
-    lens.style.transform=`translate3d(${center-width/2}px,-50%,0) scale(${stretchX},${stretchY})`;
-    lens.style.setProperty('--glint',(26+position*24)+'%');
-    const edge=clamp(Math.abs(position-Math.round(position))*12,0,1);
-    const zoom=sourceScale/(1.055+.08*expansion);
-    const shift=sourceScale*(.66+expansion*.47)*edge;
-    const dispersion=sourceScale*(2.6+expansion*2)*edge;
-    const cx=center*sourceScale-.5,cy=tabHeight*sourceScale/2-.5;
-    const ox=stretchX*zoom,oy=stretchY*zoom,a=pixels.data;
-    for(let i=0,j=0;i<a.length;i+=4,j+=6){
-      const x=cx+optics[j]*ox+optics[j+2]*shift,y=cy+optics[j+1]*oy+optics[j+3]*shift;
-      const green=sample(x,y),dx=optics[j+4]*dispersion,dy=optics[j+5]*dispersion;
-      if(!dx&&!dy){
-        a[i]=a[i+1]=17;a[i+2]=19;a[i+3]=green;
-        continue;
-      }
-      const red=sample(x+dx,y+dy),blue=sample(x-dx,y-dy),alpha=Math.max(red,green,blue);
-      a[i+3]=alpha;
-      if(alpha){a[i]=255-238*red/alpha;a[i+1]=255-238*green/alpha;a[i+2]=255-236*blue/alpha}
-    }
-    ctx.putImageData(pixels,0,0);
+    if(!geometry.length)return;
+    const left=Math.floor(index),right=Math.min(geometry.length-1,Math.ceil(index)),mix=index-left;
+    const a=geometry[left],b=geometry[right];
+    const w=a.width+(b.width-a.width)*mix;
+    const x=a.x+(b.x-a.x)*mix,y=a.y+(b.y-a.y)*mix;
+    const sx=baseW>0?w/baseW:1;
+    lens.style.transform=`translate3d(${x-w/2}px,${y-baseH/2}px,0) scaleX(${sx.toFixed(4)})`;
+    lens.style.setProperty('--glint',(38+index/Math.max(1,buttons.length-1)*25)+'%');
   }
 
   function snap(){
-    cancelAnimationFrame(frame);
-    frame=speed=bulge=bulgeSpeed=0;
     position=Math.max(active,0);
     if(ready)draw();
-  }
-
-  function tick(now){
-    const dt=clamp((now-previousTime)/1000,0,.033)/5;
-    previousTime=now;
-    const target=gesture?.drag?gesture.at:active;
-    const expanded=gesture||Math.abs(active-position)>.05?1:0;
-    const stiffness=gesture?.drag?62:category||brand?21:29;
-    for(let n=0;n<5;n++){
-      speed+=(stiffness**2*(target-position)-1.69*stiffness*speed)*dt;
-      position=clamp(position+speed*dt,-.016,buttons.length-1+.016);
-      bulgeSpeed+=(650*(expanded-bulge)-36*bulgeSpeed)*dt;
-      bulge+=bulgeSpeed*dt;
-    }
-    const done=Math.abs(position-target)<.0006&&Math.abs(speed)<.01&&
-      Math.abs(expanded-bulge)<.002&&Math.abs(bulgeSpeed)<.04;
-    if(done){position=target;bulge=expanded;speed=bulgeSpeed=0}
-    draw();
-    frame=done?0:requestAnimationFrame(tick);
-  }
-
-  function run(){
-    if(!ready)return;
-    if(active<0&&!gesture?.drag){snap();return}
-    if(reduced.matches||document.hidden){snap();return}
-    if(!frame){previousTime=performance.now();frame=requestAnimationFrame(tick)}
   }
 
   function endGesture(){
@@ -7312,7 +7263,7 @@ function createSelectionLens(tabs,{category=false,brand=false,draggable=true,scr
     if(!gesture)return false;
     if(blockClick)blockedPointer=gesture.id;
     endGesture();
-    run();
+    snap();
     return true;
   };
 
@@ -7342,20 +7293,17 @@ function createSelectionLens(tabs,{category=false,brand=false,draggable=true,scr
 
   function measure(force=true){
     const layoutWidth=tabs.offsetWidth,layoutHeight=tabs.offsetHeight;
-    const pixelRatio=clamp(devicePixelRatio||1,1.5,2.25);
-    if(!force&&ready&&layoutWidth===tabWidth&&layoutHeight===tabHeight&&pixelRatio===ratio)return;
+    if(!force&&ready&&layoutWidth===tabWidth&&layoutHeight===tabHeight)return;
     refreshButtons();
     cancelPress();
     ready=false;
-    // On phones the rail resizes when a collection opens. Hiding it cancels the fade.
     if(!brand)lens.hidden=true;
     tabs.classList.remove('has-lens');
-    if(!layoutWidth||!layoutHeight||buttons.length<2||forcedColors.matches||(category&&!graphics)){
+    if(!layoutWidth||!layoutHeight||buttons.length<2||forcedColors.matches){
       lens.hidden=true;snap();return;
     }
     tabWidth=layoutWidth;
     tabHeight=layoutHeight;
-    ratio=pixelRatio;
     tabs.classList.add('has-lens');
     geometry=readGeometry();
     firstCenter=geometry[0].x;
@@ -7366,15 +7314,16 @@ function createSelectionLens(tabs,{category=false,brand=false,draggable=true,scr
       step=width;
       firstCenter=pad+width/2;
       lens.style.width=width+'px';
-    }
-    if(category){
-      width=geometry[0].width+3;
-      height=tabHeight+3;
+    }else if(category){
+      width=geometry[0].width+2;
+      height=Math.max(24,tabHeight-6);
       lens.style.width=width+'px';
       lens.style.height=height+'px';
-      canvas.width=Math.ceil(width*ratio);
-      canvas.height=Math.ceil(height*ratio);
-      try{paintSource(tabs.getBoundingClientRect());mapOptics()}catch{tabs.classList.remove('has-lens');snap();return}
+    }else{
+      baseW=Math.max(1,geometry[0].width);
+      baseH=Math.max(1,geometry[0].height);
+      lens.style.width=baseW+'px';
+      lens.style.height=baseH+'px';
     }
     ready=true;
     snap();
@@ -7396,13 +7345,11 @@ function createSelectionLens(tabs,{category=false,brand=false,draggable=true,scr
     if(!ready||i<0||(active<0&&!brand))return;
     gesture={id:event.pointerId,x:event.clientX,y:event.clientY,i,at:position,drag:false,
       scale:tabWidth/tabs.getBoundingClientRect().width};
-    run();
   });
   window.addEventListener('pointermove',event=>{
     if(gesture?.id!==event.pointerId)return;
     const dx=event.clientX-gesture.x,dy=event.clientY-gesture.y;
     if(!gesture.drag){
-      // Let native touch slop decide whether vertical movement is a tap or scroll.
       if(Math.abs(dy)>6&&Math.abs(dy)>Math.abs(dx)){cancelPress(false);return}
       if(Math.abs(dx)<4||Math.abs(dx)<Math.abs(dy))return;
       if(!draggable||(scrollable&&tabs.scrollWidth>tabs.clientWidth)){cancelPress(false);return}
@@ -7411,8 +7358,8 @@ function createSelectionLens(tabs,{category=false,brand=false,draggable=true,scr
       tabs.classList.add('is-dragging');
       tabs.setPointerCapture(event.pointerId);
     }
-    gesture.at=positionAt(event.clientX);
-    if(!reduced.matches)run();
+    position=gesture.at=positionAt(event.clientX);
+    draw();
   },{passive:true});
   window.addEventListener('pointerup',event=>{
     const id=event.pointerId;
@@ -7421,12 +7368,12 @@ function createSelectionLens(tabs,{category=false,brand=false,draggable=true,scr
       const next=drag?Math.round(positionAt(event.clientX)):i;
       endGesture();
       if(drag){
-        // Route the drag through the same delegated activation as a native tap.
         blockedPointer=id;
         if(document.activeElement===buttons[i])buttons[next].focus({preventScroll:true});
         buttons[next].click();
+      }else{
+        snap();
       }
-      run();
     }
     if(blockedPointer===id)setTimeout(()=>{if(blockedPointer===id)blockedPointer=null},0);
   });
@@ -7451,16 +7398,6 @@ function createSelectionLens(tabs,{category=false,brand=false,draggable=true,scr
   window.addEventListener('resize',()=>measure(false));
   document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelPress(false);snap()}});
   if(window.ResizeObserver)new ResizeObserver(()=>measure(false)).observe(tabs);
-  for(const surface of graphics?[canvas,source]:[]){
-    surface.addEventListener('contextlost',()=>{
-      cancelPress();
-      ready=false;
-      lens.hidden=true;
-      tabs.classList.remove('has-lens');
-      snap();
-    });
-    surface.addEventListener('contextrestored',()=>measure());
-  }
   document.fonts?.addEventListener('loadingdone',()=>measure());
   document.fonts?.addEventListener('loadingerror',()=>measure());
 
@@ -7472,22 +7409,8 @@ function createSelectionLens(tabs,{category=false,brand=false,draggable=true,scr
       active=index<buttons.length?index:-1;
       if(replaced||(!ready&&tabs.offsetWidth)){measure();return}
       if(previous===active)return;
-      if(brand){
-        // v7: 280ms GPU-only transition via CSS transform/opacity; skip readGeometry() & forced reflow
-        position=Math.max(active,0);
-        if(ready)draw();
-        if(active>=0&&!reduced.matches&&typeof lens.animate==='function'){
-          lens.animate([{opacity:.92},{opacity:1}],{duration:220,easing:'cubic-bezier(.22,1,.36,1)'});
-        }
-        return;
-      }
-      if(ready&&!category)geometry=readGeometry();
-      // A wrapped search filter changes rows without sweeping the other controls.
-      if(active<0||previous<0||geometry[previous]?.y!==geometry[active]?.y){snap();return}
-      if(ready&&category){
-        try{paintSource(tabs.getBoundingClientRect())}catch{measure();return}
-      }
-      run();
+      position=Math.max(active,0);
+      if(ready)draw();
     }
   };
 }
