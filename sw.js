@@ -38,7 +38,7 @@ const ACTION_PHOTOS = [
   'II5121-082-women', 'II5121-082', 'IV4315-010', 'IZ8072-010'
 ].map(sku => './assets/action/' + sku + '.webp');
 const CATALOG_CUTOUTS = [
-  ...['CW2288-111', 'CW2288-001', 'HJ1102-001', 'IB1873-008',
+  ...['CW2288-111', 'CW2288-001', 'HJ1102-001',
       'IO4244-500', 'HM6803-005', 'CJ9179-200', 'DR8882-100', 'CZ0270-103',
       'HM6804-500', 'IF2894-002', 'IM9467-003', 'IO4862-300', 'FV5552-125',
       'IM5811-102', 'IO4244-201', 'II7406-002',
@@ -47,7 +47,7 @@ const CATALOG_CUTOUTS = [
   // Remaining sport guides and rotating home shoes available without live stock.
   ...['IO1485-102', 'HJ4564-100', 'IB4469-102', 'FD6574-121', 'FZ2155-121', 'IF7052-103',
       'IH7421-100', 'IO1745-600', 'IO8110-600', 'IO8206-300', 'HJ1875-010', 'IV5066-001',
-      'FD2722-002', 'FQ7262-403', 'IX3952-200', 'FN0228-001', 'DV5456-106', 'DH2920-111', 'DH2920-001',
+      'FQ7262-403', 'IX3952-200', 'FN0228-001', 'DV5456-106', 'DH2920-111', 'DH2920-001',
       // Event Picks, including filtered and default shelves.
       'HM6803-116', 'DD8959-100', 'FZ7372-200', 'BQ5485-700', 'IH4498-101', 'IH4491-101',
       'II5121-082', 'IB4376-320', 'FN4173-010', 'SX7676-100', 'SX7664-010', 'DD0559-010',
@@ -80,6 +80,7 @@ const REVISED_CUTOUTS = [
   'FN3732-063', 'IX1935-001', 'IB4394-010', 'FD7544-010', 'DN2555-010', 'IV4315-010', 'HJ4186-010'
 ].map(sku => './assets/hd/' + sku + '.webp');
 const CUTOUTS = [
+  './assets/hd/IB1873-008-1200.webp',
   // Refresh Journey Run in place without discarding other cached cutouts.
   new Request('./assets/hd/FN0228-113.webp', {cache: 'reload'}),
   './assets/hd/HM6803-021.webp',
