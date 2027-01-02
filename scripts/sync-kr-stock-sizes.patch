@@ -1,0 +1,88 @@
+--- a/sync-yongin-context.mjs
++++ b/sync-yongin-context.mjs
+@@ -6,2 +6,3 @@
+ import {fileURLToPath} from 'node:url';
++import {krStockSizes, orderableFootwearSizes, StockDataError} from './scripts/kr-stock-sizes.mjs';
+ import {dirname, join} from 'node:path';
+@@ -110,21 +111,3 @@
+     const isActive = status === 'ACTIVE' && (prod.merchProduct?.channels || []).includes('Nike.com');
+-    const availMap = new Map((prod.availableSkus || []).map(a => [a.id, a]));
+-    const seen = new Set();
+-    const sizes = [];
+-    for (const s of (prod.skus || [])) {
+-      let label = s.countrySpecifications?.[0]?.localizedSize || s.nikeSize || 'ONE SIZE';
+-      const krMatch = label.match(/^KR\s+([A-Z0-9]+)\s*\//);
+-      if (krMatch) label = krMatch[1];
+-      if (label === 'MISC' || label === 'ONE SIZE' || label === 'OS' || label === '원 사이즈') label = 'ONE SIZE';
+-      if (seen.has(label)) continue;
+-      seen.add(label);
+-      const a = availMap.get(s.id);
+-      const gtin = (s.gtin || '').replace(/^00/, '');
+-      sizes.push({
+-        label,
+-        upc: /^\d{12}$/.test(gtin) ? gtin : '',
+-        avail: isActive && !!a?.available,
+-        level: isActive ? (a?.level || 'OOS') : 'OOS'
+-      });
+-    }
++    const sizes = krStockSizes(prod);
+     const price = prod.merchPrice?.currentPrice || null;
+@@ -211,18 +194,4 @@
+           if (!base) continue;
+-          const avMap = new Map((pi.availableSkus || []).map(a => [a.id, a]));
+-          const seen = new Set();
+-          const availSizes = [];
+-          const bigSizes = [];
+-          for (const s of pi.skus || []) {
+-            let label = s.countrySpecifications?.[0]?.localizedSize || s.nikeSize || '';
+-            const m = label.match(/\b(\d{3})\b/);
+-            if (m) label = m[1];
+-            if (!label || seen.has(label)) continue;
+-            seen.add(label);
+-            if (!avMap.get(s.id)?.available) continue;
+-            const gtin = (s.gtin || '').replace(/^00/, '');
+-            const upc = /^\d{12}$/.test(gtin) ? gtin : '';
+-            availSizes.push([label, upc]);
+-            if (parseInt(label, 10) >= 295) bigSizes.push(label);
+-          }
++          const availSizes = orderableFootwearSizes(pi);
++          const bigSizes = availSizes.map(([label]) => label).filter(label => Number(label) >= 295);
+           if (!bigSizes.length) continue;
+@@ -318,19 +287,4 @@
+           if (!base) continue;
+-          const avMap = new Map((pi.availableSkus || []).map(a => [a.id, a]));
+-          const seen = new Set();
+-          const availSizes = [];
+-          const smallSizes = [];
+-          for (const s of pi.skus || []) {
+-            let label = s.countrySpecifications?.[0]?.localizedSize || s.nikeSize || '';
+-            const m = label.match(/\b(\d{3})\b/);
+-            if (m) label = m[1];
+-            if (!label || seen.has(label)) continue;
+-            seen.add(label);
+-            if (!avMap.get(s.id)?.available) continue;
+-            const gtin = (s.gtin || '').replace(/^00/, '');
+-            const upc = /^\d{12}$/.test(gtin) ? gtin : '';
+-            availSizes.push([label, upc]);
+-            const num = parseInt(label, 10);
+-            if (num >= 210 && num <= 235) smallSizes.push(label);
+-          }
++          const availSizes = orderableFootwearSizes(pi);
++          const smallSizes = availSizes.map(([label]) => label).filter(label => Number(label) >= 210 && Number(label) <= 235);
+           if (!smallSizes.length) continue;
+@@ -419,5 +373,13 @@
+ const ctx = buildContext(weather);
+-const bigCatalog = dryRun ? null : await fetchNikeKRBigSizeCatalog(ctx.stamp).catch(e => { console.warn('BigSize catalog skip:', e.message); return null; });
++const bigCatalog = dryRun ? null : await fetchNikeKRBigSizeCatalog(ctx.stamp).catch(e => {
++  if (e instanceof StockDataError) throw e;
++  console.warn('BigSize catalog skip:', e.message);
++  return null;
++});
+ if (bigCatalog) console.log(`295+ Live Catalog: ${bigCatalog.count} orderable shoes (scanned ${bigCatalog.scanned} adult shoes)`);
+-const smallCatalog = dryRun ? null : await fetchNikeKRSmallSizeCatalog(ctx.stamp).catch(e => { console.warn('SmallSize catalog skip:', e.message); return null; });
++const smallCatalog = dryRun ? null : await fetchNikeKRSmallSizeCatalog(ctx.stamp).catch(e => {
++  if (e instanceof StockDataError) throw e;
++  console.warn('SmallSize catalog skip:', e.message);
++  return null;
++});
+ if (smallCatalog) console.log(`235- Live Catalog: ${smallCatalog.count} orderable women shoes (scanned ${smallCatalog.scanned} women shoes)`);
